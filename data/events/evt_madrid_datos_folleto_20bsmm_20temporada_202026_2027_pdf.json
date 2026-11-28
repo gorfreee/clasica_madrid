@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_folleto_20bsmm_20temporada_202026_2027_pdf",
+  "slug": "madrid-fusion-25-aniversario",
+  "title": "Madrid Fusión 25 Aniversario",
+  "status": "scheduled",
+  "venueId": "ven_teatro_monumental",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_folleto_20bsmm_20temporada_202026_2027_pdf_01",
+      "date": "2027-02-02",
+      "time": null,
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Banda Sinfónica Municipal de Madrid"
+    },
+    {
+      "name": "Carlos Garcés"
+    },
+    {
+      "name": "Spanish Brass"
+    },
+    {
+      "name": "Carlos Benetó"
+    },
+    {
+      "name": "Juanjo Serna"
+    },
+    {
+      "name": "Manuel Pérez"
+    },
+    {
+      "name": "Indalecio Bonet"
+    },
+    {
+      "name": "Sergio Finca"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Carlos Pellicer"
+    },
+    {
+      "name": "José Suñer"
+    },
+    {
+      "name": "Camille Saint-Saëns"
+    },
+    {
+      "name": "John Mackey"
+    }
+  ],
+  "works": [
+    {
+      "title": "Menú",
+      "composerName": "Carlos Pellicer"
+    },
+    {
+      "title": "Menu pour quatre",
+      "composerName": "José Suñer"
+    },
+    {
+      "title": "Danza bacanal de Sansón y Dalila",
+      "composerName": "Camille Saint-Saëns"
+    },
+    {
+      "title": "Sinfonía n.º 1 «Wine-Dark Sea»",
+      "composerName": "John Mackey"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "contemporary"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/UnidadesDescentralizadas/CoordinacionCultural/BSMM/Banda_Sinfonica/ficheros/Folleto%20BSMM%20Temporada%202026_2027.pdf",
+      "checkedAt": "2026-11-28"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-11-28"
+}

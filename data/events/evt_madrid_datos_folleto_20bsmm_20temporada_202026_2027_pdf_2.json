@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_folleto_20bsmm_20temporada_202026_2027_pdf_2",
+  "slug": "allende-los-mares",
+  "title": "Allende los mares",
+  "status": "scheduled",
+  "venueId": "ven_teatro_monumental",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_folleto_20bsmm_20temporada_202026_2027_pdf_2_01",
+      "date": "2027-02-16",
+      "time": null,
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Banda Sinfónica Municipal de Madrid"
+    },
+    {
+      "name": "José Rafael Pascual-Vilaplana"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Leonard Bernstein"
+    },
+    {
+      "name": "Victoriano Valencia"
+    },
+    {
+      "name": "Michael Gandolfi"
+    },
+    {
+      "name": "Alberto Ginastera"
+    }
+  ],
+  "works": [
+    {
+      "title": "Danzón de Fancy Free",
+      "composerName": "Leonard Bernstein"
+    },
+    {
+      "title": "200. Tercera suite para banda",
+      "composerName": "Victoriano Valencia"
+    },
+    {
+      "title": "Vientos y tangos",
+      "composerName": "Michael Gandolfi"
+    },
+    {
+      "title": "Suite de danzas del ballet Estancia, op. 8a",
+      "composerName": "Alberto Ginastera"
+    }
+  ],
+  "eras": [
+    "twentieth",
+    "contemporary"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/UnidadesDescentralizadas/CoordinacionCultural/BSMM/Banda_Sinfonica/ficheros/Folleto%20BSMM%20Temporada%202026_2027.pdf",
+      "checkedAt": "2026-11-28"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-11-28"
+}
