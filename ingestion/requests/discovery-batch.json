@@ -1,0 +1,2238 @@
+{
+  "schemaVersion": 1,
+  "observations": [
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-de-Ano-Nuevo/?vgnextfmt=default&vgnextoid=9f64fe0266802a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Año Nuevo — Orquesta Joven La Bohème",
+        "venueText": "Centro Cultural Meseta de Orcasitas",
+        "occurrences": [
+          {
+            "date": "2027-01-02",
+            "raw": "Sábado 2 de enero de 2027 a las 19 horas",
+            "time": "19:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Orquesta Joven La Boheme"
+          }
+        ],
+        "composers": [
+          {
+            "name": "Piotr Ilich Chaikovski"
+          },
+          {
+            "name": "Dmitri Shostakóvich"
+          },
+          {
+            "name": "Federico Chueca"
+          }
+        ],
+        "works": [],
+        "description": "Orquesta Joven La Boheme. 60 minutos. Todos los públicos. Siguiendo la tradición vienesa e incorporando música española, la Orquesta Joven La Boheme presenta su Concierto de Año Nuevo. El programa reúne obras de la Viena del siglo XIX y conocidas melodías de Tchaikovsky, Shostakovich y Chueca para celebrar estas fiestas.",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Centro Cultural Meseta de Orcasitas",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "PLAZA ASOCIACION 1"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-de-Noel-Pastores-por-Navidad/?vgnextfmt=default&vgnextoid=3c3bfe0266802a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Noël. Pastores por Navidad",
+        "venueText": "Centro Cultural Meseta de Orcasitas",
+        "occurrences": [
+          {
+            "date": "2026-12-12",
+            "raw": "Sábado 12 de diciembre de 2026 a las 19 horas",
+            "time": "19:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Sapere Aude Ensemble"
+          },
+          {
+            "name": "Evelyn Johnson",
+            "roleText": "soprano"
+          }
+        ],
+        "composers": [
+          {
+            "name": "Marc-Antoine Corrette"
+          },
+          {
+            "name": "Alessandro Scarlatti"
+          },
+          {
+            "name": "Georg Friedrich Händel"
+          }
+        ],
+        "works": [],
+        "description": "Sapere Aude Ensemble y la soprano Evelyn Johnson. 90 minutos. Todos los públicos. Viaje sonoro en el que la solemnidad del Barroco se encuentra con la calidez y la espontaneidad de los cantos pastoriles que celebran el nacimiento de Cristo. Marc-Antoine Corrette, Alessandro Scarlatti y Georg Friedrich Händel serán los compositores protagonistas de este recorrido, a través de conciertos y sinfonías sobre melodías navideñas y cantatas pastoriles.",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Centro Cultural Meseta de Orcasitas",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "PLAZA ASOCIACION 1"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-de-piano/?vgnextfmt=default&vgnextoid=02055286c4c12a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de piano",
+        "venueText": "Centro Cultural Quinta del Berro - Rafael Altamira",
+        "occurrences": [
+          {
+            "date": "2026-12-12",
+            "raw": "Sábado 12 de diciembre de 2026 a las 19 horas",
+            "time": "19:00"
+          }
+        ],
+        "performers": [],
+        "composers": [
+          {
+            "name": "Ludwig van Beethoven"
+          },
+          {
+            "name": "Robert Schumann"
+          }
+        ],
+        "works": [],
+        "description": "Recomendado para mayores de 12 años. Un recital de piano que reúne obras de compositores alemanes y españoles, con piezas de Beethoven y Schumann. El programa incluye una de las primeras composiciones de Beethoven y sirve como homenaje a su legado musical. Todos los públicos. 60 min.",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-especial-de-Navidad/?vgnextfmt=default&vgnextoid=dec064ede4802a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto especial de Navidad — Orquesta Sinfónica Euroamericana",
+        "venueText": "Parroquia Sagrado Corazón de Jesús de Usera",
+        "occurrences": [
+          {
+            "date": "2026-12-18",
+            "raw": "Viernes 18 de diciembre de 2026 a las 20 horas",
+            "time": "20:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Orquesta Sinfónica Euroamericana"
+          },
+          {
+            "name": "Ángel del Palacio",
+            "roleText": "dirección"
+          },
+          {
+            "name": "Cristina Cruz",
+            "roleText": "soprano"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Concierto especial de Navidad Orquesta Sinfónica Euroamericana y la soprano Cristina Cruz Duración: 60 minutos. Todos los públicos Bajo la dirección de Ángel del Palacio y con la participación de la soprano Cristina Cruz, el concierto recorre desde la música barroca navideña hasta los villancicos más cercanos, en formato sinfónico.",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Parroquia Sagrado Corazón de Jesús de Usera",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "PASEO SANTA MARIA DE LA CABEZA 115"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-valses-polkas-y-marchas-/?vgnextfmt=default&vgnextoid=41a764ede4802a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Valses, polkas y marchas — Orquesta Jonsui",
+        "venueText": "Centro Cultural Antonio Machado",
+        "occurrences": [
+          {
+            "date": "2026-12-20",
+            "raw": "Domingo 20 de diciembre de 2026 a las 12 horas",
+            "time": "12:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Orquesta Infantil y Juvenil Jonsui"
+          },
+          {
+            "name": "Silvia Sanz Torre",
+            "roleText": "dirección"
+          }
+        ],
+        "composers": [
+          {
+            "name": "Johann Strauss hijo"
+          }
+        ],
+        "works": [
+          {
+            "title": "El Danubio Azul",
+            "composerName": "Johann Strauss hijo"
+          },
+          {
+            "title": "Tritsch-Tratsch Polka",
+            "composerName": "Johann Strauss hijo"
+          },
+          {
+            "title": "Marcha persa",
+            "composerName": "Johann Strauss hijo"
+          }
+        ],
+        "description": "Música Esta Navidad, la Orquesta Infantil y Juvenil Jonsui, bajo la dirección de Silvia Sanz Torre, nos invita a disfrutar de un concierto lleno de ritmo, alegría y espíritu festivo. Un viaje musical para todos los públicos, con valses, polkas y marchas de la familia Strauss tan conocidas como El Danubio Azul, Tritsch-Tratsch Polka o la Marcha persa. Una ocasión para descubrir el talento, la ilusión y la energía de estos jóvenes músicos y compartir la magia de la música en directo. Asociación Talía. Recomendada para todos los públicos.",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Corcierto-Luz-de-invierno-Musica-Antigua/?vgnextfmt=default&vgnextoid=fefd2b5bddd12a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Luz de invierno: música antigua",
+        "venueText": "Centro Cultural El Torito",
+        "occurrences": [
+          {
+            "date": "2026-12-19",
+            "raw": "Sábado 19 de diciembre de 2026 a las 12 horas",
+            "time": "12:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Orquesta Margarita López"
+          },
+          {
+            "name": "Alba Clemente",
+            "roleText": "dirección"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Orquesta Margarita López Concierto: Luz de invierno: Música Antigua La Orquesta Margarita López, dirigida por Alba Clemente, presenta Luz de invierno: música antigua, un concierto didáctico y cercano para todos los públicos. A través de cantigas, danzas y obras de distintas épocas, el público descubrirá la belleza de la música antigua mediante interpretaciones en directo y breves explicaciones que harán de cada pieza una experiencia única. Un encuentro musical pensado para disfrutar en familia y dejarse llevar por los ecos del pasado. Edad recomendada: Todos los públicos.",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/MUSICA-Cuarteto-Lyra-presenta-Melodias-Bohemias-II-/?vgnextfmt=default&vgnextoid=f40a3a5042802a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Cuarteto Lyra — Melodías Bohemias II",
+        "venueText": "Auditorio Canal de Panamá",
+        "occurrences": [
+          {
+            "date": "2026-12-03",
+            "raw": "Jueves 3 de diciembre de 2026 a las 18 horas",
+            "time": "18:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Cuarteto Lyra"
+          }
+        ],
+        "composers": [
+          {
+            "name": "Jean Sibelius"
+          },
+          {
+            "name": "Bedřich Smetana"
+          },
+          {
+            "name": "Frank Bridge"
+          }
+        ],
+        "works": [],
+        "description": "Un concierto de música clásica, con obras de compositores de la talla Sibelius, Smetana y Bridge. Duración: 60 minutos.",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Auditorio Canal de Panamá",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "CALLE PADRE COLOMA 2"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Zarzuela-Cadiz-Viva-la-Pepa-/?vgnextfmt=default&vgnextoid=015f5209ef802a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Zarzuela: Cádiz ¡Viva la Pepa!",
+        "venueText": "Centro Cultural El Pozo del Tío Raimundo",
+        "occurrences": [
+          {
+            "date": "2026-12-06",
+            "raw": "Domingo 6 de diciembre de 2026 a las 19 horas",
+            "time": "19:00"
+          }
+        ],
+        "performers": [],
+        "composers": [
+          {
+            "name": "Federico Chueca"
+          },
+          {
+            "name": "Joaquín Valverde"
+          }
+        ],
+        "works": [
+          {
+            "title": "Cádiz"
+          }
+        ],
+        "description": "Zarzuela con música de Federico Chueca y Joaquín Valverde y libreto de Javier de Burgos. Programación especial del Día de la Constitución Española.",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Zarzuela-Viva-la-Pepa-/?vgnextfmt=default&vgnextoid=68eb2b5bddd12a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Zarzuela: ¡Viva la Pepa!",
+        "venueText": "Centro Cultural El Torito",
+        "occurrences": [
+          {
+            "date": "2026-12-03",
+            "raw": "Jueves 3 de diciembre de 2026 a las 19 horas",
+            "time": "19:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Lorenzo Moncloa"
+          },
+          {
+            "name": "César Belda",
+            "roleText": "dirección musical"
+          },
+          {
+            "name": "Orfeón de Hortaleza Maestra Dolores Marco"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Antología de la Zarzuela: ¡Viva la Pepa! Con Lorenzo Moncloa. Dirección musical: César Belda Coro: Orfeón de Hortaleza Maestra Dolores Marco. Edad recomendada: mayores de 14 años",
+        "accessText": "Gratuito. Reparto de entradas desde dos días antes hasta 15 minutos antes de la actuación, con un máximo de dos por persona.",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Hispanico-modo/?vgnextfmt=default&vgnextoid=94828a6ee6212a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Hispánico Modo",
+        "venueText": "Parroquia San León Magno",
+        "occurrences": [
+          {
+            "date": "2026-12-22",
+            "raw": "Martes 22 de diciembre de 2026 a las 20:15 horas",
+            "time": "20:15"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Hispánico Modo"
+          },
+          {
+            "name": "José Manuel Cordero García",
+            "roleText": "dirección"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Constituido en Madrid en 2017, y actualmente dirigidos por José Manuel Cordero García, Hispánico Modo pretende dar a conocer el rico patrimonio de la música polifónica española del Imperio en los continentes europeo y americano, un corpus tan vasto y bello como poco conocido.",
+        "accessText": "Gratuito",
+        "seriesText": "Música en las iglesias de Arganzuela",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Parroquia San León Magno",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "CALLE CONCEJAL BENITO MARTIN LOZANO 7"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-Viva-la-Pepa-/?vgnextfmt=default&vgnextoid=0caf799e8b612a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "¡Viva la Pepa! — Trío Gavilán–Walter–Laguna",
+        "venueText": "Nuevas Dependencias de la Casa del Reloj",
+        "occurrences": [
+          {
+            "date": "2026-12-04",
+            "raw": "Viernes 4 de diciembre de 2026 a las 19 horas",
+            "time": "19:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Trío Gavilán–Walter–Laguna"
+          },
+          {
+            "name": "Carmen Gavilán",
+            "roleText": "soprano"
+          },
+          {
+            "name": "Ángel Walter",
+            "roleText": "tenor"
+          },
+          {
+            "name": "Celia Laguna",
+            "roleText": "piano y actuación"
+          }
+        ],
+        "composers": [
+          {
+            "name": "Federico Chueca"
+          },
+          {
+            "name": "Joaquín Valverde"
+          }
+        ],
+        "works": [
+          {
+            "title": "Cádiz"
+          }
+        ],
+        "description": "Concierto en conmemoración del Día de la Constitución con la zarzuela Cádiz, de Federico Chueca y Joaquín Valverde, con libreto de Javier de Burgos.",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-Luces-de-vispera-/?vgnextfmt=default&vgnextoid=5336a39073c12a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Luces de víspera",
+        "venueText": "Biblioteca Pública Municipal Eugenio Trías — Salón de actos",
+        "occurrences": [
+          {
+            "date": "2026-12-13",
+            "raw": "Domingo 13 de diciembre de 2026 a las 12 horas",
+            "time": "12:00"
+          }
+        ],
+        "performers": [],
+        "composers": [],
+        "works": [],
+        "description": "Jóvenes intérpretes y músicos en formación recorren obras del repertorio clásico en un concierto familiar de Navidad.",
+        "accessText": "Entrada libre hasta completar aforo.",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Biblioteca Pública Municipal Eugenio Trías — Salón de actos",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "PASEO FERNÁN NÚÑEZ 24"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-de-Navidad-Valses-polcas-y-villancicos/?vgnextfmt=default&vgnextoid=87046d4edd212a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Navidad: Valses, polcas y villancicos",
+        "venueText": "Centro Sociocultural Alfonso XII",
+        "occurrences": [
+          {
+            "date": "2026-12-13",
+            "raw": "Domingo 13 de diciembre de 2026 a las 18:30 horas",
+            "time": "18:30"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Grupo Adagio"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "A cargo del Grupo Adagio.",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Centro Sociocultural Alfonso XII",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "CALLE MIRA EL RIO 4"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-de-la-Orquesta-de-la-Red-de-Escuelas-Municipales-de-Musica-de-Madrid/?vgnextfmt=default&vgnextoid=e6b0c6139ec81a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de la Orquesta de la Red de Escuelas Municipales de Música de Madrid",
+        "venueText": "Centro Sociocultural Montecarmelo — Claustro",
+        "occurrences": [
+          {
+            "date": "2026-11-29",
+            "raw": "Domingo 29 de noviembre de 2026 a las 12 horas",
+            "time": "12:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Orquesta de la Red de Escuelas Municipales de Música de Madrid"
+          },
+          {
+            "name": "Blanca Castillo Sanz",
+            "roleText": "dirección"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Directora: Blanca Castillo Sanz. Lugar: Claustro del Centro. Entrada libre hasta completar aforo.",
+        "accessText": "Entrada libre hasta completar aforo.",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Centro Sociocultural Montecarmelo — Claustro",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "Carretera M-607 Km 13 L-10"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-de-Navidad/?vgnextfmt=default&vgnextoid=27566d4edd212a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Navidad de las orquestas de la Escuela Municipal de Música",
+        "venueText": "Centro Cultural Alfredo Kraus",
+        "occurrences": [
+          {
+            "date": "2026-12-09",
+            "raw": "Miércoles 9 de diciembre de 2026 a las 19 horas",
+            "time": "19:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Orquesta M. V. Montalbán"
+          },
+          {
+            "name": "Orquesta C. A. Bernaola"
+          },
+          {
+            "name": "Orquesta F. Chueca"
+          },
+          {
+            "name": "Blanca Castillo Sanz",
+            "roleText": "dirección"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "A cargo de las orquestas M. V. Montalbán, C. A. Bernaola y F. Chueca, de la Escuela Municipal de Madrid, bajo la dirección de Blanca Castillo Sanz.",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Centro Cultural Alfredo Kraus",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "GLORIETA PRADERA DE VAQUERIZAS 9"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Orquesta-de-la-Red-de-Escuelas-Municipales/?vgnextfmt=default&vgnextoid=81498a6ee6212a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Orquesta de la Red de Escuelas Municipales",
+        "venueText": "Parroquia Purísimo Corazón de María",
+        "occurrences": [
+          {
+            "date": "2026-12-13",
+            "raw": "Domingo 13 de diciembre de 2026 a las 20 horas",
+            "time": "20:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Orquesta de la Red de Escuelas Municipales"
+          },
+          {
+            "name": "María Blanca Castillo Sanz",
+            "roleText": "dirección"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "'Orquesta de la Red' en el seno de la Escuela Municipal de Música 'Federico Chueca', integrada por alumnos de las 13 Escuelas Municipales de Música y Danza del Ayuntamiento de Madrid, bajo la dirección de Mª Blanca Castillo Sanz.",
+        "accessText": "Gratuito",
+        "seriesText": "Música en las iglesias de Arganzuela",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Parroquia Purísimo Corazón de María",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "CALLE EMBAJADORES 81"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Orquesta-de-la-Red-de-Escuelas-Municipales/?vgnextfmt=default&vgnextoid=11cd8a6ee6212a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Orquesta de la Red de Escuelas Municipales",
+        "venueText": "Parroquia Nuestra Señora de las Angustias",
+        "occurrences": [
+          {
+            "date": "2026-12-19",
+            "raw": "Sábado 19 de diciembre de 2026 a las 20 horas",
+            "time": "20:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Orquesta de la Red de Escuelas Municipales"
+          },
+          {
+            "name": "María Blanca Castillo Sanz",
+            "roleText": "dirección"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "'Orquesta de la Red' en el seno de la Escuela Municipal de Música 'Federico Chueca', integrada por alumnos de las 13 Escuelas Municipales de Música y Danza del Ayuntamiento de Madrid, bajo la dirección de Mª Blanca Castillo Sanz.",
+        "accessText": "Gratuito",
+        "seriesText": "Música en las iglesias de Arganzuela",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Parroquia Nuestra Señora de las Angustias",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "CALLE RAFAEL DE RIEGO 16"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-Musica-de-navidad-de-ayer-y-de-hoy-/?vgnextfmt=default&vgnextoid=1b0441ebb6212a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Música de Navidad de ayer y de hoy",
+        "venueText": "Centro Cultural La Vaguada",
+        "occurrences": [
+          {
+            "date": "2026-12-19",
+            "raw": "Sábado 19 de diciembre de 2026 a las 18 horas",
+            "time": "18:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Ensemble de Madrid"
+          },
+          {
+            "name": "Ángel del Palacio",
+            "roleText": "dirección"
+          },
+          {
+            "name": "Isabel Carpintero",
+            "roleText": "violín"
+          },
+          {
+            "name": "Cristina Cruz Aguilera",
+            "roleText": "soprano"
+          },
+          {
+            "name": "Luis Ramos",
+            "roleText": "barítono"
+          },
+          {
+            "name": "Ana Domínguez",
+            "roleText": "viola"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "A cargo del Ensemble de Madrid, dirigido por Ángel del Palacio, con Isabel Carpintero (violín), Cristina Cruz Aguilera (soprano), Luis Ramos (barítono) y Ana Domínguez (viola). Obras barrocas y clásicas acompañadas por las melodías y villancicos propios de estas fechas, con alta calidad interpretativa.",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Centro Cultural La Vaguada",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "AVENIDA MONFORTE DE LEMOS 38"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Los-colores-de-la-Navidad/?vgnextfmt=default&vgnextoid=15c21954b7d02a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Los colores de la Navidad",
+        "venueText": "Centro Sociocultural San Fermín",
+        "occurrences": [
+          {
+            "date": "2026-12-29",
+            "raw": "Martes 29 de diciembre de 2026 a las 18 horas",
+            "time": "18:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coro de Colmenar Viejo"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Coro de Colmenar Viejo. 60 minutos. Todos los públicos. El Coro de Colmenar Viejo nos invita a disfrutar de un concierto especial de Navidad, con un repertorio que combina la emoción de las canciones navideñas con la solemnidad y belleza de la música clásica. Una propuesta llena de armonía, sensibilidad y espíritu navideño para celebrar estas fechas a través de la música coral.",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-Villancicos-de-Espana-Europa-y-America/?vgnextfmt=default&vgnextoid=a2866d4edd212a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto: Villancicos de España, Europa y América",
+        "venueText": "Centro Cultural Alfredo Kraus",
+        "occurrences": [
+          {
+            "date": "2026-12-19",
+            "raw": "Sábado 19 de diciembre de 2026 a las 18:30 horas",
+            "time": "18:30"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Taller de Zarzuela de Madrid"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "A cargo del Taller de Zarzuela de Madrid. Una cuidada selección de villancicos clásicos de Europa, América y distintas regiones de España que transmiten el espíritu universal de amor y paz propio de estas fechas. Con las voces, el piano, la pandereta y las castañuelas, un programa entrañable y festivo para disfrutar en familia.",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Centro Cultural Alfredo Kraus",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "GLORIETA PRADERA DE VAQUERIZAS 9"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Coral-Jacara/?vgnextfmt=default&vgnextoid=71e6d52749212a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de la Coral Jácara",
+        "venueText": "Parroquia Nuestra Señora de las Delicias",
+        "occurrences": [
+          {
+            "date": "2026-12-26",
+            "raw": "Sábado 26 de diciembre de 2026 a las 19:45 horas",
+            "time": "19:45"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coral Jácara"
+          },
+          {
+            "name": "Joan Vida",
+            "roleText": "dirección"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Concierto de la Coral Jácara. La agrupación cultiva la polifonía religiosa, la ópera y la zarzuela, junto con otros estilos.",
+        "accessText": "Gratuito",
+        "seriesText": "Música en las iglesias de Arganzuela",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Parroquia Nuestra Señora de las Delicias",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "PASEO DELICIAS 61"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-Coral-Polifonica-Nuestra-Senora-de-Moratalaz/?vgnextfmt=default&vgnextoid=098f51c2168f1a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto Coral Polifónica Nuestra Señora de Moratalaz",
+        "venueText": "Parroquia Nuestra Señora de la Merced",
+        "occurrences": [
+          {
+            "date": "2026-12-11",
+            "raw": "Viernes 11 de diciembre de 2026 a las 18 horas",
+            "time": "18:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coral Polifónica Nuestra Señora de Moratalaz"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Concierto de la Coral Polifónica Nuestra Señora de Moratalaz en la programación coral del distrito.",
+        "accessText": "Gratuito",
+        "seriesText": "XXII Temporada de Música Coral",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Parroquia Nuestra Señora de la Merced",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "CALLE CORREGIDOR JUAN FRANCISCO DE LUJAN 101"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-Coral-Polifonica-Sagrada-Familia/?vgnextfmt=default&vgnextoid=fa8f51c2168f1a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto Coral Polifónica Sagrada Familia",
+        "venueText": "Parroquia Santa Ana y la Esperanza",
+        "occurrences": [
+          {
+            "date": "2026-12-12",
+            "raw": "Sábado 12 de diciembre de 2026 a las 20:30 horas",
+            "time": "20:30"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coral Polifónica Sagrada Familia"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Concierto de la Coral Polifónica Sagrada Familia en la programación coral del distrito.",
+        "accessText": "Gratuito",
+        "seriesText": "XXII Temporada de Música Coral",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-Nuestra-Navidad/?vgnextfmt=default&vgnextoid=6e0c2b5bddd12a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Nuestra Navidad — Coral Polifónica La Montaña",
+        "venueText": "Centro Cultural El Torito",
+        "occurrences": [
+          {
+            "date": "2026-12-15",
+            "raw": "Martes 15 de diciembre de 2026 a las 18 horas",
+            "time": "18:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coral Polifónica La Montaña"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Concierto navideño a cargo de la Coral Polifónica La Montaña dentro XXII temporada de música de Moratalaz.",
+        "accessText": "Gratuito",
+        "seriesText": "XXII Temporada de Música de Moratalaz",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Coral-de-Arganzuela/?vgnextfmt=default&vgnextoid=0eda8a6ee6212a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de la Coral de Arganzuela",
+        "venueText": "Parroquia San Hermenegildo y Santa María de la Cabeza",
+        "occurrences": [
+          {
+            "date": "2026-12-15",
+            "raw": "Martes 15 de diciembre de 2026 a las 20:15 horas",
+            "time": "20:15"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coral de Arganzuela"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "La Coral de Arganzuela nace en 1988 gracias al entusiasmo por la música de algunos vecinos del distrito de Arganzuela, cuya Junta Municipal apoya su labor cediendo la sala de ensayo en el Centro Cultural Casa del Reloj. Compuesta por más de 40 voces mixtas, con un amplio repertorio y premiada en diversos concursos.",
+        "accessText": "Gratuito",
+        "seriesText": "Música en las iglesias de Arganzuela",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Parroquia San Hermenegildo y Santa María de la Cabeza",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "CALLE FOSFORO 4"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Alianza-Coral-Madrilena/?vgnextfmt=default&vgnextoid=0e41f2ede9212a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de la Alianza Coral Madrileña",
+        "venueText": "Parroquia San Basilio el Grande",
+        "occurrences": [
+          {
+            "date": "2027-01-02",
+            "raw": "Sábado 2 de enero de 2027 a las 18 horas",
+            "time": "18:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Alianza Coral Madrileña"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Creada en 2015 y con experiencia en escenarios madrileños y nacionales, Alianza Coral Madrileñacuenta con más de un centenar de cantantes, siendo ahora mismo uno de los coros más numerosos de España.",
+        "accessText": "Gratuito",
+        "seriesText": "Música en las iglesias de Arganzuela",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Parroquia San Basilio el Grande",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "CALLE FERNANDO POO 36"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Coral-Hora-Ludens/?vgnextfmt=default&vgnextoid=2e98191755312a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de la Coral Hora Ludens",
+        "venueText": "Auditorio Carmen Laforet",
+        "occurrences": [
+          {
+            "date": "2026-12-18",
+            "raw": "Viernes 18 de diciembre de 2026 a las 18 horas",
+            "time": "18:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coral Hora Ludens"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Con más de 25 años de trayectoria, esta agrupación se dedica a la interpretación y difusión de la música coral en todas sus expresiones. En esta ocasión, nos invita a disfrutar de un repertorio que, a través de sus voces, nos acerca a la magia y al espíritu de la Navidad. 60 minutos",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Recital-Grupo-Coral-Canticorum/?vgnextfmt=default&vgnextoid=476ea39073c12a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Recital navideño del Grupo Coral Canticorum",
+        "venueText": "Biblioteca Pública Municipal Pablo Neruda",
+        "occurrences": [
+          {
+            "date": "2026-12-11",
+            "raw": "Viernes 11 de diciembre de 2026 a las 17 horas",
+            "time": "17:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Grupo Coral Canticorum"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Recital navideño público del Grupo Coral Canticorum, organizado por el Centro Municipal de Salud Comunitario de Ciudad Lineal.",
+        "accessText": "Gratuito",
+        "organizerText": "Ayuntamiento de Madrid"
+      },
+      "foundVia": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+      "venue": {
+        "name": "Biblioteca Pública Municipal Pablo Neruda",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "CALLE ASCAO 4"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Actividades-infantiles-en-Chamberi/Concierto-Ainhoa-Arteta/?vgnextchannel=a0bff33afeee4910VgnVCM2000001f4a900aRCRD&vgnextfmt=default&vgnextoid=d6936f7d6c4d1a10VgnVCM100000891ecb1aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Ainhoa Arteta",
+        "venueText": "Parroquia de Nuestra Señora de los Ángeles",
+        "occurrences": [
+          {
+            "date": "2026-12-05",
+            "raw": "2026-12-05 17:30",
+            "time": "17:30"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Ainhoa Arteta",
+            "roleText": "soprano"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Concierto navideño de la cantante lírica Ainhoa Arteta en Chamberí.",
+        "accessText": "Gratuito hasta completar aforo.",
+        "seriesText": "Alma de música en Navidad"
+      },
+      "foundVia": "https://www.madrid.es/UnidadesDescentralizadas/DistritoChamberi/Actividades/ficheros/CAT%C3%81LOGO%20NAVIDAD.pdf",
+      "venue": {
+        "name": "Parroquia de Nuestra Señora de los Ángeles",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "Calle de Bravo Murillo, 93"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Actividades-y-eventos/Concierto-Escolania-de-El-Escorial/?vgnextchannel=65b2d47ffee28010VgnVCM100000dc0ca8c0RCRD&vgnextfmt=default&vgnextoid=dec896c96e4d1a10VgnVCM100000891ecb1aRCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Navidad de la Escolanía de El Escorial",
+        "venueText": "Parroquia de San Juan Crisóstomo",
+        "occurrences": [
+          {
+            "date": "2026-12-17",
+            "raw": "2026-12-17 18:30",
+            "time": "18:30"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Escolanía de El Escorial"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "La Escolanía de El Escorial interpreta música navideña y repertorio coral.",
+        "accessText": "Gratuito hasta completar aforo.",
+        "seriesText": "Alma de música en Navidad"
+      },
+      "foundVia": "https://www.madrid.es/UnidadesDescentralizadas/DistritoChamberi/Actividades/ficheros/CAT%C3%81LOGO%20NAVIDAD.pdf",
+      "venue": {
+        "name": "Parroquia de San Juan Crisóstomo",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "Calle de Doménico Scarlatti, 2"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Actividades-infantiles-en-Chamberi/Musica-coral-Iris-de-Coslada/?vgnextchannel=a0bff33afeee4910VgnVCM2000001f4a900aRCRD&vgnextfmt=default&vgnextoid=e039fd8b035d1a10VgnVCM200000f921e388RCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Navidad del Coro Femenino Iris",
+        "venueText": "Parroquia de Nuestra Señora de los Ángeles",
+        "occurrences": [
+          {
+            "date": "2026-12-19",
+            "raw": "2026-12-19 19:30",
+            "time": "19:30"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coro Femenino Iris"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "El coro, perteneciente a la Coral Bel Cámara, interpreta villancicos tradicionales y obras corales contemporáneas.",
+        "seriesText": "Música coral en Navidad",
+        "accessText": "Gratuito hasta completar aforo."
+      },
+      "venue": {
+        "name": "Parroquia de Nuestra Señora de los Ángeles",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "Calle de Bravo Murillo, 93"
+      },
+      "foundVia": "https://www.madrid.es/UnidadesDescentralizadas/DistritoChamberi/Actividades/ficheros/CAT%C3%81LOGO%20NAVIDAD.pdf"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Actividades-infantiles-en-Chamberi/Musica-Coral-Ensemble-Colmenar-Viejo-2/?vgnextchannel=a0bff33afeee4910VgnVCM2000001f4a900aRCRD&vgnextfmt=default&vgnextoid=37fbfd8b035d1a10VgnVCM200000f921e388RCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Navidad del Ensemble Colmenar Viejo",
+        "venueText": "Parroquia de Nuestra Señora de los Ángeles",
+        "occurrences": [
+          {
+            "date": "2027-01-03",
+            "raw": "2027-01-03 17:30",
+            "time": "17:30"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Ensemble Colmenar Viejo"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Concierto de música coral navideña, de villancicos originales a piezas menos conocidas.",
+        "seriesText": "Música coral en Navidad",
+        "accessText": "Gratuito hasta completar aforo."
+      },
+      "venue": {
+        "name": "Parroquia de Nuestra Señora de los Ángeles",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "Calle de Bravo Murillo, 93"
+      },
+      "foundVia": "https://www.madrid.es/UnidadesDescentralizadas/DistritoChamberi/Actividades/ficheros/CAT%C3%81LOGO%20NAVIDAD.pdf"
+    },
+    {
+      "source": {
+        "url": "https://madrid.czechcentres.gov.cz/es/program/la-misa-checa-de-navidad-de-j-j-ryba-en-madrid",
+        "name": "Centro Checo de Madrid",
+        "homepage": "https://madrid.czechcentres.gov.cz/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "La Misa Checa de Navidad de J. J. Ryba",
+        "venueText": "Parroquia de Nuestra Señora del Rosario de Filipinas",
+        "occurrences": [
+          {
+            "date": "2026-11-28",
+            "raw": "2026-11-28 20:30",
+            "time": "20:30"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coro Voces de Bohemia"
+          },
+          {
+            "name": "Orquesta ChamberArt"
+          },
+          {
+            "name": "Solistas de la Escuela Municipal de Música Joaquín Turina (Ciudad Lineal)"
+          },
+          {
+            "name": "Solistas de la Escuela de Música y Danza de Boadilla del Monte"
+          }
+        ],
+        "composers": [
+          {
+            "name": "Jakub Jan Ryba"
+          }
+        ],
+        "works": [
+          {
+            "title": "Misa Checa de Navidad (Česká mše vánoční)",
+            "composerName": "Jakub Jan Ryba"
+          }
+        ],
+        "description": "Concierto de Adviento con la misa compuesta por Jakub Jan Ryba en 1796, cantada en checo.",
+        "accessText": "Entrada libre hasta completar el aforo.",
+        "organizerText": "Centro Checo de Madrid",
+        "categoryText": "Música"
+      },
+      "venue": {
+        "name": "Parroquia de Nuestra Señora del Rosario de Filipinas",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "Calle del Conde de Peñalver, 40"
+      }
+    },
+    {
+      "source": {
+        "url": "https://madrid.czechcentres.gov.cz/es/program/vanocni-koledy-v-madridu",
+        "name": "Centro Checo de Madrid",
+        "homepage": "https://madrid.czechcentres.gov.cz/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Música Navideña Checa",
+        "venueText": "Centro Cultural Nicolás Salmerón",
+        "occurrences": [
+          {
+            "date": "2026-12-19",
+            "raw": "2026-12-19 18:00",
+            "time": "18:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coro Voces de Bohemia"
+          },
+          {
+            "name": "Eva Novotná",
+            "roleText": "dirección"
+          },
+          {
+            "name": "Solistas y alumnos de la Escuela Municipal de Música de Boadilla del Monte"
+          },
+          {
+            "name": "Solistas y alumnos de la Escuela Municipal de Música Joaquín Turina (Ciudad Lineal)"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Concierto coral, con solistas y alumnos, dedicado a la tradición checa de villancicos.",
+        "organizerText": "Centro Checo de Madrid",
+        "categoryText": "Música"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Arganzuela/Programacion-cultural-de-Arganzuela/Agenda-de-actividades-en-Arganzuela/Concierto-Poesia-sonora/?vgnextchannel=d7599c6b77631910VgnVCM2000001f4a900aRCRD&vgnextfmt=default&vgnextoid=2e195d73f5712a10VgnVCM200000f921e388RCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Poesía sonora — Josué Bonnín de Góngora",
+        "venueText": "Centro Dotacional Integrado Arganzuela Ángel del Río",
+        "occurrences": [
+          {
+            "date": "2026-12-29",
+            "raw": "2026-12-29 19:00",
+            "time": "19:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Josué Bonnín de Góngora"
+          }
+        ],
+        "composers": [
+          {
+            "name": "Josué Bonnín de Góngora"
+          }
+        ],
+        "works": [],
+        "description": "Josué Bonnín de Góngora interpreta su propia música.",
+        "accessText": "Gratuito",
+        "seriesText": "Navidad en Arganzuela"
+      },
+      "venue": {
+        "name": "Centro Dotacional Integrado Arganzuela Ángel del Río",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "Calle de Canarias, 17"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/UnidadesDescentralizadas/CoordinacionCultural/BSMM/Banda_Sinfonica/ficheros/Folleto%20BSMM%20Temporada%202026_2027.pdf",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Madrid Fusión 25 Aniversario",
+        "venueText": "Teatro Monumental",
+        "occurrences": [
+          {
+            "date": "2027-02-02",
+            "raw": "2027-02-02"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Banda Sinfónica Municipal de Madrid"
+          },
+          {
+            "name": "Carlos Garcés",
+            "roleText": "dirección"
+          },
+          {
+            "name": "Spanish Brass"
+          },
+          {
+            "name": "Carlos Benetó",
+            "roleText": "trompeta"
+          },
+          {
+            "name": "Juanjo Serna",
+            "roleText": "trompeta"
+          },
+          {
+            "name": "Manuel Pérez",
+            "roleText": "trompa"
+          },
+          {
+            "name": "Indalecio Bonet",
+            "roleText": "trombón"
+          },
+          {
+            "name": "Sergio Finca",
+            "roleText": "tuba"
+          }
+        ],
+        "composers": [
+          {
+            "name": "Carlos Pellicer"
+          },
+          {
+            "name": "José Suñer"
+          },
+          {
+            "name": "Camille Saint-Saëns"
+          },
+          {
+            "name": "John Mackey"
+          }
+        ],
+        "works": [
+          {
+            "title": "Menú",
+            "composerName": "Carlos Pellicer"
+          },
+          {
+            "title": "Menu pour quatre",
+            "composerName": "José Suñer"
+          },
+          {
+            "title": "Danza bacanal de Sansón y Dalila",
+            "composerName": "Camille Saint-Saëns"
+          },
+          {
+            "title": "Sinfonía n.º 1 «Wine-Dark Sea»",
+            "composerName": "John Mackey"
+          }
+        ],
+        "programText": "Primera parte: Menú (L’Apéritif, La spécialité du Chef, American pie, le grand finale) y Menu pour quatre (Hamburger & French fries, Ratatouille, Pyttipanna, Penne alla Carbonara). Segunda parte: Danza bacanal de Sansón y Dalila y Sinfonía n.º 1 «Wine-Dark Sea» (Hubris, Immortal thread, so weak, The attentions of souls).",
+        "seriesText": "Confluencias — Temporada 2026/2027",
+        "organizerText": "Banda Sinfónica Municipal de Madrid"
+      },
+      "foundVia": "https://www.esmadrid.com/agenda/banda-sinfonica-municipal-madrid-temporada-teatro-monumental"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/UnidadesDescentralizadas/CoordinacionCultural/BSMM/Banda_Sinfonica/ficheros/Folleto%20BSMM%20Temporada%202026_2027.pdf",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Allende los mares",
+        "venueText": "Teatro Monumental",
+        "occurrences": [
+          {
+            "date": "2027-02-16",
+            "raw": "2027-02-16"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Banda Sinfónica Municipal de Madrid"
+          },
+          {
+            "name": "José Rafael Pascual-Vilaplana",
+            "roleText": "dirección"
+          }
+        ],
+        "composers": [
+          {
+            "name": "Leonard Bernstein"
+          },
+          {
+            "name": "Victoriano Valencia"
+          },
+          {
+            "name": "Michael Gandolfi"
+          },
+          {
+            "name": "Alberto Ginastera"
+          }
+        ],
+        "works": [
+          {
+            "title": "Danzón de Fancy Free",
+            "composerName": "Leonard Bernstein"
+          },
+          {
+            "title": "200. Tercera suite para banda",
+            "composerName": "Victoriano Valencia"
+          },
+          {
+            "title": "Vientos y tangos",
+            "composerName": "Michael Gandolfi"
+          },
+          {
+            "title": "Suite de danzas del ballet Estancia, op. 8a",
+            "composerName": "Alberto Ginastera"
+          }
+        ],
+        "programText": "Primera parte: Danzón de Fancy Free (arr. J. Krance) y 200. Tercera suite para banda (Interdependencia, Territorios Norte, Territorios Sur, Utopías). Segunda parte: Vientos y tangos y Estancia, op. 8a (Los trabajadores agrícolas, Danza del trigo, Los peones de hacienda, Danza final. Malambo; arr. N. Alderete).",
+        "seriesText": "Confluencias — Temporada 2026/2027",
+        "organizerText": "Banda Sinfónica Municipal de Madrid"
+      },
+      "foundVia": "https://www.esmadrid.com/agenda/banda-sinfonica-municipal-madrid-temporada-teatro-monumental"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/UnidadesDescentralizadas/CoordinacionCultural/BSMM/Banda_Sinfonica/ficheros/Folleto%20BSMM%20Temporada%202026_2027.pdf",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "El legado del tiempo",
+        "venueText": "Teatro Monumental",
+        "occurrences": [
+          {
+            "date": "2027-03-02",
+            "raw": "2027-03-02"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Banda Sinfónica Municipal de Madrid"
+          },
+          {
+            "name": "Isabel Rubio",
+            "roleText": "dirección"
+          },
+          {
+            "name": "Conrado Moya",
+            "roleText": "marimba"
+          }
+        ],
+        "composers": [
+          {
+            "name": "José Bugallo"
+          },
+          {
+            "name": "Keiko Abe"
+          },
+          {
+            "name": "James Barnes"
+          }
+        ],
+        "works": [
+          {
+            "title": "Loanza",
+            "composerName": "José Bugallo"
+          },
+          {
+            "title": "Prism Rhapsody",
+            "composerName": "Keiko Abe"
+          },
+          {
+            "title": "Symphonic Requiem",
+            "composerName": "James Barnes"
+          }
+        ],
+        "programText": "Primera parte: pasodoble Loanza y Prism Rhapsody para marimba y banda. Segunda parte: Symphonic Requiem (Prologue – The Hornet’s Nest, Marye’s Heights, Longstreet’s Assault, Apotheosis).",
+        "seriesText": "Confluencias — Temporada 2026/2027",
+        "organizerText": "Banda Sinfónica Municipal de Madrid"
+      },
+      "foundVia": "https://www.esmadrid.com/agenda/banda-sinfonica-municipal-madrid-temporada-teatro-monumental"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/UnidadesDescentralizadas/CoordinacionCultural/BSMM/Banda_Sinfonica/ficheros/Folleto%20BSMM%20Temporada%202026_2027.pdf",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Para nuestros ángeles",
+        "venueText": "Teatro Monumental",
+        "occurrences": [
+          {
+            "date": "2027-03-16",
+            "raw": "2027-03-16"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Banda Sinfónica Municipal de Madrid"
+          },
+          {
+            "name": "Coro Talía"
+          },
+          {
+            "name": "Carlos Garcés",
+            "roleText": "dirección musical"
+          },
+          {
+            "name": "Silvia Sanz Torre",
+            "roleText": "dirección del coro"
+          }
+        ],
+        "composers": [
+          {
+            "name": "José Suñer"
+          }
+        ],
+        "works": [
+          {
+            "title": "Images",
+            "composerName": "José Suñer"
+          },
+          {
+            "title": "Stabat Mater",
+            "composerName": "José Suñer"
+          }
+        ],
+        "description": "La Banda Sinfónica Municipal de Madrid y el Coro Talía interpretan el Stabat Mater de José Suñer, dedicado a los niños que padecen cáncer, para la Fundación porqueViven.",
+        "programText": "Stabat Mater: Introducción instrumental, Doloroso, Poco più mosso, Desolatione, Lento. Poco più mosso, Enérgico. Allegro, Adagio. Poco più, Mesto. Allegro, Intermezzo instrumental, Moderato, Pesante.",
+        "seriesText": "Confluencias — Temporada 2026/2027",
+        "organizerText": "Banda Sinfónica Municipal de Madrid"
+      },
+      "foundVia": "https://www.esmadrid.com/agenda/banda-sinfonica-municipal-madrid-temporada-teatro-monumental"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/UnidadesDescentralizadas/CoordinacionCultural/BSMM/Banda_Sinfonica/ficheros/Folleto%20BSMM%20Temporada%202026_2027.pdf",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Para nuestros ángeles",
+        "venueText": "Catedral de Santa María la Real de la Almudena",
+        "occurrences": [
+          {
+            "date": "2027-03-18",
+            "raw": "2027-03-18"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Banda Sinfónica Municipal de Madrid"
+          },
+          {
+            "name": "Coro Talía"
+          },
+          {
+            "name": "Carlos Garcés",
+            "roleText": "dirección musical"
+          },
+          {
+            "name": "Silvia Sanz Torre",
+            "roleText": "dirección del coro"
+          }
+        ],
+        "composers": [
+          {
+            "name": "José Suñer"
+          }
+        ],
+        "works": [
+          {
+            "title": "Stabat Mater",
+            "composerName": "José Suñer"
+          }
+        ],
+        "description": "La Banda Sinfónica Municipal de Madrid y el Coro Talía interpretan el Stabat Mater de José Suñer, dedicado a los niños que padecen cáncer, para la Fundación porqueViven.",
+        "programText": "Stabat Mater: Introducción instrumental, Doloroso, Poco più mosso, Desolatione, Lento. Poco più mosso, Enérgico. Allegro, Adagio. Poco più, Mesto. Allegro, Intermezzo instrumental, Moderato, Pesante.",
+        "seriesText": "Confluencias — Temporada 2026/2027",
+        "organizerText": "Banda Sinfónica Municipal de Madrid"
+      },
+      "foundVia": "https://www.esmadrid.com/agenda/banda-sinfonica-municipal-madrid-temporada-teatro-monumental",
+      "venue": {
+        "name": "Catedral de Santa María la Real de la Almudena",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "Calle de Bailén, 10"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Actividades-infantiles-en-Chamberi/Musica-coral-Maristas-Chamberi/?vgnextchannel=a0bff33afeee4910VgnVCM2000001f4a900aRCRD&vgnextfmt=default&vgnextoid=c4481379b05d1a10VgnVCM200000f921e388RCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Navidad — Coro Maristas Chamberí",
+        "venueText": "Iglesia de San Cristóbal y San Rafael",
+        "occurrences": [
+          {
+            "date": "2026-12-04",
+            "raw": "2026-12-04 20:15",
+            "time": "20:15"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coro Maristas Chamberí"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Selección de villancicos y piezas corales.",
+        "accessText": "Gratuito hasta completar aforo.",
+        "seriesText": "Música coral en Navidad"
+      },
+      "foundVia": "https://www.madrid.es/UnidadesDescentralizadas/DistritoChamberi/Actividades/ficheros/CAT%C3%81LOGO%20NAVIDAD.pdf",
+      "venue": {
+        "name": "Iglesia de San Cristóbal y San Rafael",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "Calle de Bravo Murillo, 39"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Actividades-infantiles-en-Chamberi/Musica-coral-Maristas-chamberi-2/?vgnextchannel=a0bff33afeee4910VgnVCM2000001f4a900aRCRD&vgnextfmt=default&vgnextoid=53b11379b05d1a10VgnVCM200000f921e388RCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Navidad — Coro Maristas Chamberí",
+        "venueText": "Convento de las Siervas de María",
+        "occurrences": [
+          {
+            "date": "2026-12-16",
+            "raw": "2026-12-16 19:00",
+            "time": "19:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coro Maristas Chamberí"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Selección de villancicos y piezas corales.",
+        "accessText": "Gratuito hasta completar aforo.",
+        "seriesText": "Música coral en Navidad"
+      },
+      "foundVia": "https://www.madrid.es/UnidadesDescentralizadas/DistritoChamberi/Actividades/ficheros/CAT%C3%81LOGO%20NAVIDAD.pdf",
+      "venue": {
+        "name": "Convento de las Siervas de María",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "Plaza de Chamberí, 7"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Actividades-infantiles-en-Chamberi/Musica-coral-Galileo-3/?vgnextchannel=a0bff33afeee4910VgnVCM2000001f4a900aRCRD&vgnextfmt=default&vgnextoid=3352fd8b035d1a10VgnVCM200000f921e388RCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Navidad — Coro de Actores",
+        "venueText": "Centro Cultural Galileo",
+        "occurrences": [
+          {
+            "date": "2026-12-07",
+            "raw": "2026-12-07 19:30",
+            "time": "19:30"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coro de Actores"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Concierto de villancicos del Coro de Actores.",
+        "accessText": "Gratuito hasta completar aforo.",
+        "seriesText": "Clásicos en Galileo"
+      },
+      "foundVia": "https://www.madrid.es/UnidadesDescentralizadas/DistritoChamberi/Actividades/ficheros/CAT%C3%81LOGO%20NAVIDAD.pdf"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Actividades-infantiles-en-Chamberi/Musica-coral-Galileo-4/?vgnextchannel=a0bff33afeee4910VgnVCM2000001f4a900aRCRD&vgnextfmt=default&vgnextoid=82a4fd8b035d1a10VgnVCM200000f921e388RCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Navidad — Coro Galileo",
+        "venueText": "Centro Cultural Galileo",
+        "occurrences": [
+          {
+            "date": "2026-12-09",
+            "raw": "2026-12-09 19:00",
+            "time": "19:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coro Galileo"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Concierto navideño del Coro Galileo.",
+        "accessText": "Gratuito hasta completar aforo.",
+        "seriesText": "Clásicos en Galileo"
+      },
+      "foundVia": "https://www.madrid.es/UnidadesDescentralizadas/DistritoChamberi/Actividades/ficheros/CAT%C3%81LOGO%20NAVIDAD.pdf"
+    },
+    {
+      "source": {
+        "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Actividades-infantiles-en-Chamberi/Musica-coral-coro-de-actores/?vgnextchannel=a0bff33afeee4910VgnVCM2000001f4a900aRCRD&vgnextfmt=default&vgnextoid=c3fa1379b05d1a10VgnVCM200000f921e388RCRD",
+        "name": "Ayuntamiento de Madrid",
+        "homepage": "https://www.madrid.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Navidad — Coro de Actores",
+        "venueText": "Iglesia de Santa Teresa y Santa Isabel",
+        "occurrences": [
+          {
+            "date": "2026-12-10",
+            "raw": "2026-12-10 18:00",
+            "time": "18:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coro de Actores"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Concierto del Coro de Actores, agrupación con repertorio clásico, contemporáneo y popular.",
+        "accessText": "Gratuito hasta completar aforo.",
+        "seriesText": "Música coral en Navidad"
+      },
+      "foundVia": "https://www.madrid.es/UnidadesDescentralizadas/DistritoChamberi/Actividades/ficheros/CAT%C3%81LOGO%20NAVIDAD.pdf"
+    },
+    {
+      "source": {
+        "url": "https://www.voxaurea.com/",
+        "name": "Coro Vox Aurea",
+        "homepage": "https://www.voxaurea.com/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Navidad del Coro Vox Aurea",
+        "venueText": "Real Casa de Correos",
+        "occurrences": [
+          {
+            "date": "2026-12-02",
+            "raw": "2026-12-02 18:15",
+            "time": "18:15"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coro Vox Aurea"
+          },
+          {
+            "name": "Lázaro Cabrera",
+            "roleText": "dirección"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "El Coro Vox Aurea anuncia esta actuación en su programa de conciertos de Navidad de 2026.",
+        "seriesText": "Villancicos en Sol"
+      },
+      "foundVia": "https://www.comunidad.madrid/docs/2026-11/villancicos-en-sol-2026.pdf",
+      "venue": {
+        "name": "Real Casa de Correos",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "Puerta del Sol, 7"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.voxaurea.com/",
+        "name": "Coro Vox Aurea",
+        "homepage": "https://www.voxaurea.com/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Navidad del Coro Vox Aurea",
+        "venueText": "Parroquia de Santo Cristo del Olivar",
+        "occurrences": [
+          {
+            "date": "2026-12-18",
+            "raw": "2026-12-18 20:45",
+            "time": "20:45"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coro Vox Aurea"
+          },
+          {
+            "name": "Lázaro Cabrera",
+            "roleText": "dirección"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "El Coro Vox Aurea anuncia esta actuación en su programa de conciertos de Navidad de 2026."
+      },
+      "venue": {
+        "name": "Parroquia de Santo Cristo del Olivar",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "Calle de Cañizares, 4"
+      }
+    },
+    {
+      "source": {
+        "url": "https://www.voxaurea.com/",
+        "name": "Coro Vox Aurea",
+        "homepage": "https://www.voxaurea.com/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Navidad del Coro Vox Aurea",
+        "venueText": "CentroCentro",
+        "occurrences": [
+          {
+            "date": "2026-12-23",
+            "raw": "2026-12-23 20:00",
+            "time": "20:00"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Coro Vox Aurea"
+          },
+          {
+            "name": "Lázaro Cabrera",
+            "roleText": "dirección"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "El Coro Vox Aurea anuncia esta actuación en su programa de conciertos de Navidad de 2026.",
+        "accessText": "Entrada gratuita con descarga previa desde el 10 de diciembre a las 12:00.",
+        "seriesText": "Los Distritos cantan"
+      },
+      "foundVia": "https://www.navidadmadrid.com/index.php/evento/los-distritos-cantan"
+    },
+    {
+      "source": {
+        "url": "https://www.uam.es/uam/orquesta-coro/actividades",
+        "name": "Universidad Autónoma de Madrid",
+        "homepage": "https://www.uam.es/",
+        "kind": "official"
+      },
+      "event": {
+        "title": "Concierto de Navidad de la Orquesta y Coro de la UAM",
+        "venueText": "Salón de Actos del Edificio de Biología — Universidad Autónoma de Madrid",
+        "occurrences": [
+          {
+            "date": "2026-12-16",
+            "raw": "2026-12-16"
+          }
+        ],
+        "performers": [
+          {
+            "name": "Orquesta de la Universidad Autónoma de Madrid"
+          },
+          {
+            "name": "Coro de la Universidad Autónoma de Madrid"
+          }
+        ],
+        "composers": [],
+        "works": [],
+        "description": "Concierto de Navidad anunciado por la Orquesta y Coro de la UAM en el Salón de Actos del Edificio de Biología.",
+        "organizerText": "Universidad Autónoma de Madrid"
+      },
+      "venue": {
+        "name": "Salón de Actos del Edificio de Biología — Universidad Autónoma de Madrid",
+        "municipality": "Madrid",
+        "area": "madrid",
+        "address": "Facultad de Ciencias, calle Darwin, 2, Campus de Cantoblanco, Madrid"
+      }
+    }
+  ],
+  "research": {
+    "schemaVersion": 1,
+    "investigatedCategories": [
+      "ayuntamiento y distritos",
+      "programación autonómica",
+      "museos estatales",
+      "agendas turísticas",
+      "coros y asociaciones",
+      "iglesias y órgano",
+      "institutos culturales y embajadas",
+      "universidades y conservatorios",
+      "bandas sinfónicas",
+      "cámara y zarzuela",
+      "fundaciones y ciclos"
+    ],
+    "leads": [
+      {
+        "kind": "lead",
+        "query": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json"
+      },
+      {
+        "kind": "lead",
+        "query": "https://www.madrid.es/UnidadesDescentralizadas/DistritoChamberi/Actividades/ficheros/CAT%C3%81LOGO%20NAVIDAD.pdf"
+      },
+      {
+        "kind": "lead",
+        "query": "https://www.musae.es/programacion"
+      },
+      {
+        "kind": "lead",
+        "query": "https://www.navidadmadrid.com/index.php/evento/los-distritos-cantan"
+      },
+      {
+        "kind": "lead",
+        "query": "https://www.esmadrid.com/agenda/banda-sinfonica-municipal-madrid-temporada-teatro-monumental"
+      },
+      {
+        "kind": "lead",
+        "query": "https://www.esmadrid.com/agenda/semanasanta-madrid"
+      },
+      {
+        "kind": "lead",
+        "query": "https://madrid.czechcentres.gov.cz/"
+      },
+      {
+        "kind": "lead",
+        "query": "https://www.uam.es/uam/orquesta-coro/actividades"
+      },
+      {
+        "kind": "lead",
+        "query": "https://www.voxaurea.com/"
+      },
+      {
+        "kind": "search",
+        "query": "Madrid diciembre 2026 conciertos de Navidad en iglesias, coros y programas de distrito"
+      },
+      {
+        "kind": "search",
+        "query": "Madrid enero y febrero 2027 recital cámara piano, conservatorios, museos y fundaciones"
+      },
+      {
+        "kind": "search",
+        "query": "Madrid marzo 2027 órgano, barroco, oratorio, polifonía y conciertos de Semana Santa"
+      }
+    ],
+    "submittedToBatch": 49,
+    "officialDetailReviewed": "all",
+    "searchPasses": [
+      {
+        "kind": "high-recall",
+        "approaches": [
+          "Datos Abiertos de Madrid, Navidad de la ciudad y programas de distrito",
+          "Comunidad de Madrid, 21 DISTRITOS y Turismo Madrid",
+          "Museos Estatales y agenda del Ministerio de Cultura"
+        ]
+      },
+      {
+        "kind": "long-tail",
+        "approaches": [
+          "Coros, parroquias y centros culturales de barrio",
+          "Conservatorios, universidades y Centro Checo",
+          "Fundación Goethe, intérpretes y sociedades musicales"
+        ]
+      },
+      {
+        "kind": "music-vocabulary",
+        "approaches": [
+          "Zarzuela, recital, polifonía y cámara",
+          "Órgano, oratorio, música sacra y barroca",
+          "Banda sinfónica, marimba y repertorio de temporada"
+        ]
+      }
+    ],
+    "listingReviews": [
+      {
+        "url": "https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json",
+        "inWindowCandidatesSeen": 108,
+        "submitted": 28,
+        "alreadyCovered": 2,
+        "excluded": 69,
+        "unresolved": 9,
+        "notes": "Volcado completo de la agenda municipal, categoría Música. Los conteos se basan en fichas, no en filas duplicadas por saltos de línea. Las dudas incluyen actuaciones mixtas y agrupaciones sin programa."
+      },
+      {
+        "url": "https://www.madrid.es/UnidadesDescentralizadas/CoordinacionCultural/BSMM/Banda_Sinfonica/ficheros/Folleto%20BSMM%20Temporada%202026_2027.pdf",
+        "inWindowCandidatesSeen": 9,
+        "submitted": 5,
+        "alreadyCovered": 2,
+        "excluded": 1,
+        "unresolved": 1,
+        "notes": "Nueve fechas en la ventana. El pase del 5 de marzo es escolar. El pase familiar del 7 de marzo carece aún de repertorio corroborado. El folleto no anuncia las horas de los cinco conciertos enviados."
+      },
+      {
+        "url": "https://www.musae.es/programacion",
+        "inWindowCandidatesSeen": 31,
+        "submitted": 0,
+        "alreadyCovered": 8,
+        "excluded": 23,
+        "unresolved": 0,
+        "notes": "Se contrastaron los conciertos de noviembre a marzo con la agenda del Ministerio y el catálogo. Los ocho clásicos madrileños ya constan. Se comprobó en el programa oficial que Manuel Luque y Vicente Marín se presentan como jazz."
+      },
+      {
+        "url": "https://www.madrid.es/UnidadesDescentralizadas/DistritoChamberi/Actividades/ficheros/CAT%C3%81LOGO%20NAVIDAD.pdf",
+        "inWindowCandidatesSeen": 24,
+        "submitted": 9,
+        "alreadyCovered": 4,
+        "excluded": 9,
+        "unresolved": 2,
+        "notes": "Bloques Música coral en Navidad, Clásicos en Galileo y Alma de música en Navidad. Con fichas individuales cuando existen. Sin programa concreto para Coral Villar del Olmo y sin programa detallado para el cruce de valses y tangos de Ensemble Komitas."
+      },
+      {
+        "url": "https://www.voxaurea.com/direccion.html",
+        "inWindowCandidatesSeen": 3,
+        "submitted": 3,
+        "alreadyCovered": 0,
+        "excluded": 0,
+        "unresolved": 0,
+        "notes": "Tres conciertos de Navidad contrastados con el cartel del coro y, cuando existen, con el programa de la sede."
+      },
+      {
+        "url": "https://www.navidadmadrid.com/index.php/evento/los-distritos-cantan",
+        "inWindowCandidatesSeen": 21,
+        "submitted": 1,
+        "alreadyCovered": 0,
+        "excluded": 0,
+        "unresolved": 20,
+        "notes": "Se revisaron los 21 pases. Vox Aurea dispone de cartel propio y confirmación cruzada. Los demás carecen de programa musical por agrupación en la ficha del ciclo."
+      },
+      {
+        "url": "https://www.uam.es/uam/orquesta-coro/actividades",
+        "inWindowCandidatesSeen": 4,
+        "submitted": 1,
+        "alreadyCovered": 2,
+        "excluded": 0,
+        "unresolved": 1,
+        "notes": "El Mesías y la Missa Papae Marcelli ya están en el catálogo. La actuación de la Real Casa de Correos carece de repertorio específico; el concierto propio del 16 tiene fecha y sala."
+      },
+      {
+        "url": "https://diario.madrid.es/blog/2026/11/20/navidad-madrid-2026-2027-programa/",
+        "inWindowCandidatesSeen": 7,
+        "submitted": 0,
+        "alreadyCovered": 2,
+        "excluded": 4,
+        "unresolved": 1,
+        "notes": "Bloque Conciertos de Navidad en iglesias. Falla Imaginado y el Oratorio de Navidad ya constan. Lux et Musica es acompañamiento de una proyección. Queda por aclarar el programa del concierto de la Banda de Policía."
+      }
+    ],
+    "windowMonthsSearched": [
+      "2026-11",
+      "2026-12",
+      "2027-01",
+      "2027-02",
+      "2027-03"
+    ],
+    "notes": "Contraste de título, fecha y sala con main 500e1f5. Los programas de invierno de la Banda sinfónica declaran las fechas sin horas. Turismo Madrid confirma las fechas del Teatro Monumental y el folleto acredita el programa en la Almudena. El anuncio de Semana Santa consultado aún no detalla cada recital de órgano.",
+    "exclusions": [
+      {
+        "reason": "already-covered",
+        "count": 20,
+        "examples": [
+          "Coro ICAM, 18 dic",
+          "MusaE — Laia Terré y Laura Mingo, 13 mar",
+          "Oratorio de Navidad — Bach Madrid Project, 23 dic"
+        ]
+      },
+      {
+        "reason": "non-classical",
+        "count": 90,
+        "examples": [
+          "MusaE — Manuel Luque y Vicente Marín: jazz",
+          "Matritum Cantat en Bravo Murillo: góspel y espirituales",
+          "Zambombá flamenca de Chamberí"
+        ]
+      },
+      {
+        "reason": "out-of-geographic-scope",
+        "count": 15,
+        "examples": [
+          "MusaE: conciertos de Mérida, Valladolid, Toledo y Valencia"
+        ]
+      },
+      {
+        "reason": "insufficient-evidence",
+        "count": 34,
+        "examples": [
+          "Los Distritos cantan: sin obras por agrupación",
+          "Concierto familiar de la Banda: repertorio por confirmar"
+        ]
+      },
+      {
+        "reason": "other",
+        "count": 1,
+        "examples": [
+          "Pase didáctico del 5 de marzo para alumnado de primaria"
+        ]
+      }
+    ],
+    "candidatesReviewedApprox": 209
+  }
+}
