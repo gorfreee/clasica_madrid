@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_concierto_luces_de_vispera_5336a39073c12a10vgnvcm200000f921e388rcrd",
+  "slug": "luces-de-vispera",
+  "title": "Luces de víspera",
+  "status": "scheduled",
+  "venueId": "ven_biblioteca_publica_municipal_eugenio_trias_salon_de_actos",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_concierto_luces_de_vispera_5336a39073c12a10vgnvcm200000f921e388rcrd_01",
+      "date": "2026-12-13",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-Luces-de-vispera-?vgnextfmt=default&vgnextoid=5336a39073c12a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+      "checkedAt": "2026-11-28"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-11-28"
+}
