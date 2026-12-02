@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50492601",
+  "slug": "musica-orquesta-de-pua-y-pulso-maestro-bernardo-martinez-presenta-piezas-de-navidad-y-cascabeles",
+  "title": "MÚSICA. Orquesta de Púa y Pulso Maestro Bernardo Martínez, presenta 'Piezas de Navidad y cascabeles'",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_50168821",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50492601_01",
+      "date": "2026-12-17",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=1400a3ea53802a10VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-02",
+      "externalId": "50492601"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-02"
+}

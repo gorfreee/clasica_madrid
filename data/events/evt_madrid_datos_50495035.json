@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50495035",
+  "slug": "como-si-fuera-la-ultima-vez-2",
+  "title": "Como si fuera la última vez",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_1943",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50495035_01",
+      "date": "2026-12-08",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Sauco Un"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "opera",
+    "zarzuela"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=087a06f8ced02a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-02",
+      "externalId": "50495035"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-02"
+}

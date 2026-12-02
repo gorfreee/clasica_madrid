@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_escuela_reina_sofia_88793",
+  "slug": "concierto-academico-de-la-catedra-de-piano-profesor-stanislav-ioudenitch",
+  "title": "Concierto Académico de la Cátedra de Piano | Profesor Stanislav Ioudenitch",
+  "status": "scheduled",
+  "venueId": "ven_escuela_superior_musica_reina_sofia_auditorio_sony",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_escuela_reina_sofia_88793_01",
+      "date": "2026-12-03",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Àlex Arroyo Luis"
+    },
+    {
+      "name": "Ivaylo Vladimirov Vassilev"
+    },
+    {
+      "name": "Guillermo Hernández Barrocal"
+    },
+    {
+      "name": "Yuanfan Yang"
+    },
+    {
+      "name": "Uladzislau Khandohi"
+    },
+    {
+      "name": "David Khrikuli"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Johann Sebastian Bach"
+    },
+    {
+      "name": "Ludwig van Beethoven"
+    },
+    {
+      "name": "Frédéric Chopin"
+    },
+    {
+      "name": "Alexander Skryabin"
+    },
+    {
+      "name": "Robert Schumann"
+    },
+    {
+      "name": "Serguéi Rajmáninov"
+    }
+  ],
+  "works": [
+    {
+      "title": "Tocata para teclado en do menor BWV 911",
+      "composerName": "Johann Sebastian Bach"
+    },
+    {
+      "title": "Sonata para piano núm. 2 en la mayor op 2 núm. 2",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Balada para piano en sol menor op 23",
+      "composerName": "Frédéric Chopin"
+    },
+    {
+      "title": "Tarantella para piano en la bemol mayor op 43",
+      "composerName": "Frédéric Chopin"
+    },
+    {
+      "title": "Sonata para piano núm. 4 en fa sostenido mayor op 30",
+      "composerName": "Alexander Skryabin"
+    },
+    {
+      "title": "Kreisleriana: Fantasías para piano op 16",
+      "composerName": "Robert Schumann"
+    },
+    {
+      "title": "Variaciones sobre un tema de Corelli para piano op 42",
+      "composerName": "Serguéi Rajmáninov"
+    }
+  ],
+  "eras": [
+    "baroque",
+    "classical",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_escuela_superior_musica_reina_sofia",
+      "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/concierto-academico-de-la-catedra-de-piano-profesor-stanislav-ioudenitch-3",
+      "checkedAt": "2026-12-02",
+      "externalId": "88793"
+    }
+  ],
+  "primarySourceId": "src_escuela_superior_musica_reina_sofia",
+  "lastVerifiedAt": "2026-12-02"
+}
