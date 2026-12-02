@@ -15,10 +15,67 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
-  "works": [],
-  "eras": [],
+  "performers": [
+    {
+      "name": "Cuarteto Absalon"
+    },
+    {
+      "name": "Cuarteto Viatores"
+    },
+    {
+      "name": "Louisa Rose Staples"
+    },
+    {
+      "name": "Johannes Brzoska"
+    },
+    {
+      "name": "Miguel Erlich"
+    },
+    {
+      "name": "Umut Saglam"
+    },
+    {
+      "name": "Cuarteto Ast"
+    },
+    {
+      "name": "Min Ju Park"
+    },
+    {
+      "name": "Sungmoon Kim"
+    },
+    {
+      "name": "Eunju Cheung"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Franz Joseph Haydn"
+    },
+    {
+      "name": "Felix Mendelssohn"
+    }
+  ],
+  "works": [
+    {
+      "title": "Cuarteto de cuerda en sol mayor K 387",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Cuarteto de cuerda núm. 62 en do mayor H III: 77 op 76 núm. 3 \"Emperador\"",
+      "composerName": "Franz Joseph Haydn"
+    },
+    {
+      "title": "Cuarteto de cuerda núm. 4 en mi menor op 44 núm. 2",
+      "composerName": "Felix Mendelssohn"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic"
+  ],
   "formats": [
     "chamber"
   ],
@@ -28,10 +85,10 @@
     {
       "sourceId": "src_escuela_superior_musica_reina_sofia",
       "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/ciclo-da-camera-grupos-de-cuerdas-8",
-      "checkedAt": "2026-11-21",
+      "checkedAt": "2026-12-02",
       "externalId": "83087"
     }
   ],
   "primarySourceId": "src_escuela_superior_musica_reina_sofia",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-02"
 }

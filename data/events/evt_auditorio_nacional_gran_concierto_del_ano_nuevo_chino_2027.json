@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_auditorio_nacional_gran_concierto_del_ano_nuevo_chino_2027",
+  "slug": "gran-concierto-del-ano-nuevo-chino-2027",
+  "title": "Gran Concierto del Año Nuevo Chino 2027",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_nacional_sala_sinfonica",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_auditorio_nacional_gran_concierto_del_ano_nuevo_chino_2027_01",
+      "date": "2027-01-30",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Wuxi Chinese Orchestra"
+    },
+    {
+      "name": "Sun Peng",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Zhou Yuguo"
+    },
+    {
+      "name": "Kong Zhixuan"
+    },
+    {
+      "name": "Georges Bizet"
+    },
+    {
+      "name": "Zhang Chao"
+    },
+    {
+      "name": "Yang Liqing"
+    }
+  ],
+  "works": [
+    {
+      "title": "Splendor of the Xi and Hui Mountains",
+      "composerName": "Kong Zhixuan"
+    },
+    {
+      "title": "Carmen Overture: Habanera",
+      "composerName": "Georges Bizet"
+    },
+    {
+      "title": "Introduction, Chanting and Allegro",
+      "composerName": "Yang Liqing"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_auditorio_nacional",
+      "url": "https://auditorionacional.inaem.gob.es/es/programacion/gran-concierto-del-ano-nuevo-chino-2027",
+      "checkedAt": "2026-12-02",
+      "externalId": "gran-concierto-del-ano-nuevo-chino-2027"
+    }
+  ],
+  "primarySourceId": "src_auditorio_nacional",
+  "lastVerifiedAt": "2026-12-02"
+}

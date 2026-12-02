@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_fundacion_piu_mosso_2283",
+  "slug": "festival-alicia-de-larrocha-en-casa-de-vacas-del-retiro-con-jovenes-talentos-de-la-musica",
+  "title": "Festival Alicia de Larrocha en Casa de Vacas del Retiro con jóvenes talentos de la música",
+  "status": "scheduled",
+  "venueId": "ven_casa_vacas_retiro",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_fundacion_piu_mosso_2283_01",
+      "date": "2027-02-27",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_fundacionpiumosso_com",
+      "url": "https://www.fundacionpiumosso.com/evento/festival-alicia-de-larrocha-en-casa-de-vacas-del-retiro-con-jovenes-talentos-de-la-musica",
+      "checkedAt": "2026-12-02",
+      "externalId": "2283"
+    }
+  ],
+  "primarySourceId": "src_fundacionpiumosso_com",
+  "lastVerifiedAt": "2026-12-02"
+}

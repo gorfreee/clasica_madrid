@@ -43,6 +43,15 @@
     {
       "name": "Iván López-Reynoso",
       "role": "conductor"
+    },
+    {
+      "name": "Coro abierto"
+    },
+    {
+      "name": "Grupo de percusión ‘A tu ritmo’"
+    },
+    {
+      "name": "Germán Olvera"
     }
   ],
   "composers": [
@@ -85,16 +94,16 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/orcam-sinfonico-4-resonancias-de-navidad",
-      "checkedAt": "2026-11-21",
+      "checkedAt": "2026-12-02",
       "externalId": "orcam-sinfonico-4-resonancias-de-navidad"
     },
     {
       "sourceId": "src_fundacion_orcam",
       "url": "https://fundacionorcam.org/conciertos/2026-27/resonancias-de-navidad",
-      "checkedAt": "2026-10-17",
+      "checkedAt": "2026-12-02",
       "externalId": "4846"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-02"
 }

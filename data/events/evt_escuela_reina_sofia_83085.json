@@ -15,10 +15,37 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
-  "works": [],
-  "eras": [],
+  "performers": [
+    {
+      "name": "Cuarteto Ineo"
+    },
+    {
+      "name": "Liubov Kalmykova"
+    },
+    {
+      "name": "Nadezda Kalmykova"
+    },
+    {
+      "name": "Patrizia Batik"
+    },
+    {
+      "name": "Constantin Paul Siepermann"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    }
+  ],
+  "works": [
+    {
+      "title": "Cuarteto de cuerda en do mayor K 465 \"Disonante\"",
+      "composerName": "Wolfgang Amadeus Mozart"
+    }
+  ],
+  "eras": [
+    "classical"
+  ],
   "formats": [
     "chamber"
   ],
@@ -28,10 +55,10 @@
     {
       "sourceId": "src_escuela_superior_musica_reina_sofia",
       "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/ciclo-da-camera-grupos-de-cuerdas-7",
-      "checkedAt": "2026-11-21",
+      "checkedAt": "2026-12-02",
       "externalId": "83085"
     }
   ],
   "primarySourceId": "src_escuela_superior_musica_reina_sofia",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-02"
 }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_fundacion_piu_mosso_2287",
+  "slug": "festival-alicia-de-larrocha-con-jovenes-talentos-entrada-gratuita-hasta-completar-aforo",
+  "title": "Festival Alicia de Larrocha con jóvenes talentos. Entrada gratuita hasta completar aforo",
+  "status": "scheduled",
+  "venueId": "ven_casa_vacas_retiro",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_fundacion_piu_mosso_2287_01",
+      "date": "2027-03-13",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_fundacionpiumosso_com",
+      "url": "https://www.fundacionpiumosso.com/evento/festival-alicia-de-larrocha-con-jovenes-talentos-entrada-gratuita-hasta-completar-aforo",
+      "checkedAt": "2026-12-02",
+      "externalId": "2287"
+    }
+  ],
+  "primarySourceId": "src_fundacionpiumosso_com",
+  "lastVerifiedAt": "2026-12-02"
+}

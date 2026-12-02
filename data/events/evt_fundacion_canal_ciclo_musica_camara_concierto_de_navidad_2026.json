@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_fundacion_canal_ciclo_musica_camara_concierto_de_navidad_2026",
+  "slug": "concierto-de-navidad-4",
+  "title": "Concierto de Navidad",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_fundacion_canal",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_fundacion_canal_ciclo_musica_camara_concierto_de_navidad_2026_01",
+      "date": "2026-12-19",
+      "time": null,
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "María Jesús Prieto"
+    },
+    {
+      "name": "Vanesa García"
+    },
+    {
+      "name": "Blanca Martí"
+    },
+    {
+      "name": "Isabel Egea"
+    },
+    {
+      "name": "Lluís Frígola"
+    },
+    {
+      "name": "Agustín Gómez"
+    },
+    {
+      "name": "Ángel Figueroa"
+    },
+    {
+      "name": "Fabio Barrutia",
+      "role": "conductor"
+    },
+    {
+      "name": "Karina Azizova"
+    }
+  ],
+  "composers": [],
+  "works": [
+    {
+      "title": "Jesus Bleibet meine Freude"
+    }
+  ],
+  "eras": [
+    "baroque",
+    "classical",
+    "romantic"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_fundacion_canal",
+      "url": "https://www.fundacioncanal.com/ciclo-musica-camara/concierto-de-navidad-2026",
+      "checkedAt": "2026-12-02",
+      "externalId": "/ciclo-musica-camara/concierto-de-navidad-2026"
+    }
+  ],
+  "primarySourceId": "src_fundacion_canal",
+  "lastVerifiedAt": "2026-12-02"
+}

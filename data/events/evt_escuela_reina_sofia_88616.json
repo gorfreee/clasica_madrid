@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_escuela_reina_sofia_88616",
+  "slug": "concierto-academico-de-la-catedra-de-violonchelo-profesor-ivan-monighetti",
+  "title": "Concierto Académico de la Cátedra de Violonchelo | Profesor Ivan Monighetti",
+  "status": "scheduled",
+  "venueId": "ven_escuela_superior_musica_reina_sofia_auditorio_sony",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_escuela_reina_sofia_88616_01",
+      "date": "2026-12-02",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Abel Gómez-Antequera Ábalos"
+    },
+    {
+      "name": "Ofelia Montalván Vázquez"
+    },
+    {
+      "name": "Leonard Erokhin Gómez"
+    },
+    {
+      "name": "Darin Nikolaev Lambrev"
+    },
+    {
+      "name": "Yiqi Chen"
+    },
+    {
+      "name": "Yuanfan Yang"
+    },
+    {
+      "name": "Sanghyeok Park"
+    },
+    {
+      "name": "Geonwoo Yi"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Camille Saint-Saëns"
+    },
+    {
+      "name": "Karl Yul'yevich Davïdov"
+    },
+    {
+      "name": "Robert Schumann"
+    },
+    {
+      "name": "Francis Poulenc"
+    },
+    {
+      "name": "Richard Strauss"
+    }
+  ],
+  "works": [
+    {
+      "title": "Concierto para violonchelo y orquesta núm. 1 en la menor op 33 (reducción para violonchelo y piano)",
+      "composerName": "Camille Saint-Saëns"
+    },
+    {
+      "title": "Concierto para violonchelo y orquesta núm. 2 en la menor op 14 (reducción para violonchelo y piano)",
+      "composerName": "Karl Yul'yevich Davïdov"
+    },
+    {
+      "title": "Concierto para violonchelo y orquesta en la menor op 129 (reducción para violonchelo y piano)",
+      "composerName": "Robert Schumann"
+    },
+    {
+      "title": "Sonata para violonchelo y piano FP 143",
+      "composerName": "Francis Poulenc"
+    },
+    {
+      "title": "Sonata para violonchelo y piano en fa mayor TrV 115 op 6",
+      "composerName": "Richard Strauss"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_escuela_superior_musica_reina_sofia",
+      "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/concierto-academico-de-la-catedra-de-violonchelo-profesor-ivan-monighetti-6",
+      "checkedAt": "2026-12-02",
+      "externalId": "88616"
+    }
+  ],
+  "primarySourceId": "src_escuela_superior_musica_reina_sofia",
+  "lastVerifiedAt": "2026-12-02"
+}
