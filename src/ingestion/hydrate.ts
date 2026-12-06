@@ -1,5 +1,6 @@
 import { HydrationConflictError, type HydrationDiscrepancy } from './detail/conflicts.ts';
 import { mergeObserved, type ObservedFactPatch } from './observed.ts';
+import { HttpError } from './http.ts';
 import { normalizeUrl } from './urls.ts';
 import { ZarzuelaStructuralSkipError } from './detail/teatro-zarzuela.ts';
 import { createZarzuelaDetailClient, zarzuelaOutsideWindow } from './detail/zarzuela-hydration.ts';
@@ -38,6 +39,9 @@ export async function hydrateEvents(
 
   const hydrated: RawEvent[] = [];
   const zarzuelaGet = adapter.id === 'teatro-zarzuela' ? createZarzuelaDetailClient(ctx.get) : undefined;
+  const madridDatosGet = adapter.id === 'madrid-datos'
+    ? createMadridDatosDetailReader((url) => readDetailBody(adapter, ctx, url))
+    : undefined;
   try {
     for (const event of events) {
       const detailUrl = event.sourceUrl;
@@ -49,7 +53,9 @@ export async function hydrateEvents(
       try {
         const response = zarzuelaGet
           ? await zarzuelaGet(detailUrl)
-          : { body: await readDetailBody(adapter, ctx, detailUrl), hydration: meta };
+          : madridDatosGet
+            ? await madridDatosGet(detailUrl)
+            : { body: await readDetailBody(adapter, ctx, detailUrl), hydration: meta };
         meta = response.hydration;
         if (response.body === undefined) {
           hydrated.push(withHydration(event, meta));
@@ -91,6 +97,39 @@ export async function hydrateEvents(
   } finally {
     await adapter.endHydration?.();
   }
+}
+
+// The municipal JSON is authoritative; HTML only enriches it. Three distinct,
+// consecutive 403s on the same origin are enough to leave the remaining
+// optional details to the next run.
+function createMadridDatosDetailReader(get: (url: string) => Promise<string>) {
+  const forbiddenByOrigin = new Map<string, Set<string>>();
+  return async (detailUrl: string): Promise<{ body?: string; hydration: HydrationMeta }> => {
+    const origin = URL.canParse(detailUrl) ? new URL(detailUrl).origin : detailUrl;
+    const forbidden = forbiddenByOrigin.get(origin) ?? new Set<string>();
+    if (forbidden.size >= 3) {
+      return { hydration: {
+        status: 'not-requested', detailUrl, reason: 'circuit-open', requestAttempts: 0,
+        message: 'Madrid Datos: tres fichas distintas del mismo origen devolvieron HTTP 403',
+      } };
+    }
+    try {
+      const body = await get(detailUrl);
+      forbiddenByOrigin.delete(origin);
+      return { body, hydration: { status: 'succeeded', detailUrl, requestAttempts: 1 } };
+    } catch (error) {
+      if (!(error instanceof HttpError) || error.status !== 403) {
+        forbiddenByOrigin.delete(origin);
+        throw error;
+      }
+      forbidden.add(normalizeUrl(detailUrl));
+      forbiddenByOrigin.set(origin, forbidden);
+      return { hydration: {
+        status: 'failed', detailUrl, reason: 'request-failed', message: error.message,
+        requestAttempts: 1, httpStatuses: [error.status],
+      } };
+    }
+  };
 }
 
 async function readDetailBody(

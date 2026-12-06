@@ -3,6 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseMadridDatosDetail, parseMadridDatosEditorialText } from '../src/ingestion/detail/madrid-datos.ts';
 import { hydrateEvents } from '../src/ingestion/hydrate.ts';
+import { HttpError } from '../src/ingestion/http.ts';
 import { getSourceDefinition } from '../src/ingestion/registry.ts';
 import { madridDatosAdapter } from '../src/ingestion/sources/madrid-datos.ts';
 import { TEST_NOW, TEST_WINDOW, makeCatalog, makeVenue } from './helpers.ts';
@@ -164,16 +165,40 @@ describe('Madrid Datos: current official musical detail', () => {
   it('keeps the primary dataset credits even when every optional HTML request is blocked, without claiming hydration success', async () => {
     const source = getSourceDefinition('madrid-datos');
     const listing = await readFile(path.join(fixtureDir, 'listing.json'), 'utf8');
-    const ctx = { source, now: TEST_NOW, window: TEST_WINDOW, get: async () => { throw new Error('HTTP 403'); } };
+    const requested: string[] = [];
+    const ctx = { source, now: TEST_NOW, window: TEST_WINDOW, get: async (url: string) => {
+      requested.push(url);
+      throw new HttpError(403, url);
+    } };
     const events = await madridDatosAdapter.extract(listing, source.urls[0]!, ctx);
     const hydrated = await hydrateEvents(events, madridDatosAdapter, ctx);
     expect(hydrated).toHaveLength(5);
+    expect(requested).toEqual(events.slice(0, 3).map((event) => event.sourceUrl));
     for (const [index, event] of hydrated.entries()) {
-      expect(event.hydration).toMatchObject({ status: 'failed', message: expect.stringContaining('HTTP 403') });
+      expect(event.hydration).toMatchObject(index < 3
+        ? { status: 'failed', reason: 'request-failed', httpStatuses: [403], requestAttempts: 1 }
+        : { status: 'not-requested', reason: 'circuit-open', requestAttempts: 0 });
       expect(event.observed).toEqual(events[index]!.observed);
     }
     expect(hydrated.flatMap(event => event.observed.performers)).toContainEqual({ name: 'Marta Toba', roleText: 'voz, dramaturgia y dirección' });
     expect(hydrated.flatMap(event => event.observed.composers)).toContainEqual({ name: 'Ludwig van Beethoven' });
+  });
+
+  it('continues enriching when successful responses interrupt the block', async () => {
+    const source = getSourceDefinition('madrid-datos');
+    const listing = await readFile(path.join(fixtureDir, 'listing.json'), 'utf8');
+    const ctx = { source, now: TEST_NOW, window: TEST_WINDOW, get: async (url: string) => {
+      const match = bodies.get(url);
+      if (match) return match;
+      throw new HttpError(403, url);
+    } };
+    const events = await madridDatosAdapter.extract(listing, source.urls[0]!, ctx);
+    const recovered = events[2]!;
+    const bodies = new Map([[recovered.sourceUrl, await fixture(recovered.externalId!)]]);
+    const hydrated = await hydrateEvents(events, madridDatosAdapter, ctx);
+    expect(hydrated.map((event) => event.hydration?.status)).toEqual([
+      'failed', 'failed', 'succeeded', 'failed', 'failed',
+    ]);
   });
 });
 
