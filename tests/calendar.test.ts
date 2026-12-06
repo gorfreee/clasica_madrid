@@ -163,10 +163,18 @@ describe('selección de ocurrencias', () => {
     expect(sitemapPageFilter('https://clasicamadrid.com/eventos/carmen/occ_carmen_1.ics')).toBe(false);
     expect(sitemapPageFilter('https://clasicamadrid.com/eventos/carmen/occ_carmen_1.ics/')).toBe(false);
     expect(sitemapPageFilter('https://clasicamadrid.com/eventos/carmen/')).toBe(true);
+  });
+
+  it('configura las cabeceras de descarga de .ics con un patrón válido de Pages', () => {
     const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
-    expect(headers).toContain('/eventos/*/*.ics');
-    expect(headers).toContain('Content-Type: text/calendar; charset=utf-8');
-    expect(headers).toContain('Content-Disposition: attachment');
+    const calendarRule = headers.split(/\r?\n\r?\n/)
+      .map((rule) => rule.split(/\r?\n/).map((line) => line.trim()))
+      .find(([path]) => path === '/eventos/:slug/*.ics');
+    expect(calendarRule).toEqual(expect.arrayContaining([
+      'Content-Type: text/calendar; charset=utf-8',
+      'Content-Disposition: attachment',
+      'X-Robots-Tag: noindex',
+    ]));
   });
 });
 
