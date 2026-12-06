@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_concierto_de_navidad_de_la_escolania_de_el_escorial_dec896c96e4d1a10vgnvcm100000891ecb1arcrd",
+  "slug": "concierto-de-navidad-de-la-escolania-de-el-escorial",
+  "title": "Concierto de Navidad de la Escolanía de El Escorial",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_de_san_juan_crisostomo",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_concierto_de_navidad_de_la_escolania_de_el_escorial_dec896c96e4d1a10vgnvcm100000891ecb1arcrd_01",
+      "date": "2026-12-17",
+      "time": "18:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Escolanía de El Escorial",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Concierto-Escolania-de-El-Escorial/?vgnextchannel=16fdf33afeee4910VgnVCM2000001f4a900aRCRD&vgnextfmt=default&vgnextoid=dec896c96e4d1a10VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-06"
+}

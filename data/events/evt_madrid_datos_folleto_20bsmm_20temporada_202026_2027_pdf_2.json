@@ -17,10 +17,12 @@
   ],
   "performers": [
     {
-      "name": "Banda Sinfónica Municipal de Madrid"
+      "name": "Banda Sinfónica Municipal de Madrid",
+      "role": "orchestra"
     },
     {
-      "name": "José Rafael Pascual-Vilaplana"
+      "name": "José Rafael Pascual-Vilaplana",
+      "role": "conductor"
     }
   ],
   "composers": [
@@ -63,14 +65,19 @@
     "symphonic"
   ],
   "kind": "established",
-  "access": "unknown",
+  "access": "paid",
   "citations": [
     {
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/UnidadesDescentralizadas/CoordinacionCultural/BSMM/Banda_Sinfonica/ficheros/Folleto%20BSMM%20Temporada%202026_2027.pdf",
       "checkedAt": "2026-11-28"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Noticias/La-Banda-Sinfonica-Municipal-reune-en-su-nueva-temporada-tradicion-creacion-contemporanea-y-grandes-obras-del-repertorio-sinfonico/?vgnextchannel=a12149fa40ec9410VgnVCM100000171f5a0aRCRD&vgnextfmt=default&vgnextoid=8f5e59c9081f0a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-06"
     }
   ],
   "primarySourceId": "src_ayuntamiento_madrid",
-  "lastVerifiedAt": "2026-11-28"
+  "lastVerifiedAt": "2026-12-06"
 }

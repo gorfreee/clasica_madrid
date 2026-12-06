@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_hispanico_modo_94828a6ee6212a10vgnvcm200000f921e388rcrd",
+  "slug": "hispanico-modo",
+  "title": "Hispánico Modo",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_san_leon_magno",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_hispanico_modo_94828a6ee6212a10vgnvcm200000f921e388rcrd_01",
+      "date": "2026-12-22",
+      "time": "20:15",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Hispánico Modo",
+      "role": "choir"
+    },
+    {
+      "name": "José Manuel Cordero García",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [
+    "renaissance",
+    "baroque"
+  ],
+  "formats": [
+    "choral",
+    "early-music"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Hispanico-modo/?vgnextfmt=default&vgnextoid=94828a6ee6212a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-06"
+}

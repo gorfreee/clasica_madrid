@@ -17,7 +17,8 @@
   ],
   "performers": [
     {
-      "name": "Orquesta Joven La Boheme"
+      "name": "Orquesta Joven La Boheme",
+      "role": "orchestra"
     }
   ],
   "composers": [

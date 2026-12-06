@@ -17,10 +17,12 @@
   ],
   "performers": [
     {
-      "name": "Sapere Aude Ensemble"
+      "name": "Sapere Aude Ensemble",
+      "role": "ensemble"
     },
     {
-      "name": "Evelyn Johnson"
+      "name": "Evelyn Johnson",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -40,7 +42,7 @@
   ],
   "formats": [
     "chamber",
-    "choral"
+    "recital"
   ],
   "kind": "alternative",
   "access": "free",

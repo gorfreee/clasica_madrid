@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_musica_de_navidad_de_ayer_y_de_hoy_1b0441ebb6212a10vgnvcm100000891ecb1arcrd",
+  "slug": "musica-de-navidad-de-ayer-y-de-hoy",
+  "title": "Música de Navidad de ayer y de hoy",
+  "status": "scheduled",
+  "venueId": "ven_centro_cultural_la_vaguada",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_musica_de_navidad_de_ayer_y_de_hoy_1b0441ebb6212a10vgnvcm100000891ecb1arcrd_01",
+      "date": "2026-12-19",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Ensemble de Madrid",
+      "role": "ensemble"
+    },
+    {
+      "name": "Ángel del Palacio",
+      "role": "conductor"
+    },
+    {
+      "name": "Isabel Carpintero",
+      "role": "soloist"
+    },
+    {
+      "name": "Cristina Cruz Aguilera",
+      "role": "soloist"
+    },
+    {
+      "name": "Luis Ramos",
+      "role": "soloist"
+    },
+    {
+      "name": "Ana Domínguez",
+      "role": "soloist"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [
+    "baroque",
+    "classical"
+  ],
+  "formats": [
+    "chamber",
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-Musica-de-navidad-de-ayer-y-de-hoy-/?vgnextfmt=default&vgnextoid=1b0441ebb6212a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-06"
+}
