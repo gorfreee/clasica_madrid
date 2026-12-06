@@ -168,9 +168,24 @@ function collectInclusions(facts: ObservedFacts, haystack: string): Inclusion[] 
       evidence: [facts.categoryText ?? facts.description ?? facts.title],
     });
   }
+  const chairConcert = academicChairConcert(facts);
+  if (chairConcert) found.push(chairConcert);
   const seriesConcert = classicalConcertSeries(facts, haystack);
   if (seriesConcert) found.push(seriesConcert);
   return found;
+}
+
+function academicChairConcert(facts: ObservedFacts): Inclusion | undefined {
+  const title = foldName(facts.title);
+  if (!/^concierto academico de la catedra de (?:canto|oboe|corno ingles|violin|viola|violonchelo|violoncelo|contrabajo|piano|clave|organo|guitarra|arpa|flauta(?: travesera| de pico)?|clarinete|fagot|trompa|trompeta|trombon|tuba)\b/u.test(title)) {
+    return undefined;
+  }
+  const liveEvidence = narrativeClauses(facts.description ?? '').find((clause) =>
+    /\b(?:el|este) concierto\b.*\b(?:en directo|en vivo|abierto al publico)\b/u.test(foldName(clause)),
+  );
+  return liveEvidence
+    ? { ruleId: 'academic-chair-concert', evidence: [facts.title, liveEvidence] }
+    : undefined;
 }
 
 function djIdentity(facts: ObservedFacts, haystack: string): Exclusion | undefined {

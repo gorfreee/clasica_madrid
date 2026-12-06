@@ -352,3 +352,33 @@ describe('run 43056214891: primera parte clásica con la grafía Rachmaninov.-',
     });
   });
 });
+
+describe('conciertos académicos de cátedra', () => {
+  // Title and performance declaration from the observation for run 46820026896.
+  const oboe = facts({
+    title: 'Concierto Académico de la Cátedra de Oboe | Profesor Lucas Macías',
+    description: 'El concierto también se podrá disfrutar en directo a través de nuestro canal de Youtube.',
+  });
+
+  it('reconoce el concierto público de la cátedra antes de que haya programa', () => {
+    expect(resolveEligibility(oboe)).toMatchObject({
+      value: 'include', ruleId: 'academic-chair-concert',
+    });
+  });
+
+  it('mantiene fuera la actividad educativa aunque el título y la descripción mencionen el concierto', () => {
+    expect(resolveEligibility({ ...oboe, categoryText: 'Taller de oboe' })).toMatchObject({
+      value: 'exclude', ruleId: 'non-performance-activity',
+    });
+  });
+
+  it.each([
+    { title: 'Clase magistral de oboe', description: 'Una clase magistral para aprender técnica.', value: 'uncertain' },
+    { title: 'Audición para ingresar en la cátedra de Oboe', value: 'uncertain' },
+    { title: 'Concierto Académico de la Cátedra de Jazz', value: 'exclude' },
+    { title: 'Concierto Académico de la Cátedra de Educación', value: 'uncertain' },
+    { title: 'Concierto Académico de la Cátedra de Oboe', description: 'Actividad interna de la cátedra.', value: 'uncertain' },
+  ])('mantiene el criterio de interpretación pública y especialidad clásica en $title', ({ value, ...input }) => {
+    expect(resolveEligibility({ ...oboe, ...input }).value).toBe(value);
+  });
+});
