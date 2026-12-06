@@ -60,10 +60,6 @@ La política para **nuevas** incorporaciones es conservadora: sólo se añaden m
 
 Cada lista puede reordenarse con `*_MODELS`. Unset significa «usar el default versionado en Git». En zero-cost mode, Z.AI, Cloudflare, Gemini, Vercel, Kilo y OpenRouter rechazan IDs fuera de su allowlist.
 
-### Groq: límites del plan Free desde el 14-12-2026
-
-El pool aplica 10 solicitudes por minuto y 100 por día a cada uno de los tres modelos de Groq. El límite local de 8.000 tokens por minuto es provisional hasta comprobar la consola de la organización el 14-12-2026. `GROQ_MODEL_RPM`, `GROQ_MODEL_RPD` y `GROQ_MODEL_TPM` pueden reducir esos techos por modelo. Tras el cambio, verificar los límites efectivos, incluidos los de tokens, y ejecutar el smoke de las tres routes con el plan Free. [Límites y cabeceras de Groq](https://console.groq.com/docs/rate-limits).
-
 ### Mistral: acceso gratuito confirmado (2026-11-11)
 
 El titular ha confirmado que esta cuenta ofrece acceso API de coste cero y carece de un método de pago. Esta confirmación de cuenta permite mantener Mistral en el pool con su guardia existente `MISTRAL_FREE_MODE_CONFIRMED=true`, también para selección explícita y routes fijadas. La documentación general del proveedor y un HTTP 200 no sustituyen esta confirmación específica.
@@ -73,6 +69,10 @@ Se conservan los tres modelos Ministral, sus perfiles y los límites versionados
 Z.AI mantiene `providerMaxConcurrent=1` porque el código `1302` representa presión de concurrencia, no cuota diaria ni clave inválida. Cloudflare no recibe RPM/RPD inventados; comparte la asignación gratuita de Workers AI. Kilo mantiene su límite compartido conservador y OpenRouter mantiene sus límites agregados de modelos `:free`.
 
 Los `*_MODELS` / `*_MODEL_RPM` / `*_MODEL_TPM` / `*_MODEL_RPD` y controles de presión son configuración no sensible. En producción el workflow puede leerlos de `vars.*` como **override opcional**. Si una variable está vacía o ausente se aplican los defaults de código. En local viven en `.local/ai.env`.
+
+### Groq: límites del plan Free desde el 14-12-2026
+
+El pool aplica 10 solicitudes por minuto y 100 por día a cada uno de los tres modelos de Groq. El límite local de 8.000 tokens por minuto es provisional hasta comprobar la consola de la organización el 14-12-2026. `GROQ_MODEL_RPM`, `GROQ_MODEL_RPD` y `GROQ_MODEL_TPM` pueden reducir esos techos por modelo. Tras el cambio, verificar los límites efectivos, incluidos los de tokens, y ejecutar el smoke de las tres routes con el plan Free. [Límites y cabeceras de Groq](https://console.groq.com/docs/rate-limits).
 
 El scheduler entiende límites genéricos de presión por route/provider. El profile/transport interpreta códigos y headers; la reacción (cooldown, cap de concurrencia, reporting) es genérica.
 
