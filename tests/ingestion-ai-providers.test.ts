@@ -170,6 +170,25 @@ describe('factory multi-provider zero cost', () => {
     })).toThrow(/OPENROUTER_MODELS.*no autorizados/);
   });
 
+  it('limita Groq por modelo y permite overrides más restrictivos también en una route fijada', () => {
+    const env = {
+      AI_ZERO_COST_ONLY: 'true',
+      GROQ_API_KEY: 'groq-key',
+      GROQ_FREE_TIER_CONFIRMED: 'true',
+      GROQ_MODEL_RPM: 'openai/gpt-oss-120b:30,qwen/qwen3.8-27b:6',
+      GROQ_MODEL_RPD: 'openai/gpt-oss-120b:1000,qwen/qwen3.8-27b:80',
+      GROQ_MODEL_TPM: 'openai/gpt-oss-120b:16000,qwen/qwen3.8-27b:6000',
+    };
+    const limits = [
+      { rpm: 10, tpm: 8_000, rpd: 100 },
+      { rpm: 6, tpm: 6_000, rpd: 80 },
+      { rpm: 10, tpm: 8_000, rpd: 100 },
+    ];
+    expect(createFreeRoutesFromEnv(env).map((route) => route.limits)).toEqual(limits);
+    const pinned = createAiClassifierFromEnv({ ...env, AI_ROUTE: 'groq:openai/gpt-oss-120b' }) as AiPoolClassifier;
+    expect(pinned.routes.map((route) => route.limits)).toEqual([limits[0]]);
+  });
+
   it('admite los alias Gemini únicamente cuando se configuran', () => {
     const env = { AI_ZERO_COST_ONLY: 'true', GEMINI_API_KEY: 'gemini-key' };
     const aliases = ['gemini-3.7-flash', 'gemini-3.5-flash'];
@@ -267,7 +286,7 @@ describe('factory multi-provider zero cost', () => {
       ZAI_MODEL_RPM: 'glm-4.7-flash:2,glm-4.5-flash:3',
     });
     expect(routes.find((route) => route.routeId === 'groq:openai/gpt-oss-120b')?.limits).toMatchObject({
-      rpm: 12, tpm: 8_000, rpd: 1_000,
+      rpm: 10, tpm: 8_000, rpd: 100,
     });
     expect(routes.find((route) => route.routeId === 'mistral:ministral-14b-2512')?.limits).toMatchObject({
       rpm: 1,

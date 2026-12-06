@@ -70,6 +70,10 @@ Z.AI mantiene `providerMaxConcurrent=1` porque el código `1302` representa pres
 
 Los `*_MODELS` / `*_MODEL_RPM` / `*_MODEL_TPM` / `*_MODEL_RPD` y controles de presión son configuración no sensible. En producción el workflow puede leerlos de `vars.*` como **override opcional**. Si una variable está vacía o ausente se aplican los defaults de código. En local viven en `.local/ai.env`.
 
+### Groq: límites del plan Free desde el 14-12-2026
+
+El pool aplica 10 solicitudes por minuto y 100 por día a cada uno de los tres modelos de Groq. El límite local de 8.000 tokens por minuto es provisional hasta comprobar la consola de la organización el 14-12-2026. `GROQ_MODEL_RPM`, `GROQ_MODEL_RPD` y `GROQ_MODEL_TPM` pueden reducir esos techos por modelo. Tras el cambio, verificar los límites efectivos, incluidos los de tokens, y ejecutar el smoke de las tres routes con el plan Free. [Límites y cabeceras de Groq](https://console.groq.com/docs/rate-limits).
+
 El scheduler entiende límites genéricos de presión por route/provider. El profile/transport interpreta códigos y headers; la reacción (cooldown, cap de concurrencia, reporting) es genérica.
 
 | Control en la route | Env | Significado |

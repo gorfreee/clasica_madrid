@@ -600,7 +600,7 @@ describe('env de presión backwards-compatible', () => {
     const zai = routes.find((item) => item.routeId === 'zai:glm-4.7-flash');
     const cloudflare = routes.find((item) => item.routeId === 'cloudflare:@cf/zai-org/glm-4.7-flash');
     expect(groq120?.limits).toMatchObject({
-      maxConcurrent: 1, providerMaxConcurrent: 3, providerMinIntervalMs: 250, rpm: 30,
+      maxConcurrent: 1, providerMaxConcurrent: 3, providerMinIntervalMs: 250, rpm: 10,
     });
     expect(groqQwen?.limits).toMatchObject({ maxConcurrent: 2, providerMaxConcurrent: 3 });
     expect(mistral?.limits).toMatchObject({
@@ -620,7 +620,7 @@ describe('env de presión backwards-compatible', () => {
   it('una variable no definida no altera el comportamiento y un valor inválido sigue fallando', () => {
     const unset = createFreeRoutesFromEnv(confirmed);
     expect(unset.find((item) => item.routeId === 'groq:openai/gpt-oss-120b')?.limits).toEqual({
-      rpm: 30, tpm: 8_000, rpd: 1_000,
+      rpm: 10, tpm: 8_000, rpd: 100,
     });
     expect(unset.map((item) => item.routeId).filter((id) => id.startsWith('mistral:'))).toEqual(
       MISTRAL_DEFAULT_MODELS.map((model) => `mistral:${model}`),
