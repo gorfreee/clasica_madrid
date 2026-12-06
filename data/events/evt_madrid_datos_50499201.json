@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_madrid_datos_50499201",
   "slug": "corcierto-luz-de-invierno-musica-antigua",
-  "title": "Corcierto: Luz de invierno: Música Antigua",
+  "title": "Concierto: Luz de invierno: Música antigua",
   "status": "scheduled",
   "venueId": "ven_centro_cultural_el_torito",
   "organizerIds": [],
@@ -15,7 +15,15 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Orquesta Margarita López"
+    },
+    {
+      "name": "Alba Clemente",
+      "role": "conductor"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [],

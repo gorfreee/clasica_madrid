@@ -15,7 +15,11 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Orquesta de Púa y Pulso Maestro Bernardo Martínez"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [],

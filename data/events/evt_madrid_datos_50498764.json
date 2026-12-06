@@ -16,8 +16,19 @@
     }
   ],
   "performers": [],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Federico Chueca"
+    },
+    {
+      "name": "Joaquín Valverde"
+    }
+  ],
+  "works": [
+    {
+      "title": "Cádiz"
+    }
+  ],
   "eras": [],
   "formats": [
     "zarzuela"

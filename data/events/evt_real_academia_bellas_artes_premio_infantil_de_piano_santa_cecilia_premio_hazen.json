@@ -17,16 +17,13 @@
   ],
   "performers": [
     {
-      "name": "Zihao Zou",
-      "role": "soloist"
+      "name": "Gael Chamorro Iglesias"
     },
     {
-      "name": "Elune Iricibar",
-      "role": "soloist"
+      "name": "Zihao Zou"
     },
     {
-      "name": "Gael Chamorro Iglesias",
-      "role": "soloist"
+      "name": "Elune Iricibar"
     }
   ],
   "composers": [
@@ -88,14 +85,6 @@
     {
       "title": "Scherzo, Op. 31 nº 2",
       "composerName": "Frédéric Chopin"
-    },
-    {
-      "title": "piano",
-      "composerName": "Serguéi Rajmáninov"
-    },
-    {
-      "title": "Un sospiro",
-      "composerName": "Franz Liszt"
     }
   ],
   "eras": [

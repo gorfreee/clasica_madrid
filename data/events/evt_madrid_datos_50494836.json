@@ -15,7 +15,11 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Coro de Colmenar Viejo"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [],

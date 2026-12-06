@@ -15,11 +15,27 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
+  "performers": [
+    {
+      "name": "Orquesta Joven La Boheme"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Piotr Ilich Tchaikovsky"
+    },
+    {
+      "name": "Dmitri Shostakovich"
+    },
+    {
+      "name": "Federico Chueca"
+    }
+  ],
   "works": [],
   "eras": [],
-  "formats": [],
+  "formats": [
+    "symphonic"
+  ],
   "kind": "alternative",
   "access": "free",
   "citations": [

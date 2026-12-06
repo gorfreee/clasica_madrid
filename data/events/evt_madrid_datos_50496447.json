@@ -15,7 +15,11 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Agrupación Coral de Coslada"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [],

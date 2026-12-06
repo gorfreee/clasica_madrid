@@ -15,8 +15,22 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
+  "performers": [
+    {
+      "name": "Cuarteto Lyra"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Jean Sibelius"
+    },
+    {
+      "name": "Bedřich Smetana"
+    },
+    {
+      "name": "Frank Bridge"
+    }
+  ],
   "works": [],
   "eras": [],
   "formats": [

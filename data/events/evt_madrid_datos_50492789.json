@@ -15,10 +15,29 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
+  "performers": [
+    {
+      "name": "Sapere Aude Ensemble"
+    },
+    {
+      "name": "Evelyn Johnson"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Marc-Antoine Corrette"
+    },
+    {
+      "name": "Alessandro Scarlatti"
+    },
+    {
+      "name": "Georg Friedrich Händel"
+    }
+  ],
   "works": [],
-  "eras": [],
+  "eras": [
+    "baroque"
+  ],
   "formats": [
     "chamber",
     "recital"

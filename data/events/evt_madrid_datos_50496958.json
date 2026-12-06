@@ -15,9 +15,30 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
-  "works": [],
+  "performers": [
+    {
+      "name": "Carmen Gavilán"
+    },
+    {
+      "name": "Ángel Walter"
+    },
+    {
+      "name": "Celia Laguna"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Federico Chueca"
+    },
+    {
+      "name": "Joaquín Valverde"
+    }
+  ],
+  "works": [
+    {
+      "title": "Cádiz"
+    }
+  ],
   "eras": [],
   "formats": [
     "zarzuela",

@@ -11,7 +11,13 @@
     {
       "id": "occ_fundacion_canal_ciclo_musica_camara_concierto_de_navidad_2026_01",
       "date": "2026-12-19",
-      "time": null,
+      "time": "18:30",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_fundacion_canal_ciclo_musica_camara_concierto_de_navidad_2026_02",
+      "date": "2026-12-20",
+      "time": "18:30",
       "status": "scheduled"
     }
   ],
@@ -23,7 +29,7 @@
       "name": "Vanesa García"
     },
     {
-      "name": "Blanca Martí"
+      "name": "Julieta Navarro"
     },
     {
       "name": "Isabel Egea"
@@ -45,10 +51,75 @@
       "name": "Karina Azizova"
     }
   ],
-  "composers": [],
+  "composers": [
+    {
+      "name": "César Franck"
+    },
+    {
+      "name": "Adolphe Adam"
+    },
+    {
+      "name": "John Rutter"
+    },
+    {
+      "name": "David Willcocks"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Johann Sebastian Bach"
+    },
+    {
+      "name": "Yves Castagnet"
+    },
+    {
+      "name": "Albert Guinovart"
+    },
+    {
+      "name": "José Colomer"
+    }
+  ],
   "works": [
     {
-      "title": "Jesus Bleibet meine Freude"
+      "title": "Panis Angelicus",
+      "composerName": "César Franck"
+    },
+    {
+      "title": "Villancico de Noël",
+      "composerName": "Adolphe Adam"
+    },
+    {
+      "title": "The Lord bless you and keep you",
+      "composerName": "John Rutter"
+    },
+    {
+      "title": "Adeste Fideles",
+      "composerName": "David Willcocks"
+    },
+    {
+      "title": "Ave verum corpus",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Jesus bleibet meine Freude",
+      "composerName": "Johann Sebastian Bach"
+    },
+    {
+      "title": "Sheep May Safely Graze, BWV 208 (piano solo)",
+      "composerName": "Johann Sebastian Bach"
+    },
+    {
+      "title": "Il est né, le divin enfant",
+      "composerName": "Yves Castagnet"
+    },
+    {
+      "title": "Villancicos tradicionales españoles",
+      "composerName": "Albert Guinovart"
+    },
+    {
+      "title": "Fiesta Navideña",
+      "composerName": "José Colomer"
     }
   ],
   "eras": [
@@ -57,7 +128,8 @@
     "romantic"
   ],
   "formats": [
-    "chamber"
+    "chamber",
+    "choral"
   ],
   "kind": "established",
   "access": "paid",
@@ -67,8 +139,13 @@
       "url": "https://www.fundacioncanal.com/ciclo-musica-camara/concierto-de-navidad-2026",
       "checkedAt": "2026-12-02",
       "externalId": "/ciclo-musica-camara/concierto-de-navidad-2026"
+    },
+    {
+      "sourceId": "src_fundacion_canal",
+      "url": "https://www.fundacioncanal.com/orcam/programa-26/diciembre.html",
+      "checkedAt": "2026-12-06"
     }
   ],
   "primarySourceId": "src_fundacion_canal",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-06"
 }

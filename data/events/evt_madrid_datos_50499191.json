@@ -15,7 +15,18 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Lorenzo Moncloa"
+    },
+    {
+      "name": "Orfeón de Hortaleza Maestra Dolores Marco"
+    },
+    {
+      "name": "César Belda",
+      "role": "conductor"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [],

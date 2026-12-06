@@ -15,7 +15,21 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Orquesta M. V. Montalbán"
+    },
+    {
+      "name": "Orquesta C. A. Bernaola"
+    },
+    {
+      "name": "Orquesta F. Chueca"
+    },
+    {
+      "name": "Blanca Castillo Sanz",
+      "role": "conductor"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [],

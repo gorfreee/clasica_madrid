@@ -15,7 +15,11 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Coro Matritum Cantat"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [],

@@ -16,7 +16,14 @@
     }
   ],
   "performers": [],
-  "composers": [],
+  "composers": [
+    {
+      "name": "Ludwig van Beethoven"
+    },
+    {
+      "name": "Robert Schumann"
+    }
+  ],
   "works": [],
   "eras": [],
   "formats": [
