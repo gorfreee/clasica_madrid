@@ -52,7 +52,72 @@
       "name": "Enrique Granados"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Seligkeit",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Die Forelle",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Gretchen am Spinnrade",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Clairières dans le ciel",
+      "composerName": "Lili Boulanger"
+    },
+    {
+      "title": "Fêtes galantes I",
+      "composerName": "Claude Debussy"
+    },
+    {
+      "title": "Chants populaires",
+      "composerName": "Maurice Ravel"
+    },
+    {
+      "title": "Deux mélodies hébraïques",
+      "composerName": "Maurice Ravel"
+    },
+    {
+      "title": "Cuatro madrigals amatorios",
+      "composerName": "Joaquín Rodrigo"
+    },
+    {
+      "title": "Bonita rama de sauce",
+      "composerName": "C. Guastavino"
+    },
+    {
+      "title": "Se equivocó la paloma",
+      "composerName": "C. Guastavino"
+    },
+    {
+      "title": "La rosa y el sauce",
+      "composerName": "C. Guastavino"
+    },
+    {
+      "title": "Combat del somni",
+      "composerName": "F. Mompou"
+    },
+    {
+      "title": "Madre, unos ojuelos vi",
+      "composerName": "E. Toldrà"
+    },
+    {
+      "title": "Después que te conocí",
+      "composerName": "E. Toldrà"
+    },
+    {
+      "title": "Camins de fada",
+      "composerName": "E. Toldrà"
+    },
+    {
+      "title": "Tonadillas al estilo antiguo",
+      "composerName": "Enrique Granados"
+    }
+  ],
   "eras": [
     "classical",
     "romantic",
@@ -67,10 +132,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/la-filarmonica-recordando-a-victoria-de-los-angeles",
-      "checkedAt": "2026-11-12",
+      "checkedAt": "2026-12-02",
       "externalId": "la-filarmonica-recordando-a-victoria-de-los-angeles"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-11-12"
+  "lastVerifiedAt": "2026-12-02"
 }

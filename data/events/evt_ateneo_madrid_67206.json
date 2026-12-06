@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_ateneo_madrid_67206",
+  "slug": "ciclo-de-conciertos-manuel-de-falla-visca-l-amor",
+  "title": "Ciclo de conciertos Manuel de Falla «Visca L’Amor»",
+  "status": "scheduled",
+  "venueId": "ven_ateneo_madrid",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_ateneo_madrid_67206_01",
+      "date": "2026-12-27",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Minerva Moliner, soprano. Alejandro Picó-Leonís"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_ateneo_madrid",
+      "url": "https://ateneodemadrid.com/evento/ciclo-de-conciertos-manuel-de-falla-visca-lamor",
+      "checkedAt": "2026-12-02",
+      "externalId": "67206"
+    }
+  ],
+  "primarySourceId": "src_ateneo_madrid",
+  "lastVerifiedAt": "2026-12-02"
+}

@@ -59,9 +59,10 @@
     {
       "sourceId": "src_madrid_a_tempo",
       "url": "https://www.madridatempo.com/post/concierto-de-piano-maurizio-arroyo-hinves-pianos",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-02",
+      "externalId": "df65368e-5fda-49ec-b5c8-5d25b8b5cefc"
     }
   ],
   "primarySourceId": "src_madrid_a_tempo",
-  "lastVerifiedAt": "2026-11-23"
+  "lastVerifiedAt": "2026-12-02"
 }

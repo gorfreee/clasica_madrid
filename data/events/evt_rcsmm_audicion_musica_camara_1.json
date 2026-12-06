@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_rcsmm_audicion_musica_camara_1",
+  "slug": "rcsmm-audicion-musica-camara-20261215",
+  "title": "Audición de música de cámara — Cátedra de Diego Sanz",
+  "status": "scheduled",
+  "venueId": "ven_real_conservatorio_superior_de_musica_de_madrid_auditorio_cubiles",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_rcsmm_audicion_musica_camara_1_01",
+      "date": "2026-12-15",
+      "time": "15:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Kevin S. Vilca Chanatasig"
+    },
+    {
+      "name": "Álvaro Vargas Manuel de Villena"
+    },
+    {
+      "name": "Julia Cardiel García"
+    },
+    {
+      "name": "Alicia Fadrique Meneses"
+    },
+    {
+      "name": "Mario De Celis García"
+    },
+    {
+      "name": "Martín González Pérez"
+    },
+    {
+      "name": "Alberto Rodríguez Campo"
+    },
+    {
+      "name": "Gerard Rodríguez García"
+    },
+    {
+      "name": "Area Martínez Fernández"
+    },
+    {
+      "name": "Juan Diego Cardozo Armada"
+    },
+    {
+      "name": "Ángel Luis Delgado León"
+    },
+    {
+      "name": "Jorge Gómez de Agüero Álvarez"
+    },
+    {
+      "name": "Pablo Alonso González"
+    },
+    {
+      "name": "Juan Martín Bassets"
+    },
+    {
+      "name": "Javier Gutiérrez Carmona"
+    },
+    {
+      "name": "Pilar Pérez Giménez"
+    },
+    {
+      "name": "Clara Alarcón Duarte"
+    },
+    {
+      "name": "Javier Molina Torralba"
+    },
+    {
+      "name": "Samuel Molino García"
+    },
+    {
+      "name": "Sofía Sánchez Sánchez"
+    },
+    {
+      "name": "Darío Bayo Fuentes"
+    },
+    {
+      "name": "Alberto A. Vate"
+    },
+    {
+      "name": "Álvaro Castro González"
+    },
+    {
+      "name": "Miguel Martín Pedrera"
+    },
+    {
+      "name": "Martín Varela Recuna"
+    },
+    {
+      "name": "Sergio Gómez Marcos"
+    },
+    {
+      "name": "Mario Corpa Fernández"
+    },
+    {
+      "name": "Miguel Sarmiento Gil"
+    },
+    {
+      "name": "Rubén Castro Fernández"
+    },
+    {
+      "name": "Nicolás Aierbe Parrilla"
+    },
+    {
+      "name": "Fiona Cao Xia"
+    },
+    {
+      "name": "Sara Hong Rebollo Rodrigo"
+    },
+    {
+      "name": "Lucía Delgado Chiba"
+    },
+    {
+      "name": "Medea Artero Serrano"
+    },
+    {
+      "name": "Julia T. Osorio Gutiérrez"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Ludwig van Beethoven"
+    },
+    {
+      "name": "Astor Piazzolla"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Dmitri Shostakóvich"
+    },
+    {
+      "name": "Franz Schubert"
+    },
+    {
+      "name": "Colin Brumby"
+    },
+    {
+      "name": "Detlev Glanert"
+    },
+    {
+      "name": "Antonín Dvořák"
+    }
+  ],
+  "works": [
+    {
+      "title": "Cuarteto con piano n.º 3 en do mayor",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Biyuya",
+      "composerName": "Astor Piazzolla"
+    },
+    {
+      "title": "Escualo",
+      "composerName": "Astor Piazzolla"
+    },
+    {
+      "title": "Adiós Nonino",
+      "composerName": "Astor Piazzolla"
+    },
+    {
+      "title": "Cuarteto de cuerda en re mayor, K. 155",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Quinteto con piano en sol menor op. 57",
+      "composerName": "Dmitri Shostakóvich"
+    },
+    {
+      "title": "Trío en do menor op. 1 n.º 3",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Quinteto La trucha (I. Allegro vivace)",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Suite para cuarteto de contrabajos",
+      "composerName": "Colin Brumby"
+    },
+    {
+      "title": "Cuarteto de contrabajos op. 12",
+      "composerName": "Detlev Glanert"
+    },
+    {
+      "title": "Quinteto con piano en la mayor op. 81 (movimientos I–III)",
+      "composerName": "Antonín Dvořák"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic",
+    "twentieth",
+    "contemporary"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_rcsmm",
+      "url": "https://rcsmm.eu/audicion-musica-camara-1",
+      "checkedAt": "2026-12-06"
+    },
+    {
+      "sourceId": "src_rcsmm",
+      "url": "https://rcsmm.eu/sites/default/files/upload-files/Programa%2011%20audicio%CC%81n%20Ca%CC%81mara%2015_12_26.pdf",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_rcsmm",
+  "lastVerifiedAt": "2026-12-06"
+}

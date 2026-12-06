@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_ateneo_madrid_67163",
+  "slug": "iv-festival-alicia-de-larrocha-schubertiada",
+  "title": "IV Festival Alicia de Larrocha. «Schubertiada»",
+  "status": "scheduled",
+  "venueId": "ven_ateneo_madrid",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_ateneo_madrid_67163_01",
+      "date": "2026-12-26",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_ateneo_madrid",
+      "url": "https://ateneodemadrid.com/evento/iv-festival-alicia-de-larrocha-schubertiada",
+      "checkedAt": "2026-12-02",
+      "externalId": "67163"
+    }
+  ],
+  "primarySourceId": "src_ateneo_madrid",
+  "lastVerifiedAt": "2026-12-02"
+}

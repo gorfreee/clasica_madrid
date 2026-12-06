@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_auditorio_nacional_xxvi_gran_gala_solidaria_de_zarzuela_de_ano_nuevo",
+  "slug": "xxvi-gran-gala-solidaria-de-zarzuela-de-ano-nuevo",
+  "title": "XXVI Gran Gala Solidaria de Zarzuela de Año Nuevo",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_nacional_sala_sinfonica",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_auditorio_nacional_xxvi_gran_gala_solidaria_de_zarzuela_de_ano_nuevo_01",
+      "date": "2027-01-10",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro BelCanto de Coslada"
+    },
+    {
+      "name": "Coro Las Voces del Alma"
+    },
+    {
+      "name": "Coro VoCaLe"
+    },
+    {
+      "name": "Ballet Estampas de Zarzuela"
+    },
+    {
+      "name": "Orquesta Sinfónica de la UCAM"
+    },
+    {
+      "name": "Ainhoa Arteta"
+    },
+    {
+      "name": "Ruth Iniesta"
+    },
+    {
+      "name": "Graciela Moncloa"
+    },
+    {
+      "name": "Francesco Pío Galasso"
+    },
+    {
+      "name": "Carlos Moreno"
+    },
+    {
+      "name": "Antonio Vázquez"
+    },
+    {
+      "name": "Juan Jesús Rodríguez"
+    },
+    {
+      "name": "Andrés del Pino"
+    },
+    {
+      "name": "Simón Orfila"
+    },
+    {
+      "name": "Juanma Cifuentes"
+    },
+    {
+      "name": "Joana Jiménez"
+    },
+    {
+      "name": "Borja Quintas",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [
+    {
+      "title": "Preludio de El bateo"
+    },
+    {
+      "title": "Canción veneciana de El carro del sol"
+    },
+    {
+      "title": "Preludio y salida de Juan de Los gavilanes"
+    },
+    {
+      "title": "Piñonero (farruca)"
+    },
+    {
+      "title": "No puede ser, de La tabernera del puerto"
+    },
+    {
+      "title": "En mi tierra extremeña, de Luisa Fernanda"
+    },
+    {
+      "title": "Dúo de Visitas y Virginio de El bateo"
+    },
+    {
+      "title": "Granada"
+    },
+    {
+      "title": "El veto a mi amor, de La calesera"
+    },
+    {
+      "title": "Dúo de Marina y Jorge de Marina"
+    },
+    {
+      "title": "Romanza de Sagrario de La rosa del azafrán"
+    }
+  ],
+  "eras": [],
+  "formats": [
+    "zarzuela",
+    "choral",
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_auditorio_nacional",
+      "url": "https://auditorionacional.inaem.gob.es/es/programacion/xxvi-gran-gala-solidaria-de-zarzuela-de-ano-nuevo",
+      "checkedAt": "2026-12-02",
+      "externalId": "xxvi-gran-gala-solidaria-de-zarzuela-de-ano-nuevo"
+    }
+  ],
+  "primarySourceId": "src_auditorio_nacional",
+  "lastVerifiedAt": "2026-12-02"
+}

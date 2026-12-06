@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_escuela_reina_sofia_88618",
+  "slug": "concierto-academico-de-la-catedra-de-clarinete-profesor-pascal-moragues",
+  "title": "Concierto Académico de la Cátedra de Clarinete | Profesor Pascal Moraguès",
+  "status": "scheduled",
+  "venueId": "ven_escuela_superior_musica_reina_sofia_auditorio_sony",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_escuela_reina_sofia_88618_01",
+      "date": "2026-12-02",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Pablo Rosales Calzadilla"
+    },
+    {
+      "name": "Samuel Tirado Villaescusa"
+    },
+    {
+      "name": "Olivér Kusztós"
+    },
+    {
+      "name": "Flavio Castellanos Lozano"
+    },
+    {
+      "name": "Luis Lozano Quereda"
+    },
+    {
+      "name": "Carla Isabel Gómez"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Charles-Marie Widor"
+    },
+    {
+      "name": "Gergely Vajda"
+    },
+    {
+      "name": "Louis Cahuzac"
+    },
+    {
+      "name": "François Devienne"
+    },
+    {
+      "name": "Gaetano Donizetti"
+    },
+    {
+      "name": "Joseph Horovitz"
+    },
+    {
+      "name": "Giacomo Meyerbeer"
+    },
+    {
+      "name": "Amilcare Ponchielli"
+    }
+  ],
+  "works": [
+    {
+      "title": "Introducción y rondó para clarinete y piano op 72",
+      "composerName": "Charles-Marie Widor"
+    },
+    {
+      "title": "Lightshadow-Trembling para clarinete solo en si bemol",
+      "composerName": "Gergely Vajda"
+    },
+    {
+      "title": "Cantilène para clarinete y piano",
+      "composerName": "Louis Cahuzac"
+    },
+    {
+      "title": "Sonata núm. 1 para clarinete y bajo continuo en do mayor (transcripción de la Sonata para flauta y bajo continuo en re mayor op 68 núm. 1, versión para clarinete y piano)",
+      "composerName": "François Devienne"
+    },
+    {
+      "title": "Studio primo (Primer estudio) para clarinete en si bemol mayor",
+      "composerName": "Gaetano Donizetti"
+    },
+    {
+      "title": "Sonatina para clarinete y piano",
+      "composerName": "Joseph Horovitz"
+    },
+    {
+      "title": "Des Schäfers Lied (La canción del Pastor) para voz, piano y clarinete",
+      "composerName": "Giacomo Meyerbeer"
+    },
+    {
+      "title": "Il convegno (La reunión), Divertimento para dos clarinetes y banda (reducción para dos clarinetes y piano)",
+      "composerName": "Amilcare Ponchielli"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "chamber",
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_escuela_superior_musica_reina_sofia",
+      "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/concierto-academico-de-la-catedra-de-clarinete-profesor-pascal-moragues-4",
+      "checkedAt": "2026-12-02",
+      "externalId": "88618"
+    }
+  ],
+  "primarySourceId": "src_escuela_superior_musica_reina_sofia",
+  "lastVerifiedAt": "2026-12-02"
+}

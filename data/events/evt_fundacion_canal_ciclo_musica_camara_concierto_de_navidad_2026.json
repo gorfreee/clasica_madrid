@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_fundacion_canal_ciclo_musica_camara_concierto_de_navidad_2026",
+  "slug": "concierto-de-navidad-4",
+  "title": "Concierto de Navidad",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_fundacion_canal",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_fundacion_canal_ciclo_musica_camara_concierto_de_navidad_2026_01",
+      "date": "2026-12-19",
+      "time": "18:30",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_fundacion_canal_ciclo_musica_camara_concierto_de_navidad_2026_02",
+      "date": "2026-12-20",
+      "time": "18:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "María Jesús Prieto"
+    },
+    {
+      "name": "Vanesa García"
+    },
+    {
+      "name": "Julieta Navarro"
+    },
+    {
+      "name": "Isabel Egea"
+    },
+    {
+      "name": "Lluís Frígola"
+    },
+    {
+      "name": "Agustín Gómez"
+    },
+    {
+      "name": "Ángel Figueroa"
+    },
+    {
+      "name": "Fabio Barrutia",
+      "role": "conductor"
+    },
+    {
+      "name": "Karina Azizova"
+    }
+  ],
+  "composers": [
+    {
+      "name": "César Franck"
+    },
+    {
+      "name": "Adolphe Adam"
+    },
+    {
+      "name": "John Rutter"
+    },
+    {
+      "name": "David Willcocks"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Johann Sebastian Bach"
+    },
+    {
+      "name": "Yves Castagnet"
+    },
+    {
+      "name": "Albert Guinovart"
+    },
+    {
+      "name": "José Colomer"
+    }
+  ],
+  "works": [
+    {
+      "title": "Panis Angelicus",
+      "composerName": "César Franck"
+    },
+    {
+      "title": "Villancico de Noël",
+      "composerName": "Adolphe Adam"
+    },
+    {
+      "title": "The Lord bless you and keep you",
+      "composerName": "John Rutter"
+    },
+    {
+      "title": "Adeste Fideles",
+      "composerName": "David Willcocks"
+    },
+    {
+      "title": "Ave verum corpus",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Jesus bleibet meine Freude",
+      "composerName": "Johann Sebastian Bach"
+    },
+    {
+      "title": "Sheep May Safely Graze, BWV 208 (piano solo)",
+      "composerName": "Johann Sebastian Bach"
+    },
+    {
+      "title": "Il est né, le divin enfant",
+      "composerName": "Yves Castagnet"
+    },
+    {
+      "title": "Villancicos tradicionales españoles",
+      "composerName": "Albert Guinovart"
+    },
+    {
+      "title": "Fiesta Navideña",
+      "composerName": "José Colomer"
+    }
+  ],
+  "eras": [
+    "baroque",
+    "classical",
+    "romantic"
+  ],
+  "formats": [
+    "chamber",
+    "choral"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_fundacion_canal",
+      "url": "https://www.fundacioncanal.com/ciclo-musica-camara/concierto-de-navidad-2026",
+      "checkedAt": "2026-12-02",
+      "externalId": "/ciclo-musica-camara/concierto-de-navidad-2026"
+    },
+    {
+      "sourceId": "src_fundacion_canal",
+      "url": "https://www.fundacioncanal.com/orcam/programa-26/diciembre.html",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_fundacion_canal",
+  "lastVerifiedAt": "2026-12-06"
+}

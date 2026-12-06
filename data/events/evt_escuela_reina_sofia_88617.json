@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_escuela_reina_sofia_88617",
+  "slug": "concierto-academico-de-la-catedra-de-viola-profesora-diemut-poppen",
+  "title": "Concierto Académico de la Cátedra de Viola | Profesora Diemut Poppen",
+  "status": "scheduled",
+  "venueId": "ven_escuela_superior_musica_reina_sofia_auditorio_sony",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_escuela_reina_sofia_88617_01",
+      "date": "2026-12-02",
+      "time": "16:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Adriana Snape Bermejo"
+    },
+    {
+      "name": "Antonia Valente"
+    },
+    {
+      "name": "Adriana García Prellezo"
+    },
+    {
+      "name": "Marco Llavero Don"
+    },
+    {
+      "name": "Amalia Bosch Fernández"
+    },
+    {
+      "name": "Irene Caldas Sánchez"
+    },
+    {
+      "name": "Hugo Sergio Hidalgo Herrera"
+    },
+    {
+      "name": "Lorena Sainz León"
+    },
+    {
+      "name": "Candela Arancón"
+    },
+    {
+      "name": "João Victor Fransozo"
+    },
+    {
+      "name": "María Igual Devesa"
+    },
+    {
+      "name": "Manuel Peirón Herrero"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Johann Sebastian Bach"
+    },
+    {
+      "name": "Conrado del Campo"
+    },
+    {
+      "name": "Henry Vieuxtemps"
+    },
+    {
+      "name": "Paul Hindemith"
+    },
+    {
+      "name": "Béla Bartók"
+    },
+    {
+      "name": "York Bowen"
+    }
+  ],
+  "works": [
+    {
+      "title": "Suite para violonchelo solo núm. 5 en do menor BWV 1011 (transcripción para viola)",
+      "composerName": "Johann Sebastian Bach"
+    },
+    {
+      "title": "Romanza para viola y piano",
+      "composerName": "Conrado del Campo"
+    },
+    {
+      "title": "Sonata para viola y piano en si bemol mayor op 36",
+      "composerName": "Henry Vieuxtemps"
+    },
+    {
+      "title": "Der Schwanendreher, concierto sobre canciones populares para viola y pequeña orquesta (reducción para viola y piano)",
+      "composerName": "Paul Hindemith"
+    },
+    {
+      "title": "Concierto para viola y orquesta Sz 120 BB 128 (reducción para viola y piano)",
+      "composerName": "Béla Bartók"
+    },
+    {
+      "title": "Sonata para viola y piano núm. 1 en do menor",
+      "composerName": "York Bowen"
+    },
+    {
+      "title": "Concierto de Brandeburgo núm. 6 en si bemol mayor BWV 1051",
+      "composerName": "Johann Sebastian Bach"
+    }
+  ],
+  "eras": [
+    "baroque",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "recital",
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_escuela_superior_musica_reina_sofia",
+      "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/concierto-academico-de-la-catedra-de-viola-profesora-diemut-poppen-4",
+      "checkedAt": "2026-12-02",
+      "externalId": "88617"
+    }
+  ],
+  "primarySourceId": "src_escuela_superior_musica_reina_sofia",
+  "lastVerifiedAt": "2026-12-02"
+}

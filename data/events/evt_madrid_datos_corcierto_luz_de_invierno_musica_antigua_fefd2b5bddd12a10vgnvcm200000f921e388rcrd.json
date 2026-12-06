@@ -41,8 +41,14 @@
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Corcierto-Luz-de-invierno-Musica-Antigua?vgnextfmt=default&vgnextoid=fefd2b5bddd12a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
       "checkedAt": "2026-11-28"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=fefd2b5bddd12a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-02",
+      "externalId": "50499201"
     }
   ],
   "primarySourceId": "src_ayuntamiento_madrid",
-  "lastVerifiedAt": "2026-11-28"
+  "lastVerifiedAt": "2026-12-02"
 }
