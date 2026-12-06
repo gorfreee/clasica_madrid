@@ -60,6 +60,10 @@ La política para **nuevas** incorporaciones es conservadora: sólo se añaden m
 
 Cada lista puede reordenarse con `*_MODELS`. Unset significa «usar el default versionado en Git». En zero-cost mode, Z.AI, Cloudflare, Gemini, Vercel, Kilo y OpenRouter rechazan IDs fuera de su allowlist.
 
+### Groq: límites del plan Free desde el 14-12-2026
+
+El pool aplica 10 solicitudes por minuto y 100 por día a cada uno de los tres modelos de Groq. El límite local de 8.000 tokens por minuto es provisional hasta comprobar la consola de la organización el 14-12-2026. `GROQ_MODEL_RPM`, `GROQ_MODEL_RPD` y `GROQ_MODEL_TPM` pueden reducir esos techos por modelo. Tras el cambio, verificar los límites efectivos, incluidos los de tokens, y ejecutar el smoke de las tres routes con el plan Free. [Límites y cabeceras de Groq](https://console.groq.com/docs/rate-limits).
+
 ### Mistral: acceso gratuito confirmado (2026-11-11)
 
 El titular ha confirmado que esta cuenta ofrece acceso API de coste cero y carece de un método de pago. Esta confirmación de cuenta permite mantener Mistral en el pool con su guardia existente `MISTRAL_FREE_MODE_CONFIRMED=true`, también para selección explícita y routes fijadas. La documentación general del proveedor y un HTTP 200 no sustituyen esta confirmación específica.

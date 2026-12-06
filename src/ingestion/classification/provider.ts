@@ -96,7 +96,7 @@ export const OPENROUTER_QUARANTINED_MODELS = [
   'inclusionai/ling-3.0-flash-vl:free',
 ] as const;
 
-const GROQ_FREE_LIMITS: AiRouteLimits = { rpm: 30, tpm: 8_000, rpd: 1_000 };
+const GROQ_FREE_LIMITS = { rpm: 10, tpm: 8_000, rpd: 100 } satisfies AiRouteLimits;
 /**
  * Caps from the Clásica Madrid Mistral account (September 2026).
  * These are historical quotas, not a new quota measurement. Free API access
@@ -393,7 +393,7 @@ function routesForFreeProvider(provider: AiFreeProvider, env: AiEnv, zeroCost: b
         models: modelList(env.GROQ_MODELS, GROQ_DEFAULT_MODELS),
         baseUrl: GROQ_DEFAULT_BASE_URL,
         defaultLimits: GROQ_FREE_LIMITS,
-        limits: providerLimitMaps(env, 'GROQ'),
+        limits: groqLimitMaps(env),
       });
     case 'mistral':
       return compatibleProviderRoutes('mistral', {
@@ -636,6 +636,19 @@ function providerLimitMaps(env: AiEnv, prefix: LimitPrefix): LimitMaps {
     providerMinIntervalMs: parseNonnegativeInteger(envValue(env, `${prefix}_MIN_INTERVAL_MS`), `${prefix}_MIN_INTERVAL_MS`),
     providerRpd: parseNonnegativeInteger(envValue(env, `${prefix}_RPD`), `${prefix}_RPD`),
   };
+}
+
+function groqLimitMaps(env: AiEnv): LimitMaps {
+  const maps = providerLimitMaps(env, 'GROQ');
+  // Free-tier ceilings apply to each model. Overrides may only tighten them.
+  for (const key of ['rpm', 'tpm', 'rpd'] as const) {
+    const overrides = maps[key];
+    if (!overrides) continue;
+    for (const [model, limit] of Object.entries(overrides)) {
+      overrides[model] = Math.min(limit, GROQ_FREE_LIMITS[key]);
+    }
+  }
+  return maps;
 }
 
 function openrouterLimitMaps(env: AiEnv): LimitMaps {
