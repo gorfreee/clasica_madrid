@@ -340,9 +340,18 @@ test.describe('añadir al calendario', () => {
       expect(await google.getAttribute('href')).toContain('calendar.google.com/calendar/render');
       expect(await google.getAttribute('href')).toContain('dates=20270306T193000%2F20270306T193000');
       expect(await ics.getAttribute('href')).toBe(`/eventos/excelentia-vivaldi-paganini/${SINGLE_OCCURRENCE}.ics`);
+      await expect(google).toHaveAttribute('rel', 'noopener noreferrer nofollow');
+      await expect(ics).toHaveAttribute('rel', 'nofollow');
 
       await page.goto(MULTI);
-      expect(await page.locator('[data-calendar-method="google_calendar"]').count()).toBe(3);
+      await expect(google).toHaveCount(3);
+      await expect(ics).toHaveCount(3);
+      for (const link of await google.all()) {
+        await expect(link).toHaveAttribute('rel', 'noopener noreferrer nofollow');
+      }
+      for (const link of await ics.all()) {
+        await expect(link).toHaveAttribute('rel', 'nofollow');
+      }
       expect(await page.locator('[data-calendar-date]').count()).toBe(3);
     } finally {
       await context.close();
