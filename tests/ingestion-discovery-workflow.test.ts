@@ -121,9 +121,9 @@ describe('workflow Manual discovery', () => {
     expect(cleanup).toContain('success()');
     expect(cleanup).toContain("steps.batch.outcome == 'success'");
     expect(cleanup).toContain("steps.artifact.outcome == 'success'");
-    expect(cleanup).toContain("steps.artifact.outputs.artifact-id != ''");
+    expect(cleanup).toContain("steps.artifact.outputs.artifact-id &&");
     expect(cleanup).toContain("steps.report.outputs.health != 'fatal'");
-    expect(cleanup).toContain("steps.publish.outputs.action == 'no-op' || steps.publish.outputs.pr_url != ''");
+    expect(cleanup).toContain("steps.publish.outputs.action == 'no-op' || steps.publish.outputs.pr_url)");
     expect(cleanup).toContain('continue-on-error: true');
     expect(cleanup).toContain('BATCH_REF: ${{ steps.config.outputs.batch_ref }}');
     expect(cleanup).toContain('BATCH_SHA: ${{ steps.config.outputs.batch_sha }}');

@@ -567,11 +567,7 @@ jobs:
 
       # Sólo se retira la petición ya procesada y archivada; nunca una rama actualizada.
       - name: Clean up consumed discovery request
-        if: >-
-          success() && steps.batch.outcome == 'success' &&
-          steps.artifact.outcome == 'success' && steps.artifact.outputs.artifact-id != '' &&
-          steps.report.outputs.health != 'fatal' &&
-          (steps.publish.outputs.action == 'no-op' || steps.publish.outputs.pr_url != '')
+        if: success() && steps.batch.outcome == 'success' && steps.artifact.outcome == 'success' && steps.artifact.outputs.artifact-id && steps.report.outputs.health != 'fatal' && (steps.publish.outputs.action == 'no-op' || steps.publish.outputs.pr_url)
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.INGESTION_BOT_TOKEN }}
