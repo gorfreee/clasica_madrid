@@ -11,7 +11,7 @@ This is the living incident record, not a product specification or a finding tha
 
 Clásica Madrid consolidates fragmented official classical music event information into a consistent, searchable, attributable catalogue for Madrid and nearby municipalities. See [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md), [AGENTS.md](../AGENTS.md), [ARCHITECTURE.md](../ARCHITECTURE.md) and [data-model.md](data-model.md).
 
-Google organic visibility was growing until an abrupt collapse on September 27, 2026, during Google's September spam update. GSC and PostHog independently corroborate the drop. The latest GSC export confirms no sustained material recovery, including after the November core update. Four targeted SEO hygiene PRs (#347–350) were merged on September 29 and October 1; their individual effects cannot be isolated. Algorithmic demotion is the leading working hypothesis, not proof of spam classification, a ban, manual action or complete deindexing. Investigate alternative explanations independently.
+Google organic visibility was growing until an abrupt collapse on September 27, 2026, during Google's September spam update. GSC and PostHog independently corroborate the drop. The latest GSC export confirms no sustained material recovery, including after the November core update. Four targeted SEO hygiene PRs (#347–350) were merged on September 29 and October 1; their individual effects cannot be isolated. Algorithmic demotion is the leading working hypothesis, not proof of spam classification, a ban, manual action or complete deindexing. Investigate alternative explanations independently. The December 6 coverage and crawl exports show no reported mass deindexing at onset (740 indexed before and after), subsequent net indexing stagnation (744 indexed, 728 not indexed as of Nov 30, of which 515 discovered-not-indexed), and a 68% aligned-week crawl drop. Sitemap is reported successful; owner confirms no current manual actions or security issues. Prioritize ranking loss and crawl/indexing stagnation as related but distinct phenomena.
 
 ## 2. Evidence and sources of truth
 
@@ -58,6 +58,79 @@ Whole-period page table (not daily segmented; page-level impression sums can dif
 | /contacto/ | 1 | 0 | 23 |
 
 Do not sum page rows to infer sitewide totals. Page/query exports are aggregated across the full date range and do not establish which individual URLs/queries lost visibility after onset. Rows with impressions are not an index coverage report. Query rows omit anonymized queries; absence from the table is not proof of deindexing. Empty search appearance is not proof of a structured data issue.
+
+### Google Search Console — Page indexing export (2026-12-06)
+
+Owner-provided `clasicamadrid.com-Coverage-2026-12-06.zip`. Filter: **all known pages** (not restricted to sitemap). Four CSVs: Gráfico (85 daily rows, Sep 7–Nov 30; index counts unavailable Sep 7–13), Problemas críticos (six exclusion reasons), Problemas no críticos (empty), Metadatos (scope). Latest coverage snapshot Nov 30. Raw export retained outside Git. Counts are aggregate reported snapshots, not a fixed URL cohort or evidence of each day's recrawl; repeated counts can reflect reporting cadence.
+
+| Date (2026) | Indexed | Not indexed | Total known | Impressions |
+|---|---:|---:|---:|---:|
+| Sep 14 | 542 | 223 | 765 | 711 |
+| Sep 22 | 740 | 356 | 1,096 | 879 |
+| Sep 26 | 740 | 356 | 1,096 | 827 |
+| Sep 27 | 740 | 356 | 1,096 | 33 |
+| Oct 4 | 740 | 356 | 1,096 | 91 |
+| Oct 5 | 739 | 397 | 1,136 | 77 |
+| Oct 13 | 752 | 432 | 1,184 | 43 |
+| Oct 24 | 746 | 606 | 1,352 | 102 |
+| Nov 14 | 745 | 678 | 1,423 | 45 |
+| Nov 24 | 744 | 728 | 1,472 | 36 |
+| Nov 30 | 744 | 728 | 1,472 | 43 |
+
+**Key observation:** The abrupt 96.0% impression loss on Sep 27 occurred while reported indexed and non-indexed counts remained unchanged (740/356 from Sep 22 to Oct 4). From Sep 26 to Nov 30 known URLs increased by 376 (+34.3%), indexed URLs by only four (+0.5%), and non-indexed URLs by 372 (+104.5%). Indexed share of all known URLs fell from 67.5% to 50.5%. The indexed count stayed within 739–752 from Oct 5 onward. This is inconsistent with a reported sitewide mass deindexing at onset and supports an initial visibility/ranking loss plus subsequent stagnation of net indexing. It does not prove which URLs remained indexed, that the same URLs lost rank, or that all newly known URLs ought to be indexed. Reporting delays and URL turnover remain possible. Compare URL-level cohorts and sitemap-only coverage before attributing cause.
+
+| GSC exclusion reason (Spanish label / English meaning) | Source | Pages |
+|---|---|---:|
+| Descubierta: actualmente sin indexar / Discovered – currently not indexed | Google systems | 515 |
+| Página con redirección / Page with redirect | Website | 178 |
+| No se ha encontrado (404) / Not found | Website | 15 |
+| Rastreada: actualmente sin indexar / Crawled – currently not indexed | Google systems | 8 |
+| Excluida por una etiqueta "noindex" / Excluded by noindex | Website | 7 |
+| Página alternativa con etiqueta canónica adecuada / Alternate page with proper canonical | Website | 5 |
+| **Total** | | **728** |
+
+All six validations are "No iniciada"; no non-critical rows. Discovered-not-indexed accounts for 70.7% of exclusions, or 35.0% of all known URLs; crawled-not-indexed only eight. This makes the discovered queue a concrete investigation target, not proof of crawl-budget exhaustion or spam. Redirects, noindex and correct alternates may be intentional (see SEO-01–03); audit URL examples and compare against expected behavior rather than trying to index every known URL. The report does not include URL-level examples or sitemap membership; do not subtract indexed total from sitemap count to infer missing canonical URLs.
+
+### Google Search Console — Crawl stats export (2026-12-06)
+
+Owner-provided `clasicamadrid.com-Crawl-stats-2026-12-06.zip`. Six CSVs: daily summary (89 dates Sep 8–Dec 5), hosts, responses, file types, purposes and Googlebot types. All crawl requests, including resources, redirects and non-HTML; not unique pages or HTML-only crawls. The total from daily rows and host counts independently reconciles to 8,225 requests.
+
+| Inclusive dates (2026) | Days | Requests | Requests/day | Request-weighted mean response (ms, approx.) |
+|---|---:|---:|---:|---:|
+| Sep 8–26 (baseline) | 19 | 2,728 | 143.58 | 183 |
+| Sep 20–26 (aligned week before) | 7 | 1,071 | 153.00 | 162 |
+| Sep 27–Oct 3 (aligned week after) | 7 | 343 | 49.00 | 180 |
+| Sep 27–Oct 8 (remaining spam rollout) | 12 | 729 | 60.75 | 184 |
+| Oct 9–Nov 9 | 32 | 3,009 | 94.03 | 264 |
+| Nov 10–24 (core rollout) | 15 | 1,113 | 74.20 | 267 |
+| Nov 25–Dec 5 | 11 | 646 | 58.73 | 276 |
+| Nov 8–Dec 5 (latest 28 days) | 28 | 1,867 | 66.68 | 267 |
+| Sep 8–Dec 5 (full report) | 89 | 8,225 | 92.42 | 231 |
+
+Response averages calculated by weighting each rounded daily mean by daily total requests; approximate, not a separate Google headline metric. At onset: Sep 24 220 requests / 157 ms, Sep 25 130 / 149 ms, Sep 26 139 / 138 ms, Sep 27 63 / 132 ms, Sep 28 11 / 195 ms, Sep 29 47 / 210 ms, Sep 30 61 / 258 ms. Aligned weekly volume fell 68.0%; latest 28-day rate is 53.6% below Sep 8–26 baseline. Later response-time spikes (Oct 27: 1,033 ms; Nov 17: 764 ms) postdate onset and warrant monitoring but do not explain the initial cliff by themselves.
+
+| Host | Requests | Status |
+|---|---:|---|
+| clasicamadrid.com | 8,207 | No issues |
+| www.clasicamadrid.com | 17 | No issues |
+| e.clasicamadrid.com | 1 | No issues |
+
+Full-period response shares: HTTP 200 81.57%, 301 16.74%, 404 1.51%, other redirects 0.15%, page could not be reached 0.04% (rounded; sum may exceed 100%). No separate 5xx or 403 row in this export. File types: HTML 59.12%, other 17.64%, JS 16.17%, CSS 5.03%, images 0.49%, unknown/errors 1.54%. Purpose: refresh 95.47%, discovery 4.53%. Googlebot types: smartphone 72.38%, page resource load 16.62%, other agent 6.70%, desktop 3.12%, AdsBot 0.68%, image 0.50%.
+
+**Interpretation:** crawling continued but dropped sharply around the incident and remains below baseline; aggregate host health and response mix do not suggest a persistent sitewide serving failure. The onset does not coincide with a daily average latency spike. Discovery is a small fraction of requests over the full report, alongside a growing discovered-not-indexed backlog. These signals justify investigating crawl prioritization, internal linking and sitemap membership, not assuming insufficient server capacity. Aggregate response/purpose shares cannot isolate Sep 27 or specific paths; historical WAF/challenges, Googlebot fetches and transient faults are not definitively excluded. Reduced crawling could be a cause, consequence or co-effect of Google's changed prioritization. Avoid claiming causal direction.
+
+### Google Search Console — sitemap, manual actions and security (2026-12-06)
+
+Owner screenshot of the Sitemaps report for domain property `clasicamadrid.com`: one submitted sitemap index, [https://clasicamadrid.com/sitemap-index.xml](https://clasicamadrid.com/sitemap-index.xml), submitted Sep 8, 2026; last read Dec 2, 2026; status **Correcto / Success**; 1,252 discovered pages, zero videos. Successful reading establishes sitemap acceptance, not indexation or ranking of all listed pages. Discovered sitemap count is from a different report/date/scope than all-known-pages coverage (Nov 30); no direct set subtraction is valid. No evidence that resubmitting this sitemap would itself resolve the incident.
+
+Owner explicitly confirms on Dec 6 that Manual actions and Security issues both report none. This is owner-confirmed current GSC status, not independently accessed by the agent, nor a historical action/message audit. It strongly reduces the manual-penalty/security hypothesis; automated ranking systems remain possible. No manual reconsideration request is indicated on this evidence.
+
+### Combined evidence assessment (2026-12-06)
+
+- **Onset:** impressions fell 96% overnight with unchanged reported coverage; crawl volume fell concurrently, then remained depressed. Google spam rollout timing is consistent, not causal proof.
+- **Ongoing:** indexed count is nearly flat despite growth of known URLs; 515 discovered-not-indexed entries dominate exclusions. Investigate both suppressed visibility of already indexed pages and discovery/indexing of eligible new canonical pages.
+- **Less supported:** complete domain deindexing, broken sitemap submission, current manual action/security issue, persistent global availability failure. These are not established causes. Historical technical regressions still need deployment and URL-level evidence.
+- **Next evidence:** Page indexing report filtered to submitted sitemap, example URL exports for discovered-not-indexed and redirects, indexed URL cohort inspections, segmented performance exports, and actual Cloudflare deployment/crawl evidence. No mass pruning, no blanket noindex or forced sitemap resubmission based on aggregate counts alone.
 
 ### PostHog — live connector verification on 2026-12-06
 
@@ -113,7 +186,7 @@ PR dates below are merge dates; exact Cloudflare deployments have not been estab
 | 2026-10-22 | Broader audit requested with SEO/recovery priorities; no subsequent specific fix established in this record. |
 | 2026-11-10–24 | [November core update](https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc); GSC comparison above shows no material recovery. |
 | Date unknown (confirmed by Dec 6) | Owner opens Google community thread 470613066; content and responses pending retrieval. |
-| 2026-12-06 | Owner reports no recovery; GSC export and live PostHog query verify sustained decline. Incident record created. |
+| 2026-12-06 | Owner reports no recovery; GSC performance, coverage and crawl exports plus live PostHog query verify sustained decline. Sitemap screenshot and owner confirmation of no manual/security issues added. Incident record created. |
 
 ## 4. Implemented interventions
 
@@ -141,15 +214,15 @@ Aggregate recovery not demonstrated through Dec 4. CI proves tested implementati
 |---|---|---|
 | Algorithmic demotion coincident with September spam update | Leading working hypothesis; abrupt loss, other referrers stable, persists after November update | Fixed query and URL cohorts; Google-selected canonical and index status. Google classifiers not observable. |
 | Low perceived additional value / scaled-content-abuse-like pattern | Plausible risk, not a finding of spam; templated pages aggregate third-party facts, sometimes sparse | Compare rich/sparse pages and original sources; measure distinct user value. Automation itself is not a violation. |
-| Global technical failure (crawl/canonical/noindex/HTTP/CDN/WAF) | Not identified in original audit; not definitively excluded | Current production, verified Googlebot crawl observations, URL Inspection, actual deploy history. |
-| Partial indexation / duplicate selection | Unresolved; performance cannot distinguish ranking loss from coverage loss | GSC Page indexing trends, URL Inspection sample, old/new cohorts. |
-| Manual action/security issue | Unconfirmed | GSC reports and messages. Community post is not a manual action or official diagnosis. |
+| Global technical failure (crawl/canonical/noindex/HTTP/CDN/WAF) | Less supported by successful sitemap, healthy host statuses, low aggregate access-failure share and lack of onset latency spike; historical/transient faults not excluded | URL-level fetches, current production, verified Googlebot crawl observations and actual deploy history. |
+| Partial indexation / duplicate selection | Net indexing stagnation confirmed; 515 discovered-not-indexed; no reported aggregate index collapse at onset | Sitemap-only coverage, specific exclusion examples, URL Inspection, old/new canonical cohorts and internal links. |
+| Manual action/security issue | Owner confirms neither is currently present (Dec 6); historical status not independently audited | Recheck only if new GSC notification/evidence; community post is not a manual action or official diagnosis. |
 | Pre-incident deployment regression | Not established; changes Sep 24–27 warrant review | Rebuild historical revisions and compare rendered HTML, headers, links, sitemap and deployment times. |
 | Seasonal demand/competition/SERP shifts | Possible contribution, less consistent with abrupt collapse | Stable query cohorts, branded queries, demand and SERP comparisons. |
 
 ## 7. Next investigation — evidence before speculative changes
 
-1. **Highest priority: GSC Page indexing, Manual actions, Security issues, Sitemaps and Crawl stats.** Capture dated reports (including exclusion reasons and trends). URL Inspection for a fixed representative sample of formerly clicked URLs, rich/sparse upcoming events, new/old event pages, venues with/without history, home and both agenda landings. Record indexed status, last crawl, Google/user canonical, fetch, robots, rendered HTML and live test separately.
+1. **Highest priority: URL-level evidence and sitemap-only coverage.** Aggregate Page indexing and Crawl stats reports, sitemap status and current owner-confirmed manual/security status are already recorded above; do not request the same evidence again unless refreshing it. Export Page indexing filtered to the submitted sitemap and the available example URL lists for discovered-not-indexed (515), crawled-not-indexed (8) and redirects (178). Join examples to current canonical catalog/sitemap, age, event status, internal link depth and previous performance. URL Inspection for a fixed representative sample of formerly clicked URLs, rich/sparse upcoming events, new/old event pages, venues with/without history, home and both agenda landings. Record indexed status, last crawl, Google/user canonical, fetch, robots, rendered HTML and live test separately. Distinguish intentional exclusions from missed eligible canonical pages. Investigate crawl prioritization using discovery/refresh trends and verified fetch evidence; no blanket indexing requests.
 2. **Segmented GSC exports:** compare Sep 7–26 vs Sep 27–Oct 8, Oct 9–Nov 9, Nov 10–24, Nov 25 onward. Obtain page/query tables filtered to each period; especially old high-performing pages vs fresh upcoming events. Compare home, /eventos/, /lugares/, /agenda/, /blog/, brand/nonbrand and device/country if useful. Whole-range export does not permit this. Normalize weekdays and event freshness; compare fixed cohorts. Preserve raw archives privately. Repeat 7/28-day snapshots; avoid losing September history to rolling exports.
 3. **Deploy correlation:** compare actual Cloudflare Pages deploy UTC timestamps and SHAs with first GSC drop in Pacific time. Review Sep 24–27 diffs, historical builds and current production. Inspect Googlebot verification, challenges, HTTP errors, crawl logs when available; spoofed user agent alone is not evidence.
 4. **Value and quality audit:** measure verified programme/performers, access, provenance, last-checked semantics, venue relationships, deduplication, event status and usability. Compare rich vs sparse and source pages; prioritize genuine user value before proposing narrow experiments. No invented programmes or filler.
@@ -159,7 +232,7 @@ Aggregate recovery not demonstrated through Dec 4. CI proves tested implementati
 
 ## 8. Measurement and recovery criteria
 
-Baseline is now verified: 44.70 clicks/day, 840.10 impressions/day over Sep 7–26. Latest 28 days: 1.43 and 49.54. Track rolling 7/28-day counts/rates, fixed query/URL cohorts, ranking distribution, indexed/canonical status and Google organic sessions separately from attributed visitor counts; use other channels as controls. Review weekly and around 14/28/56 days after material deployment/confirmed recrawl, longer if warranted. Sustained growth over multiple weeks across relevant cohorts is an initial recovery signal; choose numerical success targets accounting for demand/catalogue lifecycle. A single spike, indexed count, or CI passing is not recovery. Google's automated reassessment can take months; absence of immediate recovery does not prove a fix was useless.
+Baseline is now verified: 44.70 clicks/day, 840.10 impressions/day over Sep 7–26. Latest 28 days: 1.43 and 49.54. Track rolling 7/28-day counts/rates, fixed query/URL cohorts, ranking distribution, indexed/canonical status (including sitemap-only cohort and discovered-not-indexed backlog), crawl requests/day by purpose/type when available, response health and Google organic sessions separately from attributed visitor counts; use other channels as controls. Review weekly and around 14/28/56 days after material deployment/confirmed recrawl, longer if warranted. Sustained growth over multiple weeks across relevant cohorts is an initial recovery signal; choose numerical success targets accounting for demand/catalogue lifecycle. A single spike, indexed count, or CI passing is not recovery. Google's automated reassessment can take months; absence of immediate recovery does not prove a fix was useless.
 
 ## 9. Official reference sources
 
@@ -178,10 +251,13 @@ Baseline is now verified: 44.70 clicks/day, 840.10 impressions/day over Sep 7–
 
 | Date | Type | Finding / action | Status |
 |---|---|---|---|
-| 2026-12-06 | Reconstruction | Historical chats, merged PRs, selected current files and official update dates consolidated. | Open; deploy chronology and indexing status outstanding. |
-| 2026-12-06 | GSC evidence | Owner ZIP inspected; historical daily baseline confirmed; sustained loss through Dec 4; no material recovery after November core update. | Verified; segmented page/query exports and indexing evidence pending. |
+| 2026-12-06 | Reconstruction | Historical chats, merged PRs, selected current files and official update dates consolidated. | Open; deploy chronology and URL-level indexing status outstanding. |
+| 2026-12-06 | GSC evidence | Owner ZIP inspected; historical daily baseline confirmed; sustained loss through Dec 4; no material recovery after November core update. | Verified; segmented page/query exports and URL-level indexing evidence pending. |
 | 2026-12-06 | PostHog evidence | Live project 280685 queries confirm Google referrer loss with other channels not matching the decline. | Verified for specified visitor definition; separate organic session analysis may follow. |
 | 2026-12-06 | Escalation | Owner confirms community post 470613066. | Thread content inaccessible during review; obtain text/replies; formal feedback status unknown. |
+| 2026-12-06 | GSC coverage | All-known-pages export: 740 indexed at onset; 744 indexed and 728 excluded on Nov 30, including 515 discovered-not-indexed. | Aggregate verified; sitemap-filtered coverage and URL-level samples pending. |
+| 2026-12-06 | GSC crawl stats | 8,225 requests; aligned-week rate 153→49/day; hosts show no issues; latest 28 days 66.68/day. | Aggregate verified; causal direction and historical URL-level fetch/deploy evidence unresolved. |
+| 2026-12-06 | GSC sitemap/manual/security | Screenshot: sitemap success, last read Dec 2, 1,252 discovered pages. Owner confirms no current manual action or security issue. | Sitemap screenshot verified; manual/security owner-confirmed. |
 
 Use the following template for subsequent material investigations or interventions, including those with no code change.
 
