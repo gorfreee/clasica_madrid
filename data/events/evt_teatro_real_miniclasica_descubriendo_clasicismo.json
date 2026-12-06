@@ -45,15 +45,15 @@
   "citations": [
     {
       "sourceId": "src_teatro_real",
-      "url": "https://www.teatroreal.es/es/espectaculo/miniclasica-descubriendo-clasicismo",
-      "checkedAt": "2026-11-12",
-      "externalId": "miniclasica-descubriendo-clasicismo"
-    },
-    {
-      "sourceId": "src_teatro_real",
       "url": "https://www.teatroreal.es/es/espectaculo/miniclasica-clasicismo",
       "checkedAt": "2026-12-02",
       "externalId": "miniclasica-clasicismo"
+    },
+    {
+      "sourceId": "src_teatro_real",
+      "url": "https://www.teatroreal.es/es/espectaculo/miniclasica-descubriendo-clasicismo",
+      "checkedAt": "2026-11-12",
+      "externalId": "miniclasica-descubriendo-clasicismo"
     }
   ],
   "primarySourceId": "src_teatro_real",
