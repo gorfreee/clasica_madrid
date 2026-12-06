@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_bsmm_para_nuestros_angeles_20270316",
+  "slug": "para-nuestros-angeles-teatro-monumental",
+  "title": "Para nuestros ángeles",
+  "status": "scheduled",
+  "venueId": "ven_teatro_monumental",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_bsmm_para_nuestros_angeles_20270316_01",
+      "date": "2027-03-16",
+      "time": null,
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Banda Sinfónica Municipal de Madrid",
+      "role": "orchestra"
+    },
+    {
+      "name": "Coro Talía",
+      "role": "choir"
+    },
+    {
+      "name": "Carlos Garcés",
+      "role": "conductor"
+    },
+    {
+      "name": "Silvia Sanz Torre",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "José Suñer"
+    }
+  ],
+  "works": [
+    {
+      "title": "Images",
+      "composerName": "José Suñer"
+    },
+    {
+      "title": "Stabat Mater",
+      "composerName": "José Suñer"
+    }
+  ],
+  "eras": [
+    "contemporary"
+  ],
+  "formats": [
+    "symphonic",
+    "choral"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/UnidadesDescentralizadas/CoordinacionCultural/BSMM/Banda_Sinfonica/ficheros/Folleto%20BSMM%20Temporada%202026_2027.pdf",
+      "checkedAt": "2026-12-06"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Noticias/La-Banda-Sinfonica-Municipal-reune-en-su-nueva-temporada-tradicion-creacion-contemporanea-y-grandes-obras-del-repertorio-sinfonico/?vgnextchannel=a12149fa40ec9410VgnVCM100000171f5a0aRCRD&vgnextfmt=default&vgnextoid=8f5e59c9081f0a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-06"
+}

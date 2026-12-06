@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_concierto_poesia_sonora_2e195d73f5712a10vgnvcm200000f921e388rcrd",
+  "slug": "poesia-sonora-josue-bonnin-de-gongora",
+  "title": "Poesía sonora — Josué Bonnín de Góngora",
+  "status": "scheduled",
+  "venueId": "ven_centro_dotacional_integrado_arganzuela_angel_del_rio",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_concierto_poesia_sonora_2e195d73f5712a10vgnvcm200000f921e388rcrd_01",
+      "date": "2026-12-29",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Josué Bonnín de Góngora",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Josué Bonnín de Góngora"
+    }
+  ],
+  "works": [],
+  "eras": [
+    "contemporary"
+  ],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Arganzuela/Programacion-cultural-de-Arganzuela/Agenda-de-actividades-en-Arganzuela/Concierto-Poesia-sonora/?vgnextchannel=d7599c6b77631910VgnVCM2000001f4a900aRCRD&vgnextfmt=default&vgnextoid=2e195d73f5712a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-06"
+}

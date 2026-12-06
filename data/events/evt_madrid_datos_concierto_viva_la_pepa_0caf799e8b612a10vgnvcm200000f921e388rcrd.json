@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_concierto_viva_la_pepa_0caf799e8b612a10vgnvcm200000f921e388rcrd",
+  "slug": "viva-la-pepa-trio-gavilan-walter-laguna",
+  "title": "¡Viva la Pepa! — Trío Gavilán–Walter–Laguna",
+  "status": "scheduled",
+  "venueId": "ven_nuevas_dependencias_de_la_casa_del_reloj",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_concierto_viva_la_pepa_0caf799e8b612a10vgnvcm200000f921e388rcrd_01",
+      "date": "2026-12-04",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Trío Gavilán–Walter–Laguna",
+      "role": "ensemble"
+    },
+    {
+      "name": "Carmen Gavilán",
+      "role": "soloist"
+    },
+    {
+      "name": "Ángel Walter",
+      "role": "soloist"
+    },
+    {
+      "name": "Celia Laguna",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Federico Chueca"
+    },
+    {
+      "name": "Joaquín Valverde"
+    }
+  ],
+  "works": [
+    {
+      "title": "Cádiz"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "chamber",
+    "zarzuela"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-Viva-la-Pepa-?vgnextfmt=default&vgnextoid=0caf799e8b612a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+      "checkedAt": "2026-11-28"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=0caf799e8b612a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-02",
+      "externalId": "50496958"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-02"
+}

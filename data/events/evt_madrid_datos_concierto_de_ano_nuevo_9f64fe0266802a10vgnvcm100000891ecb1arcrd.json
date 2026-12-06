@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_concierto_de_ano_nuevo_9f64fe0266802a10vgnvcm100000891ecb1arcrd",
+  "slug": "concierto-de-ano-nuevo-orquesta-joven-la-boheme",
+  "title": "Concierto de Año Nuevo — Orquesta Joven La Bohème",
+  "status": "scheduled",
+  "venueId": "ven_centro_cultural_meseta_de_orcasitas",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_concierto_de_ano_nuevo_9f64fe0266802a10vgnvcm100000891ecb1arcrd_01",
+      "date": "2027-01-02",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Joven La Boheme",
+      "role": "orchestra"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Piotr Ilich Chaikovski"
+    },
+    {
+      "name": "Dmitri Shostakóvich"
+    },
+    {
+      "name": "Federico Chueca"
+    }
+  ],
+  "works": [],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-de-Ano-Nuevo?vgnextfmt=default&vgnextoid=9f64fe0266802a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+      "checkedAt": "2026-11-28"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=9f64fe0266802a10VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-02",
+      "externalId": "50492817"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-02"
+}

@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_bsmm_el_legado_del_tiempo_20270302",
+  "slug": "el-legado-del-tiempo",
+  "title": "El legado del tiempo",
+  "status": "scheduled",
+  "venueId": "ven_teatro_monumental",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_bsmm_el_legado_del_tiempo_20270302_01",
+      "date": "2027-03-02",
+      "time": null,
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Banda Sinfónica Municipal de Madrid",
+      "role": "orchestra"
+    },
+    {
+      "name": "Isabel Rubio",
+      "role": "conductor"
+    },
+    {
+      "name": "Conrado Moya",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "José Bugallo"
+    },
+    {
+      "name": "Keiko Abe"
+    },
+    {
+      "name": "James Barnes"
+    }
+  ],
+  "works": [
+    {
+      "title": "Loanza",
+      "composerName": "José Bugallo"
+    },
+    {
+      "title": "Prism Rhapsody",
+      "composerName": "Keiko Abe"
+    },
+    {
+      "title": "Symphonic Requiem",
+      "composerName": "James Barnes"
+    }
+  ],
+  "eras": [
+    "twentieth",
+    "contemporary"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/UnidadesDescentralizadas/CoordinacionCultural/BSMM/Banda_Sinfonica/ficheros/Folleto%20BSMM%20Temporada%202026_2027.pdf",
+      "checkedAt": "2026-12-06"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Noticias/La-Banda-Sinfonica-Municipal-reune-en-su-nueva-temporada-tradicion-creacion-contemporanea-y-grandes-obras-del-repertorio-sinfonico/?vgnextchannel=a12149fa40ec9410VgnVCM100000171f5a0aRCRD&vgnextfmt=default&vgnextoid=8f5e59c9081f0a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-06"
+}

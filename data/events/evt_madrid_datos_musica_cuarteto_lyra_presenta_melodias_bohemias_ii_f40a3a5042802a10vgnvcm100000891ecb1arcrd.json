@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "id": "evt_madrid_datos_50492538",
-  "slug": "musica-cuarteto-lyra-presenta-melodias-bohemias-ii",
-  "title": "MÚSICA. Cuarteto Lyra, presenta 'Melodías Bohemias II'",
+  "id": "evt_madrid_datos_musica_cuarteto_lyra_presenta_melodias_bohemias_ii_f40a3a5042802a10vgnvcm100000891ecb1arcrd",
+  "slug": "cuarteto-lyra-melodias-bohemias-ii",
+  "title": "Cuarteto Lyra — Melodías Bohemias II",
   "status": "scheduled",
-  "venueId": "ven_md_fac_50168821",
+  "venueId": "ven_auditorio_canal_de_panama",
   "organizerIds": [],
   "seriesId": null,
   "occurrences": [
     {
-      "id": "occ_madrid_datos_50492538_01",
+      "id": "occ_madrid_datos_musica_cuarteto_lyra_presenta_melodias_bohemias_ii_f40a3a5042802a10vgnvcm100000891ecb1arcrd_01",
       "date": "2026-12-03",
       "time": "18:00",
       "status": "scheduled"
@@ -17,7 +17,8 @@
   ],
   "performers": [
     {
-      "name": "Cuarteto Lyra"
+      "name": "Cuarteto Lyra",
+      "role": "ensemble"
     }
   ],
   "composers": [
@@ -32,13 +33,21 @@
     }
   ],
   "works": [],
-  "eras": [],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
   "formats": [
     "chamber"
   ],
   "kind": "established",
   "access": "free",
   "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/MUSICA-Cuarteto-Lyra-presenta-Melodias-Bohemias-II-?vgnextfmt=default&vgnextoid=f40a3a5042802a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+      "checkedAt": "2026-11-28"
+    },
     {
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=f40a3a5042802a10VgnVCM100000891ecb1aRCRD",

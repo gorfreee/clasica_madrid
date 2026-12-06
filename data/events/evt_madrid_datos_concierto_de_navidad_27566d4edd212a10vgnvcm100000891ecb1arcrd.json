@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "id": "evt_madrid_datos_50496786",
-  "slug": "concierto-de-navidad-5",
-  "title": "Concierto de Navidad",
+  "id": "evt_madrid_datos_concierto_de_navidad_27566d4edd212a10vgnvcm100000891ecb1arcrd",
+  "slug": "concierto-de-navidad-de-las-orquestas-de-la-escuela-municipal-de-musica",
+  "title": "Concierto de Navidad de las orquestas de la Escuela Municipal de Música",
   "status": "scheduled",
-  "venueId": "ven_md_fac_118067",
+  "venueId": "ven_centro_cultural_alfredo_kraus",
   "organizerIds": [],
   "seriesId": null,
   "occurrences": [
     {
-      "id": "occ_madrid_datos_50496786_01",
+      "id": "occ_madrid_datos_concierto_de_navidad_27566d4edd212a10vgnvcm100000891ecb1arcrd_01",
       "date": "2026-12-09",
       "time": "19:00",
       "status": "scheduled"
@@ -39,6 +39,11 @@
   "kind": "alternative",
   "access": "free",
   "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-de-Navidad?vgnextfmt=default&vgnextoid=27566d4edd212a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+      "checkedAt": "2026-11-28"
+    },
     {
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=27566d4edd212a10VgnVCM100000891ecb1aRCRD",

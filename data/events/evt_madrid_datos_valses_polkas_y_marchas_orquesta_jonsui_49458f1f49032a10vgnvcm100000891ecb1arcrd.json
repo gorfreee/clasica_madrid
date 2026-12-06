@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_valses_polkas_y_marchas_orquesta_jonsui_49458f1f49032a10vgnvcm100000891ecb1arcrd",
+  "slug": "valses-polkas-y-marchas-orquesta-jonsui",
+  "title": "Valses, polkas y marchas — Orquesta Jonsui",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_1942",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_valses_polkas_y_marchas_orquesta_jonsui_49458f1f49032a10vgnvcm100000891ecb1arcrd_01",
+      "date": "2026-12-20",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Infantil y Juvenil Jonsui",
+      "role": "orchestra"
+    },
+    {
+      "name": "Silvia Sanz Torre",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Johann Strauss hijo"
+    }
+  ],
+  "works": [
+    {
+      "title": "El Danubio Azul",
+      "composerName": "Johann Strauss hijo"
+    },
+    {
+      "title": "Tritsch-Tratsch Polka",
+      "composerName": "Johann Strauss hijo"
+    },
+    {
+      "title": "Marcha persa",
+      "composerName": "Johann Strauss hijo"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/San-Blas-Canillejas/Programacion-cultural-de-San-Blas-Canillejas/Actividades-en-el-Centro-Cultural-Miguel-de-Cervantes/Concierto-valses-polkas-y-marchas/?vgnextchannel=40df454ea1441910VgnVCM1000001d4a900aRCRD&vgnextfmt=default&vgnextoid=49458f1f49032a10VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-06"
+}

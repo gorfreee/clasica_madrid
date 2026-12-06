@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "evt_madrid_datos_50498252",
+  "id": "evt_madrid_datos_concierto_de_piano_02055286c4c12a10vgnvcm100000891ecb1arcrd",
   "slug": "concierto-de-piano-2",
   "title": "Concierto de piano",
   "status": "scheduled",
@@ -9,7 +9,7 @@
   "seriesId": null,
   "occurrences": [
     {
-      "id": "occ_madrid_datos_50498252_01",
+      "id": "occ_madrid_datos_concierto_de_piano_02055286c4c12a10vgnvcm100000891ecb1arcrd_01",
       "date": "2026-12-12",
       "time": "19:00",
       "status": "scheduled"
@@ -25,13 +25,21 @@
     }
   ],
   "works": [],
-  "eras": [],
+  "eras": [
+    "classical",
+    "romantic"
+  ],
   "formats": [
     "recital"
   ],
   "kind": "alternative",
   "access": "free",
   "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-de-piano?vgnextfmt=default&vgnextoid=02055286c4c12a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+      "checkedAt": "2026-11-28"
+    },
     {
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=02055286c4c12a10VgnVCM100000891ecb1aRCRD",

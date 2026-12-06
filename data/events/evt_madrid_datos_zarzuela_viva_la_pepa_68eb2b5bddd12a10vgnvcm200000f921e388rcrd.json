@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "evt_madrid_datos_50499191",
+  "id": "evt_madrid_datos_zarzuela_viva_la_pepa_68eb2b5bddd12a10vgnvcm200000f921e388rcrd",
   "slug": "zarzuela-viva-la-pepa",
   "title": "Zarzuela: ¡Viva la Pepa!",
   "status": "scheduled",
@@ -9,7 +9,7 @@
   "seriesId": null,
   "occurrences": [
     {
-      "id": "occ_madrid_datos_50499191_01",
+      "id": "occ_madrid_datos_zarzuela_viva_la_pepa_68eb2b5bddd12a10vgnvcm200000f921e388rcrd_01",
       "date": "2026-12-03",
       "time": "19:00",
       "status": "scheduled"
@@ -20,11 +20,12 @@
       "name": "Lorenzo Moncloa"
     },
     {
-      "name": "Orfeón de Hortaleza Maestra Dolores Marco"
-    },
-    {
       "name": "César Belda",
       "role": "conductor"
+    },
+    {
+      "name": "Orfeón de Hortaleza Maestra Dolores Marco",
+      "role": "choir"
     }
   ],
   "composers": [],
@@ -36,6 +37,11 @@
   "kind": "alternative",
   "access": "free",
   "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Zarzuela-Viva-la-Pepa-?vgnextfmt=default&vgnextoid=68eb2b5bddd12a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+      "checkedAt": "2026-11-28"
+    },
     {
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=68eb2b5bddd12a10VgnVCM200000f921e388RCRD",
