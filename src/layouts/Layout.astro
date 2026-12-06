@@ -22,6 +22,7 @@ type Props = {
   description?: string;
   canonicalPath?: string;
   indexable?: boolean;
+  noindexFollow?: boolean;
   jsonLd?: Record<string, unknown>[] | Record<string, unknown>;
   socialImage?: string;
   socialImageAlt?: string;
@@ -43,6 +44,7 @@ const {
   description = DEFAULT_DESCRIPTION,
   canonicalPath = '/',
   indexable = true,
+  noindexFollow = false,
   jsonLd,
   socialImage,
   socialImageAlt,
@@ -75,7 +77,9 @@ const social = buildSocialImageMetadata(socialImage, socialImageAlt);
     <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    {indexable ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    {indexable
+      ? <link rel="canonical" href={canonical} />
+      : <meta name="robots" content={noindexFollow ? 'noindex, follow' : 'noindex'} />}
     <title>{pageTitle}</title>
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="es_ES" />

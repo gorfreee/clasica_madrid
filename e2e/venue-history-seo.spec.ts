@@ -29,14 +29,23 @@ test('las fichas públicas y el sitemap comparten indexabilidad; solo el blog ti
   const venuesIndex = await request.get('/lugares/');
   const indexHtml = await venuesIndex.text();
   for (const model of pages) {
-    const response = await request.get(model.canonicalPath);
+    const venue = catalog.venues.find((venue) => venue.slug === model.slug)!;
+    const isChild = Boolean(venue.parentVenueId);
+    const indexable = !isChild && (model.upcoming.length > 0 || model.hasHistory);
+    const response = await request.get(model.canonicalPath, { maxRedirects: 0 });
     expect(response.status(), model.slug).toBe(200);
     const html = await response.text();
-    expect(/<meta name="robots" content="[^"]*noindex/.test(html), model.slug).toBe(!model.indexable);
     const url = publicUrl(model.canonicalPath);
-    expect(entries.has(url), model.slug).toBe(model.indexable);
+    const robots = html.match(/<meta name="robots" content="([^"]+)"/)?.[1];
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    expect(robots, model.slug).toBe(indexable ? undefined : isChild ? 'noindex, follow' : 'noindex');
+    expect(canonical, model.slug).toBe(indexable ? url : undefined);
+    expect(entries.has(url), model.slug).toBe(indexable);
     expect(entries.get(url), model.slug).toBeUndefined();
-    if (!catalog.venues.find((venue) => venue.slug === model.slug)?.parentVenueId) {
+    if (isChild) {
+      const parent = catalog.venues.find((candidate) => candidate.id === venue.parentVenueId)!;
+      expect(html, model.slug).toContain(`href="/lugares/${parent.slug}/"`);
+    } else {
       expect(indexHtml, model.slug).toContain(`href="${model.canonicalPath}"`);
     }
     if (model.upcoming.length > 0) {
@@ -72,7 +81,7 @@ test('las fichas públicas y el sitemap comparten indexabilidad; solo el blog ti
 
 test('el archivo cabe en móvil/escritorio y mantiene navegación evento → lugar', async ({ page }) => {
   const { pages } = await venuePages();
-  const archive = pages.find((model) => !model.upcoming.length && model.hasHistory);
+  const archive = pages.find((model) => !model.parentVenue && !model.upcoming.length && model.hasHistory);
   test.skip(!archive, 'El catálogo actual no contiene un lugar con archivo y sin próximos.');
   const model = archive!;
   for (const width of [390, 1280]) {
@@ -95,4 +104,21 @@ test('el archivo cabe en móvil/escritorio y mantiene navegación evento → lug
   await page.locator(`article a[href="${item.venueHref}"]`).first().click();
   await expect(page).toHaveURL(item.venueHref);
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+});
+
+test('una ficha de sala enlaza a su lugar principal desde el encabezado', async ({ page }) => {
+  const { pages } = await venuePages();
+  const room = pages.find((model) => model.parentVenue && (model.upcoming.length > 0 || model.hasHistory));
+  test.skip(!room, 'El catálogo actual no contiene una sala con conciertos.');
+  const parent = room!.parentVenue!;
+  const link = page.locator('article header').getByRole('link', { name: parent.name });
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(room!.canonicalPath);
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', parent.href);
+  }
+  await link.click();
+  await expect(page).toHaveURL(parent.href);
+  await expect(page.getByRole('heading', { level: 1, name: parent.name, exact: true })).toBeVisible();
 });
