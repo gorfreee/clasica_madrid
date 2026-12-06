@@ -56,6 +56,25 @@ describe('Fundación Canal official cycles', () => {
     expect(source.catalogSourceId).toBe('src_fundacion_canal');
   });
 
+  it('keeps both Christmas performances from the official date cell on the same event', async () => {
+    const html = await fixture('camara-listing');
+    const events = await adapter.extract(
+      html.replace('27/09/2026', '19/12/2026 | 20/12/2026'),
+      camaraUrl,
+      ctx,
+    );
+    const event = events.find((item) => item.externalId?.endsWith('/schubert-desde-otra-mirada'));
+    expect(event?.observed.occurrences).toEqual([
+      { raw: '19/12/2026', date: '2026-12-19' },
+      { raw: '20/12/2026', date: '2026-12-20' },
+    ]);
+    expect(() => adapter.extract(
+      html.replace('27/09/2026', '19/12/2026 | 31/02/2026'),
+      camaraUrl,
+      ctx,
+    )).toThrow(/fecha reconocible/);
+  });
+
   it('keeps chamber programme notes out of the cast list and accepts an empty calendar', async () => {
     const events = await adapter.extract(await fixture('camara-listing'), camaraUrl, ctx);
     const bailes = events.find((event) => event.observed.title === 'Bailes, contrastes y folclore');

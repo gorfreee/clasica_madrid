@@ -134,15 +134,15 @@ function parseCamaraCard(
   const dateText = stripTags(/<div\b[^>]*class=["'][^"']*\bfecha\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(card)?.[1] ?? '');
   const descriptionHtml =
     /<div\b[^>]*class=["'][^"']*\bdesplegable_descripcion\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(card)?.[1] ?? '';
-  const occurrence = parseCanalDateTime(dateText);
-  if (!title || !occurrence) throw new Error('fundacion-canal: ficha de cámara sin título o fecha reconocible');
+  const occurrences = parseCanalCamaraDates(dateText);
+  if (!title || !occurrences) throw new Error('fundacion-canal: ficha de cámara sin título o fecha reconocible');
   const facts = factsFromCamaraProgram(descriptionHtml);
   const notes = notesText(descriptionHtml);
   return {
     sourceId,
     sourceUrl,
     externalId: new URL(sourceUrl).pathname.replace(/\/$/, ''),
-    listingDateText: occurrence.raw,
+    listingDateText: dateText,
     observed: {
       title,
       seriesText,
@@ -150,7 +150,7 @@ function parseCamaraCard(
       programText: stripTags(descriptionHtml) || undefined,
       venueText: sidebar.venueText,
       accessText: sidebar.accessText,
-      occurrences: [occurrence],
+      occurrences,
       performers: facts.performers,
       composers: facts.composers,
       works: facts.works,
@@ -363,10 +363,20 @@ export function canalConcertUrl(href: string, base: string, cycle: CanalCycle): 
   }
 }
 
-export function parseCanalDateTime(raw: string): RawOccurrence | undefined {
+function parseCanalCamaraDates(text: string): RawOccurrence[] | undefined {
+  const occurrences = new Map<string, RawOccurrence>();
+  for (const sessionText of text.split('|')) {
+    const occurrence = parseCanalDateTime(sessionText, true);
+    if (!occurrence) return undefined;
+    occurrences.set(`${occurrence.date}|${occurrence.time ?? ''}`, occurrence);
+  }
+  return [...occurrences.values()];
+}
+
+export function parseCanalDateTime(raw: string, strict = false): RawOccurrence | undefined {
   const text = stripTags(raw).replace(/^(?:fecha y hora|fecha)\s*:\s*/i, '');
   const match = /(\d{1,2})[/-](\d{1,2})[/-](\d{4})(?:\s+(\d{1,2}:\d{2})\s*h\.?)?/i.exec(text);
-  if (!match) return undefined;
+  if (!match || (strict && match[0] !== text)) return undefined;
   const date = `${match[3]}-${match[2]!.padStart(2, '0')}-${match[1]!.padStart(2, '0')}`;
   if (!isRealIsoDate(date)) return undefined;
   const time = match[4] ? parseObservedTime(match[4]) : undefined;
