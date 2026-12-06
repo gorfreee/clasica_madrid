@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_rcsmm_audicion_piano_1",
+  "slug": "rcsmm-audicion-piano-20261209",
+  "title": "Audición de piano — Cátedra de Mariana Gurkova",
+  "status": "scheduled",
+  "venueId": "ven_rcsmm_auditorio_manuel_falla",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_rcsmm_audicion_piano_1_01",
+      "date": "2026-12-09",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Jorge Martínez"
+    },
+    {
+      "name": "Julio Alberto Flores"
+    },
+    {
+      "name": "Adrián Sánchez"
+    },
+    {
+      "name": "Andriy Lesyuk"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Ludwig van Beethoven"
+    },
+    {
+      "name": "Johannes Brahms"
+    },
+    {
+      "name": "Aleksandr Skriabin"
+    },
+    {
+      "name": "Modest Músorgski"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata en fa menor op. 2 n.º 1",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Sonata en fa menor n.º 3, op. 5 (movimientos III–V)",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Fantasía op. 28",
+      "composerName": "Aleksandr Skriabin"
+    },
+    {
+      "title": "Cuadros de una exposición",
+      "composerName": "Modest Músorgski"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_rcsmm",
+      "url": "https://rcsmm.eu/audicion-piano-1",
+      "checkedAt": "2026-12-06"
+    },
+    {
+      "sourceId": "src_rcsmm",
+      "url": "https://rcsmm.eu/sites/default/files/upload-files/Programa%2015%20audicio%CC%81n%20Piano%2009_12_26.pdf",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_rcsmm",
+  "lastVerifiedAt": "2026-12-06"
+}

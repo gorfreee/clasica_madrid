@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_rcsmm_audicion_piano_2",
+  "slug": "rcsmm-audicion-piano-20261214",
+  "title": "Audición de piano — Cátedra de Mariana Gurkova",
+  "status": "scheduled",
+  "venueId": "ven_real_conservatorio_superior_de_musica_de_madrid_auditorio_cubiles",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_rcsmm_audicion_piano_2_01",
+      "date": "2026-12-14",
+      "time": "10:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Marko Kovacevic"
+    },
+    {
+      "name": "Jorge Martínez"
+    },
+    {
+      "name": "Julio Alberto Flores"
+    },
+    {
+      "name": "Alberto Villaescusa"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Franz Joseph Haydn"
+    },
+    {
+      "name": "Franz Schubert"
+    },
+    {
+      "name": "Johannes Brahms"
+    },
+    {
+      "name": "Ludwig van Beethoven"
+    },
+    {
+      "name": "César Franck"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata en re mayor, Hob. XVI:24",
+      "composerName": "Franz Joseph Haydn"
+    },
+    {
+      "title": "Fantasía Wanderer op. 15",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Sonata en fa menor n.º 3, op. 5",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Sonata en si bemol mayor op. 106 (I. Allegro)",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Preludio, coral y fuga",
+      "composerName": "César Franck"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic"
+  ],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_rcsmm",
+      "url": "https://rcsmm.eu/audicion-piano-2",
+      "checkedAt": "2026-12-06"
+    },
+    {
+      "sourceId": "src_rcsmm",
+      "url": "https://rcsmm.eu/sites/default/files/upload-files/Programa%2016%20audicio%CC%81n%20piano%2014_12_26.pdf",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_rcsmm",
+  "lastVerifiedAt": "2026-12-06"
+}
