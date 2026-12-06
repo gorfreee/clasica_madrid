@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_bsmm_para_nuestros_angeles_20270318",
+  "slug": "para-nuestros-angeles-almudena",
+  "title": "Para nuestros ángeles",
+  "status": "scheduled",
+  "venueId": "ven_catedral_de_santa_maria_la_real_de_la_almudena",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_bsmm_para_nuestros_angeles_20270318_01",
+      "date": "2027-03-18",
+      "time": null,
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Banda Sinfónica Municipal de Madrid",
+      "role": "orchestra"
+    },
+    {
+      "name": "Coro Talía",
+      "role": "choir"
+    },
+    {
+      "name": "Carlos Garcés",
+      "role": "conductor"
+    },
+    {
+      "name": "Silvia Sanz Torre",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "José Suñer"
+    }
+  ],
+  "works": [
+    {
+      "title": "Stabat Mater",
+      "composerName": "José Suñer"
+    }
+  ],
+  "eras": [
+    "contemporary"
+  ],
+  "formats": [
+    "symphonic",
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/UnidadesDescentralizadas/CoordinacionCultural/BSMM/Banda_Sinfonica/ficheros/Folleto%20BSMM%20Temporada%202026_2027.pdf",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-06"
+}

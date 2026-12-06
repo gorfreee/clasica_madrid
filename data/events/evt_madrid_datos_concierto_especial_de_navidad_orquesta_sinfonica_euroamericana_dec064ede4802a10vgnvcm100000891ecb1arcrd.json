@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_concierto_especial_de_navidad_orquesta_sinfonica_euroamericana_dec064ede4802a10vgnvcm100000891ecb1arcrd",
+  "slug": "concierto-especial-de-navidad-orquesta-sinfonica-euroamericana",
+  "title": "Concierto especial de Navidad — Orquesta Sinfónica Euroamericana",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_sagrado_corazon_de_jesus_de_usera",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_concierto_especial_de_navidad_orquesta_sinfonica_euroamericana_dec064ede4802a10vgnvcm100000891ecb1arcrd_01",
+      "date": "2026-12-18",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Sinfónica Euroamericana",
+      "role": "orchestra"
+    },
+    {
+      "name": "Ángel del Palacio",
+      "role": "conductor"
+    },
+    {
+      "name": "Cristina Cruz",
+      "role": "soloist"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-especial-de-Navidad/?vgnextfmt=default&vgnextoid=dec064ede4802a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-06"
+}

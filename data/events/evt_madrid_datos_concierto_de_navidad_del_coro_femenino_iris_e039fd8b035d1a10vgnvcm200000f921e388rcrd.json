@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_concierto_de_navidad_del_coro_femenino_iris_e039fd8b035d1a10vgnvcm200000f921e388rcrd",
+  "slug": "concierto-de-navidad-del-coro-femenino-iris",
+  "title": "Concierto de Navidad del Coro Femenino Iris",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_de_nuestra_senora_de_los_angeles",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_concierto_de_navidad_del_coro_femenino_iris_e039fd8b035d1a10vgnvcm200000f921e388rcrd_01",
+      "date": "2026-12-19",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro Femenino Iris",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [
+    "contemporary"
+  ],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Chamberi/Programacion-Cultural-de-Chamberi/Musica-coral-Iris-de-Coslada/?vgnextchannel=16fdf33afeee4910VgnVCM2000001f4a900aRCRD&vgnextfmt=default&vgnextoid=e039fd8b035d1a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-06"
+}

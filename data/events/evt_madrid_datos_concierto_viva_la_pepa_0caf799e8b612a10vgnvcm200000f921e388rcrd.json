@@ -17,16 +17,20 @@
   ],
   "performers": [
     {
-      "name": "Trío Gavilán–Walter–Laguna"
+      "name": "Trío Gavilán–Walter–Laguna",
+      "role": "ensemble"
     },
     {
-      "name": "Carmen Gavilán"
+      "name": "Carmen Gavilán",
+      "role": "soloist"
     },
     {
-      "name": "Ángel Walter"
+      "name": "Ángel Walter",
+      "role": "soloist"
     },
     {
-      "name": "Celia Laguna"
+      "name": "Celia Laguna",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -46,7 +50,8 @@
     "romantic"
   ],
   "formats": [
-    "chamber"
+    "chamber",
+    "zarzuela"
   ],
   "kind": "alternative",
   "access": "free",
