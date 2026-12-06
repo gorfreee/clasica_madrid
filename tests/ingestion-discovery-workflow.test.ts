@@ -108,9 +108,30 @@ describe('workflow Manual discovery', () => {
     expect(jobEnv.GH_TOKEN).toBeUndefined();
     expect(jobEnv.GITHUB_TOKEN).toBeUndefined();
     expect(jobEnv.INGESTION_BOT_TOKEN).toBeUndefined();
-    expect(countOccurrences(yaml, 'secrets.INGESTION_BOT_TOKEN')).toBe(1);
+    expect(countOccurrences(yaml, 'secrets.INGESTION_BOT_TOKEN')).toBe(2);
     expect(yaml).not.toMatch(/\$\{\{\s*secrets\.(INGESTION_BOT_TOKEN|GITHUB_TOKEN)\s*\}\}\s*git /);
     expect(yaml).not.toMatch(/https:\/\/x-access-token:\$\{\{/);
+  });
+
+  it('limpia únicamente la petición consumida después de publicar o no-op y archivar el batch', async () => {
+    const yaml = await readFile(workflowPath, 'utf8');
+    const cleanup = section(yaml, 'Clean up consumed discovery request');
+    const artifact = section(yaml, 'Upload discovery run artifact');
+    expect(artifact).toContain('id: artifact');
+    expect(cleanup).toContain('success()');
+    expect(cleanup).toContain("steps.batch.outcome == 'success'");
+    expect(cleanup).toContain("steps.artifact.outcome == 'success'");
+    expect(cleanup).toContain("steps.artifact.outputs.artifact-id != ''");
+    expect(cleanup).toContain("steps.report.outputs.health != 'fatal'");
+    expect(cleanup).toContain("steps.publish.outputs.action == 'no-op' || steps.publish.outputs.pr_url != ''");
+    expect(cleanup).toContain('continue-on-error: true');
+    expect(cleanup).toContain('BATCH_REF: ${{ steps.config.outputs.batch_ref }}');
+    expect(cleanup).toContain('BATCH_SHA: ${{ steps.config.outputs.batch_sha }}');
+    expect(cleanup).not.toContain('inputs.batch_ref');
+    expect(cleanup).toContain('discovery-request/*');
+    expect(cleanup).toContain('git check-ref-format "$ref"');
+    expect(cleanup).toContain('git push --force-with-lease="$ref:$BATCH_SHA" origin ":$ref"');
+    expect(yaml.indexOf('- name: Clean up consumed discovery request')).toBeGreaterThan(yaml.indexOf('- name: Save persistent AI pool state'));
   });
 
   it('mantiene el AI pool de Production ingestion: CI falla si Production añade un provider y Discovery no', async () => {
