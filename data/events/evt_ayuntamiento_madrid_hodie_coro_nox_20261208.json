@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_ayuntamiento_madrid_hodie_coro_nox_20261208",
+  "slug": "hodie-coro-nox",
+  "title": "Hodie — Coro Nox",
+  "status": "scheduled",
+  "venueId": "ven_casa_vacas_retiro",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_ayuntamiento_madrid_hodie_coro_nox_20261208_01",
+      "date": "2026-12-08",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro Nox",
+      "role": "choir"
+    },
+    {
+      "name": "Alfonso Martín",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Retiro/Programacion-cultural-de-Retiro/Actividades-en-el-Centro-Cultural-Casa-de-Vacas/Hodie/?vgnextchannel=caebedf006a51910VgnVCM1000001d4a900aRCRD&vgnextfmt=default&vgnextoid=240a72212b4e1a10VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-06"
+}

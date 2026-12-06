@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_teatros_canal_concierto_villancicos_2026",
+  "slug": "concierto-de-villancicos-coro-de-la-comunidad-de-madrid",
+  "title": "Concierto de villancicos — Coro de la Comunidad de Madrid",
+  "status": "scheduled",
+  "venueId": "ven_teatros_canal_sala_cristal",
+  "organizerIds": [
+    "org_teatros_canal"
+  ],
+  "seriesId": "ser_canal_plaza_2026_2027",
+  "occurrences": [
+    {
+      "id": "occ_teatros_canal_concierto_villancicos_2026_01",
+      "date": "2026-12-11",
+      "time": "12:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro de la Comunidad de Madrid",
+      "role": "choir"
+    },
+    {
+      "name": "Javier Carmena",
+      "role": "conductor"
+    },
+    {
+      "name": "Karina Azizova",
+      "role": "other"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_teatros_canal",
+      "url": "https://origin202603-cdcm.cdcm.madrid/teatroscanal/espectaculo/concierto-villancicos",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_teatros_canal",
+  "lastVerifiedAt": "2026-12-06"
+}

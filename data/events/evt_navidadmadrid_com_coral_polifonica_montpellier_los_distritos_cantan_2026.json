@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_navidadmadrid_com_coral_polifonica_montpellier_los_distritos_cantan_2026",
+  "slug": "coral-polifonica-montpellier-los-distritos-cantan",
+  "title": "Coral Polifónica Montpellier — Los Distritos cantan",
+  "status": "scheduled",
+  "venueId": "ven_centrocentro_auditorio",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": "ser_los_distritos_cantan_2026",
+  "occurrences": [
+    {
+      "id": "occ_navidadmadrid_com_coral_polifonica_montpellier_los_distritos_cantan_2026_01",
+      "date": "2026-12-29",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coral Polifónica Montpellier",
+      "role": "choir"
+    },
+    {
+      "name": "Isaac Fernández de la Morena",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_navidadmadrid_com",
+      "url": "https://www.navidadmadrid.com/evento/los-distritos-cantan",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_navidadmadrid_com",
+  "lastVerifiedAt": "2026-12-06"
+}

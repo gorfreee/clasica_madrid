@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_ayuntamiento_madrid_coro_iris_20270102",
+  "slug": "concierto-de-ano-nuevo-coro-iris",
+  "title": "Concierto de Año Nuevo — Coro Iris",
+  "status": "scheduled",
+  "venueId": "ven_centro_cultural_hortaleza",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_ayuntamiento_madrid_coro_iris_20270102_01",
+      "date": "2027-01-02",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro Iris",
+      "role": "choir"
+    },
+    {
+      "name": "Felipe Bel",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Seguridad-y-emergencias/Policia-Municipal/Direcciones-y-telefonos/Concierto-de-ano-nuevo/?vgnextchannel=d876bb21278fe410VgnVCM1000000b205a0aRCRD&vgnextfmt=default&vgnextoid=123e031f90c32a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-06"
+}

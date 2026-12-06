@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_eventos_ucm_es_163462",
+  "slug": "conciertos-de-navidad-coro-ucm-y-coro-gospel-ucm",
+  "title": "Conciertos de Navidad | Coro UCM y Coro Góspel UCM",
+  "status": "scheduled",
+  "venueId": "ven_universidad_complutense_de_madrid_paraninfo_de_san_bernardo",
+  "organizerIds": [
+    "org_ucm"
+  ],
+  "seriesId": "ser_ucm_conciertos_navidad_2026",
+  "occurrences": [
+    {
+      "id": "occ_eventos_ucm_es_163462_01",
+      "date": "2026-12-15",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro de la Universidad Complutense de Madrid",
+      "role": "choir"
+    },
+    {
+      "name": "Daniel de la Puente",
+      "role": "conductor"
+    },
+    {
+      "name": "Coro de Góspel y Música Moderna UCM",
+      "role": "choir"
+    },
+    {
+      "name": "Idoris Duarte",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "J. Domínguez"
+    },
+    {
+      "name": "X. Pastrana"
+    },
+    {
+      "name": "E. Ugalde"
+    },
+    {
+      "name": "D. Andreo"
+    },
+    {
+      "name": "S. Paulus"
+    },
+    {
+      "name": "Felix Mendelssohn"
+    },
+    {
+      "name": "Mel Tormé"
+    },
+    {
+      "name": "Jule Styne"
+    },
+    {
+      "name": "Georg Friedrich Händel"
+    }
+  ],
+  "works": [
+    {
+      "title": "In dulci iubilo"
+    },
+    {
+      "title": "Neno Xesús",
+      "composerName": "J. Domínguez"
+    },
+    {
+      "title": "El petit Vailet",
+      "composerName": "X. Pastrana"
+    },
+    {
+      "title": "Zerupeko Izar",
+      "composerName": "E. Ugalde"
+    },
+    {
+      "title": "Retablo de Navidad",
+      "composerName": "D. Andreo"
+    },
+    {
+      "title": "The Road Home",
+      "composerName": "S. Paulus"
+    },
+    {
+      "title": "Go Tell It"
+    },
+    {
+      "title": "Christmas glory halleluyah"
+    },
+    {
+      "title": "Hark",
+      "composerName": "Felix Mendelssohn"
+    },
+    {
+      "title": "The Christmas Song",
+      "composerName": "Mel Tormé"
+    },
+    {
+      "title": "Let it Snow",
+      "composerName": "Jule Styne"
+    },
+    {
+      "title": "Halleluyah, a Soulful Celebration",
+      "composerName": "Georg Friedrich Händel"
+    },
+    {
+      "title": "Joy to the World"
+    },
+    {
+      "title": "Canticorum iubilo",
+      "composerName": "Georg Friedrich Händel"
+    }
+  ],
+  "eras": [
+    "baroque",
+    "romantic",
+    "twentieth",
+    "contemporary"
+  ],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_eventos_ucm_es",
+      "url": "https://eventos.ucm.es/163462/detail/conciertos-de-navidad-coro-ucm-y-coro-gospel-ucm.html",
+      "checkedAt": "2026-12-06",
+      "externalId": "163462"
+    }
+  ],
+  "primarySourceId": "src_eventos_ucm_es",
+  "lastVerifiedAt": "2026-12-06"
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_ayuntamiento_madrid_cuarteto_black_bird_20270102",
+  "slug": "concierto-de-ano-nuevo-cuarteto-black-bird",
+  "title": "Concierto de Año Nuevo — Cuarteto Black Bird",
+  "status": "scheduled",
+  "venueId": "ven_centro_cultural_carril_del_conde",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_ayuntamiento_madrid_cuarteto_black_bird_20270102_01",
+      "date": "2027-01-02",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Cuarteto Black Bird",
+      "role": "ensemble"
+    },
+    {
+      "name": "Claudia Pérez"
+    },
+    {
+      "name": "Álvaro Mérida"
+    },
+    {
+      "name": "Paula Delgado"
+    },
+    {
+      "name": "Laura Ferrera"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Hortaleza/Programacion-cultural-de-Hortaleza/Agenda-de-actividades-en-Hortaleza/Concierto-de-Ano-Nuevo-Cuarteto-Black-Bird/?vgnextchannel=4927100377971910VgnVCM1000001d4a900aRCRD&vgnextfmt=default&vgnextoid=e1bafc698ef32a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-06"
+}

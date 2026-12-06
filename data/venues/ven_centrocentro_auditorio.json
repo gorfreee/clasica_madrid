@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "ven_centrocentro_auditorio",
+  "slug": "centrocentro-auditorio",
+  "name": "CentroCentro — Auditorio",
+  "municipality": "Madrid",
+  "area": "madrid",
+  "address": "Plaza de Cibeles, 1, 28014 Madrid",
+  "parentVenueId": "ven_md_fac_6013703",
+  "spaceName": "Auditorio",
+  "lastVerifiedAt": "2026-12-06"
+}

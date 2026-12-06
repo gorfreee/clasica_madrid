@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_ayuntamiento_madrid_concierto_navidad_ciclo_musica_clasica_carabanchel_20261212",
+  "slug": "concierto-de-navidad-iii-ciclo-de-musica-clasica-carabanchel-2026",
+  "title": "III Ciclo de Música Clásica — Concierto de Navidad",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_4703422",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_ayuntamiento_madrid_concierto_navidad_ciclo_musica_clasica_carabanchel_20261212_01",
+      "date": "2026-12-12",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Oksana Ilnytska",
+      "role": "soloist"
+    },
+    {
+      "name": "Inna Lavreniuk",
+      "role": "soloist"
+    },
+    {
+      "name": "Virginia Rodríguez-Tubío",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Johann Sebastian Bach"
+    },
+    {
+      "name": "Charles Gounod"
+    },
+    {
+      "name": "Giacomo Puccini"
+    },
+    {
+      "name": "Mykola Leontovych"
+    },
+    {
+      "name": "Franz Schubert"
+    },
+    {
+      "name": "Adolphe Adam"
+    },
+    {
+      "name": "Sebastián Iradier"
+    },
+    {
+      "name": "César Franck"
+    },
+    {
+      "name": "José Feliciano"
+    }
+  ],
+  "works": [
+    {
+      "title": "Adeste fideles"
+    },
+    {
+      "title": "Ave María",
+      "composerName": "Charles Gounod"
+    },
+    {
+      "title": "Sì, mi chiamano Mimì (La bohème)",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "Carol of the Bells",
+      "composerName": "Mykola Leontovych"
+    },
+    {
+      "title": "Serenata",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Villancicos (selección instrumental)"
+    },
+    {
+      "title": "O Holy Night",
+      "composerName": "Adolphe Adam"
+    },
+    {
+      "title": "La paloma",
+      "composerName": "Sebastián Iradier"
+    },
+    {
+      "title": "Panis angelicus",
+      "composerName": "César Franck"
+    },
+    {
+      "title": "Un beso y una flor"
+    },
+    {
+      "title": "Noche de paz"
+    },
+    {
+      "title": "Feliz Navidad",
+      "composerName": "José Feliciano"
+    },
+    {
+      "title": "Gesù bambino"
+    }
+  ],
+  "eras": [
+    "baroque",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "chamber",
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Medio-ambiente/Educacion-Ambiental/Actividades-y-eventos/III-Ciclo-de-musica-clasica-Concierto-de-Navidad-/?vgnextchannel=618379ed268fe410VgnVCM1000000b205a0aRCRD&vgnextfmt=default&vgnextoid=15cc372a71d12a10VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-06"
+}
