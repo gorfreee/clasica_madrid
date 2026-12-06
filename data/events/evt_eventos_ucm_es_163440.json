@@ -5,8 +5,10 @@
   "title": "Conciertos de Navidad | Orquesta Sinfónica UCM",
   "status": "scheduled",
   "venueId": "ven_universidad_complutense_de_madrid_anfiteatro_ramon_y_cajal",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_ucm"
+  ],
+  "seriesId": "ser_ucm_conciertos_navidad_2026",
   "occurrences": [
     {
       "id": "occ_eventos_ucm_es_163440_01",
@@ -23,10 +25,12 @@
   ],
   "performers": [
     {
-      "name": "Orquesta Sinfónica de la Universidad Complutense de Madrid"
+      "name": "Orquesta Sinfónica de la Universidad Complutense de Madrid",
+      "role": "orchestra"
     },
     {
-      "name": "José Sanchís"
+      "name": "José Sanchís",
+      "role": "conductor"
     }
   ],
   "composers": [

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_navidadmadrid_com_coro_vallekanta_los_distritos_cantan_2026",
+  "slug": "coro-vallekanta-los-distritos-cantan",
+  "title": "Coro Vallekanta — Los Distritos cantan",
+  "status": "scheduled",
+  "venueId": "ven_centrocentro_auditorio",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": "ser_los_distritos_cantan_2026",
+  "occurrences": [
+    {
+      "id": "occ_navidadmadrid_com_coro_vallekanta_los_distritos_cantan_2026_01",
+      "date": "2026-12-27",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro Vallekanta",
+      "role": "choir"
+    },
+    {
+      "name": "Ignacio Parres",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_navidadmadrid_com",
+      "url": "https://www.navidadmadrid.com/evento/los-distritos-cantan",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_navidadmadrid_com",
+  "lastVerifiedAt": "2026-12-06"
+}

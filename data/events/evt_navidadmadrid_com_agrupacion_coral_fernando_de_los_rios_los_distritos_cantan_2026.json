@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_navidadmadrid_com_agrupacion_coral_fernando_de_los_rios_los_distritos_cantan_2026",
+  "slug": "agrupacion-coral-fernando-de-los-rios-los-distritos-cantan",
+  "title": "Agrupación Coral Fernando de los Ríos — Los Distritos cantan",
+  "status": "scheduled",
+  "venueId": "ven_centrocentro_auditorio",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": "ser_los_distritos_cantan_2026",
+  "occurrences": [
+    {
+      "id": "occ_navidadmadrid_com_agrupacion_coral_fernando_de_los_rios_los_distritos_cantan_2026_01",
+      "date": "2026-12-26",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Agrupación Coral Fernando de los Ríos",
+      "role": "choir"
+    },
+    {
+      "name": "Iván Conde López",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_navidadmadrid_com",
+      "url": "https://www.navidadmadrid.com/evento/los-distritos-cantan",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_navidadmadrid_com",
+  "lastVerifiedAt": "2026-12-06"
+}

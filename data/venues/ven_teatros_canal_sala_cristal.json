@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "ven_teatros_canal_sala_cristal",
+  "slug": "teatros-del-canal-sala-de-cristal",
+  "name": "Teatros del Canal — Sala de Cristal",
+  "municipality": "Madrid",
+  "area": "madrid",
+  "address": "Calle de Cea Bermúdez, 1, 28003 Madrid",
+  "parentVenueId": "ven_teatros_canal",
+  "spaceName": "Sala de Cristal",
+  "url": "https://www.teatroscanal.com/",
+  "lastVerifiedAt": "2026-12-06"
+}

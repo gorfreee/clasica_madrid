@@ -5,7 +5,9 @@
   "title": "Joven Orquesta y Coro de la Comunidad de Madrid — Novena sinfonía de Beethoven",
   "status": "scheduled",
   "venueId": "ven_teatros_canal_sala_roja",
-  "organizerIds": [],
+  "organizerIds": [
+    "org_teatros_canal"
+  ],
   "seriesId": null,
   "occurrences": [
     {
@@ -17,10 +19,12 @@
   ],
   "performers": [
     {
-      "name": "Joven Orquesta de la Comunidad de Madrid (JORCAM)"
+      "name": "Joven Orquesta de la Comunidad de Madrid (JORCAM)",
+      "role": "orchestra"
     },
     {
-      "name": "Coro de la Comunidad de Madrid"
+      "name": "Coro de la Comunidad de Madrid",
+      "role": "choir"
     },
     {
       "name": "Luis Miguel Méndez Chaves",

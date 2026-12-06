@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_navidadmadrid_com_orfeon_de_vicalvaro_san_gregorio_magno_los_distritos_cantan_2026",
+  "slug": "orfeon-de-vicalvaro-san-gregorio-magno-los-distritos-cantan",
+  "title": "Orfeón de Vicálvaro San Gregorio Magno — Los Distritos cantan",
+  "status": "scheduled",
+  "venueId": "ven_centrocentro_auditorio",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": "ser_los_distritos_cantan_2026",
+  "occurrences": [
+    {
+      "id": "occ_navidadmadrid_com_orfeon_de_vicalvaro_san_gregorio_magno_los_distritos_cantan_2026_01",
+      "date": "2027-01-03",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orfeón de Vicálvaro San Gregorio Magno",
+      "role": "choir"
+    },
+    {
+      "name": "Félix Barrena",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_navidadmadrid_com",
+      "url": "https://www.navidadmadrid.com/evento/los-distritos-cantan",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_navidadmadrid_com",
+  "lastVerifiedAt": "2026-12-06"
+}

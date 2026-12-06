@@ -5,8 +5,10 @@
   "title": "Conciertos de Navidad | Coro UCM y Coro Góspel UCM",
   "status": "scheduled",
   "venueId": "ven_universidad_complutense_de_madrid_paraninfo_de_san_bernardo",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_ucm"
+  ],
+  "seriesId": "ser_ucm_conciertos_navidad_2026",
   "occurrences": [
     {
       "id": "occ_eventos_ucm_es_163462_01",
@@ -17,14 +19,16 @@
   ],
   "performers": [
     {
-      "name": "Coro de la Universidad Complutense de Madrid"
+      "name": "Coro de la Universidad Complutense de Madrid",
+      "role": "choir"
     },
     {
       "name": "Daniel de la Puente",
       "role": "conductor"
     },
     {
-      "name": "Coro de Góspel y Música Moderna UCM"
+      "name": "Coro de Góspel y Música Moderna UCM",
+      "role": "choir"
     },
     {
       "name": "Idoris Duarte",
@@ -81,11 +85,11 @@
       "composerName": "D. Andreo"
     },
     {
-      "title": "The road home",
+      "title": "The Road Home",
       "composerName": "S. Paulus"
     },
     {
-      "title": "Go Tell it"
+      "title": "Go Tell It"
     },
     {
       "title": "Christmas glory halleluyah"
@@ -107,7 +111,7 @@
       "composerName": "Georg Friedrich Händel"
     },
     {
-      "title": "Joy to the world"
+      "title": "Joy to the World"
     },
     {
       "title": "Canticorum iubilo",
