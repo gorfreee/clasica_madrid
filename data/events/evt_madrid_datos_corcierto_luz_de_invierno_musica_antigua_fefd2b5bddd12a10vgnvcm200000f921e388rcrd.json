@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_corcierto_luz_de_invierno_musica_antigua_fefd2b5bddd12a10vgnvcm200000f921e388rcrd",
+  "slug": "luz-de-invierno-musica-antigua",
+  "title": "Luz de invierno: música antigua",
+  "status": "scheduled",
+  "venueId": "ven_centro_cultural_el_torito",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_corcierto_luz_de_invierno_musica_antigua_fefd2b5bddd12a10vgnvcm200000f921e388rcrd_01",
+      "date": "2026-12-19",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Margarita López"
+    },
+    {
+      "name": "Alba Clemente"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "symphonic",
+    "early-music"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Corcierto-Luz-de-invierno-Musica-Antigua?vgnextfmt=default&vgnextoid=fefd2b5bddd12a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+      "checkedAt": "2026-11-28"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-11-28"
+}

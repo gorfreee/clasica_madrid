@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_zarzuela_cadiz_viva_la_pepa_015f5209ef802a10vgnvcm100000891ecb1arcrd",
+  "slug": "zarzuela-cadiz-viva-la-pepa",
+  "title": "Zarzuela: Cádiz ¡Viva la Pepa!",
+  "status": "scheduled",
+  "venueId": "ven_centro_cultural_el_pozo_tio_raimundo",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_zarzuela_cadiz_viva_la_pepa_015f5209ef802a10vgnvcm100000891ecb1arcrd_01",
+      "date": "2026-12-06",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [],
+  "composers": [
+    {
+      "name": "Federico Chueca"
+    },
+    {
+      "name": "Joaquín Valverde"
+    }
+  ],
+  "works": [
+    {
+      "title": "Cádiz"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "zarzuela"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Zarzuela-Cadiz-Viva-la-Pepa-?vgnextfmt=default&vgnextoid=015f5209ef802a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+      "checkedAt": "2026-11-28"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-11-28"
+}

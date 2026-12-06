@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_los_colores_de_la_navidad_15c21954b7d02a10vgnvcm200000f921e388rcrd",
+  "slug": "los-colores-de-la-navidad",
+  "title": "Los colores de la Navidad",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_1935",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_los_colores_de_la_navidad_15c21954b7d02a10vgnvcm200000f921e388rcrd_01",
+      "date": "2026-12-29",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro de Colmenar Viejo"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Los-colores-de-la-Navidad?vgnextfmt=default&vgnextoid=15c21954b7d02a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
+      "checkedAt": "2026-11-28"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-11-28"
+}

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "ven_auditorio_canal_de_panama",
+  "slug": "auditorio-canal-de-panama",
+  "name": "Auditorio Canal de Panamá",
+  "municipality": "Madrid",
+  "area": "madrid",
+  "address": "CALLE PADRE COLOMA 2",
+  "lastVerifiedAt": "2026-11-28"
+}
