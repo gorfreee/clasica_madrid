@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_instagram_coroucm_dgnzsv7oiie",
+  "slug": "concierto-navideno-coro-ucm-santa-teresa",
+  "title": "Concierto navideño — Coro UCM",
+  "status": "scheduled",
+  "venueId": "ven_iglesia_de_santa_teresa_y_san_jose",
+  "organizerIds": [
+    "org_ucm"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_instagram_coroucm_dgnzsv7oiie_01",
+      "date": "2026-12-16",
+      "time": "20:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro de la Universidad Complutense de Madrid",
+      "role": "choir"
+    },
+    {
+      "name": "Daniel de la Puente",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_instagram_coroucm",
+      "url": "https://www.instagram.com/p/DgNZSv7oIiE/",
+      "checkedAt": "2026-12-06",
+      "externalId": "DgNZSv7oIiE"
+    }
+  ],
+  "primarySourceId": "src_instagram_coroucm",
+  "lastVerifiedAt": "2026-12-06"
+}
