@@ -37,12 +37,14 @@
   ],
   "composers": [],
   "works": [],
-  "eras": [],
+  "eras": [
+    "romantic"
+  ],
   "formats": [
     "chamber"
   ],
   "kind": "alternative",
-  "access": "unknown",
+  "access": "free",
   "citations": [
     {
       "sourceId": "src_ayuntamiento_madrid",
