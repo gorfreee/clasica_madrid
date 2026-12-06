@@ -193,6 +193,28 @@ describe('vinculación real batch_ref ↔ batch_sha (git)', () => {
     ).toThrow(new RegExp(`apunta a ${newTip}, no al SHA inmutable ${world.requestSha}`));
   });
 
+  it('permite eliminar sólo la petición consumida cuyo tip sigue siendo el SHA esperado', async () => {
+    const world = await createGitWorld();
+    const ref = 'refs/heads/discovery-request/ok';
+    git(world.runner, ['push', `--force-with-lease=${ref}:${world.requestSha}`, 'origin', `:${ref}`]);
+    expect(git(world.runner, ['ls-remote', 'origin', ref])).toBe('');
+    expect(git(world.runner, ['ls-remote', 'origin', 'refs/heads/main'])).toContain(world.mainSha);
+    expect(git(world.runner, ['ls-remote', 'origin', 'refs/heads/discovery-request/other'])).toContain(world.otherSha);
+  });
+
+  it('no elimina una petición que recibió un nuevo commit después de cargar el batch', async () => {
+    const world = await createGitWorld();
+    const ref = 'refs/heads/discovery-request/ok';
+    git(world.seed, ['switch', 'discovery-request/ok']);
+    await writeFile(path.join(world.seed, DEFAULT_DISCOVERY_BATCH_PATH), churchBatchJson('Nueva petición'));
+    git(world.seed, ['add', '-f', DEFAULT_DISCOVERY_BATCH_PATH]);
+    git(world.seed, ['commit', '-m', 'new request']);
+    git(world.seed, ['push', 'origin', 'discovery-request/ok']);
+    const newTip = git(world.seed, ['rev-parse', 'HEAD']);
+    expect(() => git(world.runner, ['push', `--force-with-lease=${ref}:${world.requestSha}`, 'origin', `:${ref}`])).toThrow();
+    expect(git(world.runner, ['ls-remote', 'origin', ref])).toContain(newTip);
+  });
+
   it('rechaza un ref inexistente', async () => {
     const world = await createGitWorld();
     expect(() =>

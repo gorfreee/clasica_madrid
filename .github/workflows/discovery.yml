@@ -279,6 +279,7 @@ jobs:
           fi
 
       - name: Upload discovery run artifact
+        id: artifact
         if: always()
         continue-on-error: true
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -563,3 +564,29 @@ jobs:
             !.local/ai/*.tmp
             !.local/ai/**/*.tmp
           key: ingestion-ai-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # Sólo se retira la petición ya procesada y archivada; nunca una rama actualizada.
+      - name: Clean up consumed discovery request
+        if: success() && steps.batch.outcome == 'success' && steps.artifact.outcome == 'success' && steps.artifact.outputs.artifact-id && steps.report.outputs.health != 'fatal' && (steps.publish.outputs.action == 'no-op' || steps.publish.outputs.pr_url)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.INGESTION_BOT_TOKEN }}
+          BATCH_REF: ${{ steps.config.outputs.batch_ref }}
+          BATCH_SHA: ${{ steps.config.outputs.batch_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$BATCH_REF" != discovery-request/* || ! "$BATCH_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo '::error::Ref o SHA de petición no válido para limpieza.'
+            exit 1
+          fi
+          ref="refs/heads/$BATCH_REF"
+          git check-ref-format "$ref"
+          gh auth setup-git
+          if git push --force-with-lease="$ref:$BATCH_SHA" origin ":$ref"; then
+            echo "Rama de petición consumida y eliminada: $BATCH_REF" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::No se eliminó $BATCH_REF; puede haber cambiado o faltar permisos. Se conserva para revisión."
+            echo "Limpieza de petición no completada: $BATCH_REF" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi

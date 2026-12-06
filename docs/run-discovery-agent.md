@@ -337,6 +337,8 @@ gh pr view <n>
 
 También está enlazada en el Job Summary de la run.
 
+La rama de petición es temporal. Tras una ejecución exitosa que haya archivado el batch (artifact de 90 días) y creado la PR o concluido en no-op, el workflow elimina `discovery-request/…` sólo si su tip sigue siendo el `batch_sha` consumido. No la borres mientras corre Actions. Si falla la ejecución, la subida del artifact o la publicación, se conserva; si falla sólo el borrado, se avisa en el summary. Para repetir una ejecución exitosa cuya rama ya se eliminó, recupera el JSON exacto del artifact y publícalo en una nueva rama de petición con su SHA, siguiendo los pasos 4–5; un rerun de Actions con el ref eliminado no funciona. La rama de publicación se elimina por la configuración de GitHub al hacer merge.
+
 ---
 
 ## 6. Informe al usuario

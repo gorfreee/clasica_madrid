@@ -46,6 +46,9 @@ type Scenario = {
   expectSaveDespiteFailure?: boolean;
   saveFails?: boolean;
   forbidSecret?: boolean;
+  artifactId?: string;
+  publishOutputs?: Record<string, string>;
+  expectCleanup?: boolean;
 };
 
 const routeState = {
@@ -63,13 +66,17 @@ export function assertPersistentAiPoolCache(workflowPath: string): void {
   const label = path.basename(workflowPath);
   assertStructure(yaml, label);
   assertSelectedPaths(yaml, label);
-  for (const scenario of scenarios()) {
+  for (const scenario of [...scenarios(), ...(label === 'discovery.yml' ? cleanupScenarios() : [])]) {
     const result = runScenario(yaml, scenario);
     const where = `${label} / ${scenario.name}`;
     expect(result.reason, where).toBe(scenario.expectReason);
     expect(result.saveStepRan, where).toBe(scenario.expectSaveStep);
     expect(result.conclusion, where).toBe(scenario.expectConclusion);
     expect(result.snapshot, where).toBe(result.snapshotBefore);
+    if (scenario.expectCleanup !== undefined) {
+      expect(result.steps.find((step) => step.name === 'Clean up consumed discovery request')?.ran, where)
+        .toBe(scenario.expectCleanup);
+    }
     if (scenario.expectSaveDespiteFailure) {
       expect(result.successAtSave, where).toBe(false);
       expect(result.saveStepRan, where).toBe(true);
@@ -296,6 +303,31 @@ function scenarios(): Scenario[] {
   ];
 }
 
+function cleanupScenarios(): Scenario[] {
+  const base: Scenario = {
+    name: 'limpieza tras publicación',
+    report: { report_available: 'true', health: 'clean' },
+    manifest: { status: 'completed', lastStage: 'completed' },
+    prepare: (dir) => writePool(dir, 2),
+    expectReason: 'valid',
+    expectSaveStep: true,
+    expectConclusion: 'success',
+    artifactId: '123',
+    publishOutputs: { action: 'publish', pr_url: 'https://github.com/example/repo/pull/1' },
+    expectCleanup: true,
+  };
+  return [
+    base,
+    { ...base, name: 'limpieza tras no-op', publishOutputs: { action: 'no-op' } },
+    { ...base, name: 'conserva si falta artifact-id', artifactId: undefined, expectCleanup: false },
+    { ...base, name: 'conserva si falta PR', publishOutputs: { action: 'publish' }, expectCleanup: false },
+    { ...base, name: 'conserva si health fatal', report: { report_available: 'true', health: 'fatal' }, publishOutputs: { action: 'abort' }, expectCleanup: false },
+    { ...base, name: 'conserva si falla publicación', force: { publish: 'failure' }, expectConclusion: 'failure', expectCleanup: false },
+    { ...base, name: 'conserva si falla subida del artifact', force: { artifact: 'failure' }, expectConclusion: 'success', expectCleanup: false },
+    { ...base, name: 'conserva si falla guardado de cache', saveFails: true, expectConclusion: 'failure', expectCleanup: false },
+  ];
+}
+
 function writePool(dir: string, version: 1 | 2): void {
   mkdirSync(path.join(dir, 'cache'), { recursive: true });
   mkdirSync(path.join(dir, 'pending'), { recursive: true });
@@ -335,7 +367,7 @@ function runScenario(yaml: string, scenario: Scenario) {
     let successAtSave = true;
 
     for (const step of steps) {
-      const prior = recorded.map((item) => item.outcome);
+      const prior = recorded.map((item) => item.outcome === 'failure' && item.continueOnError ? 'success' : item.outcome);
       const ctx = expressionContext(prior, stepState);
       const shouldRun = truthy(evaluate(step.if ?? 'success()', ctx));
       if (!shouldRun) {
@@ -349,6 +381,8 @@ function runScenario(yaml: string, scenario: Scenario) {
       if (step.id === 'ai_pool_restore') outputs['cache-hit'] = 'false';
       if (step.id === 'config' && scenario.configMode) outputs.mode = scenario.configMode;
       if (step.id === 'report' && scenario.report) Object.assign(outputs, scenario.report);
+      if (step.id === 'artifact' && scenario.artifactId) outputs['artifact-id'] = scenario.artifactId;
+      if (step.id === 'publish' && scenario.publishOutputs) Object.assign(outputs, scenario.publishOutputs);
 
       if (step.id === 'ai_pool_save') {
         if (step.env.RUN_OUTCOME === undefined) throw new Error('el gate no define RUN_OUTCOME');
@@ -463,7 +497,8 @@ function assertStructure(yaml: string, label: string): void {
   expect(at('Enforce publication diff boundary'), label).toBeLessThan(at('Publish data pull request'));
   expect(at('Publish data pull request'), label).toBeLessThan(at(gate.name));
   expect(at(gate.name), label).toBeLessThan(at(save.name));
-  expect(at(save.name), label).toBe(names.length - 1);
+  const expectedTail = label === 'discovery.yml' ? ['Clean up consumed discovery request'] : [];
+  expect(names.slice(at(save.name) + 1), label).toEqual(expectedTail);
 }
 
 function assertSelectedPaths(yaml: string, label: string): void {
