@@ -148,6 +148,35 @@ Of 1,252 submitted URLs in this snapshot, 522 (41.7%) were excluded. All 515 dis
 
 Both weeks run Sunday through Saturday. The loss of visibility persists across matching weekdays. Reported coverage is flat across both weeks (740 indexed, 356 excluded). The difference in the size of the declines does not establish whether the crawl change preceded or followed the visibility change at URL level.
 
+### Authenticated Search Console analysis with mcp-gsc (2026-12-06)
+
+Verified live access to `sc-domain:clasicamadrid.com` as a restricted Search Console user through [mcp-gsc](https://github.com/AminForou/mcp-gsc) 0.4.2 with the read-only OAuth scope. Queried Web performance with `data_state=final`, using three seven-day windows with matching weekday counts. The property-level clicks and impressions reproduce the December 6 export. Positions below are approximate impression-weighted means of API rows.
+
+| Inclusive dates (2026) | Property clicks | Property impressions | Property position | Pages returned |
+|---|---:|---:|---:|---:|
+| Sep 20–26 | 370 | 6,622 | 6.7 | 558 |
+| Sep 27–Oct 3 | 19 | 303 | 30.6 | 154 |
+| Nov 28–Dec 4 | 9 | 335 | 36.7 | 84 |
+
+- **Same URLs:** The 131 exact page URLs returned in both September windows fell from 3,024 to 361 page impressions (−88.1%). Their impression-weighted position went from 7.7 to 26.2. The homepage alone went from 189 to 78 impressions and from position 14.0 to 43.9. Only 71 of the 558 baseline URLs appeared again in the late-November window. A missing row means no appearance in the export returned for that window.
+- **Same URLs and queries:** A separate `page,query` comparison found 39 exact pairs with impressions in both September windows. Position worsened for 34, was unchanged for one and improved for four. The median change was 19.5 positions worse. All nine pairs with at least two impressions in each window worsened. This controls for URL and query identity, while device, location, search demand and reporting mix can still vary. Many rows have very small counts and named-query results cover only a subset of the property total.
+- **Events that had yet to take place:** 398 baseline event URLs match canonical slugs whose first non-cancelled occurrence in the review catalogue was after Oct 3. Their recorded impressions went from 3,499 to 165 (−95.3%) and 81 of those URLs were returned in the second week. The recorded event dates make expiration an unlikely explanation for the scale of the immediate loss in this cohort.
+
+Page-level impressions and clicks use a different aggregation from property totals. Query rows omit anonymized queries and the API returns top rows. The comparison strongly supports a ranking loss on pages and searches that stayed visible. The cause of the broader loss and the reason for the subsequent discovery backlog remain open.
+
+#### Indexed URL inspection and sitemap
+
+The API reported one submitted sitemap index, last read Dec 2, with 1,252 reported URLs, zero errors and zero warnings. URL Inspection checked 11 selected URLs and returned nine indexed and two without an indexed verdict. These are point-in-time inspections of Google's indexed view.
+
+| Sample | Observed state |
+|---|---|
+| Home, free-concert landing, Auditorio Nacional venue | Indexed, successful fetch, matching declared and Google-selected canonical. The home and venue had December crawls. |
+| Jordi Savall / Brahms and Camerata Lírica / Madama Butterfly | Indexed, self-canonical, successful December fetches. Both had far fewer impressions immediately after Sep 27 while the concerts were still upcoming. |
+| Weekend agenda and Concierto de piano 2 | Weekend agenda discovered and currently not indexed. Google reported the piano recital URL as unknown. The API supplied no last-crawl date for either. Both returned HTTP 200 in the live sitemap audit. |
+| Historical Oratorio de Navidad and Collegium 1704 URLs | Still reported as indexed and self-canonical from successful Sep 3 crawls, despite current live HTTP 404 responses. Their replacement URLs were also indexed and self-canonical, with later successful crawls. |
+
+The old-URL results establish that Google can still retain entries for confirmed broken links. Restore verified one-to-one historical aliases independently of the wider ranking investigation. The high-visibility URLs in this small sample had successful crawls and matching canonicals in December. Their indexed state on Sep 27 remains unverified.
+
 ### Live sitemap and historical landing URL audit (2026-12-06)
 
 The public [sitemap index](https://clasicamadrid.com/sitemap-index.xml) points to one [child sitemap](https://clasicamadrid.com/sitemap-0.xml) with 1,348 unique URLs, including 1,122 under `/eventos/` and 218 under `/lugares/` (including the venue index). Production `robots.txt` allows crawling and points to that sitemap index. Joining the sitemap to all 764 URL rows from the Sep 7–Dec 4 Web performance export by exact URL returned 691 matches. The 657 sitemap URLs with no matching export row are candidates for sampling. Their presence in the sitemap and absence from the export give no indexed verdict.
@@ -167,11 +196,11 @@ These are current public HTTP and HTML observations. They neither represent Goog
 
 ### Combined evidence assessment (2026-12-06)
 
-- **Onset:** impressions fell 96% overnight with unchanged reported coverage; crawl volume fell concurrently, then remained depressed. Google spam rollout timing is consistent, not causal proof.
+- **Onset:** impressions fell 96% overnight with unchanged reported coverage. Crawl volume fell concurrently and remained depressed. Most exact page-and-query pairs observed on both sides of Sep 27 lost positions. The cause remains open.
 - **Ongoing:** indexed count is nearly flat despite growth of known URLs. All 515 discovered-but-not-indexed URLs also appear in the submitted-sitemap view. Investigate both visibility of previously indexed pages and indexing of eligible canonical pages.
 - **URL continuity:** the identified historical deduplication gap can be repaired independently. The public sample of current sitemap URLs served as expected. Search Console URL Inspection is needed to assess Google's view of those pages.
 - **Less supported:** complete domain deindexing, broken sitemap submission, current manual action/security issue, persistent global availability failure. These are not established causes. Historical technical regressions still need deployment and URL-level evidence.
-- **Next evidence:** example URL exports for discovered-not-indexed and redirects, indexed URL cohort inspections, segmented performance exports, and actual Cloudflare deployment/crawl evidence. No mass pruning, no blanket noindex or forced sitemap resubmission based on aggregate counts alone.
+- **Next evidence:** example URL exports for discovered-not-indexed and redirects, expanded stratified URL inspections, and actual Cloudflare deployment/crawl evidence. No mass pruning, no blanket noindex or forced sitemap resubmission based on aggregate counts alone.
 
 ### PostHog — live connector verification on 2026-12-06
 
@@ -273,10 +302,10 @@ Aggregate recovery not demonstrated through Dec 4. CI proves tested implementati
 
 ### Read-only Search Console access for follow-up
 
-[mcp-gsc](https://github.com/AminForou/mcp-gsc) 0.4.2 (Python package `mcp-search-console`) initialized over MCP in the investigation environment. The property-list call required Google authorization. Browser sign-in enabled the separate Page indexing check above. The Google Cloud Console returned HTTP 403 in this environment during service-account setup. Authenticated MCP calls are still pending. For authenticated runs use the `webmasters.readonly` scope and a Google identity with access to `sc-domain:clasicamadrid.com`. Keep OAuth tokens and service-account keys outside the repository. The server advertises write tools even with its destructive flag disabled. Only call read tools for this investigation.
+[mcp-gsc](https://github.com/AminForou/mcp-gsc) 0.4.2 (Python package `mcp-search-console`) accessed the domain property through a dedicated service account with the restricted Search Console role and `webmasters.readonly` scope. The owner enabled the API and registered the session's public certificate in Google Cloud. The local authorization is temporary. Keep private keys, credentials and raw extracts outside Git. Only call read tools for this investigation.
 
 1. Use `get_advanced_search_analytics` for Web performance and set `data_state=final`. Compare Sep 20–26 with Sep 27–Oct 3 first, querying property totals and the `page` and `query` dimensions separately. Carry the pre-drop cohort forward to the latest complete comparison window. Use canonical URL identity, confirm event dates before attributing losses on expired events, and keep page totals distinct from property totals. Paginate where available and retain coverage limitations because Google returns top rows. See [Search Analytics API](https://developers.google.com/webmaster-tools/v1/searchanalytics/query).
-2. Read the sitemap status with `list_sitemaps_enhanced` and inspect a fixed sample with `batch_url_inspection`. Include pages that retained impressions, formerly visible pages, current upcoming events with no exported impressions, venues and stable agenda pages. Record the last crawl, indexed verdict, fetch state and declared and Google-selected canonicals. The [URL Inspection API](https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect) covers Google's indexed view. Run live tests and view rendered HTML separately in Search Console where needed.
+2. Read the sitemap status with `list_sitemaps_enhanced` and inspect a fixed sample with `inspect_url_enhanced` for fetch and canonical details or `batch_url_inspection` for summary verdicts. Include pages that retained impressions, formerly visible pages, current upcoming events with no exported impressions, venues and stable agenda pages. Record the last crawl, indexed verdict, fetch state and declared and Google-selected canonicals. The [URL Inspection API](https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect) covers Google's indexed view. Run live tests and view rendered HTML separately in Search Console where needed.
 3. Use the [Page indexing report](https://support.google.com/webmasters/answer/7440203) in the web interface to filter to the submitted sitemap and retrieve exclusion examples. The [public API](https://developers.google.com/webmaster-tools/v1/api_reference_index) also omits Crawl stats and the Manual actions and Security issues reports.
 
 ## 8. Measurement and recovery criteria
@@ -307,6 +336,7 @@ Baseline is now verified: 44.70 clicks/day, 840.10 impressions/day over Sep 7–
 | 2026-12-06 | GSC coverage | All-known-pages export: 740 indexed at onset; 744 indexed and 728 excluded on Nov 30, including 515 discovered-not-indexed. | Aggregate verified; sitemap-filtered coverage and URL-level samples pending. |
 | 2026-12-06 | GSC crawl stats | 8,225 requests; aligned-week rate 153→49/day; hosts show no issues; latest 28 days 66.68/day. | Aggregate verified; causal direction and historical URL-level fetch/deploy evidence unresolved. |
 | 2026-12-06 | GSC sitemap/manual/security | Screenshot: sitemap success, last read Dec 2, 1,252 discovered pages. Owner confirms no current manual action or security issue. | Sitemap screenshot verified; manual/security owner-confirmed. |
+| 2026-12-06 | Authenticated MCP performance and inspection | Read-only access verified. Fixed URL, query and upcoming-event cohorts confirm the loss of visibility. Eleven URL inspections include two live 404 slugs Google still reports indexed based on Sep 3 fetches. | Verified for the stated windows and sample. Historical index status and the cause of the broader loss remain open. |
 | 2026-12-06 | Submitted-sitemap coverage | Authenticated Page indexing view confirms 730 indexed and 522 excluded, including all 515 reported discovered-but-not-indexed URLs. | URL examples and authenticated MCP queries pending. |
 | 2026-12-06 | Live sitemap and historical URL audit | 1,348 sitemap URLs, 20 HTTP controls and 73 historical URLs outside the sitemap checked. Of 32 current 404s, 20 match slugs removed by #102. Local MCP initialized and the property-list call required Google authorization. | HTTP and Git evidence verified. Authenticated URL Inspection and segmented performance pending. |
 
