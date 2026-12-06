@@ -225,6 +225,20 @@ describe('fallos de transporte/contrato y agregados', () => {
 });
 
 describe('CLI y runner one-shot', () => {
+  it('informa Mistral desactivado y no llama a la API aunque se solicite el proveedor', async () => {
+    const result = await runAiQualify({
+      ...parseAiQualifyArgs(['--providers', 'mistral'])!,
+      env: ALL_FREE_ENV,
+      fixtures: dataset.slice(0, 1),
+    });
+    expect(result.requests).toBe(0);
+    expect(result.missingProviders.some((item) => item.provider === 'mistral')).toBe(false);
+    expect(result.json.disabledProviders).toEqual([
+      expect.objectContaining({ provider: 'mistral', reason: expect.stringMatching(/coste cero/) }),
+    ]);
+    expect(result.markdown).toContain('Mistral desactivado');
+  });
+
   it('parsea suite, routes, purposes y max-cases', () => {
     expect(parseAiQualifyArgs([])).toMatchObject({ suite: 'core', allRoutes: true });
     expect(parseAiQualifyArgs(['--suite', 'core', '--purpose', 'eligibility', '--max-cases', '4'])).toMatchObject({

@@ -17,7 +17,6 @@ import {
   CLOUDFLARE_ZERO_COST_MODELS,
   GROQ_DEFAULT_MODELS,
   inspectFreePoolFromEnv,
-  MISTRAL_DEFAULT_MODELS,
   KILO_QUARANTINED_MODELS,
   KILO_ZERO_COST_MODELS,
   OPENROUTER_QUARANTINED_MODELS,
@@ -115,7 +114,6 @@ describe('CLI, fixtures y descubrimiento', () => {
     expect(discovered.routes.map((route) => route.routeId)).toEqual([
       ...GEMINI_DEFAULT_MODELS.map((model) => `gemini:${model}`),
       ...GROQ_DEFAULT_MODELS.map((model) => `groq:${model}`),
-      ...MISTRAL_DEFAULT_MODELS.map((model) => `mistral:${model}`),
       ...CLOUDFLARE_ZERO_COST_MODELS.map((model) => `cloudflare:${model}`),
       ...VERCEL_ZERO_COST_MODELS.map((model) => `vercel:${model}`),
       ...ZAI_ZERO_COST_MODELS.map((model) => `zai:${model}`),
@@ -142,7 +140,7 @@ describe('CLI, fixtures y descubrimiento', () => {
     const byProvider = Object.fromEntries(discovered.providers.map((item) => [item.provider, item]));
     expect(byProvider.gemini?.status).toBe('ready');
     expect(byProvider.groq).toMatchObject({ status: 'unconfigured', reason: 'falta GROQ_API_KEY' });
-    expect(byProvider.mistral).toMatchObject({ status: 'unconfigured', reason: 'falta MISTRAL_API_KEY' });
+    expect(byProvider.mistral).toMatchObject({ status: 'disabled', reason: expect.stringMatching(/coste cero/) });
     expect(byProvider.zai).toMatchObject({ status: 'unconfigured', reason: 'falta ZAI_API_KEY' });
     expect(byProvider.cloudflare).toMatchObject({ status: 'unconfigured', reason: 'falta CLOUDFLARE_API_TOKEN' });
     expect(byProvider.vercel).toMatchObject({ status: 'disabled', reason: 'provider sin routes activas por política zero-cost' });

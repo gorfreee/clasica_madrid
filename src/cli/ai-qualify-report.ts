@@ -84,6 +84,7 @@ export type QualifyRunJson = {
   cells: QualifyCell[];
   routes: QualifyRouteSummary[];
   rankingByPurpose: Partial<Record<AiQualifyPurpose, QualifyRankingRow[]>>;
+  disabledProviders?: Array<{ provider: string; reason?: string }>;
 };
 
 export function formatAiQualifyMarkdown(input: {
@@ -108,6 +109,14 @@ export function formatAiQualifyMarkdown(input: {
     formatRouteTable(json.routes),
     '',
   ];
+
+  if (json.disabledProviders?.length) {
+    lines.push('## Proveedores desactivados', '');
+    for (const item of json.disabledProviders) {
+      lines.push(`- **${item.provider}** — ${item.reason ?? 'desactivado por configuración'}`);
+    }
+    lines.push('');
+  }
 
   for (const purpose of purposes) {
     lines.push(`## ${PURPOSE_TITLES[purpose]}`, '');

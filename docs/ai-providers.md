@@ -1,6 +1,6 @@
 # Pool de IA gratuito
 
-Producción usa un pool ordenado de routes `provider:model`. Gemini conserva la prioridad inicial; Groq, Mistral, Cloudflare Workers AI, Z.AI y OpenRouter aportan capacidad adicional. Kilo y Vercel no tienen modelos aprobados activos. La primera respuesta que supera el schema del purpose termina la llamada. No hay voting, consensus ni llamadas duplicadas tras un resultado válido.
+Producción usa un pool ordenado de routes `provider:model`. Gemini conserva la prioridad inicial; Groq, Cloudflare Workers AI, Z.AI y OpenRouter aportan capacidad adicional. Mistral está desactivado. Kilo y Vercel no tienen modelos aprobados activos. La primera respuesta que supera el schema del purpose termina la llamada. No hay voting, consensus ni llamadas duplicadas tras un resultado válido.
 
 ## Garantía operativa de coste cero
 
@@ -8,7 +8,7 @@ El workflow declara `AI_ZERO_COST_ONLY=true`. Con esa política:
 
 - OpenAI queda fuera del pool de producción y sólo se conserva como integración manual legacy;
 - Groq exige `GROQ_FREE_TIER_CONFIRMED=true` además de su key;
-- Mistral exige `MISTRAL_FREE_MODE_CONFIRMED=true` además de su key; el titular ha reconfirmado el acceso API de coste cero para esta cuenta;
+- Mistral queda desactivado incluso si su key y las variables de confirmación siguen configuradas;
 - Z.AI sólo admite `glm-4.7-flash` y `glm-4.5-flash`;
 - Cloudflare sólo admite la allowlist versionada, exige `CLOUDFLARE_WORKERS_FREE_CONFIRMED=true` y llama directamente a Workers AI, nunca a AI Gateway;
 - Vercel exige `VERCEL_FREE_TIER_CONFIRMED=true` y sólo IDs de la allowlist con precio documentado $0. El crédito promocional de $5 **no** forma parte de esta garantía;
@@ -41,11 +41,10 @@ Los defaults del pool, en orden, son:
 2. `groq:openai/gpt-oss-120b`;
 3. `groq:qwen/qwen3.8-27b`;
 4. `groq:openai/gpt-oss-20b`;
-5. Mistral: `ministral-14b-2512`, `ministral-8b-2512`, `ministral-3b-2512`;
-6. Cloudflare Workers AI: `@cf/zai-org/glm-4.7-flash`, `@cf/google/gemma-4-26b-a4b-it`, `@cf/openai/gpt-oss-20b`;
-7. Z.AI: `glm-4.7-flash`, `glm-4.6v-flash`, `glm-4.5-flash`;
-8. Kilo: sin modelos aprobados;
-9. OpenRouter: `google/gemma-4-26b-a4b-it:free`, `google/gemma-4-31b-it:free`.
+5. Cloudflare Workers AI: `@cf/zai-org/glm-4.7-flash`, `@cf/google/gemma-4-26b-a4b-it`, `@cf/openai/gpt-oss-20b`;
+6. Z.AI: `glm-4.7-flash`, `glm-4.6v-flash`, `glm-4.5-flash`;
+7. Kilo: sin modelos aprobados;
+8. OpenRouter: `google/gemma-4-26b-a4b-it:free`, `google/gemma-4-31b-it:free`.
 
 Vercel conserva la integración, pero desde 2026-09-29 no tiene ninguna route por defecto: `inclusionai/ling-3.0-flash-vl-free` responde 404 indicando que terminó su free tier. No se sustituye por el ID de pago ni por crédito promocional.
 
@@ -60,11 +59,11 @@ La política para **nuevas** incorporaciones es conservadora: sólo se añaden m
 
 Cada lista puede reordenarse con `*_MODELS`. Unset significa «usar el default versionado en Git». En zero-cost mode, Z.AI, Cloudflare, Gemini, Vercel, Kilo y OpenRouter rechazan IDs fuera de su allowlist.
 
-### Mistral: acceso gratuito confirmado (2026-11-11)
+### Mistral: API desactivada (31-12-2026)
 
-El titular ha confirmado que esta cuenta ofrece acceso API de coste cero y carece de un método de pago. Esta confirmación de cuenta permite mantener Mistral en el pool con su guardia existente `MISTRAL_FREE_MODE_CONFIRMED=true`, también para selección explícita y routes fijadas. La documentación general del proveedor y un HTTP 200 no sustituyen esta confirmación específica.
+La cuenta mantenía acceso a la API durante diciembre con un crédito temporal. Al terminar el crédito, el modo Free conserva el acceso previsto para Vibe y Studio. La inferencia por API requiere un plan con presupuesto o PAYG. [Uso y límites de Mistral](https://docs.mistral.ai/admin/billing-usage/usage-limits).
 
-Se conservan los tres modelos Ministral, sus perfiles y los límites versionados de septiembre, con overrides por entorno y tratamiento normal de los rate limits observados. La confirmación de coste cero no constituye una nueva medición de cuotas. Si cambia el plan o se añade facturación, hay que revisar la confirmación antes de continuar usando la key. No se incorporan modelos nuevos ni se activa PAYG.
+Se conserva la integración y se bloquean todas las routes Mistral en producción, smoke y qualification. Las selecciones explícitas y variables heredadas tampoco habilitan solicitudes. Un HTTP 402 con código 2314 se trata como indisponibilidad de la organización para que el pool continúe con otros proveedores gratuitos. [Errores de la API](https://docs.mistral.ai/resources/error-glossary).
 
 Z.AI mantiene `providerMaxConcurrent=1` porque el código `1302` representa presión de concurrencia, no cuota diaria ni clave inválida. Cloudflare no recibe RPM/RPD inventados; comparte la asignación gratuita de Workers AI. Kilo mantiene su límite compartido conservador y OpenRouter mantiene sus límites agregados de modelos `:free`.
 
@@ -313,7 +312,7 @@ Workflow manual: **AI live qualification** (`.github/workflows/ai-live-qualifica
 1. Añadir el secret `GROQ_API_KEY`.
 2. Confirmar en Groq que la organización sigue en Free tier.
 3. Añadir la repository/environment variable `GROQ_FREE_TIER_CONFIRMED=true`.
-4. Conservar el secret `MISTRAL_API_KEY` y la variable `MISTRAL_FREE_MODE_CONFIRMED=true` para la cuenta cuyo acceso gratuito ha confirmado el titular. No activar PAYG.
+4. Para la retirada del 31-12-2026, comprobar que el smoke y qualification muestran Mistral desactivado, y validar el pool restante el 01-01-2027. Conservar PAYG y la recarga automática desactivados.
 7. Confirmar que siguen existiendo los secrets `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`.
 8. No crear nuevas credenciales Cloudflare.
 9. Añadir únicamente `CLOUDFLARE_WORKERS_FREE_CONFIRMED=true` como repository/environment variable, tras confirmar Workers Free.
