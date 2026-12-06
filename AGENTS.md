@@ -40,6 +40,7 @@ Scripts live in `package.json`. Use those names rather than duplicating flags he
 | Blog | `docs/blog.md` |
 | Blog: crear un artículo | `docs/create-blog-post.md` |
 | Product analytics | `docs/analytics.md` |
+| Google organic visibility incident and SEO recovery | `docs/seo-recovery.md` |
 | Historical notes | `docs/archive/` |
 
 `docs/archive/` is not current requirements unless a task asks to research prior decisions. See `docs/archive/README.md` for the authority hierarchy when a historical note contradicts current docs or code. Do not copy volatile implementation details from the repo into general documents; link to the executable source of truth instead.
