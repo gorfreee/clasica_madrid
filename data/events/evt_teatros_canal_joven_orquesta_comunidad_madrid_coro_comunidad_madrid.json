@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_teatros_canal_joven_orquesta_comunidad_madrid_coro_comunidad_madrid",
+  "slug": "joven-orquesta-y-coro-de-la-comunidad-de-madrid-novena-sinfonia-de-beethoven",
+  "title": "Joven Orquesta y Coro de la Comunidad de Madrid — Novena sinfonía de Beethoven",
+  "status": "scheduled",
+  "venueId": "ven_teatros_canal_sala_roja",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_teatros_canal_joven_orquesta_comunidad_madrid_coro_comunidad_madrid_01",
+      "date": "2027-03-28",
+      "time": null,
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Joven Orquesta de la Comunidad de Madrid (JORCAM)"
+    },
+    {
+      "name": "Coro de la Comunidad de Madrid"
+    },
+    {
+      "name": "Luis Miguel Méndez Chaves",
+      "role": "conductor"
+    },
+    {
+      "name": "Javier Carmena",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Ludwig van Beethoven"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sinfonía n.º 9 en re menor, op. 125, «Coral»",
+      "composerName": "Ludwig van Beethoven"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic"
+  ],
+  "formats": [
+    "symphonic",
+    "choral"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_teatros_canal",
+      "url": "https://origin202603-cdcm.cdcm.madrid/teatroscanal/espectaculo/joven-orquesta-comunidad-madrid-coro-comunidad-madrid",
+      "checkedAt": "2026-12-06"
+    }
+  ],
+  "primarySourceId": "src_teatros_canal",
+  "lastVerifiedAt": "2026-12-06"
+}

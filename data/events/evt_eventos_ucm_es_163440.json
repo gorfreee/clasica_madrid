@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_eventos_ucm_es_163440",
+  "slug": "conciertos-de-navidad-orquesta-sinfonica-ucm",
+  "title": "Conciertos de Navidad | Orquesta Sinfónica UCM",
+  "status": "scheduled",
+  "venueId": "ven_universidad_complutense_de_madrid_anfiteatro_ramon_y_cajal",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_eventos_ucm_es_163440_01",
+      "date": "2026-12-16",
+      "time": "19:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_eventos_ucm_es_163440_02",
+      "date": "2026-12-17",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Sinfónica de la Universidad Complutense de Madrid"
+    },
+    {
+      "name": "José Sanchís"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Alejandro Román"
+    },
+    {
+      "name": "Piotr Ilich Chaikovski"
+    },
+    {
+      "name": "Gabriel Fauré"
+    },
+    {
+      "name": "Georges Bizet"
+    },
+    {
+      "name": "Johannes Brahms"
+    },
+    {
+      "name": "Johann Strauss II"
+    },
+    {
+      "name": "Josef Strauss"
+    }
+  ],
+  "works": [
+    {
+      "title": "Tambourine, op. 13",
+      "composerName": "Alejandro Román"
+    },
+    {
+      "title": "El cascanueces, op. 71a (selección)",
+      "composerName": "Piotr Ilich Chaikovski"
+    },
+    {
+      "title": "Pavana, op. 50",
+      "composerName": "Gabriel Fauré"
+    },
+    {
+      "title": "Aragonesa de Carmen",
+      "composerName": "Georges Bizet"
+    },
+    {
+      "title": "Danza húngara n.º 5",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Pizzicato Polka",
+      "composerName": "Johann Strauss II"
+    },
+    {
+      "title": "Preludio de Carmen",
+      "composerName": "Georges Bizet"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth",
+    "contemporary"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_eventos_ucm_es",
+      "url": "https://eventos.ucm.es/163440/detail/conciertos-de-navidad-orquesta-sinfonica-ucm.html",
+      "checkedAt": "2026-12-06",
+      "externalId": "163440"
+    }
+  ],
+  "primarySourceId": "src_eventos_ucm_es",
+  "lastVerifiedAt": "2026-12-06"
+}
