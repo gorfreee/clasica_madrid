@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_cantoria_1",
   "slug": "cndm-cantoria-2",
+  "slugAliases": [
+    "cantoria-membra-jesu-nostri-d-buxtehude"
+  ],
   "title": "CNDM. Cantoría",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_camara",

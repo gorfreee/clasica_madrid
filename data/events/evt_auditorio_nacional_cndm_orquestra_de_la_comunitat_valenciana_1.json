@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_orquestra_de_la_comunitat_valenciana_1",
   "slug": "cndm-orquestra-de-la-comunitat-valenciana-2",
+  "slugAliases": [
+    "michael-spyres-orquestra-de-la-comunitat-valenciana"
+  ],
   "title": "CNDM. Orquestra de la Comunitat Valenciana",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_sinfonica",

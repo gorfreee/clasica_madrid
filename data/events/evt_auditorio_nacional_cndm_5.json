@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_5",
   "slug": "cndm-2",
+  "slugAliases": [
+    "pierre-laurent-aimard"
+  ],
   "title": "CNDM. Pierre-Laurent Aimard",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_camara",

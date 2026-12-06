@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_vespres_d2019arnadi_6",
   "slug": "cndm-vespres-d-arnadi",
+  "slugAliases": [
+    "vespres-d-arnadi-alessandro-g-f-haendel"
+  ],
   "title": "CNDM. Vespres D’Arnadí",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_sinfonica",

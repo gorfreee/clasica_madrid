@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_joven_orquesta_nacional_de_espana_jonde_2",
   "slug": "cndm-joven-orquesta-nacional-de-espana-jonde-2",
+  "slugAliases": [
+    "joven-orquesta-nacional-de-espana-miembros-del-klangforum-wien-2"
+  ],
   "title": "CNDM. Joven Orquesta Nacional de España. JONDE",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_camara",
