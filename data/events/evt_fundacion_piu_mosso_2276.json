@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_fundacion_piu_mosso_2276",
+  "slug": "cuarteto-clavel-san-antonio-de-los-alemanes-20270220",
+  "title": "Grandes intérpretes: Cuarteto Clavel en San Antonio de los Alemanes",
+  "status": "scheduled",
+  "venueId": "ven_iglesia_san_antonio_alemanes",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_fundacion_piu_mosso_2276_01",
+      "date": "2027-02-20",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Cuarteto Clavel",
+      "role": "ensemble"
+    },
+    {
+      "name": "Claudia Do Minh"
+    },
+    {
+      "name": "Carlos Sánchez Muñoz"
+    },
+    {
+      "name": "Ele Bienzobas"
+    },
+    {
+      "name": "Pablo Kirschner"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_fundacionpiumosso_com",
+      "url": "https://www.fundacionpiumosso.com/evento/grandes-interpretes-en-san-antonio-de-los-alemanes",
+      "checkedAt": "2026-12-02",
+      "externalId": "2276"
+    }
+  ],
+  "primarySourceId": "src_fundacionpiumosso_com",
+  "lastVerifiedAt": "2026-12-02"
+}
