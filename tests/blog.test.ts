@@ -303,8 +303,18 @@ describe('fixture en borrador', () => {
     });
     const map = blogLastmodsFromDirectory(path.join(root, 'src/content/blog'));
     expect([...map.keys()]).not.toContain('/blog/fixture-sistema-editorial/');
-    expect(map.get('/blog/')).toBe('2026-09-25');
-    expect(map.get('/blog/temporada-teatro-real-2026-2027/')).toBe('2026-09-25');
+    // The blog index follows the latest published article, not a fixed editorial date.
+    const publishedLastmods = [...map.entries()]
+      .filter(([url]) => url !== '/blog/')
+      .map(([, lastmod]) => lastmod)
+      .sort();
+    expect(publishedLastmods.length).toBeGreaterThan(0);
+    expect(map.get('/blog/')).toBe(publishedLastmods.at(-1));
+    const realPost = readBlogSitemapPost(
+      readFileSync(path.join(root, 'src/content/blog/temporada-teatro-real-2026-2027.mdx'), 'utf8'),
+      'temporada-teatro-real-2026-2027',
+    );
+    expect(map.get('/blog/temporada-teatro-real-2026-2027/')).toBe(realPost.updatedAt ?? realPost.publishedAt);
   });
 
   it('lee un artículo publicado desde un directorio y usa su updatedAt', () => {
@@ -335,5 +345,16 @@ Texto
     expect(map.get('/blog/publicado/')).toBe('2026-06-06');
     expect(map.get('/blog/')).toBe('2026-06-06');
     expect(map.has('/blog/oculto/')).toBe(false);
+
+    // Publishing another article advances the index without changing older URLs or exposing drafts.
+    writeFileSync(
+      path.join(dir, 'nuevo.mdx'),
+      `---\ntitle: "Nuevo"\npublishedAt: 2026-06-20\ndraft: false\n---\nTexto\n`,
+    );
+    const updatedMap = blogLastmodsFromDirectory(dir);
+    expect(updatedMap.get('/blog/')).toBe('2026-06-20');
+    expect(updatedMap.get('/blog/nuevo/')).toBe('2026-06-20');
+    expect(updatedMap.get('/blog/publicado/')).toBe('2026-06-06');
+    expect(updatedMap.has('/blog/oculto/')).toBe(false);
   });
 });
