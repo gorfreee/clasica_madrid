@@ -14,7 +14,7 @@ for (const path of [
     await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
     if (new URL(page.url()).searchParams.get('access') === 'free') {
       await expect(page.locator('select[name="access"]')).toHaveValue('free');
-      await expect(page.locator('[data-agenda-shortcut="free"]')).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('[data-agenda-shortcut="free"]')).toHaveAccessibleDescription(/^Filtro activo\./);
     }
     if (new URL(page.url()).searchParams.has('composer')) {
       await expect(page.locator('input[name="composer"]')).toHaveValue('bach');

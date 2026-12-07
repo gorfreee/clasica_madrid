@@ -94,7 +94,7 @@ test.describe('filtros avanzados de la agenda', () => {
 
     await expect(page).toHaveURL(/access=free/);
     await expect(page.locator('[data-agenda-filters] select[name="access"]')).toHaveValue('free');
-    await expect(page.locator('[data-agenda-shortcut="free"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-agenda-shortcut="free"]')).toHaveAccessibleDescription(/^Filtro activo\./);
     await expect(page.locator('[data-clear-filters]')).toBeVisible();
     await expect(page.locator('[data-active-filters] [data-remove-filter="access"]')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Mostrar todos' })).toBeHidden();
@@ -186,9 +186,9 @@ test.describe('táctil', () => {
     await expect(filtersButton).toHaveAttribute('aria-expanded', 'false');
 
     await weekend.tap();
-    await expect(weekend).toHaveAttribute('aria-pressed', 'true');
+    await expect(weekend).toHaveAccessibleDescription(/^Filtro activo\./);
 
     await weekend.tap();
-    await expect(weekend).toHaveAttribute('aria-pressed', 'false');
+    await expect(weekend).toHaveAccessibleDescription(/^Filtro inactivo\./);
   });
 });
