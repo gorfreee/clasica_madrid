@@ -223,7 +223,7 @@ export function buildAgendaPageModel(
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     canonicalPath: AGENDA_PATH,
-    jsonLd: [buildWebsiteJsonLd()],
+    jsonLd: buildWebsiteJsonLd(),
     isEmptyCatalog: catalog.events.length === 0,
     hasUpcoming: upcoming.length > 0,
     query: filters.q ?? '',

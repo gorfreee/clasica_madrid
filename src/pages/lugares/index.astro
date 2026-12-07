@@ -5,12 +5,19 @@ import Eyebrow from '../../components/Eyebrow.astro';
 import PageHero from '../../components/PageHero.astro';
 import SearchIcon from '../../components/SearchIcon.astro';
 import { loadVenuesIndex } from '../../lib/presentation/site.ts';
+import { buildCollectionPageJsonLd } from '../../lib/presentation/json-ld.ts';
 import { venueCountLabel } from '../../lib/presentation/labels.ts';
 
 const model = await loadVenuesIndex();
+const jsonLd = buildCollectionPageJsonLd({
+  name: model.title,
+  description: model.description,
+  path: model.canonicalPath,
+  entries: model.venues,
+});
 ---
 
-<Layout title={model.title} description={model.description} canonicalPath={model.canonicalPath}>
+<Layout title={model.title} description={model.description} canonicalPath={model.canonicalPath} jsonLd={jsonLd}>
   <PageHero motif="venues">
     <Eyebrow label="Lugares" />
     <h1>

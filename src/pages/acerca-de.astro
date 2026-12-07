@@ -3,13 +3,18 @@ import Layout from '../layouts/Layout.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import WhatsAppChannelLink from '../components/WhatsAppChannelLink.astro';
 import { DONATION_URL } from '../lib/presentation/constants.ts';
+import { buildOrganizationPageJsonLd } from '../lib/presentation/json-ld.ts';
 import { ABOUT_PATH } from '../lib/presentation/urls.ts';
+
+const name = 'Acerca de';
+const description = 'Clásica Madrid reúne en una sola agenda conciertos y eventos de música clásica en Madrid.';
 ---
 
 <Layout
-  title="Acerca de"
-  description="Clásica Madrid reúne en una sola agenda conciertos y eventos de música clásica en Madrid."
+  title={name}
+  description={description}
   canonicalPath={ABOUT_PATH}
+  jsonLd={buildOrganizationPageJsonLd('AboutPage', { name, description, path: ABOUT_PATH })}
 >
   <header class="page-label">
     <Eyebrow label="Acerca de" />

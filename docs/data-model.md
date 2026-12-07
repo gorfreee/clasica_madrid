@@ -47,7 +47,7 @@ Campos principales:
 
 Un evento no puede publicarse sin procedencia. Si está `cancelled`, todas las representaciones deben estarlo.
 
-En JSON-LD (`MusicEvent` por representación, alineado con Schema.org y Google Events): `scheduled` → `EventScheduled`, `cancelled` → `EventCancelled`, `postponed` → `EventPostponed`. Las representaciones canceladas se incluyen para expresar `EventCancelled`; no se omiten. Un evento aplazado conserva las fechas originales. No hay `EventRescheduled` todavía.
+El JSON-LD genera un `MusicEvent` por representación según el estado. `scheduled` corresponde a `EventScheduled`, `cancelled` a `EventCancelled` y `postponed` a `EventPostponed`. El marcado se calcula en cada build con el reloj de Madrid. Mientras quede una fecha futura o una función de hoy cuya hora aún no haya pasado o se desconozca, se incluyen las funciones programadas que cumplan ese criterio y se conservan las fechas originales de las canceladas o aplazadas. Cuando pasan todas las fechas, la ficha conserva `BreadcrumbList`. Cada obra del catálogo se publica como `MusicComposition`, con compositor cuando figura en la propia obra.
 
 `citations[].url` acredita la procedencia, pero no distingue una ficha informativa de una página para obtener entradas. Por eso `buildMusicEventJsonLd()` omite `offers`: ni una fuente oficial, ni el dominio o la ruta de su URL, ni `access: paid` acreditan ticketing. Se mantiene `isAccessibleForFree: true` para `free`, `false` para `paid` y se omite para `unknown`. Una futura oferta requerirá una URL de entradas explícita y verificada en el modelo, conforme a los [requisitos de `offers.url` de Google](https://developers.google.com/search/docs/appearance/structured-data/event#offers-url).
 

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { madridToday } from '../src/lib/domain/dates.ts';
-import { listCanonicalEvents } from '../src/lib/domain/queries.ts';
+import { listCanonicalEvents, listUpcomingOccurrences } from '../src/lib/domain/queries.ts';
 import { isEventIndexable, isEventSitemapEligible } from '../src/lib/presentation/event-seo.ts';
 import { defaultDataDir } from '../src/lib/repository/fs.ts';
 import { loadCatalogFromDir } from '../src/lib/repository/load.ts';
@@ -113,17 +113,18 @@ test.describe('SEO de eventos', () => {
   });
 
   for (const access of ['free', 'paid', 'unknown'] as const) {
-    test(`una ficha ${access} conserva MusicEvent válido y acceso sin Offer`, async ({ page }) => {
+    test(`una ficha vigente ${access} conserva MusicEvent y acceso sin Offer`, async ({ page }) => {
       const catalog = await loadCatalogFromDir(defaultDataDir());
-      const event = catalog.events.find((event) => event.access === access);
-      expect(event).toBeDefined();
-      await page.goto(eventPath(event!.slug));
+      const upcoming = listUpcomingOccurrences(catalog).find(({ resolved }) => resolved.event.access === access);
+      test.skip(!upcoming, 'El catálogo no tiene funciones próximas con este tipo de acceso');
+      const path = eventPath(upcoming!.resolved.event.slug);
+      await page.goto(path);
       const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
       const items = jsonLd.flatMap((text) => JSON.parse(text)) as Record<string, unknown>[];
       const musicEvents = items.filter((item) => item['@type'] === 'MusicEvent');
-      expect(musicEvents).toHaveLength(event!.occurrences.length);
+      expect(musicEvents.map((item) => item['@id'])).toContain(`${publicUrl(path)}#${upcoming!.occurrence.id}`);
       for (const item of musicEvents) {
-        expect(item.url).toBe(publicUrl(eventPath(event!.slug)));
+        expect(item.url).toBe(publicUrl(path));
         expect(item).not.toHaveProperty('offers');
         if (access === 'unknown') {
           expect(item).not.toHaveProperty('isAccessibleForFree');
