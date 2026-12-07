@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_coro_talia_mini_maria_auxiliadora_2026_12_20",
+  "slug": "coro-talia-mini-maria-auxiliadora-2026-12-20",
+  "title": "Concierto de Navidad — Coro infantil Talía Mini",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_maria_auxiliadora",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_coro_talia_mini_maria_auxiliadora_2026_12_20_01",
+      "date": "2026-12-20",
+      "time": "20:15",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro infantil Talía Mini",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Actividades-y-eventos/Coro-infantil-Talia-Mini/?vgnextchannel=6381f073808fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=c32e8a6ee6212a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-07"
+}

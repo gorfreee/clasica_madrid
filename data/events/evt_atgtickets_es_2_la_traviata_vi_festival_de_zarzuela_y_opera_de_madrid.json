@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_atgtickets_es_2_la_traviata_vi_festival_de_zarzuela_y_opera_de_madrid",
+  "slug": "la-traviata",
+  "title": "La traviata",
+  "status": "scheduled",
+  "venueId": "ven_nuevo_teatro_alcala",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_atgtickets_es_2_la_traviata_vi_festival_de_zarzuela_y_opera_de_madrid_01",
+      "date": "2027-04-06",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [],
+  "composers": [
+    {
+      "name": "Giuseppe Verdi"
+    }
+  ],
+  "works": [
+    {
+      "title": "La traviata",
+      "composerName": "Giuseppe Verdi"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "opera"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_atgtickets_es_2",
+      "url": "https://atgtickets.es/espectaculo/la-traviata-vi-festival-de-zarzuela-y-opera-de-madrid",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_atgtickets_es_2",
+  "lastVerifiedAt": "2026-12-07"
+}

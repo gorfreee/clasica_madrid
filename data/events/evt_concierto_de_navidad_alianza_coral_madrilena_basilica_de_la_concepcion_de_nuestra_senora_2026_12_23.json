@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_concierto_de_navidad_alianza_coral_madrilena_basilica_de_la_concepcion_de_nuestra_senora_2026_12_23",
+  "slug": "concierto-de-navidad-alianza-coral-madrilena-basilica-de-la-concepcion-de-nuestra-senora-2026-12-23",
+  "title": "Concierto de Navidad — Alianza Coral Madrileña",
+  "status": "scheduled",
+  "venueId": "ven_basilica_concepcion_nuestra_senora",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_concierto_de_navidad_alianza_coral_madrilena_basilica_de_la_concepcion_de_nuestra_senora_2026_12_23_01",
+      "date": "2026-12-23",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Alianza Coral Madrileña",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_alianzacoral_org",
+      "url": "https://alianzacoral.org/event/concierto-navidad-basilica-concepcion-de-ns-barrio-salamanca/",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Medio-ambiente/Parques-y-jardines/Actividades-y-eventos/Alianza-coral-madrilena/?vgnextchannel=0f7679ed268fe410VgnVCM1000000b205a0aRCRD&vgnextfmt=default&vgnextoid=a936480bbc8e1a10VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_alianzacoral_org",
+  "lastVerifiedAt": "2026-12-07"
+}

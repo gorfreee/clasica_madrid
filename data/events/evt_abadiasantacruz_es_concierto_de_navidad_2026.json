@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_abadiasantacruz_es_concierto_de_navidad_2026",
+  "slug": "concierto-de-navidad-escolania-santa-cruz-cuelgamuros",
+  "title": "Concierto de Navidad — Escolanía de la Santa Cruz",
+  "status": "scheduled",
+  "venueId": "ven_basilica_santa_cruz_cuelgamuros",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_abadiasantacruz_es_concierto_de_navidad_2026_01",
+      "date": "2026-12-19",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Escolanía Santa Cruz",
+      "role": "choir"
+    },
+    {
+      "name": "Fray Miguel",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Gaspar Fernández"
+    }
+  ],
+  "works": [
+    {
+      "title": "Puer natus in Bethlehem"
+    },
+    {
+      "title": "Hodie nobis"
+    },
+    {
+      "title": "Magi videntes"
+    },
+    {
+      "title": "Tota pulchra es"
+    },
+    {
+      "title": "Rey a quien reyes adoran"
+    },
+    {
+      "title": "Dame albricias"
+    },
+    {
+      "title": "No la debemos dormir"
+    },
+    {
+      "title": "Verbum caro"
+    },
+    {
+      "title": "Un reloj",
+      "composerName": "Gaspar Fernández"
+    },
+    {
+      "title": "Hacia Belén va una burra"
+    },
+    {
+      "title": "Campana sobre campana"
+    },
+    {
+      "title": "Los peces en el río"
+    },
+    {
+      "title": "San Pedro trotó cien años"
+    },
+    {
+      "title": "Cien angelitos"
+    },
+    {
+      "title": "Adeste fideles"
+    },
+    {
+      "title": "Stille Nacht"
+    }
+  ],
+  "eras": [
+    "early",
+    "renaissance",
+    "baroque"
+  ],
+  "formats": [
+    "choral",
+    "early-music"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_abadiasantacruz_es",
+      "url": "https://abadiasantacruz.es/concierto-de-navidad-2026/",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_abadiasantacruz_es",
+  "lastVerifiedAt": "2026-12-07"
+}

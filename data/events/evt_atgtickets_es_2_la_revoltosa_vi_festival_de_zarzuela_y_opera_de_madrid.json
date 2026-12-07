@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_atgtickets_es_2_la_revoltosa_vi_festival_de_zarzuela_y_opera_de_madrid",
+  "slug": "la-revoltosa",
+  "title": "La Revoltosa",
+  "status": "scheduled",
+  "venueId": "ven_nuevo_teatro_alcala",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_atgtickets_es_2_la_revoltosa_vi_festival_de_zarzuela_y_opera_de_madrid_01",
+      "date": "2027-04-02",
+      "time": "20:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_atgtickets_es_2_la_revoltosa_vi_festival_de_zarzuela_y_opera_de_madrid_02",
+      "date": "2027-04-03",
+      "time": "17:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_atgtickets_es_2_la_revoltosa_vi_festival_de_zarzuela_y_opera_de_madrid_03",
+      "date": "2027-04-03",
+      "time": "19:30",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_atgtickets_es_2_la_revoltosa_vi_festival_de_zarzuela_y_opera_de_madrid_04",
+      "date": "2027-04-04",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [],
+  "composers": [
+    {
+      "name": "Ruperto Chapí"
+    }
+  ],
+  "works": [
+    {
+      "title": "La Revoltosa",
+      "composerName": "Ruperto Chapí"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "zarzuela"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_atgtickets_es_2",
+      "url": "https://atgtickets.es/espectaculo/la-revoltosa-vi-festival-de-zarzuela-y-opera-de-madrid",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_atgtickets_es_2",
+  "lastVerifiedAt": "2026-12-07"
+}

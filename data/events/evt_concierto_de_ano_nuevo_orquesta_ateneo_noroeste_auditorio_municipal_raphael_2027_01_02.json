@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_concierto_de_ano_nuevo_orquesta_ateneo_noroeste_auditorio_municipal_raphael_2027_01_02",
+  "slug": "concierto-de-ano-nuevo-orquesta-ateneo-noroeste-auditorio-municipal-raphael-2027-01-02",
+  "title": "Concierto de Año Nuevo — Orquesta Ateneo Noroeste",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_municipal_raphael",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_concierto_de_ano_nuevo_orquesta_ateneo_noroeste_auditorio_municipal_raphael_2027_01_02_01",
+      "date": "2027-01-02",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Ateneo Noroeste",
+      "role": "orchestra"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamientoboadilladelmonte_org",
+      "url": "https://www.ayuntamientoboadilladelmonte.org/sites/default/files/folleto_navidad_2026.pdf",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_ayuntamientoboadilladelmonte_org",
+  "lastVerifiedAt": "2026-12-07"
+}

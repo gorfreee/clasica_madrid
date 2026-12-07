@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_concierto_de_navidad_coral_jacara_parroquia_nuestra_senora_de_las_delicias_2026_12_26",
+  "slug": "concierto-de-navidad-coral-jacara-parroquia-nuestra-senora-de-las-delicias-2026-12-26",
+  "title": "Concierto de Navidad — Coral Jácara",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_nuestra_senora_de_las_delicias",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_concierto_de_navidad_coral_jacara_parroquia_nuestra_senora_de_las_delicias_2026_12_26_01",
+      "date": "2026-12-26",
+      "time": "19:45",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coral Jácara",
+      "role": "choir"
+    },
+    {
+      "name": "Joan Vida",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Actividades-y-eventos/Coral-Jacara/?vgnextchannel=6381f073808fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=71e6d52749212a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-07"
+}

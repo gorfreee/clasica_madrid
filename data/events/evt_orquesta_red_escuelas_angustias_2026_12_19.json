@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_orquesta_red_escuelas_angustias_2026_12_19",
+  "slug": "orquesta-red-escuelas-angustias-2026-12-19",
+  "title": "Orquesta de la Red de Escuelas Municipales",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_nuestra_senora_de_las_angustias",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_orquesta_red_escuelas_angustias_2026_12_19_01",
+      "date": "2026-12-19",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta de la Red de Escuelas Municipales de Música",
+      "role": "orchestra"
+    },
+    {
+      "name": "María Blanca Castillo Sanz",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Actividades-y-eventos/Orquesta-de-la-Red-de-Escuelas-Municipales/?vgnextchannel=6381f073808fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=11cd8a6ee6212a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-07"
+}

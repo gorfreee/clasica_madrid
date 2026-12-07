@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_atgtickets_es_2_gala_de_inauguracion_vi_festival_de_zarzuela_y_opera_de_madrid",
+  "slug": "gala-de-inauguracion-vi-festival-de-zarzuela-y-opera-de-madrid",
+  "title": "Gala de inauguración — VI Festival de Zarzuela y Ópera de Madrid",
+  "status": "scheduled",
+  "venueId": "ven_nuevo_teatro_alcala",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_atgtickets_es_2_gala_de_inauguracion_vi_festival_de_zarzuela_y_opera_de_madrid_01",
+      "date": "2027-03-30",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "zarzuela"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_atgtickets_es_2",
+      "url": "https://atgtickets.es/espectaculo/gala-de-inauguracion-vi-festival-de-zarzuela-y-opera-de-madrid",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_atgtickets_es_2",
+  "lastVerifiedAt": "2026-12-07"
+}

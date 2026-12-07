@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_cntc_concierto_de_navidad",
+  "slug": "folias-antiguas-y-criollas-del-viejo-mundo-al-nuevo-mundo-jordi-savall",
+  "title": "Folías antiguas y criollas. Del Viejo Mundo al Nuevo Mundo — Jordi Savall",
+  "status": "scheduled",
+  "venueId": "ven_teatro_comedia_sala_principal",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_cntc_concierto_de_navidad_01",
+      "date": "2026-12-19",
+      "time": "20:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_cntc_concierto_de_navidad_02",
+      "date": "2026-12-20",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Jordi Savall",
+      "role": "conductor"
+    },
+    {
+      "name": "La Capella Reial de Catalunya",
+      "role": "choir"
+    },
+    {
+      "name": "Hespèrion XXI",
+      "role": "ensemble"
+    },
+    {
+      "name": "Tembembe Ensamble Continuo"
+    },
+    {
+      "name": "Anna Piroli",
+      "role": "soloist"
+    },
+    {
+      "name": "David Sagastume",
+      "role": "soloist"
+    },
+    {
+      "name": "Víctor Sordo",
+      "role": "soloist"
+    },
+    {
+      "name": "Mauro Borgioni",
+      "role": "soloist"
+    },
+    {
+      "name": "Xavier Díaz-Latorre",
+      "role": "soloist"
+    },
+    {
+      "name": "Andrew Lawrence-King",
+      "role": "soloist"
+    },
+    {
+      "name": "Lixsania Fernández",
+      "role": "soloist"
+    },
+    {
+      "name": "Xavier Puertas",
+      "role": "soloist"
+    },
+    {
+      "name": "Pedro Estevan",
+      "role": "soloist"
+    },
+    {
+      "name": "Leopoldo Novoa",
+      "role": "soloist"
+    },
+    {
+      "name": "Ulises Martínez",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Alonso"
+    },
+    {
+      "name": "Gaspar Sanz"
+    },
+    {
+      "name": "Bartomeu Càrceres"
+    },
+    {
+      "name": "Mateo Flecha"
+    },
+    {
+      "name": "Gaspar Fernandes"
+    },
+    {
+      "name": "Juan García de Zéspedes"
+    },
+    {
+      "name": "Santiago de Murcia"
+    },
+    {
+      "name": "Francisco Correa de Arauxo"
+    },
+    {
+      "name": "Juan Arañés"
+    }
+  ],
+  "works": [],
+  "eras": [
+    "renaissance",
+    "baroque"
+  ],
+  "formats": [
+    "early-music",
+    "choral",
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_cntc",
+      "url": "https://teatroclasico.inaem.gob.es/2026/05/21/concierto-de-navidad",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_cntc",
+  "lastVerifiedAt": "2026-12-07"
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_museothyssen_org_recital_dali_freud_hecho_pintura",
+  "slug": "recital-dali-freud-hecho-pintura",
+  "title": "Recital Dalí: Freud hecho pintura",
+  "status": "scheduled",
+  "venueId": "ven_museo_nacional_thyssen_bornemisza",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_museothyssen_org_recital_dali_freud_hecho_pintura_01",
+      "date": "2026-12-19",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Adriana González",
+      "role": "soloist"
+    },
+    {
+      "name": "Iñaki Encina Oyón",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Covatti"
+    },
+    {
+      "name": "André Caplet"
+    },
+    {
+      "name": "Francis Poulenc"
+    },
+    {
+      "name": "Isaac Albéniz"
+    },
+    {
+      "name": "Frederic Mompou"
+    },
+    {
+      "name": "Robert Dussaut"
+    }
+  ],
+  "works": [],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "recital",
+    "lied"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_museothyssen_org",
+      "url": "https://www.museothyssen.org/actividades/recital-dali-freud-hecho-pintura",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_museothyssen_org",
+  "lastVerifiedAt": "2026-12-07"
+}

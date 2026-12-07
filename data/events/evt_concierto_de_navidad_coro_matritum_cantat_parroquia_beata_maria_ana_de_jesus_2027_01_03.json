@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_concierto_de_navidad_coro_matritum_cantat_parroquia_beata_maria_ana_de_jesus_2027_01_03",
+  "slug": "concierto-de-navidad-coro-matritum-cantat-parroquia-beata-maria-ana-de-jesus-2027-01-03",
+  "title": "Concierto de Navidad — Coro Matritum Cantat",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_beata_maria_ana_de_jesus",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_concierto_de_navidad_coro_matritum_cantat_parroquia_beata_maria_ana_de_jesus_2027_01_03_01",
+      "date": "2027-01-03",
+      "time": "20:45",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro Matritum Cantat",
+      "role": "choir"
+    },
+    {
+      "name": "Javier Blanco",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Actividades-y-eventos/Coro-Matritum-Cantat/?vgnextchannel=6381f073808fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=b161f2ede9212a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://patrimonioypaisaje.madrid.es/UnidadWeb/UGBBDD/Actividades/Distritos/Arganzuela/ficheros/ProgramadicyNavArganzuelaDic2026.pdf#page=17",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Publicaciones/DS-Actividades-culturales-y-de-ocio-Municipal-a-celebrar-en-los-proximos-100-dias-quitando-titularidad-municipal/?page=14&vgnextchannel=f9e2f073808fe410VgnVCM1000000c205a0aRCRD&vgnextfmt=default&vgnextoid=3fefd586dbfe8410VgnVCM2000000c205a0aRCRD",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-07"
+}

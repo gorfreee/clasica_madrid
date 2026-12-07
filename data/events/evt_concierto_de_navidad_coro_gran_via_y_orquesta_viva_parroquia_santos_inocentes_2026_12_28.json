@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_concierto_de_navidad_coro_gran_via_y_orquesta_viva_parroquia_santos_inocentes_2026_12_28",
+  "slug": "concierto-de-navidad-coro-gran-via-y-orquesta-viva-parroquia-santos-inocentes-2026-12-28",
+  "title": "Concierto de Navidad — Coro Gran Vía y Orquesta Viva",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_santos_inocentes",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_concierto_de_navidad_coro_gran_via_y_orquesta_viva_parroquia_santos_inocentes_2026_12_28_01",
+      "date": "2026-12-28",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro Gran Vía",
+      "role": "choir"
+    },
+    {
+      "name": "Orquesta Viva",
+      "role": "orchestra"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral",
+    "symphonic"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Actividades-y-eventos/Coro-Gran-Via-y-Orquesta-Viva/?vgnextchannel=6381f073808fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=2c5af2ede9212a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-07"
+}

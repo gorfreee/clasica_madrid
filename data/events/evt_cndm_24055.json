@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_cndm_24055",
+  "slug": "anna-lucia-richter-gerold-huber",
+  "title": "Anna Lucia Richter & Gerold Huber",
+  "status": "scheduled",
+  "venueId": "ven_teatro_zarzuela",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_cndm_24055_01",
+      "date": "2027-01-24",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Anna Lucia Richter",
+      "role": "soloist"
+    },
+    {
+      "name": "Gerold Huber",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Felix Mendelssohn"
+    },
+    {
+      "name": "Franz Schubert"
+    },
+    {
+      "name": "Gustav Mahler"
+    },
+    {
+      "name": "Robert Schumann"
+    }
+  ],
+  "works": [
+    {
+      "title": "Minnelied",
+      "composerName": "Felix Mendelssohn"
+    },
+    {
+      "title": "Auf Flügeln des Gesanges",
+      "composerName": "Felix Mendelssohn"
+    },
+    {
+      "title": "Frühlingslied",
+      "composerName": "Felix Mendelssohn"
+    },
+    {
+      "title": "Suleika",
+      "composerName": "Felix Mendelssohn"
+    },
+    {
+      "title": "Sonntagslied",
+      "composerName": "Felix Mendelssohn"
+    },
+    {
+      "title": "Reiselied",
+      "composerName": "Felix Mendelssohn"
+    },
+    {
+      "title": "Der Einsame, D 800",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Gretchen am Spinnrade, D 118",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Wiegenlied, D 498",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Auf dem Wasser zu singen, D 774",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Der Wanderer an den Mond, D 870",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Rheinlegendchen, n.º 7",
+      "composerName": "Gustav Mahler"
+    },
+    {
+      "title": "Lob des hohen Verstandes, n.º 11",
+      "composerName": "Gustav Mahler"
+    },
+    {
+      "title": "Wer hat dies Liedlein erdacht?, n.º 4",
+      "composerName": "Gustav Mahler"
+    },
+    {
+      "title": "Dichterliebe, op. 48",
+      "composerName": "Robert Schumann"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "recital",
+    "lied"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_cndm",
+      "url": "https://cndm.inaem.gob.es/node/24055",
+      "checkedAt": "2026-12-07",
+      "externalId": "24055"
+    }
+  ],
+  "primarySourceId": "src_cndm",
+  "lastVerifiedAt": "2026-12-07"
+}

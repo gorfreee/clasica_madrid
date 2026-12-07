@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_concierto_de_navidad_coro_tres_olivos_y_orquesta_viva_parroquia_nuestra_senora_de_europa_2026_12_18",
+  "slug": "concierto-de-navidad-coro-tres-olivos-y-orquesta-viva-parroquia-nuestra-senora-de-europa-2026-12-18",
+  "title": "Concierto de Navidad — Coro Tres Olivos y Orquesta Viva",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_nuestra_senora_de_europa",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_concierto_de_navidad_coro_tres_olivos_y_orquesta_viva_parroquia_nuestra_senora_de_europa_2026_12_18_01",
+      "date": "2026-12-18",
+      "time": "20:15",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coral Polifónica Tres Olivos",
+      "role": "choir"
+    },
+    {
+      "name": "Orquesta Viva",
+      "role": "orchestra"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral",
+    "symphonic"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Actividades-y-eventos/Coro-Tres-Olivos-y-Orquesta-Viva/?vgnextchannel=6381f073808fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=6f3c8a6ee6212a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-07"
+}

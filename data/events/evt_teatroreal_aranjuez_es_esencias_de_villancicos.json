@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_teatroreal_aranjuez_es_esencias_de_villancicos",
+  "slug": "esencias-de-villancicos",
+  "title": "Esencias de villancicos",
+  "status": "scheduled",
+  "venueId": "ven_teatro_real_carlos_iii",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_teatroreal_aranjuez_es_esencias_de_villancicos_01",
+      "date": "2026-12-13",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro de la Comunidad de Madrid",
+      "role": "choir"
+    },
+    {
+      "name": "Javier Carmena",
+      "role": "conductor"
+    },
+    {
+      "name": "Daniela Iolkicheva",
+      "role": "soloist"
+    },
+    {
+      "name": "Karina Azizova",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Benjamin Britten"
+    },
+    {
+      "name": "Albert Heinrich Zabel"
+    },
+    {
+      "name": "Albert Guinovart"
+    }
+  ],
+  "works": [
+    {
+      "title": "Ceremonia de villancicos, op. 28",
+      "composerName": "Benjamin Britten"
+    },
+    {
+      "title": "La fuente, op. 23",
+      "composerName": "Albert Heinrich Zabel"
+    },
+    {
+      "title": "Siete villancicos tradicionales españoles",
+      "composerName": "Albert Guinovart"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth",
+    "contemporary"
+  ],
+  "formats": [
+    "choral"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_teatroreal_aranjuez_es",
+      "url": "https://teatroreal.aranjuez.es/esencias-de-villancicos",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_teatroreal_aranjuez_es",
+  "lastVerifiedAt": "2026-12-07"
+}

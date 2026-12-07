@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_concierto_de_ano_nuevo_orquesta_sinfonica_ciudad_de_getafe_teatro_municipal_de_tres_cantos_2027_01_01",
+  "slug": "concierto-de-ano-nuevo-orquesta-sinfonica-ciudad-de-getafe-teatro-municipal-de-tres-cantos-2027-01-01",
+  "title": "Concierto de Año Nuevo — Orquesta Sinfónica Ciudad de Getafe",
+  "status": "scheduled",
+  "venueId": "ven_teatro_municipal_tres_cantos",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_concierto_de_ano_nuevo_orquesta_sinfonica_ciudad_de_getafe_teatro_municipal_de_tres_cantos_2027_01_01_01",
+      "date": "2027-01-01",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Sinfónica Ciudad de Getafe",
+      "role": "orchestra"
+    },
+    {
+      "name": "Carlos Díez",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_cronicanorte_es",
+      "url": "https://www.cronicanorte.es/navidad-2026-tres/259995",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_cronicanorte_es",
+  "lastVerifiedAt": "2026-12-07"
+}
