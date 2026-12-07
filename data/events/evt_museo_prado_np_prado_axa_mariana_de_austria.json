@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_museo_prado_np_prado_axa_mariana_de_austria",
+  "slug": "musica-para-mariana-de-austria",
+  "title": "Música para Mariana de Austria",
+  "status": "scheduled",
+  "venueId": "ven_museo_prado_auditorio",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_museo_prado_np_prado_axa_mariana_de_austria_01",
+      "date": "2026-12-11",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "La Grande Chapelle"
+    },
+    {
+      "name": "Albert Recasens"
+    },
+    {
+      "name": "Raquel Mendes"
+    },
+    {
+      "name": "Florencia Menconi"
+    },
+    {
+      "name": "Guillermo Santoja di Fonzo"
+    },
+    {
+      "name": "Marta Ramírez García-Mina"
+    },
+    {
+      "name": "Marina Cabello"
+    },
+    {
+      "name": "Josías Rodríguez Gándara"
+    },
+    {
+      "name": "Manuel Vilas"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Juan Hidalgo"
+    },
+    {
+      "name": "Cristóbal Galán"
+    }
+  ],
+  "works": [],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "early-music",
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_museo_prado",
+      "url": "https://calcular-seguro.axa.es/documents/d/axa/np_prado_axa_mariana-de-austria",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_museo_prado",
+  "lastVerifiedAt": "2026-12-07"
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_ayto_fuenlabrada_es_concierto_de_a_c3_b1o_nuevo_bianca_tognocchi",
+  "slug": "concierto-de-ano-nuevo-bianca-tognocchi",
+  "title": "Concierto de Año Nuevo — Bianca Tognocchi",
+  "status": "scheduled",
+  "venueId": "ven_teatro_tomas_y_valiente",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_ayto_fuenlabrada_es_concierto_de_a_c3_b1o_nuevo_bianca_tognocchi_01",
+      "date": "2027-01-01",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Bianca Tognocchi"
+    },
+    {
+      "name": "Luis Santana"
+    },
+    {
+      "name": "Orquesta Madrid Sinfónica Décimo Arte"
+    },
+    {
+      "name": "Alberto García López"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_ayto_fuenlabrada_es",
+      "url": "https://www.ayto-fuenlabrada.es/web/portal/w/concierto-de-a%C3%B1o-nuevo-bianca-tognocchi",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_ayto_fuenlabrada_es",
+  "lastVerifiedAt": "2026-12-07"
+}

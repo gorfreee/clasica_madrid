@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_cultura_gob_es_2_cuarteto_quiroga_navidad_html",
+  "slug": "concierto-de-navidad-del-cuarteto-quiroga",
+  "title": "Concierto de Navidad del Cuarteto Quiroga",
+  "status": "scheduled",
+  "venueId": "ven_museo_cerralbo",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_cultura_gob_es_2_cuarteto_quiroga_navidad_html_01",
+      "date": "2026-12-18",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Cuarteto Quiroga"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_cultura_gob_es_2",
+      "url": "https://www.cultura.gob.es/mcerralbo/actividades/conciertos/cuarteto-quiroga-navidad.html",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_cultura_gob_es_2",
+  "lastVerifiedAt": "2026-12-07"
+}

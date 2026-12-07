@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_teatros_canal_conciertos_de_camara_jorcam_2027_01_21_teatros_del_canal_sala_de_cristal",
+  "slug": "conciertos-de-camara-jorcam",
+  "title": "Conciertos de cámara — JORCAM",
+  "status": "scheduled",
+  "venueId": "ven_teatros_canal_sala_cristal",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_teatros_canal_conciertos_de_camara_jorcam_2027_01_21_teatros_del_canal_sala_de_cristal_01",
+      "date": "2027-01-21",
+      "time": "12:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_teatros_canal_conciertos_de_camara_jorcam_2027_01_21_teatros_del_canal_sala_de_cristal_02",
+      "date": "2027-02-25",
+      "time": "12:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_teatros_canal_conciertos_de_camara_jorcam_2027_01_21_teatros_del_canal_sala_de_cristal_03",
+      "date": "2027-03-11",
+      "time": "12:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_teatros_canal_conciertos_de_camara_jorcam_2027_01_21_teatros_del_canal_sala_de_cristal_04",
+      "date": "2027-04-01",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Joven Orquesta de la Comunidad de Madrid"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_teatros_canal",
+      "url": "https://www.cdcm.madrid/teatroscanal/espectaculo/conciertos-gratuitos",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_teatros_canal",
+  "lastVerifiedAt": "2026-12-07"
+}
