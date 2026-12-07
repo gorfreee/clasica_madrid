@@ -35,7 +35,7 @@ export function sitemapPageFilter(page: string): boolean {
   return true;
 }
 
-/** All canonical events, plus only venues whose public scope has programme/history. */
+/** All canonical events and principal venues with programme or history. */
 export function sitemapCatalogPaths(catalog: Catalog, clock: Clock = systemClock): Set<string> {
   const paths = new Set(catalog.events.map((event) => eventPath(event.slug)));
   for (const venue of catalog.venues) {

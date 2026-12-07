@@ -315,6 +315,7 @@ describe('jerarquía de lugares — /lugares y ficha', () => {
   it('la página del Auditorio reúne eventos del padre y de ambas salas', () => {
     const page = buildVenuePageModel(hierarchyCatalog(), 'auditorio-nacional', testClock);
     expect(page?.name).toBe('Auditorio Nacional de Música');
+    expect(page?.parentVenue).toBeNull();
     expect(page?.upcoming.map((item) => item.eventSlug)).toEqual([
       'ocne-sinfonico',
       'ciclo-camara',
@@ -330,6 +331,11 @@ describe('jerarquía de lugares — /lugares y ficha', () => {
     const childPage = buildVenuePageModel(catalog, 'auditorio-nacional-sala-sinfonica', testClock);
     expect(childPage).not.toBeNull();
     expect(childPage?.canonicalPath).toBe('/lugares/auditorio-nacional-sala-sinfonica/');
+    expect(childPage?.parentVenue).toEqual({
+      name: 'Auditorio Nacional de Música',
+      href: '/lugares/auditorio-nacional/',
+    });
+    expect(childPage?.indexable).toBe(false);
     expect(childPage?.upcoming.map((item) => item.eventSlug)).toEqual(['ocne-sinfonico']);
   });
 
@@ -419,11 +425,11 @@ describe('jerarquía de lugares — ingestión, JSON-LD y sitemap', () => {
     expect(page?.jsonLd[0]).not.toHaveProperty('containedInPlace');
   });
 
-  it('el sitemap conserva las URLs indexables de padre e hijos', () => {
+  it('el sitemap conserva el lugar principal y excluye sus salas con programación', () => {
     const map = sitemapCatalogPaths(hierarchyCatalog(), testClock);
     expect(map.has('/lugares/auditorio-nacional/')).toBe(true);
-    expect(map.has('/lugares/auditorio-nacional-sala-sinfonica/')).toBe(true);
-    expect(map.has('/lugares/auditorio-nacional-sala-camara/')).toBe(true);
+    expect(map.has('/lugares/auditorio-nacional-sala-sinfonica/')).toBe(false);
+    expect(map.has('/lugares/auditorio-nacional-sala-camara/')).toBe(false);
   });
 
   it('listVenuesWithUpcoming agrupa por lugar principal', () => {

@@ -37,12 +37,16 @@ const programme = showArchive ? model.previous : model.upcoming.map((item) => ({
   description={model.description}
   canonicalPath={model.canonicalPath}
   indexable={model.indexable}
+  noindexFollow={Boolean(model.parentVenue)}
   jsonLd={model.jsonLd}
   analytics={{ page_type: 'venue', venue_id: model.id, venue_name: model.name }}
 >
   <article class="detail venue-detail">
     <header class="page-hero page-hero--detail">
-      <Eyebrow label="Lugares" href={VENUES_INDEX_PATH} />
+      <Eyebrow
+        label={model.parentVenue?.name ?? 'Lugares'}
+        href={model.parentVenue?.href ?? VENUES_INDEX_PATH}
+      />
       <h1>{model.name}</h1>
       <div class="venue-detail__practical">
         {model.placeAddress ? (
