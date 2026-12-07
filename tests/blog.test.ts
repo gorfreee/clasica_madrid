@@ -8,6 +8,7 @@ import { blogEntrySchema, calendarIso } from '../src/lib/blog/schema.ts';
 import { headerNavigation } from '../src/lib/presentation/nav.ts';
 import {
   articleCtaModel,
+  blogGuidesByVenue,
   blogLastmodMap,
   buildBlogIndexModel,
   relatedArticles,
@@ -125,6 +126,17 @@ describe('publicación y orden', () => {
     expect(relatedArticles(posts, 'borrador')).toEqual([]);
   });
 
+  it('indexa guías publicadas por cada lugar y evita duplicados', () => {
+    const links = blogGuidesByVenue([
+      entry({ id: 'primera', relatedVenues: ['teatro-real'] }),
+      entry({ id: 'reciente', publishedAt: '2026-06-01', relatedVenues: ['teatro-real', 'sala', 'teatro-real'] }),
+      entry({ id: 'privada', draft: true, relatedVenues: ['teatro-real', 'otro'] }),
+    ]);
+    expect(links.get('teatro-real')?.map((link) => link.href)).toEqual(['/blog/reciente/', '/blog/primera/']);
+    expect(links.get('sala')).toEqual([{ href: '/blog/reciente/', title: 'Pieza' }]);
+    expect(links.has('otro')).toBe(false);
+  });
+
   it('no fabrica un índice con un solo apartado', () => {
     expect(tocTree([{ depth: 2, slug: 'solo', text: 'Solo' }])).toEqual([]);
     expect(
@@ -147,8 +159,8 @@ describe('rutas, sitemap y JSON-LD', () => {
     expect(blogPostUrl('temporada-del-real')).toBe('https://clasicamadrid.com/blog/temporada-del-real/');
     expect(publicUrl('/blog')).toBe('https://clasicamadrid.com/blog/');
     const blog = headerNavigation('/blog/cualquier-articulo/');
-    expect(blog.moreCurrent).toBe(true);
-    expect(blog.secondaryLinks[0]?.current).toBe(true);
+    expect(blog.moreCurrent).toBe(false);
+    expect(blog.desktopLinks.find((link) => link.href === '/blog/')?.current).toBe(true);
   });
 
   it('usa updatedAt como lastmod y deja fuera los borradores', () => {

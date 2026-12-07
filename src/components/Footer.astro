@@ -2,7 +2,11 @@
 import { SITE_NAME } from '../lib/presentation/constants.ts';
 import LogoSymbol from './LogoSymbol.astro';
 import WhatsAppChannelLink from './WhatsAppChannelLink.astro';
+import { footerNavigation } from '../lib/presentation/nav.ts';
+import { getPublishedCatalog } from '../lib/presentation/site.ts';
 import { ABOUT_PATH } from '../lib/presentation/urls.ts';
+
+const groups = footerNavigation(await getPublishedCatalog());
 ---
 
 <footer class="site-footer">
@@ -15,6 +19,16 @@ import { ABOUT_PATH } from '../lib/presentation/urls.ts';
   <nav class="site-footer__actions" aria-label="Comunidad y apoyo">
     <WhatsAppChannelLink placement="footer" />
     <a class="site-footer__support" href={`${ABOUT_PATH}#apoya`}>Apoya el proyecto <span aria-hidden="true">→</span></a>
+  </nav>
+  <nav class="site-footer__links" aria-label="Pie de página">
+    {groups.map((group) => (
+      <div>
+        <p class="site-footer__group-title">{group.label}</p>
+        <ul>
+          {group.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </div>
+    ))}
   </nav>
   <p class="site-footer__note">© {SITE_NAME}</p>
 </footer>
@@ -80,6 +94,45 @@ import { ABOUT_PATH } from '../lib/presentation/urls.ts';
   }
 
   .site-footer__support:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .site-footer__links {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1.25rem 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .site-footer__group-title {
+    margin: 0 0 .45rem;
+    color: var(--color-text-muted);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: var(--type-tracking-label);
+    text-transform: uppercase;
+  }
+
+  .site-footer__links ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.7rem;
+    color: var(--color-text);
+    font-size: .875rem;
+    text-decoration: none;
+  }
+
+  .site-footer__links a:hover,
+  .site-footer__links a:focus-visible {
     text-decoration: underline;
     text-underline-offset: .2em;
   }

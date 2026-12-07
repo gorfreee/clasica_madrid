@@ -31,13 +31,13 @@ describe('navegación del encabezado', () => {
     expect(headerNavigation('/eventos/carmen/').desktopLinks[0]?.current).toBe(false);
   });
 
-  it('mantiene Agenda y Lugares como destinos primarios y agrupa las páginas secundarias', () => {
+  it('muestra Agenda, Lugares y Blog como destinos primarios', () => {
     const nav = headerNavigation('/');
     expect(nav.agenda.label).toBe('Agenda');
-    expect(PRIMARY_NAV.map((item) => item.label)).toEqual(['Lugares']);
-    expect(nav.desktopLinks.map((link) => link.label)).toEqual(['Lugares']);
-    expect(SECONDARY_NAV.map((item) => item.label)).toEqual(['Blog', 'Contacto', 'Acerca de']);
-    expect(nav.secondaryLinks.map((link) => link.label)).toEqual(['Blog', 'Contacto', 'Acerca de']);
+    expect(PRIMARY_NAV.map((item) => item.label)).toEqual(['Lugares', 'Blog']);
+    expect(nav.desktopLinks.map((link) => link.label)).toEqual(['Lugares', 'Blog']);
+    expect(SECONDARY_NAV.map((item) => item.label)).toEqual(['Contacto', 'Acerca de']);
+    expect(nav.secondaryLinks.map((link) => link.label)).toEqual(['Contacto', 'Acerca de']);
     expect(nav.mobileMenuLinks.map((link) => link.label)).toEqual([
       'Lugares',
       'Blog',
@@ -48,13 +48,12 @@ describe('navegación del encabezado', () => {
     expect(PRIMARY_NAV.concat(SECONDARY_NAV).some((item) => item.href.includes('/agenda/'))).toBe(false);
   });
 
-  it('las landings SEO de agenda no forman parte de la navegación ni marcan Agenda como actual', () => {
+  it('las landings SEO de agenda no forman parte de la cabecera ni marcan Agenda como actual', () => {
     for (const path of ['/agenda/gratis/', '/agenda/fin-de-semana/']) {
       const nav = headerNavigation(path);
       expect(nav.agenda).toMatchObject({ href: '/', label: 'Agenda', current: false });
-      expect(nav.desktopLinks.map((link) => link.href)).toEqual(['/lugares/']);
+      expect(nav.desktopLinks.map((link) => link.href)).toEqual(['/lugares/', '/blog/']);
       expect(nav.secondaryLinks.map((link) => link.href)).toEqual([
-        '/blog/',
         '/contacto/',
         '/acerca-de/',
       ]);
@@ -66,7 +65,6 @@ describe('navegación del encabezado', () => {
     expect(nav.agenda.current).toBe(false);
     expect(nav.desktopLinks[0]?.current).toBe(false);
     expect(nav.secondaryLinks).toEqual([
-      { href: '/blog/', label: 'Blog', current: false },
       { href: '/contacto/', label: 'Contacto', current: false },
       { href: '/acerca-de/', label: 'Acerca de', current: true },
     ]);
@@ -76,9 +74,8 @@ describe('navegación del encabezado', () => {
 
   it('coloca Acerca de al final del menú y marca Contacto como activa', () => {
     const nav = headerNavigation('/contacto/');
-    expect(SECONDARY_NAV.map((item) => item.href)).toEqual(['/blog/', '/contacto/', '/acerca-de/']);
+    expect(SECONDARY_NAV.map((item) => item.href)).toEqual(['/contacto/', '/acerca-de/']);
     expect(nav.secondaryLinks).toEqual([
-      { href: '/blog/', label: 'Blog', current: false },
       { href: '/contacto/', label: 'Contacto', current: true },
       { href: '/acerca-de/', label: 'Acerca de', current: false },
     ]);
@@ -101,9 +98,10 @@ describe('navegación del encabezado', () => {
       { href: '/acerca-de/', label: 'Acerca de', current: false },
       { href: '/recursos/', label: 'Recursos', current: true },
     ]);
-    expect(nav.desktopLinks.map((link) => link.label)).toEqual(['Lugares']);
+    expect(nav.desktopLinks.map((link) => link.label)).toEqual(['Lugares', 'Blog']);
     expect(nav.mobileMenuLinks.map((link) => link.label)).toEqual([
       'Lugares',
+      'Blog',
       'Acerca de',
       'Recursos',
     ]);
@@ -115,11 +113,11 @@ describe('navegación del encabezado', () => {
       const nav = headerNavigation(path);
       expect(nav.agenda.current).toBe(false);
       expect(nav.desktopLinks[0]?.current).toBe(false);
-      expect(nav.moreCurrent).toBe(true);
-      expect(nav.secondaryLinks[0]).toEqual({ href: '/blog/', label: 'Blog', current: true });
+      expect(nav.moreCurrent).toBe(false);
+      expect(nav.desktopLinks[1]).toEqual({ href: '/blog/', label: 'Blog', current: true });
       expect(nav.mobileMenuLinks.find((link) => link.label === 'Blog')?.current).toBe(true);
     }
-    expect(headerNavigation('/lugares/').secondaryLinks[0]?.current).toBe(false);
+    expect(headerNavigation('/lugares/').desktopLinks[1]?.current).toBe(false);
   });
 
   it('no arrastra Más como activo en Agenda o Lugares', () => {

@@ -47,6 +47,7 @@ export type VenuePageModel = {
   id: string;
   name: string;
   slug: string;
+  rootVenueSlug: string;
   parentVenue: { name: string; href: string } | null;
   municipality: string;
   showMunicipality: boolean;
@@ -154,6 +155,7 @@ export function buildVenuePageModel(
     id: venue.id,
     name: pageName,
     slug: venue.slug,
+    rootVenueSlug: principal.slug,
     parentVenue: principal.id === venue.id ? null : { name: principal.name, href: venuePath(principal.slug) },
     municipality: principal.municipality,
     showMunicipality,

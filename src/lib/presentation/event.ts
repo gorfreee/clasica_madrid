@@ -13,8 +13,8 @@ import {
   type Clock,
   systemClock,
 } from '../domain/index.ts';
-import type { ResolvedEvent } from '../domain/resolve.ts';
-import { isMadridMunicipality } from '../domain/normalize.ts';
+import type { ResolvedEvent, ResolvedOccurrence } from '../domain/resolve.ts';
+import { isMadridMunicipality, normalizeText } from '../domain/normalize.ts';
 import {
   accessLabels,
   eraLabels,
@@ -97,6 +97,8 @@ export type EventPageModel = {
   id: string;
   slug: string;
   venueId: string;
+  venueSlug: string;
+  rootVenueSlug: string;
   statusLabel: string;
   isPast: boolean;
   venueName: string;
@@ -124,6 +126,7 @@ export type EventPageModel = {
   lastVerifiedAt: string;
   jsonLd: Record<string, unknown>[];
   relatedConcerts: AgendaItemModel[];
+  relatedConcertsElsewhere: AgendaItemModel[];
 };
 
 export function listEventPageSlugs(catalog: Catalog): string[] {
@@ -161,16 +164,44 @@ export function buildEventPageModel(
   const titlePeers = titlePeersFor(catalog, baseTitle);
   model.documentTitle = buildEventDocumentTitles(titlePeers, now).get(resolved.event.id)
     ?? model.documentTitle;
-  const seen = new Set([resolved.event.id]);
-  model.relatedConcerts = listUpcomingOccurrences(catalog, fixedClock)
-    .filter((item) => {
-      if (item.resolved.rootVenue.id !== resolved.rootVenue.id || seen.has(item.resolved.event.id)) return false;
-      seen.add(item.resolved.event.id);
-      return true;
-    })
-    .slice(0, 3)
-    .map(toAgendaItem);
+  const related = selectRelatedConcerts(resolved, listUpcomingOccurrences(catalog, fixedClock));
+  model.relatedConcerts = related.atVenue.map(toAgendaItem);
+  model.relatedConcertsElsewhere = related.elsewhere.map(toAgendaItem);
   return model;
+}
+
+function selectRelatedConcerts(current: ResolvedEvent, upcoming: readonly ResolvedOccurrence[]) {
+  const limit = 3;
+  const seen = new Set([current.event.id]);
+  const composers = new Set(current.event.composers.map(({ name }) => normalizeText(name)).filter(Boolean));
+  const primaryFormat = current.event.formats[0];
+  const atVenue: ResolvedOccurrence[] = [];
+  const byComposer: ResolvedOccurrence[] = [];
+  const byFormat: ResolvedOccurrence[] = [];
+
+  // The occurrence list is chronological. The first occurrence of an event
+  // is the one to show, and shared composers take priority over shared format.
+  for (const item of upcoming) {
+    const { event, rootVenue } = item.resolved;
+    if (seen.has(event.id)) continue;
+    seen.add(event.id);
+
+    if (rootVenue.id === current.rootVenue.id) {
+      if (atVenue.length < limit) atVenue.push(item);
+    } else if (byComposer.length < limit) {
+      if (event.composers.some(({ name }) => composers.has(normalizeText(name)))) {
+        byComposer.push(item);
+      } else if (byFormat.length < limit && primaryFormat && event.formats[0] === primaryFormat) {
+        byFormat.push(item);
+      }
+    }
+
+    if (atVenue.length === limit && (
+      byComposer.length === limit || (composers.size === 0 && (!primaryFormat || byFormat.length === limit))
+    )) break;
+  }
+
+  return { atVenue, elsewhere: [...byComposer, ...byFormat].slice(0, limit) };
 }
 
 export function toEventPageModel(resolved: ResolvedEvent, clock: Clock = systemClock): EventPageModel {
@@ -207,6 +238,8 @@ export function toEventPageModel(resolved: ResolvedEvent, clock: Clock = systemC
     id: event.id,
     slug: event.slug,
     venueId: rootVenue.id,
+    venueSlug: venue.slug,
+    rootVenueSlug: rootVenue.slug,
     statusLabel: eventStatusLabel(event.status),
     isPast,
     venueName: rootVenue.name,
@@ -246,6 +279,7 @@ export function toEventPageModel(resolved: ResolvedEvent, clock: Clock = systemC
     lastVerifiedAt: event.lastVerifiedAt,
     jsonLd: buildMusicEventJsonLd(resolved),
     relatedConcerts: [],
+    relatedConcertsElsewhere: [],
   };
 }
 

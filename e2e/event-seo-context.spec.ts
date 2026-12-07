@@ -68,7 +68,7 @@ test('la navegación contextual funciona en fichas futuras y de archivo, tambié
       const widthInfo = await page.evaluate(() => ({ client: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
       expect(widthInfo.scroll).toBe(widthInfo.client);
     }
-    const link = page.locator('.related-concerts h3 a').first();
+    const link = page.getByRole('region', { name: `Más conciertos en ${principal.name}` }).locator('h3 a').first();
     const target = await link.getAttribute('href');
     await link.click();
     await expect(page).toHaveURL(target!);
@@ -76,7 +76,7 @@ test('la navegación contextual funciona en fichas futuras y de archivo, tambié
   }
 });
 
-test('no renderiza sección ni encabezado de relacionados sin otros conciertos próximos', async ({ page }) => {
+test('omite el bloque del lugar cuando no tiene otros conciertos próximos', async ({ page }) => {
   const catalog = await loadCatalogFromDir(defaultDataDir());
   const upcoming = listUpcomingOccurrences(catalog);
   const candidate = catalog.events.find((event) => {
@@ -86,7 +86,6 @@ test('no renderiza sección ni encabezado de relacionados sin otros conciertos p
   });
   expect(candidate).toBeTruthy();
   await page.goto(`/eventos/${candidate!.slug}/`);
-  await expect(page.locator('.related-concerts')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: /^Más conciertos en / })).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(candidate!.title);
 });

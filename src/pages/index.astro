@@ -5,6 +5,8 @@ import AgendaList from '../components/AgendaList.astro';
 import EmptyState from '../components/EmptyState.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import PageHero from '../components/PageHero.astro';
+import { EXPLORE_NAV } from '../lib/presentation/nav.ts';
+import { VENUES_INDEX_PATH } from '../lib/presentation/urls.ts';
 import { loadAgendaPage } from '../lib/presentation/site.ts';
 import { serializeJsonForScript } from '../lib/util/json-script.ts';
 
@@ -21,6 +23,13 @@ const model = await loadAgendaPage(Astro.url);
     </h1>
     <p class="lede">De las grandes salas a los pequeños espacios, todos los conciertos de música clásica reunidos en una sola agenda</p>
   </PageHero>
+
+  <nav class="agenda-explore" aria-labelledby="agenda-explore-label">
+    <span id="agenda-explore-label">Explorar</span>
+    <ul>
+      {EXPLORE_NAV.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+    </ul>
+  </nav>
 
   {
     model.isEmptyCatalog ? (
@@ -49,6 +58,7 @@ const model = await loadAgendaPage(Astro.url);
                 <p data-agenda-showing>{model.showingCountLabel}</p>
                 <p data-agenda-load-error hidden role="alert">{model.fullAgendaLoadErrorMessage}</p>
                 <button type="button" data-load-full-agenda>{model.showAllLabel}</button>
+                <a class="agenda-more__venues" href={VENUES_INDEX_PATH}>Ver conciertos por lugar</a>
               </div>
             )
           }
@@ -75,3 +85,42 @@ const model = await loadAgendaPage(Astro.url);
     )
   }
 </Layout>
+
+<style>
+  .agenda-explore,
+  .agenda-explore ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .5rem 1.25rem;
+  }
+
+  .agenda-explore {
+    margin-block: 0 1.5rem;
+    padding-block: .75rem;
+    border-bottom: 1px solid var(--color-border);
+    font-size: .875rem;
+  }
+
+  .agenda-explore span {
+    font-weight: 800;
+  }
+
+  .agenda-explore ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .agenda-explore a,
+  .agenda-more__venues {
+    color: var(--color-text);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .agenda-more__venues {
+    font-size: .875rem;
+  }
+</style>

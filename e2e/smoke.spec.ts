@@ -256,7 +256,7 @@ test.describe('pie de página', () => {
     await expect(visibleOccurrences(page).first()).toBeVisible();
 
     const footer = page.locator('footer');
-    await expect(footer.getByRole('link', { name: 'Contacto' })).toHaveCount(0);
+    await expect(footer.getByRole('link', { name: 'Contacto' })).toHaveAttribute('href', '/contacto/');
 
     const footerLogo = footer.getByRole('link', { name: 'Clásica Madrid, volver al comienzo' });
     await footerLogo.scrollIntoViewIfNeeded();
