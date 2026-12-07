@@ -340,13 +340,14 @@ test.describe('navegación del encabezado', () => {
     await expect(page).toHaveURL('/');
   });
 
-  test('en escritorio Agenda y Lugares están a la vista y Más abre Acerca de', async ({ page }) => {
+  test('en escritorio Agenda, Lugares y Blog están a la vista y Más abre Acerca de', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');
     const nav = page.getByRole('navigation', { name: 'Principal' });
     const more = nav.getByRole('button', { name: 'Más' });
     await expect(nav.getByRole('link', { name: 'Agenda' })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Lugares' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Blog' })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'Agenda' })).toHaveAttribute('aria-current', 'page');
     await expect(more).toBeVisible();
     await expect(more).toHaveAttribute('aria-expanded', 'false');
@@ -466,7 +467,7 @@ test.describe('sitemap interno', () => {
     expect(indexXml).not.toContain('/_agenda');
     const loc = indexXml.match(/<loc>([^<]+)<\/loc>/)?.[1];
     if (loc) {
-      const sitemap = await request.get(loc);
+      const sitemap = await request.get(new URL(loc).pathname);
       expect(await sitemap.text()).not.toContain('/_agenda');
     }
   });

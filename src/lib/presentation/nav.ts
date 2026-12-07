@@ -1,4 +1,6 @@
-import { ABOUT_PATH, AGENDA_PATH, BLOG_PATH, CONTACT_PATH, VENUES_INDEX_PATH } from './urls.ts';
+import type { Catalog } from '../domain/catalog.ts';
+import { findVenueBySlug, isChildVenue } from '../domain/index.ts';
+import { ABOUT_PATH, AGENDA_PATH, agendaLandingPath, BLOG_PATH, CONTACT_PATH, venuePath, VENUES_INDEX_PATH } from './urls.ts';
 
 export type NavItemDefinition = {
   href: string;
@@ -46,15 +48,15 @@ export const PRIMARY_NAV: readonly NavItemDefinition[] = [
     label: 'Lugares',
     currentWhen: (path) => path === '/lugares' || path.startsWith('/lugares/'),
   },
-];
-
-/** Secondary pages grouped under «Más» on desktop and the mobile menu. */
-export const SECONDARY_NAV: readonly NavItemDefinition[] = [
   {
     href: BLOG_PATH,
     label: 'Blog',
     currentWhen: (path) => path === '/blog' || path.startsWith('/blog/'),
   },
+];
+
+/** Secondary pages grouped under «Más» on desktop and the mobile menu. */
+export const SECONDARY_NAV: readonly NavItemDefinition[] = [
   {
     href: CONTACT_PATH,
     label: 'Contacto',
@@ -64,6 +66,35 @@ export const SECONDARY_NAV: readonly NavItemDefinition[] = [
     label: 'Acerca de',
   },
 ];
+
+export const EXPLORE_NAV = [
+  { href: agendaLandingPath('gratis'), label: 'Conciertos gratis' },
+  { href: agendaLandingPath('fin-de-semana'), label: 'Este fin de semana' },
+  ...PRIMARY_NAV,
+];
+
+const FEATURED_VENUE_SLUGS = [
+  'auditorio-nacional-de-musica',
+  'teatro-real',
+  'teatro-de-la-zarzuela',
+  'fundacion-juan-march',
+  'teatro-monumental',
+  'centrocentro-6013703',
+  'ateneo-de-madrid',
+  'circulo-de-bellas-artes',
+];
+
+export function footerNavigation(catalog: Catalog) {
+  const featuredVenues = FEATURED_VENUE_SLUGS.flatMap((slug) => {
+    const venue = findVenueBySlug(catalog, slug);
+    return venue && !isChildVenue(venue) ? [{ href: venuePath(venue.slug), label: venue.name }] : [];
+  });
+  return [
+    { label: 'Explorar', links: [AGENDA_NAV, ...EXPLORE_NAV] },
+    { label: 'Lugares destacados', links: featuredVenues },
+    { label: 'Clásica Madrid', links: SECONDARY_NAV },
+  ].filter((group) => group.links.length > 0);
+}
 
 export const MORE_LABEL = 'Más';
 export const MOBILE_MENU_LABEL = 'Menú de secciones';

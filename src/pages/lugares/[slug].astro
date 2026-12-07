@@ -4,6 +4,7 @@ import AgendaItem from '../../components/AgendaItem.astro';
 import ExternalAction from '../../components/ExternalAction.astro';
 import Eyebrow from '../../components/Eyebrow.astro';
 import PlaceAddress from '../../components/PlaceAddress.astro';
+import RelatedGuides from '../../components/blog/RelatedGuides.astro';
 import ShareAction from '../../components/ShareAction.astro';
 import { buildVenueShare } from '../../lib/presentation/share.ts';
 import { loadVenuePage, loadVenueSlugs } from '../../lib/presentation/site.ts';
@@ -81,6 +82,7 @@ const programme = showArchive ? model.previous : model.upcoming.map((item) => ({
         )
       }
     </section>
+    <RelatedGuides venueSlugs={[model.slug, model.rootVenueSlug]} />
   </article>
   <script>
     import { initVenueAnalytics } from '../../lib/analytics/browser.ts';

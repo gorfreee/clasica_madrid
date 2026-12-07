@@ -215,3 +215,39 @@ describe('otros próximos conciertos del lugar', () => {
     expect(buildEventPageModel(richCatalog(), 'recital-de-organo', testClock)!.relatedConcerts).toEqual([]);
   });
 });
+
+describe('conciertos relacionados en otros lugares', () => {
+  it('prioriza un compositor común, completa con el formato principal y omite repetidos y cancelados', () => {
+    const other = makeVenue({ id: 'ven_other', slug: 'otro', name: 'Otro lugar' });
+    const otherEvent = (id: string, date: string) => makeEvent({
+      ...repeatedEvent(id, date), venueId: other.id, composers: [], formats: [],
+    });
+    const preferred = otherEvent('evt_composer', '2026-10-28');
+    preferred.composers = [{ name: 'César Franck' }];
+    preferred.occurrences.push({ ...preferred.occurrences[0]!, id: 'occ_second', date: '2026-10-29' });
+    preferred.formats = ['organ'];
+    const current = makeEvent({
+      composers: [{ name: 'Cesar Franck' }],
+      formats: ['organ', 'symphonic'],
+    });
+    const catalog = makeCatalog({
+      venues: [makeVenue(), room('ven_sibling', 'Sala A'), other],
+      events: [
+        current,
+        preferred,
+        { ...repeatedEvent('evt_sibling', '2026-10-22'), venueId: 'ven_sibling', formats: ['organ'] },
+        { ...otherEvent('evt_format_first', '2026-10-20'), formats: ['organ'] },
+        { ...otherEvent('evt_format_second', '2026-10-21'), formats: ['organ'] },
+        { ...otherEvent('evt_format_third', '2026-10-23'), formats: ['organ'] },
+        { ...otherEvent('evt_secondary_only', '2026-10-18'), formats: ['symphonic', 'organ'] },
+        { ...otherEvent('evt_cancelled', '2026-10-18'), formats: ['organ'], status: 'cancelled' },
+        { ...otherEvent('evt_past', '2026-08-31'), formats: ['organ'] },
+      ],
+    });
+    const model = buildEventPageModel(catalog, current.slug, testClock)!;
+    expect(model.relatedConcerts.map((item) => item.eventSlug)).toEqual(['evt_sibling']);
+    expect(model.relatedConcertsElsewhere.map((item) => item.eventSlug))
+      .toEqual(['evt_composer', 'evt_format_first', 'evt_format_second']);
+    expect(model.relatedConcertsElsewhere[0]?.date).toBe('2026-10-28');
+  });
+});

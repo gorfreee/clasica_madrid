@@ -1,0 +1,27 @@
+---
+import { loadVenueGuideLinks } from '../../lib/blog/load.ts';
+
+type Props = {
+  venueSlugs: readonly string[];
+};
+
+const { venueSlugs } = Astro.props;
+const guides = await loadVenueGuideLinks(venueSlugs);
+---
+
+{guides.length > 0 && (
+  <section class="detail-section" aria-labelledby="guias-relacionadas">
+    <div class="section-heading"><h2 id="guias-relacionadas">Guías relacionadas</h2></div>
+    <ul class="editorial-list editorial-list--supporting">
+      {guides.map((guide) => <li><a href={guide.href}>{guide.title}</a></li>)}
+    </ul>
+  </section>
+)}
+
+<style>
+  a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+</style>

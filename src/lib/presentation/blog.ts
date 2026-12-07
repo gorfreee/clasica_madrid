@@ -108,6 +108,21 @@ export function publishedBlogPosts(posts: readonly BlogPostMeta[]): BlogPostMeta
   return posts.filter(isPublishedBlogPost).sort(compareBlogPosts);
 }
 
+export type BlogGuideLink = { href: string; title: string };
+
+export function blogGuidesByVenue(posts: readonly BlogPostMeta[]): ReadonlyMap<string, readonly BlogGuideLink[]> {
+  const links = new Map<string, BlogGuideLink[]>();
+  for (const post of publishedBlogPosts(posts)) {
+    const link = { href: blogPostPath(post.id), title: post.title };
+    for (const slug of new Set(post.relatedVenues)) {
+      const guides = links.get(slug) ?? [];
+      guides.push(link);
+      links.set(slug, guides);
+    }
+  }
+  return links;
+}
+
 export function buildBlogIndexModel(posts: readonly BlogPostMeta[]): BlogIndexModel {
   const published = publishedBlogPosts(posts);
   const featured = published.find((post) => post.featured) ?? null;

@@ -5,6 +5,7 @@ import CalendarAction from '../../../components/CalendarAction.astro';
 import ExternalAction from '../../../components/ExternalAction.astro';
 import Eyebrow from '../../../components/Eyebrow.astro';
 import PlaceAddress from '../../../components/PlaceAddress.astro';
+import RelatedGuides from '../../../components/blog/RelatedGuides.astro';
 import ShareAction from '../../../components/ShareAction.astro';
 import { daysUntilEvent, isFreeAccess } from '../../../lib/analytics/page.ts';
 import { formatSourceCitationMeta } from '../../../lib/presentation/labels.ts';
@@ -237,6 +238,17 @@ const share = buildEventShare({
         </section>
       )
     }
+    {
+      model.relatedConcertsElsewhere.length > 0 && (
+        <section class="detail-section related-concerts" aria-labelledby="otros-lugares-titulo">
+          <div class="section-heading"><h2 id="otros-lugares-titulo">Conciertos relacionados en otros lugares</h2></div>
+          <div class="related-concerts__list">
+            {model.relatedConcertsElsewhere.map((item) => <AgendaItem item={item} />)}
+          </div>
+        </section>
+      )
+    }
+    <RelatedGuides venueSlugs={[model.venueSlug, model.rootVenueSlug]} />
   </article>
   <script>
     import { initEventAnalytics } from '../../../lib/analytics/browser.ts';

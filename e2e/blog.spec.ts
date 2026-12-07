@@ -88,7 +88,7 @@ test.describe('blog', () => {
     );
   });
 
-  test('no desborda en móvil y Blog queda activo en Más y en el menú', async ({ page }) => {
+  test('no desborda en móvil y Blog queda activo en la cabecera y el menú móvil', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/blog/');
 
@@ -106,13 +106,11 @@ test.describe('blog', () => {
 
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/blog/');
-    const more = page.getByRole('button', { name: 'Más' });
-    await expect(more).toHaveAttribute('aria-current', 'true');
-    await more.click();
-    await expect(page.locator('#nav-more-panel').getByRole('link', { name: 'Blog' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
+    const nav = page.getByRole('navigation', { name: 'Principal' });
+    const blog = nav.getByRole('link', { name: 'Blog' });
+    await expect(blog).toBeVisible();
+    await expect(blog).toHaveAttribute('aria-current', 'page');
+    await expect(nav.getByRole('button', { name: 'Más' })).not.toHaveAttribute('aria-current');
   });
 
   test('el sitemap incluye /blog/ y omite el borrador', async ({ request }) => {

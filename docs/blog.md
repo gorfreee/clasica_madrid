@@ -50,7 +50,7 @@ draft: true
 | `heroCredit` | no | Crédito visible. No lo inventes. |
 | `heroCreditUrl` | no | Solo si hay `heroCredit`. URL http(s). |
 | `tags` | no | Lista de textos cortos. Sirven para artículos relacionados. No generan páginas. |
-| `relatedVenues` | no | Slugs públicos de `/lugares/{slug}/`, también salas. El build falla si el slug no está en el catálogo. |
+| `relatedVenues` | no | Slugs públicos de `/lugares/{slug}/`, también salas. El build falla si el slug no está en el catálogo. Los artículos publicados enlazan a estos lugares y las fichas del lugar y sus conciertos enlazan al artículo. |
 | `featured` | no | Como mucho uno destaca en `/blog/`: el publicado más reciente con `featured: true`. |
 | `draft` | no | Por defecto `false`. `true` impide cualquier URL pública. |
 
