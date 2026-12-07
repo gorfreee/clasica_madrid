@@ -16,8 +16,7 @@ import {
 import { isMadridMunicipality } from '../domain/normalize.ts';
 import { eventComposerNames } from '../domain/repertoire.ts';
 import type { Format } from '../schemas/taxonomies.ts';
-import { pageDocumentTitle } from './constants.ts';
-import { compactText, DOCUMENT_TITLE_TARGET, selectCompactTitles } from './search-metadata.ts';
+import { compactText } from './search-metadata.ts';
 import type { Venue } from '../schemas/venue.ts';
 import { areaLabels, eventStatusLabel, formatLabels, occurrenceStatusLabels } from './labels.ts';
 import { buildVenueJsonLd } from './json-ld.ts';
@@ -160,7 +159,7 @@ export function buildVenuePageModel(
   const address = principal.address ?? venue.address ?? null;
   const url = principal.url ?? venue.url ?? null;
   return {
-    title: venueTitles(catalog).get(venue.id) ?? venueDocumentTitle(pageName),
+    title: venueDocumentTitle(pageName),
     description: venueDescription(venue, programme),
     canonicalPath: venuePath(venue.slug),
     id: venue.id,
@@ -193,22 +192,6 @@ export function buildVenuePageModel(
 /** SEO / document title for a venue ficha. Layout appends the site brand. */
 export function venueDocumentTitle(venueName: string): string {
   return `Conciertos en ${venueName}`;
-}
-
-const titlesByCatalog = new WeakMap<Catalog, Map<string, string>>();
-
-function venueTitles(catalog: Catalog): Map<string, string> {
-  const cached = titlesByCatalog.get(catalog);
-  if (cached) return cached;
-  const nameLimit = DOCUMENT_TITLE_TARGET - pageDocumentTitle('').length;
-  const titles = selectCompactTitles(new Map(catalog.venues.map((venue) => {
-    const full = venueDocumentTitle(venue.name);
-    const compact = pageDocumentTitle(full).length <= DOCUMENT_TITLE_TARGET
-      ? full : compactText(venue.name, nameLimit);
-    return [venue.id, { full, compact }];
-  })));
-  titlesByCatalog.set(catalog, titles);
-  return titles;
 }
 
 function venueDescription(venue: Venue, programme: VenueProgramme | null): string {

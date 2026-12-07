@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { pageDocumentTitle } from '../src/lib/presentation/constants.ts';
-import { DOCUMENT_TITLE_TARGET } from '../src/lib/presentation/search-metadata.ts';
 import { buildEventPageModel } from '../src/lib/presentation/event.ts';
 import { buildEventDocumentTitles, EVENT_DESCRIPTION_MAX_LENGTH } from '../src/lib/presentation/event-seo.ts';
 import { listCanonicalEvents } from '../src/lib/domain/index.ts';
@@ -25,8 +24,8 @@ describe('diferenciación factual de fichas', () => {
     const before = JSON.stringify(catalog);
     const a = buildEventPageModel(catalog, 'evt_a', testClock)!;
     const b = buildEventPageModel(catalog, 'evt_b', testClock)!;
-    expect(a.documentTitle).toBe('Mismo concierto · 28 oct 2026');
-    expect(b.documentTitle).toBe('Mismo concierto · 29 oct 2026');
+    expect(a.documentTitle).toBe('Mismo concierto · Auditorio Nacional de Música · 28 oct 2026');
+    expect(b.documentTitle).toBe('Mismo concierto · Auditorio Nacional de Música · 29 oct 2026');
     expect(a.title).toBe(events[0]!.title);
     expect(b.title).toBe(events[1]!.title);
     expect(buildEventPageModel(catalog, 'alias-anterior', testClock)?.documentTitle).toBe(a.documentTitle);
@@ -72,6 +71,16 @@ describe('diferenciación factual de fichas', () => {
       .toBe(venueInTitle.title);
   });
 
+  it('evita repetir una sede ya nombrada y distingue nombres que solo coinciden en parte', () => {
+    const venue = makeVenue({ name: 'Sala 1' });
+    const exact = makeEvent({ title: 'Recital en SALA 1', venueId: venue.id });
+    const partial = makeEvent({ title: 'Aniversario de Sala 10', venueId: venue.id });
+    const catalog = makeCatalog({ venues: [venue], events: [exact] });
+    expect(buildEventPageModel(catalog, exact.slug, testClock)?.documentTitle).toBe(exact.title);
+    const other = makeCatalog({ venues: [venue], events: [partial] });
+    expect(buildEventPageModel(other, partial.slug, testClock)?.documentTitle).toBe('Aniversario de Sala 10 · Sala 1');
+  });
+
   it('toma la representación próxima, o la última del archivo, sin fusionar funciones', () => {
     const event = repeatedEvent('evt_a', '2026-10-28');
     event.occurrences.unshift({ id: 'occ_past', date: '2026-07-01', time: '20:00', status: 'scheduled' });
@@ -105,7 +114,7 @@ describe('diferenciación factual de fichas', () => {
     expect(a!.description).not.toContain('Piotr Ilich Chaikovski');
     for (const page of [a!, b!]) {
       expect(page.description).toContain('Sinfónico');
-      expect(pageDocumentTitle(page.documentTitle).length).toBeLessThanOrEqual(DOCUMENT_TITLE_TARGET);
+      expect(page.documentTitle).toContain(`${page.title} · ${page.venueName}`);
       expect(page.description.length).toBeLessThanOrEqual(EVENT_DESCRIPTION_MAX_LENGTH);
       const entities = page.jsonLd.filter((item) => item['@type'] === 'MusicEvent');
       expect(entities).toHaveLength(1);
@@ -123,15 +132,19 @@ describe('diferenciación factual de fichas', () => {
     expect(page.description).toContain('1 jul 2026, 20:00');
   });
 
-  it('el catálogo publicado mantiene títulos únicos tras abreviar', async () => {
+  it('el catálogo publicado mantiene títulos únicos con la sede principal', async () => {
     const catalog = await loadCatalogFromDir(defaultDataDir());
     const events = listCanonicalEvents(catalog);
     const titles = buildEventDocumentTitles(events, testClock.now());
     const rendered = [...titles.values()].map(pageDocumentTitle);
     expect(new Set(rendered).size).toBe(events.length);
+    for (const { event, rootVenue } of events) {
+      expect(titles.get(event.id)).toContain(event.title);
+      expect(titles.get(event.id)).toContain(rootVenue.name);
+    }
   });
 
-  it('mantiene los títulos completos si dos prefijos abreviados colisionan', () => {
+  it('conserva los finales que distinguen dos nombres largos', () => {
     const prefix = 'Festival de Música Clásica de la Comunidad de Madrid';
     const a = makeEvent({ title: `${prefix} y piano a cuatro manos` });
     const b = makeEvent({ id: 'evt_b', slug: 'evt_b', title: `${prefix} y concierto de violín` });
@@ -142,11 +155,12 @@ describe('diferenciación factual de fichas', () => {
     expect(pageA!.documentTitle).not.toBe(pageB!.documentTitle);
   });
 
-  it('omite el sufijo del lugar cuando el nombre del concierto ya ocupa el espacio', () => {
+  it('conserva el título, la sede y la marca aunque superen los 75 caracteres', () => {
     const event = makeEvent({ title: 'Recital de piano y violín con música de cámara' });
     const page = buildEventPageModel(makeCatalog({ events: [event] }), event.slug, testClock)!;
-    expect(page.documentTitle).toBe(event.title);
-    expect(pageDocumentTitle(page.documentTitle).length).toBeLessThanOrEqual(DOCUMENT_TITLE_TARGET);
+    const rendered = pageDocumentTitle(page.documentTitle);
+    expect(rendered).toBe(`${event.title} · Auditorio Nacional de Música — Clásica Madrid`);
+    expect(rendered.length).toBeGreaterThan(75);
   });
 });
 

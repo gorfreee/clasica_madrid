@@ -6,7 +6,6 @@ import { listUpcomingOccurrences } from '../src/lib/domain/index.ts';
 import { eventComposerNames } from '../src/lib/domain/repertoire.ts';
 import { buildEventPageModel } from '../src/lib/presentation/event.ts';
 import { EVENT_DESCRIPTION_MAX_LENGTH } from '../src/lib/presentation/event-seo.ts';
-import { DOCUMENT_TITLE_TARGET } from '../src/lib/presentation/search-metadata.ts';
 
 const TITLE = 'Ibermúsica. London Philharmonic Orchestra';
 const LONDON = [
@@ -18,9 +17,7 @@ test('London Philharmonic mantiene el H1 y diferencia title y description', asyn
   const descriptions: string[] = [];
   for (const event of LONDON) {
     await page.goto(`/eventos/${event.slug}/`);
-    const title = await page.title();
-    expect(title).toContain(`· ${event.date} — Clásica Madrid`);
-    expect(title.length).toBeLessThanOrEqual(DOCUMENT_TITLE_TARGET);
+    await expect(page).toHaveTitle(`${TITLE} · Auditorio Nacional de Música · ${event.date} — Clásica Madrid`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(TITLE);
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     expect(description).toContain(event.composer);
