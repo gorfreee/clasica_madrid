@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_concierto_de_navidad_coral_de_arganzuela_parroquia_san_hermenegildo_y_santa_maria_de_la_cabeza_2026_12_15",
+  "slug": "concierto-de-navidad-coral-de-arganzuela-parroquia-san-hermenegildo-y-santa-maria-de-la-cabeza-2026-12-15",
+  "title": "Concierto de Navidad — Coral de Arganzuela",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_san_hermenegildo",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_concierto_de_navidad_coral_de_arganzuela_parroquia_san_hermenegildo_y_santa_maria_de_la_cabeza_2026_12_15_01",
+      "date": "2026-12-15",
+      "time": "20:15",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coral de Arganzuela",
+      "role": "choir"
+    },
+    {
+      "name": "Susana Martínez",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Actividades-y-eventos/Coral-de-Arganzuela/?vgnextchannel=6381f073808fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=0eda8a6ee6212a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-07"
+}

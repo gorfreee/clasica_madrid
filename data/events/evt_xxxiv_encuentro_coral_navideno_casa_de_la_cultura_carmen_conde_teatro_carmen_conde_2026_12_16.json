@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_xxxiv_encuentro_coral_navideno_casa_de_la_cultura_carmen_conde_teatro_carmen_conde_2026_12_16",
+  "slug": "xxxiv-encuentro-coral-navideno-casa-de-la-cultura-carmen-conde-teatro-carmen-conde-2026-12-16",
+  "title": "XXXIV Encuentro Coral Navideño",
+  "status": "scheduled",
+  "venueId": "ven_teatro_carmen_conde_majadahonda",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_xxxiv_encuentro_coral_navideno_casa_de_la_cultura_carmen_conde_teatro_carmen_conde_2026_12_16_01",
+      "date": "2026-12-16",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coral Polifónica Enrique Granados",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_noroestemadrid_com",
+      "url": "https://www.noroestemadrid.com/2026/11/majadahonda-se-prepara-para-vivir-una-navidad-muy-especial-con-belenes-coros-en-las-iglesias-y-pista-de-hielo/",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_noroestemadrid_com",
+  "lastVerifiedAt": "2026-12-07"
+}

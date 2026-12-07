@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_concierto_de_navidad_escolania_nuestra_senora_del_recuerdo_parroquia_beato_manuel_domingo_y_sol_2026_12_19",
+  "slug": "concierto-de-navidad-escolania-nuestra-senora-del-recuerdo-parroquia-beato-manuel-domingo-y-sol-2026-12-19",
+  "title": "Concierto de Navidad — Escolanía Nuestra Señora del Recuerdo",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_beato_manuel_domingo_y_sol",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_concierto_de_navidad_escolania_nuestra_senora_del_recuerdo_parroquia_beato_manuel_domingo_y_sol_2026_12_19_01",
+      "date": "2026-12-19",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Escolanía Nuestra Señora del Recuerdo",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_noroestemadrid_com",
+      "url": "https://www.noroestemadrid.com/2026/11/majadahonda-se-prepara-para-vivir-una-navidad-muy-especial-con-belenes-coros-en-las-iglesias-y-pista-de-hielo/",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_noroestemadrid_com",
+  "lastVerifiedAt": "2026-12-07"
+}

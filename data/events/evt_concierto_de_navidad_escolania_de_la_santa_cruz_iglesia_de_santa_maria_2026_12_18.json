@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_concierto_de_navidad_escolania_de_la_santa_cruz_iglesia_de_santa_maria_2026_12_18",
+  "slug": "concierto-de-navidad-escolania-de-la-santa-cruz-iglesia-de-santa-maria-2026-12-18",
+  "title": "Concierto de Navidad — Escolanía de la Santa Cruz",
+  "status": "scheduled",
+  "venueId": "ven_iglesia_santa_maria_majadahonda",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_concierto_de_navidad_escolania_de_la_santa_cruz_iglesia_de_santa_maria_2026_12_18_01",
+      "date": "2026-12-18",
+      "time": "17:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Escolanía de la Santa Cruz",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_noroestemadrid_com",
+      "url": "https://www.noroestemadrid.com/2026/11/majadahonda-se-prepara-para-vivir-una-navidad-muy-especial-con-belenes-coros-en-las-iglesias-y-pista-de-hielo/",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_noroestemadrid_com",
+  "lastVerifiedAt": "2026-12-07"
+}

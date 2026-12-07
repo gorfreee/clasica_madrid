@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_concierto_de_navidad_alianza_coral_madrilena_parroquia_san_basilio_el_grande_2027_01_02",
+  "slug": "concierto-de-navidad-alianza-coral-madrilena-parroquia-san-basilio-el-grande-2027-01-02",
+  "title": "Concierto de Navidad — Alianza Coral Madrileña",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_san_basilio_el_grande",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_concierto_de_navidad_alianza_coral_madrilena_parroquia_san_basilio_el_grande_2027_01_02_01",
+      "date": "2027-01-02",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Alianza Coral Madrileña",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Actividades-y-eventos/Alianza-Coral-Madrilena/?vgnextchannel=6381f073808fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=0e41f2ede9212a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-07"
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_recital_de_villancicos_coro_garoe_iglesia_de_santa_catalina_martir_2026_12_19",
+  "slug": "recital-de-villancicos-coro-garoe-iglesia-de-santa-catalina-martir-2026-12-19",
+  "title": "Recital de villancicos — Coro Garoé",
+  "status": "scheduled",
+  "venueId": "ven_iglesia_santa_catalina_martir_majadahonda",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_recital_de_villancicos_coro_garoe_iglesia_de_santa_catalina_martir_2026_12_19_01",
+      "date": "2026-12-19",
+      "time": null,
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro Garoé",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_noroestemadrid_com",
+      "url": "https://www.noroestemadrid.com/2026/11/majadahonda-se-prepara-para-vivir-una-navidad-muy-especial-con-belenes-coros-en-las-iglesias-y-pista-de-hielo/",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_noroestemadrid_com",
+  "lastVerifiedAt": "2026-12-07"
+}
