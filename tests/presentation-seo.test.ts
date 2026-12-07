@@ -219,6 +219,17 @@ describe('títulos y canonicals de ficha', () => {
     expect(teatro?.canonicalPath).toBe('/lugares/teatro-real/');
   });
 
+  it('conserva el prefijo, el nombre largo completo de una sede y la marca', () => {
+    const name = 'Catedral de Santa María la Real de la Almudena';
+    const venue = makeVenue({ name });
+    const catalog = makeCatalog({ venues: [venue], events: [] });
+    const page = buildVenuePageModel(catalog, venue.slug, testClock)!;
+    const rendered = pageDocumentTitle(page.title);
+    expect(rendered).toBe(`Conciertos en ${name} — Clásica Madrid`);
+    expect(rendered.length).toBeGreaterThan(65);
+    expect(page.name).toBe(name);
+  });
+
   it('el catálogo publicado genera el title SEO de Teatro Real y del Auditorio', async () => {
     const catalog = await loadCatalogFromDir(defaultDataDir());
     const teatro = buildVenuePageModel(catalog, 'teatro-real', testClock);

@@ -2,9 +2,8 @@ import { compareDateTime, madridToday, nextUpcomingOccurrence, shiftIsoDate } fr
 import type { ResolvedEvent } from '../domain/resolve.ts';
 import type { Occurrence } from '../schemas/event.ts';
 import { eventStatusLabel, formatLabels, seriesKindLabels } from './labels.ts';
-import { pageDocumentTitle } from './constants.ts';
-import { compactText, DOCUMENT_TITLE_TARGET, selectCompactTitles } from './search-metadata.ts';
-import { isMadridMunicipality } from '../domain/normalize.ts';
+import { compactText } from './search-metadata.ts';
+import { isMadridMunicipality, normalizeText } from '../domain/normalize.ts';
 import { eventComposerNames } from '../domain/repertoire.ts';
 
 const EVENT_INDEX_GRACE_DAYS = 30;
@@ -34,7 +33,9 @@ export function isEventIndexable(resolved: ResolvedEvent, now: Date): boolean {
 
 /** Layout appends the brand. Unique titles retain the established scheme. */
 export function eventDocumentTitle(title: string, venueName: string): string {
-  return title.includes(venueName) ? title : `${title} · ${venueName}`;
+  const venue = normalizeText(venueName);
+  const alreadyNamed = venue && ` ${normalizeText(title)} `.includes(` ${venue} `);
+  return alreadyNamed ? title : `${title} · ${venueName}`;
 }
 
 /** Same next / last scheduled representation as the practical ficha facts. */
@@ -57,13 +58,11 @@ function shortDate(date: string): string {
 /** Only actual collisions between canonical pages receive factual qualifiers. */
 export function buildEventDocumentTitles(events: readonly ResolvedEvent[], now: Date): Map<string, string> {
   const qualifiers = new Map<string, string[]>();
-  const titleOf = (item: ResolvedEvent) => {
-    const facts = qualifiers.get(item.event.id) ?? [];
-    if (facts.length === 0) return eventDocumentTitle(item.event.title, item.rootVenue.name);
-    return item.event.title.includes(item.rootVenue.name)
-      ? [item.event.title, ...facts].join(' · ')
-      : [item.event.title, ...facts, item.rootVenue.name].join(' · ');
-  };
+  const baseTitles = new Map(events.map(({ event, rootVenue }) => [
+    event.id, eventDocumentTitle(event.title, rootVenue.name),
+  ]));
+  const titleOf = ({ event }: ResolvedEvent) =>
+    [baseTitles.get(event.id)!, ...(qualifiers.get(event.id) ?? [])].join(' · ');
   const stages: ((item: ResolvedEvent) => string | undefined)[] = [
     (item) => { const occurrence = relevantOccurrence(item, now); return occurrence && shortDate(occurrence.date); },
     (item) => relevantOccurrence(item, now)?.time ?? undefined,
@@ -93,20 +92,7 @@ export function buildEventDocumentTitles(events: readonly ResolvedEvent[], now: 
     }
   }
   // Identical public facts cannot be disambiguated honestly with technical IDs.
-  const titles = new Map(events.map((item) => {
-    const full = titleOf(item);
-    const facts = qualifiers.get(item.event.id) ?? [];
-    return [item.event.id, { full, compact: compactEventTitle(item.event.title, facts, full) }];
-  }));
-  return selectCompactTitles(titles);
-}
-
-function compactEventTitle(title: string, facts: string[], full: string): string {
-  if (pageDocumentTitle(full).length <= DOCUMENT_TITLE_TARGET) return full;
-  const suffix = facts.length > 0 ? ` · ${facts.join(' · ')}` : '';
-  const remaining = DOCUMENT_TITLE_TARGET - pageDocumentTitle(suffix).length;
-  // When the distinguishing facts are long, preserve a readable title and those facts.
-  return remaining >= 18 ? `${compactText(title, remaining)}${suffix}` : `${title}${suffix}`;
+  return new Map(events.map((item) => [item.event.id, titleOf(item)]));
 }
 
 export const EVENT_DESCRIPTION_MAX_LENGTH = 160;
