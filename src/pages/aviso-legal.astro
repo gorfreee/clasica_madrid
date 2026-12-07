@@ -1,0 +1,27 @@
+---
+import InformationLayout from '../layouts/InformationLayout.astro';
+import { PUBLIC_EMAIL } from '../lib/presentation/constants.ts';
+import { ABOUT_PATH, CONTACT_PATH, LEGAL_PATH, METHODOLOGY_PATH } from '../lib/presentation/urls.ts';
+---
+
+<InformationLayout title="Aviso legal" heading="Aviso legal"
+  description="Información general, datos de contacto y condiciones de uso del sitio web Clásica Madrid."
+  canonicalPath={LEGAL_PATH}>
+  <h2>Información general</h2>
+  <p>Clásica Madrid · clasicamadrid.com</p>
+  <p>Dirección del proyecto: Calle de Ariel, 5, Arganzuela, 28045 Madrid, España.</p>
+  <p>Correo electrónico: <a href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL}</a>.</p>
+
+  <h2>Objeto del sitio web</h2>
+  <p>Clásica Madrid es un proyecto cultural de carácter informativo que reúne programación de música clásica en Madrid y su entorno. No organiza los conciertos de terceros ni vende sus entradas.</p>
+  <p>Consulta nuestra <a href={ABOUT_PATH}>página acerca del proyecto</a> y nuestra <a href={METHODOLOGY_PATH}>metodología</a> para conocer los criterios de publicación.</p>
+
+  <h2>Información y enlaces externos</h2>
+  <p>La programación, los horarios, los precios y las condiciones de acceso pueden cambiar. Recomendamos verificar la información con el organizador antes de asistir o adquirir entradas. Los sitios enlazados se rigen por sus propias condiciones.</p>
+
+  <h2>Propiedad intelectual</h2>
+  <p>Los derechos sobre los contenidos propios corresponden a sus respectivos titulares. Las imágenes, marcas y demás materiales de terceros conservan los derechos que les sean aplicables. La inclusión de referencias a conciertos no implica afiliación con sus organizadores.</p>
+
+  <h2>Contacto y correcciones</h2>
+  <p>Para consultar cualquier cuestión relativa al sitio, solicitar una corrección o comunicar una incidencia, utiliza nuestra <a href={CONTACT_PATH}>página de contacto</a> o el correo indicado arriba.</p>
+</InformationLayout>

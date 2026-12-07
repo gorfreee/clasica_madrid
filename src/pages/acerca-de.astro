@@ -4,10 +4,10 @@ import Eyebrow from '../components/Eyebrow.astro';
 import WhatsAppChannelLink from '../components/WhatsAppChannelLink.astro';
 import { DONATION_URL } from '../lib/presentation/constants.ts';
 import { buildOrganizationPageJsonLd } from '../lib/presentation/json-ld.ts';
-import { ABOUT_PATH } from '../lib/presentation/urls.ts';
+import { ABOUT_PATH, CONTACT_PATH, METHODOLOGY_PATH } from '../lib/presentation/urls.ts';
 
 const name = 'Acerca de';
-const description = 'Clásica Madrid reúne en una sola agenda conciertos y eventos de música clásica en Madrid.';
+const description = 'Conoce Clásica Madrid, un proyecto cultural independiente dedicado a la difusión de la música clásica en Madrid.';
 ---
 
 <Layout
@@ -24,16 +24,17 @@ const description = 'Clásica Madrid reúne en una sola agenda conciertos y even
     <section class="about-copy" aria-labelledby="about-title">
       <h1 id="about-title">Muchas fuentes, una sola agenda</h1>
       <div class="about-copy__text">
-        <p>
-          La información sobre conciertos está repartida entre teatros, auditorios, iglesias,
-          conservatorios, universidades, fundaciones y muchas otras entidades. Clásica Madrid nace
-          para hacerla más fácil de encontrar y consultar.
-        </p>
-        <p>
-          El objetivo es ofrecer una agenda clara y amplia, desde las grandes programaciones hasta
-          conciertos pequeños, gratuitos o menos visibles, siempre con la información presentada de
-          forma sencilla y consistente.
-        </p>
+        <p>Clásica Madrid es un proyecto cultural independiente dedicado a la difusión de la música clásica en Madrid y su entorno.</p>
+        <p>Nace del interés por la vida musical de la ciudad y de la necesidad de reunir una programación dispersa entre multitud de instituciones, agrupaciones y espacios.</p>
+        <h2>Nuestra misión</h2>
+        <p>Queremos facilitar el acceso a la música clásica y dar visibilidad a toda su diversidad.</p>
+        <p>Creemos que el tamaño o la notoriedad de un organizador no deberían determinar la facilidad con la que el público puede descubrir sus conciertos.</p>
+        <h2>Independencia y criterio editorial</h2>
+        <p>Clásica Madrid reúne, organiza y contextualiza información procedente de numerosas fuentes, con criterios de independencia, rigor y utilidad para el público.</p>
+        <p>La agenda se complementa con artículos y guías que ayudan a conocer el patrimonio musical de Madrid, comprender el repertorio y descubrir nuevas propuestas.</p>
+        <h2>Un proyecto abierto</h2>
+        <p>Trabajamos para ampliar y mejorar la cobertura de la agenda. Los organizadores y aficionados pueden contribuir comunicándonos nuevos conciertos, cambios o posibles errores.</p>
+        <p>Conoce nuestros <a href={METHODOLOGY_PATH}>criterios de publicación</a> o <a href={CONTACT_PATH}>ponte en contacto con nosotros</a>.</p>
       </div>
     </section>
     <section id="apoya" class="about-support" aria-labelledby="support-title">
@@ -100,6 +101,18 @@ const description = 'Clásica Madrid reúne en una sola agenda conciertos y even
     color: var(--color-text-muted);
     font-size: clamp(1rem, 1.5vw, 1.15rem);
     line-height: 1.55;
+  }
+
+  .about-copy__text h2 {
+    margin: 2rem 0 .65rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .about-copy__text a {
+    text-decoration: underline;
+    text-underline-offset: .15em;
   }
 
   .about-copy__text p + p {

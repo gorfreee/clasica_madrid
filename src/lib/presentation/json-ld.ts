@@ -24,7 +24,7 @@ type PageMetadata = {
   path: string;
 };
 
-function sitePage(type: 'CollectionPage' | 'AboutPage' | 'ContactPage', params: PageMetadata) {
+function sitePage(type: 'CollectionPage' | 'AboutPage' | 'ContactPage' | 'WebPage', params: PageMetadata) {
   return {
     '@context': 'https://schema.org',
     '@type': type,
@@ -102,6 +102,10 @@ export function buildWebsiteJsonLd(): Record<string, unknown>[] {
     },
     buildOrganizationJsonLd(),
   ];
+}
+
+export function buildInformationPageJsonLd(params: PageMetadata): Record<string, unknown> {
+  return { ...sitePage('WebPage', params), publisher: organizationReference };
 }
 
 export function buildOrganizationPageJsonLd(

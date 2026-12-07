@@ -1,0 +1,30 @@
+---
+import InformationLayout from '../layouts/InformationLayout.astro';
+import { ABOUT_PATH, CONTACT_PATH, METHODOLOGY_PATH } from '../lib/presentation/urls.ts';
+---
+
+<InformationLayout title="Metodología" heading="Cómo elaboramos nuestra agenda"
+  description="Conoce las fuentes, los criterios de inclusión, la verificación y la política editorial de Clásica Madrid."
+  canonicalPath={METHODOLOGY_PATH}>
+  <p>En Clásica Madrid trabajamos para ofrecer información musical amplia, actualizada, fiable y fácil de consultar.</p>
+
+  <h2>Nuestras fuentes</h2>
+  <p>Consultamos la programación publicada por auditorios, teatros, orquestas, coros, festivales, fundaciones, conservatorios, universidades, iglesias, centros culturales y otras entidades vinculadas a la música clásica.</p>
+  <p>Priorizamos las fuentes oficiales y la información publicada directamente por los organizadores.</p>
+
+  <h2>Criterios de inclusión</h2>
+  <p>La agenda recoge conciertos y actividades relacionados con la música clásica en Madrid y su entorno próximo. Buscamos una cobertura lo más amplia posible, independientemente de la notoriedad del evento o de si su acceso es gratuito o de pago.</p>
+
+  <h2>Elaboración y verificación de la información</h2>
+  <p>Recopilamos y estructuramos la información disponible para presentarla de forma homogénea y facilitar su consulta. Contrastamos los datos cuando disponemos de fuentes adicionales.</p>
+  <p>Aplicamos controles destinados a identificar duplicidades, incoherencias, cambios de programación y posibles errores. Cuando un dato no está disponible o no puede verificarse suficientemente, evitamos presentarlo como un hecho confirmado.</p>
+  <p>Las fichas incluyen referencias a las fuentes originales y la fecha de última verificación.</p>
+
+  <h2>Contenido editorial</h2>
+  <p>Nuestros artículos y guías buscan aportar contexto musical, histórico y cultural, complementando la información de la agenda mediante investigación documental, fuentes especializadas y una perspectiva centrada en Madrid.</p>
+
+  <h2>Actualizaciones y correcciones</h2>
+  <p>La programación musical puede sufrir modificaciones. Aunque procuramos mantener la información actualizada, recomendamos consultar siempre las condiciones definitivas de asistencia en la fuente oficial.</p>
+  <p>Si detectas información incorrecta o conoces algún concierto que todavía no figura en la agenda, puedes comunicárnoslo a través de nuestra <a href={CONTACT_PATH}>página de contacto</a>.</p>
+  <p>Conoce también <a href={ABOUT_PATH}>el proyecto Clásica Madrid</a>.</p>
+</InformationLayout>
