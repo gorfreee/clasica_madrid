@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_l2019arpeggiata_1",
   "slug": "cndm-l-arpeggiata",
+  "slugAliases": [
+    "l-arpeggiata-christina-pluhar"
+  ],
   "title": "CNDM. L’Arpeggiata",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_sinfonica",

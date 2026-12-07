@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_il_giardino_armonico_5",
   "slug": "cndm-il-giardino-armonico",
+  "slugAliases": [
+    "il-giardino-armonico-il-trionfo-del-tempo-e-del-disinganno-g-f-haendel"
+  ],
   "title": "CNDM. IL Giardino Armonico",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_sinfonica",

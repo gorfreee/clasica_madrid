@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_orquesta_barroca_de_la_universidad_de_salamanca_2",
   "slug": "cndm-orquesta-barroca-de-la-universidad-de-salamanca",
+  "slugAliases": [
+    "orquesta-barroca-de-la-universidad-de-salamanca-shunske-sato"
+  ],
   "title": "CNDM. Orquesta Barroca de la Universidad de Salamanca",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_camara",

@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_le_concert_de_la_loge",
   "slug": "cndm-le-concert-de-la-loge",
+  "slugAliases": [
+    "le-concert-de-la-loge-griselda-a-vivaldi"
+  ],
   "title": "CNDM. Le Concert de La Loge",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_sinfonica",

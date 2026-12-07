@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_harmonia_del_parnas",
   "slug": "cndm-harmonia-del-parnas",
+  "slugAliases": [
+    "bruno-de-sa-harmonia-del-parnas"
+  ],
   "title": "CNDM. Harmonia Del Parnàs",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_camara",
