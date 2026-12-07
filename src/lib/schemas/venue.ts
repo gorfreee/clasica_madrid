@@ -19,6 +19,8 @@ export const venueSchema = z
     area: z.enum(AREAS),
     address: z.string().trim().min(1).max(400).optional(),
     url: httpUrlSchema.optional(),
+    summary: z.string().trim().min(1).max(320).optional(),
+    transit: z.string().trim().min(1).max(160).optional(),
     lastVerifiedAt: isoDateSchema.optional(),
     parentVenueId: venueIdSchema.optional(),
     spaceName: nonEmptyStringSchema.optional(),

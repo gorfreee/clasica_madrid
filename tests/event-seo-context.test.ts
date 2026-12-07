@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest';
+import { pageDocumentTitle } from '../src/lib/presentation/constants.ts';
+import { DOCUMENT_TITLE_TARGET } from '../src/lib/presentation/search-metadata.ts';
 import { buildEventPageModel } from '../src/lib/presentation/event.ts';
-import { buildEventDocumentTitles, eventDocumentTitle, EVENT_DESCRIPTION_MAX_LENGTH } from '../src/lib/presentation/event-seo.ts';
+import { buildEventDocumentTitles, EVENT_DESCRIPTION_MAX_LENGTH } from '../src/lib/presentation/event-seo.ts';
 import { listCanonicalEvents } from '../src/lib/domain/index.ts';
 import { loadCatalogFromDir } from '../src/lib/repository/load.ts';
 import { defaultDataDir } from '../src/lib/repository/fs.ts';
 import { makeCatalog, makeEvent, makeVenue, richCatalog, testClock } from './helpers.ts';
 
 function repeatedEvent(id: string, date: string, time: string | null = '19:30') {
-  return makeEvent({ id, slug: id, title: 'Mismo concierto',
+  return makeEvent({ id, slug: id, title: 'Mismo concierto', composers: [], works: [], seriesId: null,
     occurrences: [{ id: `occ_${id}`, date, time, status: 'scheduled' }] });
 }
 
@@ -23,8 +25,8 @@ describe('diferenciación factual de fichas', () => {
     const before = JSON.stringify(catalog);
     const a = buildEventPageModel(catalog, 'evt_a', testClock)!;
     const b = buildEventPageModel(catalog, 'evt_b', testClock)!;
-    expect(a.documentTitle).toBe('Mismo concierto · 28 oct 2026 · Auditorio Nacional de Música');
-    expect(b.documentTitle).toBe('Mismo concierto · 29 oct 2026 · Auditorio Nacional de Música');
+    expect(a.documentTitle).toBe('Mismo concierto · 28 oct 2026');
+    expect(b.documentTitle).toBe('Mismo concierto · 29 oct 2026');
     expect(a.title).toBe(events[0]!.title);
     expect(b.title).toBe(events[1]!.title);
     expect(buildEventPageModel(catalog, 'alias-anterior', testClock)?.documentTitle).toBe(a.documentTitle);
@@ -78,7 +80,7 @@ describe('diferenciación factual de fichas', () => {
     const historical = buildEventPageModel(catalog, event.slug, { now: () => new Date('2027-01-01T12:00:00Z') })!;
     expect(future.documentTitle).toContain('28 oct 2026');
     expect(historical.documentTitle).toContain('28 oct 2026');
-    expect(historical.description).toContain('28 de octubre de 2026');
+    expect(historical.description).toContain('28 oct 2026, 19:30');
     const entities = future.jsonLd.filter((item) => item['@type'] === 'MusicEvent');
     expect(entities).toHaveLength(2);
     expect(new Set(entities.map((item) => item['@id'])).size).toBe(2);
@@ -96,13 +98,13 @@ describe('diferenciación factual de fichas', () => {
     expect(a!.documentTitle).not.toBe(b!.documentTitle);
     expect(a!.title).toBe(events[0]!.title);
     expect(b!.title).toBe(events[1]!.title);
-    expect(a!.description).toContain('Daniel Müller-Schott');
     expect(a!.description).toContain('Jean Sibelius');
     expect(b!.description).toContain('Piotr Ilich Chaikovski');
-    expect(b!.description).not.toMatch(/Daniel Müller-Schott|Sibelius/);
+    expect(b!.description).not.toContain('Jean Sibelius');
+    expect(a!.description).not.toContain('Piotr Ilich Chaikovski');
     for (const page of [a!, b!]) {
-      expect(page.description).toContain('Edward Gardner');
-      expect(page.description).toContain('Julia Fischer');
+      expect(page.description).toContain('Sinfónico');
+      expect(pageDocumentTitle(page.documentTitle).length).toBeLessThanOrEqual(DOCUMENT_TITLE_TARGET);
       expect(page.description.length).toBeLessThanOrEqual(EVENT_DESCRIPTION_MAX_LENGTH);
       const entities = page.jsonLd.filter((item) => item['@type'] === 'MusicEvent');
       expect(entities).toHaveLength(1);
@@ -117,24 +119,33 @@ describe('diferenciación factual de fichas', () => {
     const page = buildEventPageModel(makeCatalog({ events: [event, repeatedEvent('evt_b', '2026-07-01', '18:00')] }), event.slug, testClock)!;
     expect(page.featuredOccurrence?.time).toBe('20:00');
     expect(page.documentTitle).toContain('1 jul 2026 · 20:00');
-    expect(page.description).toContain('1 de julio de 2026 a las 20:00');
+    expect(page.description).toContain('1 jul 2026, 20:00');
   });
 
-  it('el catálogo publicado elimina títulos idénticos cuando sus datos permiten distinguirlos', async () => {
+  it('el catálogo publicado mantiene títulos únicos tras abreviar', async () => {
     const catalog = await loadCatalogFromDir(defaultDataDir());
     const events = listCanonicalEvents(catalog);
     const titles = buildEventDocumentTitles(events, testClock.now());
-    for (const event of events) {
-      const peers = events.filter((other) => other.event.id !== event.event.id
-        && eventDocumentTitle(other.event.title, other.rootVenue.name) === eventDocumentTitle(event.event.title, event.rootVenue.name));
-      for (const peer of peers) {
-        const facts = (item: typeof event) => JSON.stringify([
-          item.event.occurrences.map(({ date, time }) => [date, time]), item.spaceName,
-          item.event.composers, item.event.works, item.event.performers, item.series?.name,
-        ]);
-        if (facts(event) !== facts(peer)) expect(titles.get(event.event.id)).not.toBe(titles.get(peer.event.id));
-      }
-    }
+    const rendered = [...titles.values()].map(pageDocumentTitle);
+    expect(new Set(rendered).size).toBe(events.length);
+  });
+
+  it('mantiene los títulos completos si dos prefijos abreviados colisionan', () => {
+    const prefix = 'Festival de Música Clásica de la Comunidad de Madrid';
+    const a = makeEvent({ title: `${prefix} y piano a cuatro manos` });
+    const b = makeEvent({ id: 'evt_b', slug: 'evt_b', title: `${prefix} y concierto de violín` });
+    const catalog = makeCatalog({ events: [a, b] });
+    const [pageA, pageB] = [a, b].map(({ slug }) => buildEventPageModel(catalog, slug, testClock)!);
+    expect(pageA!.documentTitle).toContain('piano a cuatro manos');
+    expect(pageB!.documentTitle).toContain('concierto de violín');
+    expect(pageA!.documentTitle).not.toBe(pageB!.documentTitle);
+  });
+
+  it('omite el sufijo del lugar cuando el nombre del concierto ya ocupa el espacio', () => {
+    const event = makeEvent({ title: 'Recital de piano y violín con música de cámara' });
+    const page = buildEventPageModel(makeCatalog({ events: [event] }), event.slug, testClock)!;
+    expect(page.documentTitle).toBe(event.title);
+    expect(pageDocumentTitle(page.documentTitle).length).toBeLessThanOrEqual(DOCUMENT_TITLE_TARGET);
   });
 });
 
@@ -143,13 +154,13 @@ describe('descriptions desde datos canónicos', () => {
     const event = makeEvent({ title: 'Recital', performers: [{ name: 'Ana Ruiz' }], composers: [{ name: 'Bach' }],
       works: [{ title: 'Preludio', composerName: 'Bach' }], access: 'free', formats: ['organ'] });
     const description = buildEventPageModel(makeCatalog({ events: [event] }), event.slug, testClock)!.description;
-    expect(description).toContain('Ana Ruiz. Bach. Programa: Preludio (Bach).');
-    expect(description).toContain('Ciclo: Ciclo de Cámara');
-    expect(description).toContain('Entrada gratuita');
-    expect(description).toContain('Órgano');
+    expect(description).toMatch(/^Entrada gratuita\. 15 sept 2026, 19:30 · Auditorio Nacional de Música\. Órgano\./u);
+    expect(description).toContain('Bach. Ana Ruiz.');
+    expect(description).toContain('Programa: Preludio.');
+    expect(description).toContain('Ciclo de Cámara.');
   });
 
-  it('limita listados abundantes y campos largos sin inventar músicos ni repertorio', () => {
+  it('limita listados abundantes y campos largos sin perder gratuidad, fecha ni formato', () => {
     const event = makeEvent({ performers: Array.from({ length: 40 }, (_, i) => ({ name: `Intérprete ${i}` })),
       composers: Array.from({ length: 40 }, (_, i) => ({ name: `Compositor ${i}` })),
       works: Array.from({ length: 40 }, (_, i) => ({ title: `Obra ${i}` })) });
@@ -159,7 +170,9 @@ describe('descriptions desde datos canónicos', () => {
     expect(model.description).not.toMatch(/Intérprete 3|Compositor 3|Obra 1/);
     expect(model.description.length).toBeLessThanOrEqual(EVENT_DESCRIPTION_MAX_LENGTH);
     const long = buildEventPageModel(makeCatalog({ venues: [makeVenue({ name: 'Lugar '.repeat(50) })],
-      events: [{ ...event, title: 'Título '.repeat(50) }] }), event.slug, testClock)!;
+      events: [{ ...event, title: 'Título '.repeat(50), access: 'free' }] }), event.slug, testClock)!;
+    expect(long.description).toMatch(/^Entrada gratuita\. 15 sept 2026, 19:30 · Lugar.*?Sinfónico\./u);
+    expect(long.description).toContain('Compositor 0');
     expect(long.description.length).toBeLessThanOrEqual(EVENT_DESCRIPTION_MAX_LENGTH);
     expect(long.performers).toHaveLength(40);
   });
@@ -167,7 +180,7 @@ describe('descriptions desde datos canónicos', () => {
   it('mantiene fichas sin datos musicales y no inventa el acceso desconocido', () => {
     const event = makeEvent({ title: 'Concierto', performers: [], composers: [], works: [], formats: [], access: 'unknown', seriesId: null });
     const page = buildEventPageModel(makeCatalog({ events: [event] }), event.slug, testClock)!;
-    expect(page.description).toBe('Concierto en Auditorio Nacional de Música, 15 de septiembre de 2026 a las 19:30.');
+    expect(page.description).toBe('15 sept 2026, 19:30 · Auditorio Nacional de Música. Concierto.');
     expect(page.performers).toEqual([]);
     expect(page.jsonLd[0]).not.toHaveProperty('performer');
   });
@@ -181,6 +194,8 @@ describe('descriptions desde datos canónicos', () => {
 describe('otros próximos conciertos del lugar', () => {
   it('excluye el evento actual y repeticiones, limita a tres y ordena por próxima función', () => {
     const catalog = richCatalog();
+    const past = catalog.events.find((event) => event.slug === 'concierto-de-verano')!;
+    Object.assign(past, { composers: [], works: [], seriesId: null });
     catalog.events.push(repeatedEvent('evt_extra', '2026-09-16'), repeatedEvent('evt_ultimo', '2026-09-17'));
     const page = buildEventPageModel(catalog, 'concierto-de-verano', testClock)!;
     expect(page.isPast).toBe(true);
@@ -216,38 +231,62 @@ describe('otros próximos conciertos del lugar', () => {
   });
 });
 
-describe('conciertos relacionados en otros lugares', () => {
-  it('prioriza un compositor común, completa con el formato principal y omite repetidos y cancelados', () => {
-    const other = makeVenue({ id: 'ven_other', slug: 'otro', name: 'Otro lugar' });
-    const otherEvent = (id: string, date: string) => makeEvent({
-      ...repeatedEvent(id, date), venueId: other.id, composers: [], formats: [],
+
+describe('otros conciertos con el mismo repertorio o ciclo', () => {
+  const anotherVenue = makeVenue({ id: 'ven_otro', slug: 'otro', name: 'Otro teatro' });
+
+  it('usa compositores de las obras, prioriza otros lugares y enlaza cada evento una vez', () => {
+    const source = { ...repeatedEvent('evt_current', '2026-07-01'), works: [{ title: 'Pieza', composerName: 'César Franck' }] };
+    const matching = (id: string, date: string) => ({
+      ...repeatedEvent(id, date), venueId: anotherVenue.id, composers: [{ name: 'Cesar Franck' }],
     });
-    const preferred = otherEvent('evt_composer', '2026-10-28');
-    preferred.composers = [{ name: 'César Franck' }];
-    preferred.occurrences.push({ ...preferred.occurrences[0]!, id: 'occ_second', date: '2026-10-29' });
-    preferred.formats = ['organ'];
-    const current = makeEvent({
-      composers: [{ name: 'Cesar Franck' }],
-      formats: ['organ', 'symphonic'],
-    });
-    const catalog = makeCatalog({
-      venues: [makeVenue(), room('ven_sibling', 'Sala A'), other],
-      events: [
-        current,
-        preferred,
-        { ...repeatedEvent('evt_sibling', '2026-10-22'), venueId: 'ven_sibling', formats: ['organ'] },
-        { ...otherEvent('evt_format_first', '2026-10-20'), formats: ['organ'] },
-        { ...otherEvent('evt_format_second', '2026-10-21'), formats: ['organ'] },
-        { ...otherEvent('evt_format_third', '2026-10-23'), formats: ['organ'] },
-        { ...otherEvent('evt_secondary_only', '2026-10-18'), formats: ['symphonic', 'organ'] },
-        { ...otherEvent('evt_cancelled', '2026-10-18'), formats: ['organ'], status: 'cancelled' },
-        { ...otherEvent('evt_past', '2026-08-31'), formats: ['organ'] },
-      ],
-    });
-    const model = buildEventPageModel(catalog, current.slug, testClock)!;
-    expect(model.relatedConcerts.map((item) => item.eventSlug)).toEqual(['evt_sibling']);
-    expect(model.relatedConcertsElsewhere.map((item) => item.eventSlug))
-      .toEqual(['evt_composer', 'evt_format_first', 'evt_format_second']);
-    expect(model.relatedConcertsElsewhere[0]?.date).toBe('2026-10-28');
+    const multi = matching('evt_multi', '2026-10-12');
+    multi.occurrences.unshift(
+      { id: 'occ_cancelled', date: '2026-10-10', time: '19:30', status: 'cancelled' },
+      { id: 'occ_second', date: '2026-10-16', time: '19:30', status: 'scheduled' },
+    );
+    const catalog = makeCatalog({ venues: [makeVenue(), anotherVenue], events: [
+      source,
+      { ...matching('evt_same_venue', '2026-10-11'), venueId: source.venueId },
+      multi,
+      matching('evt_second', '2026-10-13'),
+      matching('evt_third', '2026-10-14'),
+      { ...matching('evt_postponed', '2026-10-09'), status: 'postponed' },
+      matching('evt_past', '2026-08-01'),
+      { ...matching('evt_other', '2026-10-08'), composers: [{ name: 'Eduard Franck' }] },
+    ] });
+    const page = buildEventPageModel(catalog, source.slug, testClock)!;
+    expect(page.relatedProgramme?.heading).toBe('Más conciertos con música de César Franck');
+    expect(page.relatedProgramme?.concerts.map((item) => item.eventSlug)).toEqual(['evt_multi', 'evt_second', 'evt_third']);
+    expect(page.relatedProgramme?.concerts[0]?.date).toBe('2026-10-12');
+    expect(page.relatedConcerts.map((item) => item.eventSlug)).toEqual(['evt_same_venue']);
+  });
+
+  it('enlaza el ciclo por ID si no comparte compositor y no repite tarjetas del lugar', () => {
+    const source = { ...repeatedEvent('evt_current', '2026-10-10'), seriesId: 'ser_ciclo_camara' };
+    const peer = { ...repeatedEvent('evt_peer', '2026-10-11'), seriesId: source.seriesId };
+    const catalog = makeCatalog({ events: [source, peer, repeatedEvent('evt_local', '2026-10-12')] });
+    const page = buildEventPageModel(catalog, source.slug, testClock)!;
+    expect(page.relatedProgramme).toMatchObject({ heading: 'Más conciertos de «Ciclo de Cámara»', concerts: [{ eventSlug: 'evt_peer' }] });
+    expect(page.relatedConcerts.map((item) => item.eventSlug)).toEqual(['evt_local']);
+    expect(buildEventPageModel(catalog, 'evt_local', testClock)?.relatedProgramme).toBeNull();
+  });
+});
+
+
+it('ofrece alternativas de formato en otros lugares cuando no hay coincidencias musicales', () => {
+  const other = makeVenue({ id: 'ven_other', slug: 'otro', name: 'Otro lugar' });
+  const current = makeEvent({ ...repeatedEvent('evt_current', '2026-10-10'), formats: ['organ', 'symphonic'] });
+  const catalog = makeCatalog({ venues: [makeVenue(), other], events: [
+    current,
+    { ...repeatedEvent('evt_sibling', '2026-10-22'), formats: ['organ'] },
+    { ...repeatedEvent('evt_match', '2026-10-20'), venueId: other.id, formats: ['organ'] },
+    { ...repeatedEvent('evt_secondary_only', '2026-10-18'), venueId: other.id, formats: ['symphonic', 'organ'] },
+  ] });
+  const model = buildEventPageModel(catalog, current.slug, testClock)!;
+  expect(model.relatedConcerts.map((item) => item.eventSlug)).toEqual(['evt_sibling']);
+  expect(model.relatedProgramme).toMatchObject({
+    heading: 'Conciertos relacionados en otros lugares',
+    concerts: [{ eventSlug: 'evt_match' }],
   });
 });

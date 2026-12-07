@@ -11,10 +11,12 @@ import {
   listCanonicalEvents,
   listUpcomingOccurrences,
   type Clock,
+  type ResolvedOccurrence,
   systemClock,
 } from '../domain/index.ts';
-import type { ResolvedEvent, ResolvedOccurrence } from '../domain/resolve.ts';
+import type { ResolvedEvent } from '../domain/resolve.ts';
 import { isMadridMunicipality, normalizeText } from '../domain/normalize.ts';
+import { eventComposerNames } from '../domain/repertoire.ts';
 import {
   accessLabels,
   eraLabels,
@@ -46,21 +48,15 @@ export { eventDocumentTitle } from './event-seo.ts';
 
 export { musicEventSchemaStatus } from './event-status.ts';
 
-const titlePeersByCatalog = new WeakMap<Catalog, Map<string, ResolvedEvent[]>>();
+const titlesByCatalog = new WeakMap<Catalog, { minute: number; titles: Map<string, string> }>();
 
-function titlePeersFor(catalog: Catalog, baseTitle: string): ResolvedEvent[] {
-  let groups = titlePeersByCatalog.get(catalog);
-  if (!groups) {
-    groups = new Map();
-    for (const item of listCanonicalEvents(catalog)) {
-      const title = eventDocumentTitle(item.event.title, item.rootVenue.name);
-      const peers = groups.get(title) ?? [];
-      peers.push(item);
-      groups.set(title, peers);
-    }
-    titlePeersByCatalog.set(catalog, groups);
-  }
-  return groups.get(baseTitle) ?? [];
+function eventTitles(catalog: Catalog, now: Date): Map<string, string> {
+  const minute = Math.floor(now.getTime() / 60_000);
+  const cached = titlesByCatalog.get(catalog);
+  if (cached?.minute === minute) return cached.titles;
+  const titles = buildEventDocumentTitles(listCanonicalEvents(catalog), now);
+  titlesByCatalog.set(catalog, { minute, titles });
+  return titles;
 }
 
 export type EventOccurrenceModel = {
@@ -126,7 +122,7 @@ export type EventPageModel = {
   lastVerifiedAt: string;
   jsonLd: Record<string, unknown>[];
   relatedConcerts: AgendaItemModel[];
-  relatedConcertsElsewhere: AgendaItemModel[];
+  relatedProgramme: { heading: string; concerts: AgendaItemModel[] } | null;
 };
 
 export function listEventPageSlugs(catalog: Catalog): string[] {
@@ -160,48 +156,61 @@ export function buildEventPageModel(
   const now = clock.now();
   const fixedClock = { now: () => now };
   const model = toEventPageModel(resolved, fixedClock);
-  const baseTitle = model.documentTitle;
-  const titlePeers = titlePeersFor(catalog, baseTitle);
-  model.documentTitle = buildEventDocumentTitles(titlePeers, now).get(resolved.event.id)
-    ?? model.documentTitle;
-  const related = selectRelatedConcerts(resolved, listUpcomingOccurrences(catalog, fixedClock));
-  model.relatedConcerts = related.atVenue.map(toAgendaItem);
-  model.relatedConcertsElsewhere = related.elsewhere.map(toAgendaItem);
+  model.documentTitle = eventTitles(catalog, now).get(resolved.event.id) ?? model.documentTitle;
+  const seen = new Set([resolved.event.id]);
+  const upcoming = listUpcomingOccurrences(catalog, fixedClock).filter(({ resolved: candidate }) => {
+    if (seen.has(candidate.event.id)) return false;
+    seen.add(candidate.event.id);
+    return true;
+  });
+  const programme = findRelatedProgramme(resolved, upcoming);
+  const shown = new Set(programme?.items.map((item) => item.resolved.event.id));
+  model.relatedProgramme = programme && { heading: programme.heading, concerts: programme.items.map(toAgendaItem) };
+  model.relatedConcerts = upcoming
+    .filter((item) => item.resolved.rootVenue.id === resolved.rootVenue.id && !shown.has(item.resolved.event.id))
+    .slice(0, 3)
+    .map(toAgendaItem);
   return model;
 }
 
-function selectRelatedConcerts(current: ResolvedEvent, upcoming: readonly ResolvedOccurrence[]) {
-  const limit = 3;
-  const seen = new Set([current.event.id]);
-  const composers = new Set(current.event.composers.map(({ name }) => normalizeText(name)).filter(Boolean));
-  const primaryFormat = current.event.formats[0];
-  const atVenue: ResolvedOccurrence[] = [];
-  const byComposer: ResolvedOccurrence[] = [];
-  const byFormat: ResolvedOccurrence[] = [];
-
-  // The occurrence list is chronological. The first occurrence of an event
-  // is the one to show, and shared composers take priority over shared format.
-  for (const item of upcoming) {
-    const { event, rootVenue } = item.resolved;
-    if (seen.has(event.id)) continue;
-    seen.add(event.id);
-
-    if (rootVenue.id === current.rootVenue.id) {
-      if (atVenue.length < limit) atVenue.push(item);
-    } else if (byComposer.length < limit) {
-      if (event.composers.some(({ name }) => composers.has(normalizeText(name)))) {
-        byComposer.push(item);
-      } else if (byFormat.length < limit && primaryFormat && event.formats[0] === primaryFormat) {
-        byFormat.push(item);
+function findRelatedProgramme(resolved: ResolvedEvent, upcoming: ResolvedOccurrence[]) {
+  const composers = eventComposerNames(resolved.event);
+  const series = resolved.series;
+  const byComposer = new Map<string, ResolvedOccurrence[]>();
+  const composerKeys = new Set(composers.map(normalizeText));
+  if (composerKeys.size > 0) {
+    for (const item of upcoming) {
+      for (const key of new Set(eventComposerNames(item.resolved.event).map(normalizeText))) {
+        if (!key || !composerKeys.has(key)) continue;
+        const matches = byComposer.get(key) ?? [];
+        matches.push(item);
+        byComposer.set(key, matches);
       }
     }
-
-    if (atVenue.length === limit && (
-      byComposer.length === limit || (composers.size === 0 && (!primaryFormat || byFormat.length === limit))
-    )) break;
   }
-
-  return { atVenue, elsewhere: [...byComposer, ...byFormat].slice(0, limit) };
+  const groups = composers.map((name) => ({
+    heading: `Más conciertos con música de ${name}`,
+    items: byComposer.get(normalizeText(name)) ?? [],
+  }));
+  if (series) {
+    groups.push({
+      heading: `Más conciertos de «${series.name}»`,
+      items: upcoming.filter((item) => item.resolved.series?.id === series.id),
+    });
+  }
+  const otherVenue = (item: ResolvedOccurrence) => item.resolved.rootVenue.id !== resolved.rootVenue.id;
+  const group = groups.find(({ items }) => items.some(otherVenue)) ?? groups.find(({ items }) => items.length > 0);
+  if (!group) {
+    const format = resolved.event.formats[0];
+    if (!format || format === 'other') return null;
+    const items = upcoming.filter((item) => otherVenue(item) && item.resolved.event.formats[0] === format).slice(0, 3);
+    return items.length > 0 ? { heading: 'Conciertos relacionados en otros lugares', items } : null;
+  }
+  const elsewhere = group.items.filter(otherVenue).slice(0, 3);
+  const here = group.items.filter((item) => !otherVenue(item)).slice(0, 3 - elsewhere.length);
+  // Use catalogue order within the chosen concerts, giving other venues the first claim on slots.
+  const selected = new Set([...elsewhere, ...here]);
+  return { heading: group.heading, items: group.items.filter((item) => selected.has(item)) };
 }
 
 export function toEventPageModel(resolved: ResolvedEvent, clock: Clock = systemClock): EventPageModel {
@@ -279,7 +288,7 @@ export function toEventPageModel(resolved: ResolvedEvent, clock: Clock = systemC
     lastVerifiedAt: event.lastVerifiedAt,
     jsonLd: buildMusicEventJsonLd(resolved),
     relatedConcerts: [],
-    relatedConcertsElsewhere: [],
+    relatedProgramme: null,
   };
 }
 

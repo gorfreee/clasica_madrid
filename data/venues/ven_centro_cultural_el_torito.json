@@ -6,5 +6,7 @@
   "municipality": "Madrid",
   "area": "madrid",
   "address": "Avenida de Moratalaz, 130, Madrid",
+  "summary": "El salón de actos de este centro municipal de Moratalaz acoge actividades gratuitas, entre ellas conciertos de música antigua y zarzuela. Consulta el aforo y el reparto de invitaciones en cada convocatoria.",
+  "transit": "Metro: Artilleros (L9).",
   "lastVerifiedAt": "2026-10-17"
 }

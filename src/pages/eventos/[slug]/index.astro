@@ -15,16 +15,18 @@ import { AGENDA_PATH, eventFeedbackPath } from '../../../lib/presentation/urls.t
 
 export async function getStaticPaths() {
   const paths = await loadEventStaticPaths();
+  const snapshot = Date.now();
   return paths
     .filter((item) => !item.redirectTo)
-    .map(({ slug }) => ({ params: { slug } }));
+    .map(({ slug }) => ({ params: { slug }, props: { snapshot } }));
 }
 
 const { slug } = Astro.params;
 if (!slug) {
   throw new Error('Falta el slug del evento');
 }
-const model = await loadEventPage(slug);
+const { snapshot } = Astro.props;
+const model = await loadEventPage(slug, { now: () => new Date(snapshot) });
 if (!model) {
   throw new Error(`Evento no encontrado: ${slug}`);
 }
@@ -229,21 +231,21 @@ const share = buildEventShare({
     </section>
     {model.isPast && <p class="past-notice">Este evento ya ha tenido lugar. Conservamos la ficha como parte del archivo</p>}
     {
-      model.relatedConcerts.length > 0 && (
-        <section class="detail-section related-concerts" aria-labelledby="relacionados-titulo">
-          <div class="section-heading"><h2 id="relacionados-titulo">Más conciertos en {model.venueName}</h2></div>
+      model.relatedProgramme && (
+        <section class="detail-section related-concerts" aria-labelledby="programacion-relacionada-titulo">
+          <div class="section-heading"><h2 id="programacion-relacionada-titulo">{model.relatedProgramme.heading}</h2></div>
           <div class="related-concerts__list">
-            {model.relatedConcerts.map((item) => <AgendaItem item={item} />)}
+            {model.relatedProgramme.concerts.map((item) => <AgendaItem item={item} />)}
           </div>
         </section>
       )
     }
     {
-      model.relatedConcertsElsewhere.length > 0 && (
-        <section class="detail-section related-concerts" aria-labelledby="otros-lugares-titulo">
-          <div class="section-heading"><h2 id="otros-lugares-titulo">Conciertos relacionados en otros lugares</h2></div>
+      model.relatedConcerts.length > 0 && (
+        <section class="detail-section related-concerts" aria-labelledby="relacionados-titulo">
+          <div class="section-heading"><h2 id="relacionados-titulo">Más conciertos en {model.venueName}</h2></div>
           <div class="related-concerts__list">
-            {model.relatedConcertsElsewhere.map((item) => <AgendaItem item={item} />)}
+            {model.relatedConcerts.map((item) => <AgendaItem item={item} />)}
           </div>
         </section>
       )

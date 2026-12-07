@@ -1,8 +1,11 @@
 import { compareDateTime, madridToday, nextUpcomingOccurrence, shiftIsoDate } from '../domain/dates.ts';
 import type { ResolvedEvent } from '../domain/resolve.ts';
 import type { Occurrence } from '../schemas/event.ts';
-import { formatLabels, seriesKindLabels } from './labels.ts';
+import { eventStatusLabel, formatLabels, seriesKindLabels } from './labels.ts';
+import { pageDocumentTitle } from './constants.ts';
+import { compactText, DOCUMENT_TITLE_TARGET, selectCompactTitles } from './search-metadata.ts';
 import { isMadridMunicipality } from '../domain/normalize.ts';
+import { eventComposerNames } from '../domain/repertoire.ts';
 
 const EVENT_INDEX_GRACE_DAYS = 30;
 
@@ -43,10 +46,12 @@ export function relevantOccurrence(resolved: ResolvedEvent, now: Date): Occurren
     ?? [...occurrences].sort((a, b) => compareDateTime(a.date, a.time, b.date, b.time)).at(-1);
 }
 
+const shortDateFormatter = new Intl.DateTimeFormat('es-ES', {
+  timeZone: 'Europe/Madrid', day: 'numeric', month: 'short', year: 'numeric',
+});
+
 function shortDate(date: string): string {
-  return new Intl.DateTimeFormat('es-ES', {
-    timeZone: 'Europe/Madrid', day: 'numeric', month: 'short', year: 'numeric',
-  }).format(new Date(`${date}T12:00:00Z`));
+  return shortDateFormatter.format(new Date(`${date}T12:00:00Z`));
 }
 
 /** Only actual collisions between canonical pages receive factual qualifiers. */
@@ -88,57 +93,58 @@ export function buildEventDocumentTitles(events: readonly ResolvedEvent[], now: 
     }
   }
   // Identical public facts cannot be disambiguated honestly with technical IDs.
-  return new Map(events.map((item) => [item.event.id, titleOf(item)]));
+  const titles = new Map(events.map((item) => {
+    const full = titleOf(item);
+    const facts = qualifiers.get(item.event.id) ?? [];
+    return [item.event.id, { full, compact: compactEventTitle(item.event.title, facts, full) }];
+  }));
+  return selectCompactTitles(titles);
 }
 
-export const EVENT_DESCRIPTION_MAX_LENGTH = 360;
-
-function compactText(value: string, limit: number): string {
-  const text = value.trim().replace(/\s+/g, ' ');
-  if (text.length <= limit) return text;
-  const prefix = text.slice(0, limit - 1);
-  const boundary = prefix.lastIndexOf(' ');
-  return `${prefix.slice(0, boundary > limit / 2 ? boundary : undefined)}…`;
+function compactEventTitle(title: string, facts: string[], full: string): string {
+  if (pageDocumentTitle(full).length <= DOCUMENT_TITLE_TARGET) return full;
+  const suffix = facts.length > 0 ? ` · ${facts.join(' · ')}` : '';
+  const remaining = DOCUMENT_TITLE_TARGET - pageDocumentTitle(suffix).length;
+  // When the distinguishing facts are long, preserve a readable title and those facts.
+  return remaining >= 18 ? `${compactText(title, remaining)}${suffix}` : `${title}${suffix}`;
 }
 
-/** Keep complete canonical names / works; do not append an invented “and more”. */
-function factList(values: string[], limit: number, count: number): string {
-  const selected: string[] = [];
-  for (const value of [...new Set(values.map((item) => item.trim().replace(/\s+/g, ' ')))]) {
-    if (!value || selected.includes(value)) continue;
-    if ([...selected, value].join(', ').length > limit) continue;
-    selected.push(value);
-    if (selected.length === count) break;
-  }
-  return selected.join(', ');
-}
+export const EVENT_DESCRIPTION_MAX_LENGTH = 160;
 
-/** Musical facts first, then works / cycle if space remains. No source prose. */
+/** Lead with access, date, place and format. Keep names and programme facts whole. */
 export function buildEventDescription(resolved: ResolvedEvent, occurrence?: Occurrence): string {
   const { event, rootVenue, series } = resolved;
-  const date = occurrence ? new Intl.DateTimeFormat('es-ES', {
-    timeZone: 'Europe/Madrid', day: 'numeric', month: 'long', year: 'numeric',
-  }).format(new Date(`${occurrence.date}T12:00:00Z`)) : '';
+  const status = event.status === 'scheduled'
+    ? (occurrence?.status === 'cancelled' ? 'Función cancelada.' : '')
+    : `${eventStatusLabel(event.status)}.`;
+  const access = event.access === 'free' ? 'Entrada gratuita.' : '';
+  const date = occurrence ? shortDate(occurrence.date) : '';
+  const when = date && occurrence?.time ? `${date}, ${occurrence.time}` : date;
   const place = isMadridMunicipality(rootVenue.municipality)
     ? rootVenue.name : `${rootVenue.name}, ${rootVenue.municipality}`;
-  const when = date ? `, ${date}${occurrence?.time ? ` a las ${occurrence.time}` : ''}` : '';
-  const parts = [`${compactText(event.title, 140)} en ${compactText(place, 90)}${when}.`];
-  const access = event.access === 'free' ? 'Entrada gratuita.' : event.access === 'paid' ? 'De pago.' : '';
   const format = event.formats[0] ? `${formatLabels[event.formats[0]]}.` : '';
-  const tail = [format, access].filter(Boolean).join(' ');
-  const remaining = () => EVENT_DESCRIPTION_MAX_LENGTH - parts.join(' ').length - tail.length - 2;
-  const add = (text: string) => { if (text && text.length + 1 <= remaining()) parts.push(`${text}.`); };
-  const composers = factList(event.composers.map((item) => item.name), Math.min(90, remaining()), 3);
-  const performers = factList(
-    event.performers.map((item) => item.name).filter((name) => !event.title.includes(name)),
-    Math.min(120, remaining() - (composers ? composers.length + 2 : 0)), 3,
-  );
-  add(performers);
-  add(composers);
-  const work = factList(event.works.map((item) => item.composerName
-    ? `${item.title} (${item.composerName})` : item.title), Math.min(100, remaining() - 10), 1);
-  if (work) add(`Programa: ${work}`);
-  if (series && !event.title.includes(series.name)) add(`${seriesKindLabels[series.kind]}: ${series.name}`);
-  if (tail) parts.push(tail);
+  const parts = [status, access, [when, compactText(place, 56)].filter(Boolean).join(' · ') + '.', format]
+    .filter(Boolean);
+  const remaining = () => EVENT_DESCRIPTION_MAX_LENGTH - parts.join(' ').length - 1;
+  const add = (value: string) => {
+    if (!value) return;
+    const sentence = /[.!?…]$/u.test(value) ? value : `${value}.`;
+    if (sentence.length <= remaining()) parts.push(sentence);
+  };
+  const titleReserve = Math.min(event.title.length, 24) + 2;
+  const titleStart = event.title.slice(0, titleReserve - 2);
+  const composers = eventComposerNames(event).filter((name) => !titleStart.includes(name));
+  const performer = event.performers.find(({ name }) =>
+    !titleStart.includes(name) && name.length + titleReserve + 1 <= remaining());
+  for (const name of new Set([composers[0], performer?.name, composers[1]])) {
+    if (name && name.length + titleReserve + 1 <= remaining()) add(name);
+  }
+  add(compactText(event.title, remaining() - 1));
+  const work = event.works.find(({ title }) => !event.title.includes(title) && title.length + 11 <= remaining());
+  if (work) add(`Programa: ${work.title}`);
+  if (series && !event.title.includes(series.name)) {
+    const kind = seriesKindLabels[series.kind];
+    add(series.name.startsWith(`${kind} `) ? series.name : `${kind}: ${series.name}`);
+  }
   return parts.join(' ');
 }

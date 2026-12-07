@@ -362,8 +362,8 @@ describe('modelos de presentación', () => {
     });
     const page = buildEventPageModel(catalog, 'matinees-de-otono', testClock);
     expect(page?.isPast).toBe(false);
-    expect(page?.description).toContain('20 de septiembre');
-    expect(page?.description).not.toContain('20 de agosto');
+    expect(page?.description).toContain('20 sept 2026, 19:00');
+    expect(page?.description).not.toContain('20 ago 2026');
   });
 
   it('construye JSON-LD MusicEvent por cada representación', () => {

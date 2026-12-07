@@ -30,6 +30,7 @@ const share = buildVenueShare({
 });
 const showArchive = model.upcoming.length === 0 && model.hasHistory;
 const programmeTitleId = showArchive ? 'anteriores-titulo' : 'proximos-titulo';
+const stats = model.programme;
 const programme = showArchive ? model.previous : model.upcoming.map((item) => ({ ...item, statusLabel: null }));
 ---
 
@@ -66,12 +67,26 @@ const programme = showArchive ? model.previous : model.upcoming.map((item) => ({
         }
         <ShareAction title={share.title} text={share.text} path={share.path} contentType="venue" />
       </div>
+      {(model.summary || model.transit) && (
+        <div class="venue-visit">
+          {model.summary && <p>{model.summary}</p>}
+          {model.transit && <p class="venue-visit__transit">{model.transit}</p>}
+        </div>
+      )}
     </header>
 
     <section class="detail-section venue-programme" aria-labelledby={programmeTitleId}>
       <div class="section-heading">
         <h2 id={programmeTitleId}>{showArchive ? 'Conciertos anteriores' : 'Próximos conciertos'}</h2>
       </div>
+      {stats && (
+        <dl class="venue-stats">
+          <div><dt>Funciones programadas</dt><dd>{stats.upcomingCount}</dd></div>
+          <div><dt>Funciones gratuitas</dt><dd>{stats.freeCount}</dd></div>
+          {stats.formats.length > 0 && <div><dt>Formatos principales</dt><dd>{stats.formats.join(', ')}</dd></div>}
+          {stats.composers.length > 0 && <div><dt>Compositores más programados</dt><dd>{stats.composers.join(', ')}</dd></div>}
+        </dl>
+      )}
       {
         programme.length === 0 ? (
           <p class="quiet-state">No hay conciertos próximos publicados en este espacio</p>
@@ -91,3 +106,20 @@ const programme = showArchive ? model.previous : model.upcoming.map((item) => ({
     initMarkedResultsLists();
   </script>
 </Layout>
+
+<style>
+  .venue-visit { max-width: 40rem; margin-top: 1.25rem; }
+  .venue-visit p { margin: 0; }
+  .venue-visit .venue-visit__transit { margin-top: .35rem; color: var(--color-text-muted); }
+  .venue-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.5rem;
+    margin: 0 0 1.25rem;
+    padding-block: .75rem;
+    border-block: 1px solid var(--color-border);
+  }
+  .venue-stats div { flex: 1 1 8rem; min-width: 0; }
+  .venue-stats dt { color: var(--color-text-muted); font-size: .8rem; }
+  .venue-stats dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+</style>
