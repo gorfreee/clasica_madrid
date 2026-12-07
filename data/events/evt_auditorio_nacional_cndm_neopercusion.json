@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_neopercusion",
   "slug": "cndm-neopercusion",
+  "slugAliases": [
+    "neopercusion-juanjo-guillem"
+  ],
   "title": "CNDM. Neopercusión",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_sinfonica",

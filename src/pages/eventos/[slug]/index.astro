@@ -10,15 +10,13 @@ import { daysUntilEvent, isFreeAccess } from '../../../lib/analytics/page.ts';
 import { formatSourceCitationMeta } from '../../../lib/presentation/labels.ts';
 import { buildEventShare } from '../../../lib/presentation/share.ts';
 import { loadEventPage, loadEventStaticPaths } from '../../../lib/presentation/site.ts';
-import { AGENDA_PATH, eventFeedbackPath, eventPath } from '../../../lib/presentation/urls.ts';
+import { AGENDA_PATH, eventFeedbackPath } from '../../../lib/presentation/urls.ts';
 
 export async function getStaticPaths() {
   const paths = await loadEventStaticPaths();
-  return paths.map((item) =>
-    item.redirectTo
-      ? { params: { slug: item.slug }, redirect: eventPath(item.redirectTo) }
-      : { params: { slug: item.slug } },
-  );
+  return paths
+    .filter((item) => !item.redirectTo)
+    .map(({ slug }) => ({ params: { slug } }));
 }
 
 const { slug } = Astro.params;
@@ -28,9 +26,6 @@ if (!slug) {
 const model = await loadEventPage(slug);
 if (!model) {
   throw new Error(`Evento no encontrado: ${slug}`);
-}
-if (model.slug !== slug) {
-  return Astro.redirect(model.canonicalPath, 301);
 }
 const featured = model.featuredOccurrence;
 const analytics = {

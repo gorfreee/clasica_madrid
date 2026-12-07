@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_collegium_vocale_1704_collegium_1704",
   "slug": "cndm-collegium-vocale-1704-collegium-1704",
+  "slugAliases": [
+    "collegium-1704-la-pasion-segun-san-mateo-j-s-bach"
+  ],
   "title": "CNDM. Collegium Vocale 1704 & Collegium 1704",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_sinfonica",

@@ -11,7 +11,7 @@ export async function serializeSitemapItem(item: SitemapItem): Promise<SitemapIt
   const path = pathnameOf(item.url);
   const { catalogPaths, blogLastmods } = await sitemapMetadata();
   // Canonical identity and venue indexability are explicit rules, independent
-  // of modification dates. Astro also discovers historical redirect routes.
+  // of modification dates.
   if (isCatalogDetailPath(path) && !catalogPaths.has(path)) return undefined;
   if (isCatalogPagePath(path)) {
     // Verification dates (and the build clock) are not material modifications.
@@ -35,7 +35,7 @@ export function sitemapPageFilter(page: string): boolean {
   return true;
 }
 
-/** All canonical events, plus only venues whose public scope has programme/history. */
+/** All canonical events and principal venues with programme or history. */
 export function sitemapCatalogPaths(catalog: Catalog, clock: Clock = systemClock): Set<string> {
   const paths = new Set(catalog.events.map((event) => eventPath(event.slug)));
   for (const venue of catalog.venues) {

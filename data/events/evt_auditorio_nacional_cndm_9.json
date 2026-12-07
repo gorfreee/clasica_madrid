@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_9",
   "slug": "cndm-3",
+  "slugAliases": [
+    "cuarteto-julia-fischer-amihai-grosz"
+  ],
   "title": "CNDM. Cuarteto Julia Fischer & Amihai Grosz",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_camara",
