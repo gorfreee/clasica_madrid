@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_coral_el_madrono_gaudete_20261223",
+  "slug": "gaudete-concierto-de-navidad-parroquia-santa-maravillas-de-jesus",
+  "title": "Gaudete! Concierto de Navidad",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_santa_maravillas_de_jesus",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_coral_el_madrono_gaudete_20261223_01",
+      "date": "2026-12-23",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Agrupación Coral El Madroño",
+      "role": "choir"
+    },
+    {
+      "name": "Víctor Daniel Lozada",
+      "role": "conductor"
+    },
+    {
+      "name": "César Ausejo",
+      "role": "other"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [
+    "early",
+    "renaissance"
+  ],
+  "formats": [
+    "choral",
+    "early-music"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_coral_el_madrono_cartel",
+      "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0wjy24vc1fGLWBU2EVoek4v9U35MSCahA8bi1LHW3zDttgLRnQBHojaMUrYnK2sYNl&id=100066411116840",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_coral_el_madrono_cartel",
+  "lastVerifiedAt": "2026-12-07"
+}
