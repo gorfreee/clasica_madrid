@@ -162,8 +162,17 @@
       "url": "https://cndm.inaem.gob.es/node/24056",
       "checkedAt": "2026-12-07",
       "externalId": "24056"
+    },
+    {
+      "sourceId": "src_teatro_zarzuela",
+      "url": "https://teatrodelazarzuela.inaem.gob.es/es/temporada/ciclo-de-lied-2026-2027/adriana-gonzalez-y-marina-viotti",
+      "checkedAt": "2026-11-21",
+      "externalId": "/es/temporada/ciclo-de-lied-2026-2027/adriana-gonzalez-y-marina-viotti"
     }
   ],
   "primarySourceId": "src_cndm",
-  "lastVerifiedAt": "2026-12-07"
+  "lastVerifiedAt": "2026-12-07",
+  "slugAliases": [
+    "adriana-gonzalez-y-marina-viotti"
+  ]
 }

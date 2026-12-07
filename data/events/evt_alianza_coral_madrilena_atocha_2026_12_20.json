@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_alianza_coral_madrilena_atocha_2026_12_20",
+  "slug": "alianza-coral-madrilena-atocha-2026-12-20",
+  "title": "Concierto de Navidad — Alianza Coral Madrileña",
+  "status": "scheduled",
+  "venueId": "ven_real_basilica_nuestra_senora_atocha",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_alianza_coral_madrilena_atocha_2026_12_20_01",
+      "date": "2026-12-20",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Alianza Coral Madrileña",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_alianzacoral_org",
+      "url": "https://alianzacoral.org/event/concierto-navidad-basilica-ns-de-atocha-retiro/",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Retiro/Programacion-cultural-de-Retiro/Actividades-en-el-Centro-Cultural-Casa-de-Vacas/Ciclo-de-corales/?vgnextchannel=caebedf006a51910VgnVCM1000001d4a900aRCRD&vgnextfmt=default&vgnextoid=8728392f1fb22a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_alianzacoral_org",
+  "lastVerifiedAt": "2026-12-07"
+}
