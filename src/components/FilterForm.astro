@@ -42,12 +42,15 @@ const { model } = Astro.props;
             href={shortcut.href}
             rel={shortcut.href.includes('?') ? 'nofollow' : undefined}
             data-agenda-shortcut={shortcut.id}
-            aria-pressed={shortcut.active ? 'true' : 'false'}
+            data-active={shortcut.active ? 'true' : 'false'}
+            aria-describedby={shortcut.active ? 'agenda-shortcut-active' : 'agenda-shortcut-inactive'}
           >
             {shortcut.id === 'free' ? <span class="free-signal">{shortcut.label}</span> : shortcut.label}
           </a>
         ))}
       </nav>
+      <span id="agenda-shortcut-active" hidden>Filtro activo. Selecciona el enlace para desactivarlo.</span>
+      <span id="agenda-shortcut-inactive" hidden>Filtro inactivo. Selecciona el enlace para activarlo.</span>
 
       <button
         class="filters__toggle"

@@ -12,7 +12,7 @@
  * - `[data-agenda-shortcuts]` — quick-filter links (Fin de semana, Gratis)
  * - `[data-agenda-shortcut]` — `weekend` | `free`; live click recalculates
  *   the weekend range in Europe/Madrid and toggles only that shortcut
- * - `[aria-pressed]` on those links — visual/accessible active state
+ * - `[data-active]` / `[aria-describedby]` on those links — visual and accessible filter state
  * - `[data-advanced-filters-toggle]` / `[data-advanced-filters-panel]` —
  *   button + sibling panel for advanced filters (`aria-expanded` / `hidden`)
  * - `[data-agenda-root]` — list + load controls; `aria-busy` while fetching the full agenda
@@ -548,7 +548,9 @@ function syncShortcuts(form: HTMLFormElement | null, filters: AgendaFilters, now
   for (const link of form.querySelectorAll<HTMLAnchorElement>('[data-agenda-shortcut]')) {
     const shortcut = link.dataset.agendaShortcut;
     if (!isAgendaShortcutId(shortcut)) continue;
-    link.setAttribute('aria-pressed', isAgendaShortcutActive(filters, shortcut, now) ? 'true' : 'false');
+    const active = isAgendaShortcutActive(filters, shortcut, now);
+    link.dataset.active = active ? 'true' : 'false';
+    link.setAttribute('aria-describedby', active ? 'agenda-shortcut-active' : 'agenda-shortcut-inactive');
     const nextFilters = toggleAgendaShortcut(filters, shortcut, now);
     link.setAttribute('href', filtersToAgendaHref(nextFilters));
     if (hasActiveFilters(nextFilters)) link.setAttribute('rel', 'nofollow');

@@ -9,14 +9,21 @@ function searchParams(page: Page): URLSearchParams {
   return new URL(page.url()).searchParams;
 }
 
-async function expectPressed(page: Page, id: 'weekend' | 'free', pressed: boolean) {
-  await expect(shortcut(page, id)).toHaveAttribute('aria-pressed', pressed ? 'true' : 'false');
+async function expectActive(page: Page, id: 'weekend' | 'free', active: boolean) {
+  const link = shortcut(page, id);
+  await expect(link).toHaveAttribute('data-active', active ? 'true' : 'false');
+  await expect(link).toHaveAccessibleDescription(active ? /^Filtro activo\./ : /^Filtro inactivo\./);
+  await expect(link).not.toHaveAttribute('aria-pressed', /.+/);
 }
 
 test.describe('atajos rápidos de la agenda', () => {
   test('Gratis y Fin de semana siguen siendo filtros de la home, no landings SEO', async ({ page }) => {
     const weekend = madridWeekendRange();
     await page.goto('/');
+    await expect(page.getByRole('link', { name: 'Gratis', exact: true }).and(shortcut(page, 'free'))).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Fin de semana', exact: true }).and(shortcut(page, 'weekend'))).toBeVisible();
+    await expectActive(page, 'free', false);
+    await expectActive(page, 'weekend', false);
     await expect(shortcut(page, 'free')).toHaveAttribute('href', '/?access=free');
     await expect(shortcut(page, 'free')).toHaveAttribute('rel', 'nofollow');
     await expect(shortcut(page, 'weekend')).toHaveAttribute('rel', 'nofollow');
@@ -31,8 +38,8 @@ test.describe('atajos rápidos de la agenda', () => {
   test('activar Fin de semana conserva los filtros existentes y se puede desactivar', async ({ page }) => {
     const weekend = madridWeekendRange();
     await page.goto('/?q=bach&access=free');
-    await expect(shortcut(page, 'free')).toHaveAttribute('aria-pressed', 'true');
-    await expectPressed(page, 'weekend', false);
+    await expectActive(page, 'free', true);
+    await expectActive(page, 'weekend', false);
 
     await shortcut(page, 'weekend').click();
     await expect(page).toHaveURL(new RegExp(`[?&]q=bach`));
@@ -40,8 +47,8 @@ test.describe('atajos rápidos de la agenda', () => {
     expect(searchParams(page).get('access')).toBe('free');
     expect(searchParams(page).get('from')).toBe(weekend.from);
     expect(searchParams(page).get('to')).toBe(weekend.to);
-    await expectPressed(page, 'weekend', true);
-    await expectPressed(page, 'free', true);
+    await expectActive(page, 'weekend', true);
+    await expectActive(page, 'free', true);
     await expect(shortcut(page, 'free')).toHaveAttribute('rel', 'nofollow');
     await expect(shortcut(page, 'weekend')).toHaveAttribute('rel', 'nofollow');
     await expect(page.locator('[data-active-filters] [data-remove-filter="from,to"]')).toContainText('Fin de semana');
@@ -54,19 +61,19 @@ test.describe('atajos rápidos de la agenda', () => {
     expect(searchParams(page).get('access')).toBe('free');
     expect(searchParams(page).has('from')).toBe(false);
     expect(searchParams(page).has('to')).toBe(false);
-    await expectPressed(page, 'weekend', false);
-    await expectPressed(page, 'free', true);
+    await expectActive(page, 'weekend', false);
+    await expectActive(page, 'free', true);
   });
 
   test('nofollow sigue el destino filtrado y se retira al volver a la home limpia', async ({ page }) => {
     await page.goto('/');
     await shortcut(page, 'free').click();
-    await expectPressed(page, 'free', true);
+    await expectActive(page, 'free', true);
     await expect(shortcut(page, 'free')).toHaveAttribute('href', '/');
     await expect(shortcut(page, 'free')).not.toHaveAttribute('rel', /nofollow/);
     await expect(shortcut(page, 'weekend')).toHaveAttribute('rel', 'nofollow');
     await shortcut(page, 'free').click();
-    await expectPressed(page, 'free', false);
+    await expectActive(page, 'free', false);
     await expect(shortcut(page, 'free')).toHaveAttribute('href', '/?access=free');
     await expect(shortcut(page, 'free')).toHaveAttribute('rel', 'nofollow');
   });
@@ -74,8 +81,8 @@ test.describe('atajos rápidos de la agenda', () => {
   test('activar y desactivar Gratis conserva Fin de semana y el resto de filtros', async ({ page }) => {
     const weekend = madridWeekendRange();
     await page.goto(`/?q=bach&from=${weekend.from}&to=${weekend.to}`);
-    await expectPressed(page, 'weekend', true);
-    await expectPressed(page, 'free', false);
+    await expectActive(page, 'weekend', true);
+    await expectActive(page, 'free', false);
 
     await shortcut(page, 'free').click();
     await expect(page).toHaveURL(/access=free/);
@@ -83,8 +90,8 @@ test.describe('atajos rápidos de la agenda', () => {
     expect(searchParams(page).get('from')).toBe(weekend.from);
     expect(searchParams(page).get('to')).toBe(weekend.to);
     expect(searchParams(page).get('access')).toBe('free');
-    await expectPressed(page, 'weekend', true);
-    await expectPressed(page, 'free', true);
+    await expectActive(page, 'weekend', true);
+    await expectActive(page, 'free', true);
 
     await shortcut(page, 'free').click();
     await expect(page).not.toHaveURL(/access=/);
@@ -92,14 +99,14 @@ test.describe('atajos rápidos de la agenda', () => {
     expect(searchParams(page).get('from')).toBe(weekend.from);
     expect(searchParams(page).get('to')).toBe(weekend.to);
     expect(searchParams(page).has('access')).toBe(false);
-    await expectPressed(page, 'weekend', true);
-    await expectPressed(page, 'free', false);
+    await expectActive(page, 'weekend', true);
+    await expectActive(page, 'free', false);
   });
 
   test('un rango manual distinto no marca Fin de semana y al pulsarlo solo sustituye from/to', async ({ page }) => {
     const weekend = madridWeekendRange();
     await page.goto('/?q=bach&from=2026-09-10&to=2026-09-30');
-    await expectPressed(page, 'weekend', false);
+    await expectActive(page, 'weekend', false);
     await expect(page.locator('[data-active-filters] [data-remove-filter="from"]')).toBeVisible();
     await expect(page.locator('[data-active-filters] [data-remove-filter="to"]')).toBeVisible();
 
@@ -108,7 +115,7 @@ test.describe('atajos rápidos de la agenda', () => {
     expect(searchParams(page).get('q')).toBe('bach');
     expect(searchParams(page).get('from')).toBe(weekend.from);
     expect(searchParams(page).get('to')).toBe(weekend.to);
-    await expectPressed(page, 'weekend', true);
+    await expectActive(page, 'weekend', true);
     await expect(page.locator('[data-active-filters] [data-remove-filter="from,to"]')).toContainText('Fin de semana');
   });
 
@@ -118,28 +125,28 @@ test.describe('atajos rápidos de la agenda', () => {
     await expect(visibleFirst(page)).toBeVisible();
     await shortcut(page, 'weekend').click();
     await expect(page).toHaveURL(new RegExp(`from=${weekend.from}`));
-    await expectPressed(page, 'weekend', true);
+    await expectActive(page, 'weekend', true);
 
     await shortcut(page, 'free').click();
     await expect(page).toHaveURL(/access=free/);
     expect(searchParams(page).get('access')).toBe('free');
-    await expectPressed(page, 'free', true);
-    await expectPressed(page, 'weekend', true);
+    await expectActive(page, 'free', true);
+    await expectActive(page, 'weekend', true);
 
     await page.goBack();
     expect(searchParams(page).get('from')).toBe(weekend.from);
     expect(searchParams(page).has('access')).toBe(false);
-    await expectPressed(page, 'weekend', true);
-    await expectPressed(page, 'free', false);
+    await expectActive(page, 'weekend', true);
+    await expectActive(page, 'free', false);
 
     await page.goBack();
     await expect(page).toHaveURL('/');
-    await expectPressed(page, 'weekend', false);
-    await expectPressed(page, 'free', false);
+    await expectActive(page, 'weekend', false);
+    await expectActive(page, 'free', false);
 
     await page.goForward();
-    await expectPressed(page, 'weekend', true);
-    await expectPressed(page, 'free', false);
+    await expectActive(page, 'weekend', true);
+    await expectActive(page, 'free', false);
   });
 
   test('el clic recalcula el fin de semana con la fecha actual y no recarga el documento', async ({ page }) => {
@@ -157,10 +164,24 @@ test.describe('atajos rápidos de la agenda', () => {
     expect(searchParams(page).get('to')).toBe(weekend.to);
     expect(searchParams(page).get('from')).not.toBe('2020-01-01');
     expect(await page.evaluate(() => (window as Window & { __agendaStay?: boolean }).__agendaStay)).toBe(true);
-    await expectPressed(page, 'weekend', true);
+    await expectActive(page, 'weekend', true);
   });
 });
 
 function visibleFirst(page: Page) {
   return page.locator('[data-agenda-list] [data-occurrence-id]').filter({ visible: true }).first();
 }
+
+test.describe('atajos rápidos en el HTML estático', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('conservan enlaces y una descripción accesible válida sin JavaScript', async ({ page }) => {
+    await page.goto('/');
+    for (const [id, name] of [['free', 'Gratis'], ['weekend', 'Fin de semana']] as const) {
+      await expect(page.getByRole('link', { name, exact: true }).and(shortcut(page, id))).toBeVisible();
+      await expectActive(page, id, false);
+      await expect(shortcut(page, id)).toHaveAttribute('href', /^\/\?/);
+      await expect(shortcut(page, id)).toHaveAttribute('rel', 'nofollow');
+    }
+  });
+});
