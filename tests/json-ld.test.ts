@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildAgendaLandingPageModel } from '../src/lib/presentation/agenda-landings.ts';
 import { buildAgendaPageModel } from '../src/lib/presentation/agenda.ts';
 import { buildEventPageModel, musicEventSchemaStatus } from '../src/lib/presentation/event.ts';
-import { buildOrganizationPageJsonLd } from '../src/lib/presentation/json-ld.ts';
+import { buildOrganizationPageJsonLd, buildVenueJsonLd } from '../src/lib/presentation/json-ld.ts';
 import { buildVenuePageModel } from '../src/lib/presentation/venue.ts';
 import { makeCatalog, makeEvent, makeVenue, richCatalog, testClock } from './helpers.ts';
 
@@ -183,10 +183,16 @@ describe('vigencia, repertorio y lugar de MusicEvent', () => {
     const rootLocation = { '@type': 'MusicVenue', '@id': venueUrl, url: venueUrl, name: venue.name };
     expect(rootVenuePage?.jsonLd[0]).toMatchObject(rootLocation);
     expect(musicEvents(rootPage?.jsonLd)[0]?.location).toMatchObject(rootLocation);
-    expect(musicEvents(roomPage?.jsonLd)[0]?.location).toMatchObject({
-      '@type': 'Place', '@id': roomUrl, name: room.spaceName,
+    const roomLocation = musicEvents(roomPage?.jsonLd)[0]?.location;
+    expect(roomLocation).toMatchObject({
+      '@type': 'Place', '@id': roomUrl, name: `${venue.name} — ${room.spaceName}`,
+      address: { '@type': 'PostalAddress', streetAddress: venue.address, addressLocality: venue.municipality, addressCountry: 'ES' },
       containedInPlace: rootLocation,
     });
+    expect(roomLocation).not.toHaveProperty('url');
+    const roomVenuePage = buildVenuePageModel(catalog, room.slug, testClock);
+    expect(roomVenuePage?.indexable).toBe(false);
+    expect(roomVenuePage?.jsonLd[0]).toEqual({ '@context': 'https://schema.org', ...(roomLocation as Record<string, unknown>) });
     const breadcrumbs = roomPage?.jsonLd.find((node) => node['@type'] === 'BreadcrumbList');
     expect(breadcrumbs?.itemListElement).toEqual([
       { '@type': 'ListItem', position: 1, name: 'Agenda', item: 'https://clasicamadrid.com/' },
@@ -194,6 +200,47 @@ describe('vigencia, repertorio y lugar de MusicEvent', () => {
       { '@type': 'ListItem', position: 3, name: venue.name, item: venueUrl },
       { '@type': 'ListItem', position: 4, name: roomEvent.title, item: 'https://clasicamadrid.com/eventos/concierto-en-sala/' },
     ]);
+  });
+});
+
+describe('identidad y nombre de las salas en JSON-LD', () => {
+  const principal = makeVenue();
+  it.each([
+    ['Sala de Cámara', 'Auditorio Nacional de Música — Sala de Cámara'],
+    ['Auditorio Nacional de Música — Sala de Cámara', 'Auditorio Nacional de Música — Sala de Cámara'],
+    ['Sala de Cámara del AUDITORIO NACIONAL DE MÚSICA', 'Sala de Cámara del AUDITORIO NACIONAL DE MÚSICA'],
+    [undefined, 'Auditorio Nacional de Música — Sala de Cámara'],
+  ])('publica un nombre inequívoco para %s', (spaceName, expected) => {
+    const room = makeVenue({
+      id: 'ven_camara', slug: 'camara', name: 'Sala de Cámara',
+      parentVenueId: principal.id, spaceName,
+    });
+    const [place] = buildVenueJsonLd(room, principal);
+    expect(place).toMatchObject({
+      '@type': 'Place', '@id': 'https://clasicamadrid.com/lugares/camara/', name: expected,
+      containedInPlace: {
+        '@type': 'MusicVenue', '@id': 'https://clasicamadrid.com/lugares/auditorio-nacional/',
+        url: 'https://clasicamadrid.com/lugares/auditorio-nacional/', name: principal.name,
+      },
+    });
+    expect(place).not.toHaveProperty('url');
+  });
+
+  it('mantiene identidades distintas y la dirección efectiva de las salas', () => {
+    const parentWithoutAddress = makeVenue({ address: undefined });
+    const chamber = makeVenue({
+      id: 'ven_camara', slug: 'camara', parentVenueId: parentWithoutAddress.id,
+      spaceName: 'Sala de Cámara', address: 'Dirección de la sala',
+    });
+    const symphonic = makeVenue({
+      id: 'ven_sinfonica', slug: 'sinfonica', parentVenueId: parentWithoutAddress.id,
+      spaceName: 'Sala Sinfónica',
+    });
+    const [first] = buildVenueJsonLd(chamber, parentWithoutAddress);
+    const [second] = buildVenueJsonLd(symphonic, parentWithoutAddress);
+    expect(first?.['@id']).not.toBe(second?.['@id']);
+    expect(first?.containedInPlace).toEqual(second?.containedInPlace);
+    expect(first?.address).toMatchObject({ streetAddress: 'Dirección de la sala' });
   });
 });
 

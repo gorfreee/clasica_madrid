@@ -406,13 +406,15 @@ describe('jerarquía de lugares — ingestión, JSON-LD y sitemap', () => {
       | undefined;
     expect(event?.location).toMatchObject({
       '@type': 'Place',
-      name: 'Sala Sinfónica',
+      name: 'Auditorio Nacional de Música — Sala Sinfónica',
+      '@id': 'https://clasicamadrid.com/lugares/auditorio-nacional-sala-sinfonica/',
       containedInPlace: {
         '@type': 'MusicVenue',
         name: 'Auditorio Nacional de Música',
         url: 'https://clasicamadrid.com/lugares/auditorio-nacional/',
       },
     });
+    expect(event?.location).not.toHaveProperty('url');
   });
 
   it('JSON-LD del lugar principal describe el edificio, no una sala', () => {
