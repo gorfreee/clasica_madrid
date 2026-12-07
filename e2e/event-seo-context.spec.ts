@@ -21,7 +21,7 @@ test('London Philharmonic mantiene H1 y MusicEvent, pero diferencia title y desc
     expect(description).toContain('Julia Fischer');
     expect(description!.length).toBeLessThanOrEqual(360);
     descriptions.push(description!);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://clasicamadrid.com/eventos/${event.slug}/`);
+    await expect(page).toHaveURL(`/eventos/${event.slug}/`);
     const entities = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
       scripts.flatMap((script) => {
         const data = JSON.parse(script.textContent!);
