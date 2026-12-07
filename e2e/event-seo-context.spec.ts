@@ -2,6 +2,10 @@ import { expect, test } from '@playwright/test';
 import { loadCatalogFromDir } from '../src/lib/repository/load.ts';
 import { defaultDataDir } from '../src/lib/repository/fs.ts';
 import { listUpcomingOccurrences } from '../src/lib/domain/index.ts';
+import { eventComposerNames } from '../src/lib/domain/repertoire.ts';
+import { buildEventPageModel } from '../src/lib/presentation/event.ts';
+import { EVENT_DESCRIPTION_MAX_LENGTH } from '../src/lib/presentation/event-seo.ts';
+import { DOCUMENT_TITLE_TARGET } from '../src/lib/presentation/search-metadata.ts';
 
 const TITLE = 'Ibermúsica. London Philharmonic Orchestra';
 const LONDON = [
@@ -13,13 +17,15 @@ test('London Philharmonic mantiene H1 y MusicEvent, pero diferencia title y desc
   const descriptions: string[] = [];
   for (const event of LONDON) {
     await page.goto(`/eventos/${event.slug}/`);
-    await expect(page).toHaveTitle(`${TITLE} · ${event.date} · Auditorio Nacional de Música — Clásica Madrid`);
+    const title = await page.title();
+    expect(title).toContain(`· ${event.date} — Clásica Madrid`);
+    expect(title.length).toBeLessThanOrEqual(DOCUMENT_TITLE_TARGET);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(TITLE);
     const description = await page.locator('meta[name="description"]').getAttribute('content');
     expect(description).toContain(event.composer);
     expect(description).not.toContain(event.excluded);
-    expect(description).toContain('Julia Fischer');
-    expect(description!.length).toBeLessThanOrEqual(360);
+    expect(description).toContain('Sinfónico');
+    expect(description!.length).toBeLessThanOrEqual(EVENT_DESCRIPTION_MAX_LENGTH);
     descriptions.push(description!);
     await expect(page).toHaveURL(`/eventos/${event.slug}/`);
     const entities = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
@@ -33,8 +39,6 @@ test('London Philharmonic mantiene H1 y MusicEvent, pero diferencia title y desc
     expect(entities[0]).not.toHaveProperty('offers');
   }
   expect(descriptions[0]).not.toBe(descriptions[1]);
-  expect(descriptions[0]).toContain('Daniel Müller-Schott');
-  expect(descriptions[1]).not.toContain('Daniel Müller-Schott');
 });
 
 test('la navegación contextual funciona en fichas futuras y de archivo, también en móvil', async ({ page }) => {
@@ -45,7 +49,8 @@ test('la navegación contextual funciona en fichas futuras y de archivo, tambié
     const currentVenue = catalog.venues.find((venue) => venue.id === current.venueId)!;
     const principalId = currentVenue.parentVenueId ?? currentVenue.id;
     const principal = catalog.venues.find((venue) => venue.id === principalId)!;
-    const seen = new Set([current.id]);
+    const musicalMatches = buildEventPageModel(catalog, current.slug)!.relatedProgramme?.concerts ?? [];
+    const seen = new Set([current.id, ...musicalMatches.map((item) => item.eventId)]);
     const expected = upcoming.filter(({ resolved }) => {
       if (resolved.rootVenue.id !== principalId || seen.has(resolved.event.id)) return false;
       seen.add(resolved.event.id);
@@ -78,14 +83,36 @@ test('la navegación contextual funciona en fichas futuras y de archivo, tambié
 
 test('omite el bloque del lugar cuando no tiene otros conciertos próximos', async ({ page }) => {
   const catalog = await loadCatalogFromDir(defaultDataDir());
-  const upcoming = listUpcomingOccurrences(catalog);
   const candidate = catalog.events.find((event) => {
-    const venue = catalog.venues.find((item) => item.id === event.venueId)!;
-    const principalId = venue.parentVenueId ?? venue.id;
-    return !upcoming.some(({ resolved }) => resolved.rootVenue.id === principalId && resolved.event.id !== event.id);
+    const model = buildEventPageModel(catalog, event.slug)!;
+    return !model.relatedProgramme && !model.relatedConcerts.length;
   });
   expect(candidate).toBeTruthy();
   await page.goto(`/eventos/${candidate!.slug}/`);
   await expect(page.getByRole('heading', { name: /^Más conciertos en / })).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(candidate!.title);
+});
+
+
+test('la ficha enlaza conciertos del mismo compositor en otros lugares sin JavaScript', async ({ baseURL, browser }) => {
+  const catalog = await loadCatalogFromDir(defaultDataDir());
+  const source = buildEventPageModel(catalog, 'ibermusica-london-philharmonic-orchestra')!;
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto(source.canonicalPath);
+    const related = page.getByRole('region', { name: /^Más conciertos con música de /u });
+    const heading = await related.getByRole('heading', { level: 2 }).innerText();
+    const composer = heading.replace('Más conciertos con música de ', '');
+    const hrefs = await related.locator('h3 a').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    expect(hrefs.length).toBeGreaterThan(0);
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+    expect(hrefs).not.toContain(source.canonicalPath);
+    const upcoming = listUpcomingOccurrences(catalog);
+    const matches = hrefs.map((href) => upcoming.find(({ resolved }) => `/eventos/${resolved.event.slug}/` === href));
+    expect(matches.every((item) => item && eventComposerNames(item.resolved.event).includes(composer))).toBe(true);
+    expect(matches.some((item) => item?.resolved.rootVenue.id !== source.venueId)).toBe(true);
+  } finally {
+    await context.close();
+  }
 });

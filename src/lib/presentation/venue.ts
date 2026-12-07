@@ -14,8 +14,12 @@ import {
   systemClock,
 } from '../domain/index.ts';
 import { isMadridMunicipality } from '../domain/normalize.ts';
+import { eventComposerNames } from '../domain/repertoire.ts';
+import type { Format } from '../schemas/taxonomies.ts';
+import { pageDocumentTitle } from './constants.ts';
+import { compactText, DOCUMENT_TITLE_TARGET, selectCompactTitles } from './search-metadata.ts';
 import type { Venue } from '../schemas/venue.ts';
-import { areaLabels, eventStatusLabel, occurrenceStatusLabels } from './labels.ts';
+import { areaLabels, eventStatusLabel, formatLabels, occurrenceStatusLabels } from './labels.ts';
 import { buildVenueJsonLd } from './json-ld.ts';
 import { toAgendaItem, type AgendaItemModel } from './agenda.ts';
 import { buildVenueOfficialWebAction, type VenueOfficialWebModel } from './external-action.ts';
@@ -40,6 +44,15 @@ export function venueSearchHaystack(venue: Pick<Venue, 'name' | 'municipality' |
   return [venue.name, venue.municipality, venue.address ?? ''].filter(Boolean).join(' ');
 }
 
+type VenueProgramme = {
+  upcomingCount: number;
+  freeCount: number;
+  formats: string[];
+  composers: string[];
+};
+
+export const VENUE_DESCRIPTION_MAX_LENGTH = 160;
+
 export type VenuePageModel = {
   title: string;
   description: string;
@@ -57,6 +70,9 @@ export type VenuePageModel = {
   url: string | null;
   officialWeb: VenueOfficialWebModel | null;
   upcoming: AgendaItemModel[];
+  programme: VenueProgramme | null;
+  summary: string | null;
+  transit: string | null;
   previous: (AgendaItemModel & { statusLabel: string | null })[];
   hasHistory: boolean;
   indexable: boolean;
@@ -123,6 +139,7 @@ export function buildVenuePageModel(
     }
   }
   const upcoming = sortOccurrences(scheduled).map(toAgendaItem);
+  const programme = scheduled.length > 0 ? summariseProgramme(scheduled) : null;
   const hasHistory = historical.length > 0;
   // The archive is a fallback for spaces with no upcoming programme. Keep
   // cancelled/postponed records, with their status, rather than lose history.
@@ -138,19 +155,13 @@ export function buildVenuePageModel(
           : null,
     }));
   const principal = rootVenue(venue, catalog);
-  const place = isMadridMunicipality(principal.municipality)
-    ? principal.name
-    : `${principal.name}, ${principal.municipality}`;
   const pageName = isChild ? venue.name : principal.name;
   const showMunicipality = !isMadridMunicipality(principal.municipality);
   const address = principal.address ?? venue.address ?? null;
   const url = principal.url ?? venue.url ?? null;
   return {
-    title: venueDocumentTitle(pageName),
-    description:
-      upcoming.length > 0
-        ? `Próximos conciertos de música clásica en ${place}.`
-        : `Conciertos de música clásica en ${place}.`,
+    title: venueTitles(catalog).get(venue.id) ?? venueDocumentTitle(pageName),
+    description: venueDescription(venue, programme),
     canonicalPath: venuePath(venue.slug),
     id: venue.id,
     name: pageName,
@@ -169,6 +180,9 @@ export function buildVenuePageModel(
     url,
     officialWeb: buildVenueOfficialWebAction(url),
     upcoming,
+    programme,
+    summary: venue.summary ?? null,
+    transit: venue.transit ?? null,
     previous,
     hasHistory,
     indexable: !isChild && (upcoming.length > 0 || hasHistory),
@@ -179,6 +193,65 @@ export function buildVenuePageModel(
 /** SEO / document title for a venue ficha. Layout appends the site brand. */
 export function venueDocumentTitle(venueName: string): string {
   return `Conciertos en ${venueName}`;
+}
+
+const titlesByCatalog = new WeakMap<Catalog, Map<string, string>>();
+
+function venueTitles(catalog: Catalog): Map<string, string> {
+  const cached = titlesByCatalog.get(catalog);
+  if (cached) return cached;
+  const nameLimit = DOCUMENT_TITLE_TARGET - pageDocumentTitle('').length;
+  const titles = selectCompactTitles(new Map(catalog.venues.map((venue) => {
+    const full = venueDocumentTitle(venue.name);
+    const compact = pageDocumentTitle(full).length <= DOCUMENT_TITLE_TARGET
+      ? full : compactText(venue.name, nameLimit);
+    return [venue.id, { full, compact }];
+  })));
+  titlesByCatalog.set(catalog, titles);
+  return titles;
+}
+
+function venueDescription(venue: Venue, programme: VenueProgramme | null): string {
+  const place = isMadridMunicipality(venue.municipality) ? venue.name : `${venue.name}, ${venue.municipality}`;
+  const prefix = programme ? 'Próximos conciertos de música clásica en ' : 'Conciertos de música clásica en ';
+  const description = `${prefix}${compactText(place, VENUE_DESCRIPTION_MAX_LENGTH - prefix.length - 1)}.`;
+  const summary = venue.summary?.match(/^.*?[.!?](?=\s|$)/u)?.[0] ?? venue.summary;
+  const free = programme?.freeCount ?? 0;
+  const freeLabel = free === 1 ? '1 función gratuita.' : `${free} funciones gratuitas.`;
+  const details = [summary, free > 0 ? freeLabel : undefined];
+  const detail = details.find((item) => item && description.length + item.length + 1 <= VENUE_DESCRIPTION_MAX_LENGTH);
+  return detail ? `${description} ${detail}` : description;
+}
+
+function summariseProgramme(scheduled: ResolvedOccurrence[]): VenueProgramme {
+  const formats = new Map<Format, number>();
+  const composers = new Map<string, number>();
+  const seen = new Set<string>();
+  let freeCount = 0;
+  for (const { resolved: { event } } of scheduled) {
+    if (event.access === 'free') freeCount += 1;
+    if (seen.has(event.id)) continue;
+    seen.add(event.id);
+    for (const format of new Set(event.formats)) {
+      if (format !== 'other') formats.set(format, (formats.get(format) ?? 0) + 1);
+    }
+    for (const composer of eventComposerNames(event)) {
+      composers.set(composer, (composers.get(composer) ?? 0) + 1);
+    }
+  }
+  return {
+    upcomingCount: scheduled.length,
+    freeCount,
+    formats: mostProgrammed(formats, (format) => formatLabels[format]),
+    composers: mostProgrammed(composers, (name) => name),
+  };
+}
+
+function mostProgrammed<T extends string>(counts: Map<T, number>, label: (key: T) => string): string[] {
+  return [...counts].map(([key, count]) => ({ name: label(key), count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'es'))
+    .slice(0, 3)
+    .map(({ name }) => name);
 }
 
 export function venueUpcomingSummary(count: number): string {

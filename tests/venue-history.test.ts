@@ -96,6 +96,35 @@ describe('archivo e indexabilidad de lugares', () => {
     expect(buildVenuePageModel(catalog, parent.slug, testClock)?.indexable).toBe(true);
   });
 
+  it('resume funciones vigentes y cuenta cada programa una vez al ordenar formatos y compositores', () => {
+    const venue = { ...parent, summary: 'Dos salas con diferentes accesos.', transit: 'Metro: Cruz del Rayo.' };
+    const catalog = makeCatalog({ venues: [venue, child, sibling], events: [
+      makeEvent({ id: 'evt_room', slug: 'room', venueId: child.id, formats: ['symphonic', 'other'], access: 'free',
+        composers: [{ name: 'Bach' }], works: [{ title: 'Preludio', composerName: 'Bach' }], occurrences: [
+          { id: 'occ_1', date: '2026-09-11', time: null, status: 'scheduled' },
+          { id: 'occ_2', date: '2026-09-12', time: null, status: 'scheduled' },
+          { id: 'occ_3', date: '2026-09-13', time: null, status: 'cancelled' },
+        ] }),
+      makeEvent({ id: 'evt_sibling', slug: 'sibling', venueId: sibling.id, formats: ['chamber'],
+        composers: [], works: [{ title: 'Dúo', composerName: 'Mozart' }] }),
+      makeEvent({ id: 'evt_main', slug: 'main', formats: ['chamber'], composers: [{ name: 'Mozart' }], works: [], access: 'unknown' }),
+      makeEvent({ id: 'evt_postponed', slug: 'postponed', status: 'postponed', access: 'free' }),
+      pastEvent({ id: 'evt_past', slug: 'past', access: 'free' }),
+    ] });
+    expect(buildVenuePageModel(catalog, venue.slug, testClock)).toMatchObject({
+      summary: venue.summary,
+      transit: venue.transit,
+      programme: { upcomingCount: 4, freeCount: 2, formats: ['Cámara', 'Sinfónico'], composers: ['Mozart', 'Bach'] },
+    });
+    expect(buildVenuePageModel(catalog, child.slug, testClock)).toMatchObject({
+      summary: null,
+      transit: null,
+      programme: { upcomingCount: 2, freeCount: 2, formats: ['Sinfónico'], composers: ['Bach'] },
+    });
+    const later = { now: () => new Date('2026-10-01T00:00:00Z') };
+    expect(buildVenuePageModel(catalog, venue.slug, later)).toMatchObject({ summary: venue.summary, programme: null });
+  });
+
   it('la frontera pasado/próximo usa hora de Madrid y conserva hoy sin hora', () => {
     const catalog = makeCatalog({ events: [makeEvent({ occurrences: [
       { id: 'past_today', date: '2026-09-01', time: '09:59', status: 'scheduled' },

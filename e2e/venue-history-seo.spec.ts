@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { defaultDataDir } from '../src/lib/repository/fs.ts';
 import { loadCatalogFromDir } from '../src/lib/repository/load.ts';
 import { blogContentDir, blogLastmodsFromDirectory } from '../src/lib/blog/files.ts';
-import { buildVenuePageModel, VENUE_HISTORY_LIMIT } from '../src/lib/presentation/venue.ts';
+import { buildVenuePageModel, VENUE_DESCRIPTION_MAX_LENGTH, VENUE_HISTORY_LIMIT } from '../src/lib/presentation/venue.ts';
 import { publicUrl } from '../src/lib/presentation/urls.ts';
 
 async function venuePages() {
@@ -115,4 +115,22 @@ test('una ficha de sala enlaza a su lugar principal desde el encabezado', async 
   await link.click();
   await expect(page).toHaveURL(parent.href);
   await expect(page.getByRole('heading', { level: 1, name: parent.name, exact: true })).toBeVisible();
+});
+
+
+test('las notas de visita y el recuento de funciones se muestran en móvil', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.goto('/lugares/auditorio-nacional-de-musica/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Auditorio Nacional de Música');
+  await expect(page.getByText('Metro: Cruz del Rayo (L9) y Prosperidad (L4).', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Las salas Sinfónica y de Cámara/u)).toBeVisible();
+  const cards = page.locator('.venue-programme [data-occurrence-id]');
+  expect(await cards.count()).toBeGreaterThan(0);
+  const stats = page.locator('.venue-programme dl');
+  await expect(stats).toBeVisible();
+  await expect(stats.locator('dd').nth(0)).toHaveText(String(await cards.count()));
+  await expect(stats.locator('dd').nth(1)).toHaveText(String(await cards.locator('.agenda-item__free').count()));
+  const description = await page.locator('meta[name="description"]').getAttribute('content');
+  expect(description!.length).toBeLessThanOrEqual(VENUE_DESCRIPTION_MAX_LENGTH);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });

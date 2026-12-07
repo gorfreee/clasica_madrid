@@ -70,6 +70,7 @@ Una misma entidad `Event` solo agrupa `occurrences` cuando comparten los atribut
 - `area`: `madrid` (municipio de Madrid) o `nearby` (municipio próximo integrado en la experiencia)
 - `address` opcional en el schema (una sala hija puede heredarla del padre). Todo venue publicado debe tener **dirección efectiva**: la del lugar principal, o la propia si el padre no la declara. Sin ella, la validación del catálogo falla (`missing-venue-address`).
 - `url` opcional
+- `summary` y `transit` opcionales: notas editoriales sobre la programación, las salas, el acceso y el transporte público del lugar. Las fichas de sala solo muestran las notas que declaran. Consulta las [fuentes de las notas](venue-visitor-sources.md) al actualizarlas.
 - `parentVenueId` y `spaceName` opcionales: relacionan una **sala o espacio interno** con su **lugar principal** (edificio o institución física)
 
 ### Lugar principal y sala
