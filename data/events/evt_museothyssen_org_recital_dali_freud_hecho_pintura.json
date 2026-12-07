@@ -17,10 +17,12 @@
   ],
   "performers": [
     {
-      "name": "Adriana González"
+      "name": "Adriana González",
+      "role": "soloist"
     },
     {
-      "name": "Iñaki Encina Oyón"
+      "name": "Iñaki Encina Oyón",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -49,7 +51,8 @@
     "twentieth"
   ],
   "formats": [
-    "recital"
+    "recital",
+    "lied"
   ],
   "kind": "alternative",
   "access": "paid",

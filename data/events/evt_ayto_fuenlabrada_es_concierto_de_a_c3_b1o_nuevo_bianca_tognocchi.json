@@ -17,16 +17,20 @@
   ],
   "performers": [
     {
-      "name": "Bianca Tognocchi"
+      "name": "Bianca Tognocchi",
+      "role": "soloist"
     },
     {
-      "name": "Luis Santana"
+      "name": "Luis Santana",
+      "role": "soloist"
     },
     {
-      "name": "Orquesta Madrid Sinfónica Décimo Arte"
+      "name": "Orquesta Madrid Sinfónica Décimo Arte",
+      "role": "orchestra"
     },
     {
-      "name": "Alberto García López"
+      "name": "Alberto García López",
+      "role": "conductor"
     }
   ],
   "composers": [],

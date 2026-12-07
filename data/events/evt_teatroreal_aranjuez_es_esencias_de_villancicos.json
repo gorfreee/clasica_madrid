@@ -17,16 +17,20 @@
   ],
   "performers": [
     {
-      "name": "Coro de la Comunidad de Madrid"
+      "name": "Coro de la Comunidad de Madrid",
+      "role": "choir"
     },
     {
-      "name": "Javier Carmena"
+      "name": "Javier Carmena",
+      "role": "conductor"
     },
     {
-      "name": "Daniela Iolkicheva"
+      "name": "Daniela Iolkicheva",
+      "role": "soloist"
     },
     {
-      "name": "Karina Azizova"
+      "name": "Karina Azizova",
+      "role": "soloist"
     }
   ],
   "composers": [

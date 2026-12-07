@@ -17,31 +17,40 @@
   ],
   "performers": [
     {
-      "name": "La Grande Chapelle"
+      "name": "La Grande Chapelle",
+      "role": "ensemble"
     },
     {
-      "name": "Albert Recasens"
+      "name": "Albert Recasens",
+      "role": "conductor"
     },
     {
-      "name": "Raquel Mendes"
+      "name": "Raquel Mendes",
+      "role": "soloist"
     },
     {
-      "name": "Florencia Menconi"
+      "name": "Florencia Menconi",
+      "role": "soloist"
     },
     {
-      "name": "Guillermo Santoja di Fonzo"
+      "name": "Guillermo Santoja di Fonzo",
+      "role": "soloist"
     },
     {
-      "name": "Marta Ramírez García-Mina"
+      "name": "Marta Ramírez García-Mina",
+      "role": "soloist"
     },
     {
-      "name": "Marina Cabello"
+      "name": "Marina Cabello",
+      "role": "soloist"
     },
     {
-      "name": "Josías Rodríguez Gándara"
+      "name": "Josías Rodríguez Gándara",
+      "role": "soloist"
     },
     {
-      "name": "Manuel Vilas"
+      "name": "Manuel Vilas",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -58,7 +67,8 @@
   ],
   "formats": [
     "early-music",
-    "chamber"
+    "chamber",
+    "choral"
   ],
   "kind": "established",
   "access": "paid",

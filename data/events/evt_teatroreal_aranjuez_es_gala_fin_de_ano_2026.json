@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_teatroreal_aranjuez_es_gala_fin_de_ano_2026",
+  "slug": "gala-fin-de-ano-amigos-de-la-opera-aranjuez",
+  "title": "Gala de Fin de Año — Amigos de la Ópera",
+  "status": "scheduled",
+  "venueId": "ven_teatro_real_carlos_iii",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_teatroreal_aranjuez_es_gala_fin_de_ano_2026_01",
+      "date": "2026-12-30",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Ana Paula Rada",
+      "role": "soloist"
+    },
+    {
+      "name": "Pablo Puértolas",
+      "role": "soloist"
+    },
+    {
+      "name": "Orquesta Fuoco Sinfónica",
+      "role": "orchestra"
+    },
+    {
+      "name": "Bauti Carmena",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "symphonic",
+    "opera",
+    "zarzuela"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_teatroreal_aranjuez_es",
+      "url": "https://teatroreal.aranjuez.es/gala-fin-de-ano-2026/",
+      "checkedAt": "2026-12-07"
+    }
+  ],
+  "primarySourceId": "src_teatroreal_aranjuez_es",
+  "lastVerifiedAt": "2026-12-07"
+}

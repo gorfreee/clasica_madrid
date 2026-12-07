@@ -35,14 +35,15 @@
   ],
   "performers": [
     {
-      "name": "Joven Orquesta de la Comunidad de Madrid"
+      "name": "Joven Orquesta de la Comunidad de Madrid",
+      "role": "orchestra"
     }
   ],
   "composers": [],
   "works": [],
   "eras": [],
   "formats": [
-    "symphonic"
+    "chamber"
   ],
   "kind": "established",
   "access": "free",

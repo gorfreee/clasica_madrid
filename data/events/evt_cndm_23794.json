@@ -3,7 +3,7 @@
   "id": "evt_cndm_23794",
   "slug": "adriana-gonzalez-marina-viotti-inaki-encina-oyon",
   "title": "Adriana González & Marina Viotti | Iñaki Encina Oyón",
-  "status": "scheduled",
+  "status": "cancelled",
   "venueId": "ven_teatro_zarzuela",
   "organizerIds": [],
   "seriesId": null,
@@ -12,18 +12,21 @@
       "id": "occ_cndm_23794_01",
       "date": "2027-01-24",
       "time": "18:00",
-      "status": "scheduled"
+      "status": "cancelled"
     }
   ],
   "performers": [
     {
-      "name": "Adriana González"
+      "name": "Adriana González",
+      "role": "soloist"
     },
     {
-      "name": "Marina Viotti"
+      "name": "Marina Viotti",
+      "role": "soloist"
     },
     {
-      "name": "Iñaqui Encina Oyón"
+      "name": "Iñaki Encina Oyón",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -153,8 +156,14 @@
       "url": "https://cndm.inaem.gob.es/node/23794",
       "checkedAt": "2026-11-12",
       "externalId": "23794"
+    },
+    {
+      "sourceId": "src_cndm",
+      "url": "https://cndm.inaem.gob.es/node/24056",
+      "checkedAt": "2026-12-07",
+      "externalId": "24056"
     }
   ],
   "primarySourceId": "src_cndm",
-  "lastVerifiedAt": "2026-11-12"
+  "lastVerifiedAt": "2026-12-07"
 }

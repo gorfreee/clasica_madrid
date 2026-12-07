@@ -3,7 +3,7 @@
   "id": "evt_teatro_zarzuela_es_temporada_ciclo_de_lied_2026_2027_adriana_gonzalez_y_marina_viotti",
   "slug": "adriana-gonzalez-y-marina-viotti",
   "title": "Adriana González y Marina Viotti",
-  "status": "scheduled",
+  "status": "cancelled",
   "venueId": "ven_teatro_zarzuela",
   "organizerIds": [],
   "seriesId": null,
@@ -11,19 +11,22 @@
     {
       "id": "occ_teatro_zarzuela_es_temporada_ciclo_de_lied_2026_2027_adriana_gonzalez_y_marina_viotti_01",
       "date": "2027-01-24",
-      "time": "19:30",
-      "status": "scheduled"
+      "time": "18:00",
+      "status": "cancelled"
     }
   ],
   "performers": [
     {
-      "name": "Adriana González *"
+      "name": "Adriana González",
+      "role": "soloist"
     },
     {
-      "name": "Marina Viotti *"
+      "name": "Marina Viotti",
+      "role": "soloist"
     },
     {
-      "name": "Iñaki Encina Oyón *"
+      "name": "Iñaki Encina Oyón",
+      "role": "soloist"
     }
   ],
   "composers": [],
@@ -41,8 +44,14 @@
       "url": "https://teatrodelazarzuela.inaem.gob.es/es/temporada/ciclo-de-lied-2026-2027/adriana-gonzalez-y-marina-viotti",
       "checkedAt": "2026-11-21",
       "externalId": "/es/temporada/ciclo-de-lied-2026-2027/adriana-gonzalez-y-marina-viotti"
+    },
+    {
+      "sourceId": "src_cndm",
+      "url": "https://cndm.inaem.gob.es/node/24056",
+      "checkedAt": "2026-12-07",
+      "externalId": "24056"
     }
   ],
   "primarySourceId": "src_teatro_zarzuela",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-07"
 }
