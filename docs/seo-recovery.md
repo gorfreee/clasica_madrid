@@ -431,7 +431,6 @@ Baseline is now verified: 44.70 clicks/day, 840.10 impressions/day over Sep 7–
 | 2026-12-06 | Page indexing and Crawl Stats drilldowns | Classified the 515 discovery examples and verified the 178 redirect URLs in production. Of 967 permanent-redirect request examples, 958 were trailing-slash variants. | Verified for the stated snapshots. Full per-path request attribution requires request logs. |
 | 2026-12-06 | Residual HTTP 404 audit | Reproduced the 32 historical 404s, researched the 12 outside #102 and compared the separate 15-row GSC 404 report. | Verified responses and candidate destinations. No routing changes in this audit. |
 | 2026-12-06 | Community follow-up | Reviewed the original post and replies in the owner-confirmed transcript. | Community opinion recorded. Formal feedback status unverified. |
-
 | 2026-12-07 | Proposed SEO interventions / integration review | SEO-05–08 (#442, #443, #444, #446): individual CI successful; reviewed overlapping sitemap, layout and event/venue regression tests. Ordered integration and production/measurement gates recorded in section 4. | Proposed; combined CI, merge, production deployment and Google recrawl pending. |
 
 Use the following template for subsequent material investigations or interventions, including those with no code change.
