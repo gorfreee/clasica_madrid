@@ -202,6 +202,24 @@ The API reported one submitted sitemap index, last read Dec 2, with 1,252 report
 
 The old-URL results establish that Google can still retain entries for confirmed broken links. Restore verified one-to-one historical aliases independently of the wider ranking investigation. The high-visibility URLs in this small sample had successful crawls and matching canonicals in December. Their indexed state on Sep 27 remains unverified.
 
+### Event sitemap and indexation lifecycle
+
+Joined the 515 discovery drilldown URLs to the audited catalogue at `5dd4eb9`. All 399 event URLs matched canonical slugs. The table uses the November 30 report date in Madrid and the last scheduled performance of each event. Sparse means the works, performers and composers lists are all empty.
+
+| Last scheduled performance relative to Nov 30 | With musical details | Sparse | Total |
+|---|---:|---:|---:|
+| Nov 30 or later | 180 | 14 | 194 |
+| 1–14 days earlier | 60 | 9 | 69 |
+| 15–30 days earlier | 40 | 5 | 45 |
+| More than 30 days earlier | 89 | 2 | 91 |
+| **Total event URLs** | **369** | **30** | **399** |
+
+Use the 30-day indexation grace period. A 14-day cutoff would add `noindex` to another 40 event URLs with musical details in this cohort. Both options remove all 205 expired URLs from new sitemap builds, along with the 14 sparse current or upcoming URLs. The drilldown captures Google's status for these examples and cannot establish the best cutoff for already-indexed pages.
+
+Current and future events with musical details stay in the sitemap through the local calendar day of their final scheduled performance. Expired pages with musical details remain indexable for 30 calendar days. Sparse pages and pages outside the grace period emit `noindex, follow`. The policy preserves HTTP 200 and permits crawling so crawlers can see the directive. See [the data model](data-model.md#ciclo-de-indexación-de-las-fichas) for status handling. The static HTML and sitemap update with each build and deployment.
+
+Use the eligible event cohort to track crawl and indexing of upcoming events and compare visibility for already-indexed archive controls. Changes in those metrics require measurement after deployment and recrawl.
+
 ### Live sitemap and historical landing URL audit (2026-12-06)
 
 The public [sitemap index](https://clasicamadrid.com/sitemap-index.xml) points to one [child sitemap](https://clasicamadrid.com/sitemap-0.xml) with 1,348 unique URLs, including 1,122 under `/eventos/` and 218 under `/lugares/` (including the venue index). Production `robots.txt` allows crawling and points to that sitemap index. Joining the sitemap to all 764 URL rows from the Sep 7–Dec 4 Web performance export by exact URL returned 691 matches. The 657 sitemap URLs with no matching export row are candidates for sampling. Their presence in the sitemap and absence from the export give no indexed verdict.
@@ -321,7 +339,7 @@ Aggregate recovery not demonstrated through Dec 4. CI proves tested implementati
 
 - [astro.config.ts](../astro.config.ts): canonical domain, trailing slash and sitemap integration.
 - [public/robots.txt](../public/robots.txt): allows crawling; sitemap-index.xml.
-- [sitemap.ts](../src/lib/presentation/sitemap.ts): canonical events and eligible venue paths, explicit landings, excludes aliases, 404, internal fragment and ICS; catalogue lastmod omitted because verification dates are not material changes.
+- [sitemap.ts](../src/lib/presentation/sitemap.ts): eligible canonical events and venue paths, explicit landings, excludes aliases, 404, internal fragment and ICS; catalogue lastmod omitted because verification dates are not material changes.
 - [functions/index.ts](../functions/index.ts): recognized filter query parameters get noindex at request time. Astro preview does not exercise Cloudflare Pages Functions. Check production or actual Pages runtime.
 - [README.md](../README.md), [AGENTS.md](../AGENTS.md), [data-model.md](data-model.md), [analytics.md](analytics.md), [presentation-seo tests](../tests/presentation-seo.test.ts).
 - Preserve permanent event/venue slugs, real historical records and source citations. Current ingestion/classification policy and actual code govern publication.

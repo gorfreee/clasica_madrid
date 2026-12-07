@@ -315,23 +315,29 @@ describe('sitemap', () => {
     expect(sitemapPageFilter('https://clasicamadrid.com/agenda/opera/')).toBe(false);
   });
 
-  it('incluye eventos canónicos sin depender de lastVerifiedAt y excluye aliases', () => {
+  it('incluye eventos canónicos vigentes con datos musicales y excluye aliases, fichas vacías y archivo', () => {
     const catalog = richCatalog();
     catalog.events[0] = { ...catalog.events[0]!, slugAliases: ['carmen-antigua'] };
+    const [current] = catalog.events;
+    catalog.events.push({ ...current!, id: 'evt_empty', slug: 'carmen-sin-programa',
+      slugAliases: undefined, performers: [], composers: [], works: [] });
     const paths = sitemapCatalogPaths(catalog, testClock);
     expect(paths.has('/eventos/carmen/')).toBe(true);
-    expect(paths.has('/eventos/concierto-de-verano/')).toBe(true);
+    expect(paths.has('/eventos/concierto-de-verano/')).toBe(false);
     expect(paths.has('/eventos/carmen-antigua/')).toBe(false);
+    expect(paths.has('/eventos/carmen-sin-programa/')).toBe(false);
   });
 
   it('serializa los eventos publicados sin lastmod y omite todos sus redirects históricos', async () => {
     const catalog = await loadCatalogFromDir(defaultDataDir());
+    const paths = sitemapCatalogPaths(catalog);
     const aliasedEvents = catalog.events.filter((event) => event.slugAliases?.length);
     expect(aliasedEvents.length).toBeGreaterThan(0);
     for (const event of aliasedEvents) {
-      const canonical = { url: publicUrl(eventPath(event.slug)) };
-      expect(await serializeSitemapItem(canonical)).toEqual(canonical);
-      expect(await serializeSitemapItem({ ...canonical, lastmod: event.lastVerifiedAt })).toEqual(canonical);
+      const path = eventPath(event.slug);
+      const canonical = { url: publicUrl(path) };
+      expect(await serializeSitemapItem({ ...canonical, lastmod: event.lastVerifiedAt }))
+        .toEqual(paths.has(path) ? canonical : undefined);
       for (const alias of event.slugAliases ?? []) {
         expect(await serializeSitemapItem({ url: publicUrl(eventPath(alias)) })).toBeUndefined();
       }

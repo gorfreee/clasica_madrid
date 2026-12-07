@@ -34,7 +34,13 @@ import { buildMusicEventJsonLd } from './json-ld.ts';
 import { buildPlaceAddress, type PlaceAddressModel } from './place-address.ts';
 import { eventPath, venuePath } from './urls.ts';
 import { toAgendaItem, type AgendaItemModel } from './agenda.ts';
-import { buildEventDescription, buildEventDocumentTitles, eventDocumentTitle, relevantOccurrence } from './event-seo.ts';
+import {
+  buildEventDescription,
+  buildEventDocumentTitles,
+  eventDocumentTitle,
+  isEventIndexable,
+  relevantOccurrence,
+} from './event-seo.ts';
 
 export { eventDocumentTitle } from './event-seo.ts';
 
@@ -87,6 +93,7 @@ export type EventPageModel = {
   documentTitle: string;
   description: string;
   canonicalPath: string;
+  indexable: boolean;
   id: string;
   slug: string;
   venueId: string;
@@ -196,6 +203,7 @@ export function toEventPageModel(resolved: ResolvedEvent, clock: Clock = systemC
     documentTitle: eventDocumentTitle(event.title, rootVenue.name),
     description,
     canonicalPath: eventPath(event.slug),
+    indexable: isEventIndexable(resolved, now),
     id: event.id,
     slug: event.slug,
     venueId: rootVenue.id,

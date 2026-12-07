@@ -89,5 +89,4 @@ test('no renderiza sección ni encabezado de relacionados sin otros conciertos p
   await expect(page.locator('.related-concerts')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: /^Más conciertos en / })).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(candidate!.title);
-  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
 });

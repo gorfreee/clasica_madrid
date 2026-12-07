@@ -53,6 +53,15 @@ En JSON-LD (`MusicEvent` por representación, alineado con Schema.org y Google E
 
 La existencia de una ficha, su indexación y su elegibilidad para la experiencia Event de Google son decisiones distintas. El modelo actual no recoge restricciones explícitas de invitación o membresía, ni si participantes y público son principalmente menores en un recinto escolar. `kind`, el nombre del lugar y el tipo de fuente no bastan para decidirlo. La exclusión del marcado para esos casos queda pendiente de una señal fiable; esta limitación no modifica las páginas públicas ni su indexación. Véanse las [directrices de contenido de Google Event](https://developers.google.com/search/docs/appearance/structured-data/event#content-guidelines).
 
+### Ciclo de indexación de las fichas
+
+- La ficha de cada evento publicado se genera en su URL permanente y responde con HTTP 200, también como archivo o si está pendiente de completar.
+- El sitemap incluye la URL canónica cuando hay al menos una obra, un intérprete o un compositor y el evento está programado con alguna función programada hoy o más adelante. El día se calcula en `Europe/Madrid`. La ficha sale del sitemap al pasar el último día de función.
+- La ficha con datos musicales puede seguir indexándose durante los 30 días naturales posteriores a la última función programada. Las funciones canceladas de un evento programado no prolongan ese plazo. Para un evento cancelado o aplazado, el aviso puede indexarse hasta 30 días después de su última fecha original y queda fuera del sitemap.
+- Las fichas que superan ese plazo y las que tienen vacíos los tres campos musicales llevan `noindex, follow`. Completar cualquiera de los tres campos permite recuperar la elegibilidad si la fecha y el estado cumplen las reglas. Cada despliegue estático aplica la política con las fechas del build.
+
+La lógica está en [event-seo.ts](../src/lib/presentation/event-seo.ts) y el análisis del plazo en [seo-recovery.md](seo-recovery.md#event-sitemap-and-indexation-lifecycle).
+
 Una misma entidad `Event` solo agrupa `occurrences` cuando comparten los atributos musicales y contextuales esenciales. Cuando lugar, programa, reparto relevante o condiciones cambian sustancialmente, se consideran eventos separados. `Occurrence` permanece simple (`id`, `date`, `time`, `status`): no hay overrides por función. Varias funciones de una ópera o un programa repetido en las mismas condiciones son **un** evento. La agenda aplana esas representaciones en filas cronológicas.
 
 ## Lugar

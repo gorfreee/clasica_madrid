@@ -53,7 +53,15 @@ const share = buildEventShare({
 });
 ---
 
-<Layout title={model.documentTitle} description={model.description} canonicalPath={model.canonicalPath} jsonLd={model.jsonLd} analytics={analytics}>
+<Layout
+  title={model.documentTitle}
+  description={model.description}
+  canonicalPath={model.canonicalPath}
+  indexable={model.indexable}
+  noindexFollow
+  jsonLd={model.jsonLd}
+  analytics={analytics}
+>
   <article class="detail event-detail">
     <header class="page-hero page-hero--detail">
       <Eyebrow label="Agenda" href={AGENDA_PATH} />

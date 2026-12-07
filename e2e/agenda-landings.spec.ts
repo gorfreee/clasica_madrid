@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { madridToday } from '../src/lib/domain/dates.ts';
+import { listCanonicalEvents } from '../src/lib/domain/queries.ts';
+import { isEventIndexable, isEventSitemapEligible } from '../src/lib/presentation/event-seo.ts';
 import { defaultDataDir } from '../src/lib/repository/fs.ts';
 import { loadCatalogFromDir } from '../src/lib/repository/load.ts';
 import { eventPath, publicUrl } from '../src/lib/presentation/urls.ts';
@@ -20,8 +23,9 @@ async function sitemapXml(request: { get: (url: string) => Promise<{ ok: () => b
 }
 
 test.describe('SEO de eventos', () => {
-  test('el sitemap conserva canonicals sin lastmod ni redirects históricos', async ({ request }) => {
+  test('el sitemap incluye solo eventos vigentes con datos musicales y omite redirects históricos', async ({ request }) => {
     const catalog = await loadCatalogFromDir(defaultDataDir());
+    const now = new Date();
     const xml = await sitemapXml(request);
     const entries = new Map([...xml.matchAll(/<url>(.*?)<\/url>/gs)].map((match) => [
       match[1]!.match(/<loc>([^<]+)<\/loc>/)?.[1],
@@ -29,9 +33,10 @@ test.describe('SEO de eventos', () => {
     ]));
     const index = await request.get('/sitemap-index.xml');
     const indexXml = await index.text();
-    for (const event of catalog.events) {
+    for (const resolved of listCanonicalEvents(catalog)) {
+      const { event } = resolved;
       const canonical = publicUrl(eventPath(event.slug));
-      expect(entries.has(canonical), event.slug).toBe(true);
+      expect(entries.has(canonical), event.slug).toBe(isEventSitemapEligible(resolved, now));
       expect(entries.get(canonical), event.slug).toBeUndefined();
       for (const alias of event.slugAliases ?? []) {
         const url = publicUrl(eventPath(alias));
@@ -41,32 +46,51 @@ test.describe('SEO de eventos', () => {
     }
   });
 
-  test('los aliases siguen redirigiendo a sus fichas canónicas indexables', async ({ page }) => {
+  test('las fichas vigentes, recientes, archivadas y vacías siguen sirviendo HTTP 200', async ({ request }) => {
+    const catalog = await loadCatalogFromDir(defaultDataDir());
+    const events = listCanonicalEvents(catalog);
+    const now = new Date();
+    const today = madridToday(now);
+    const current = events.find((event) => isEventSitemapEligible(event, now));
+    const recent = events.find((event) => isEventIndexable(event, now) && !isEventSitemapEligible(event, now));
+    const archived = events.find((resolved) => !isEventIndexable(resolved, now)
+      && resolved.event.works.length > 0);
+    const sparse = events.find(({ event }) =>
+      event.works.length === 0 && event.performers.length === 0 && event.composers.length === 0
+      && event.occurrences.some(({ date }) => date >= today));
+    for (const [resolved, indexable] of [[current, true], [recent, true], [archived, false], [sparse, false]] as const) {
+      if (!resolved) continue; // Each category depends on the catalogue date.
+      const path = eventPath(resolved.event.slug);
+      const response = await request.get(path, { maxRedirects: 0 });
+      expect(response.status(), path).toBe(200);
+      const html = await response.text();
+      expect(html).toMatch(/<h1(?:\s[^>]*)?>/);
+      expect(html.match(/<meta name="robots" content="([^"]+)"/)?.[1], path)
+        .toBe(indexable ? undefined : 'noindex, follow');
+      expect(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1], path)
+        .toBe(indexable ? publicUrl(path) : undefined);
+    }
+  });
+
+  test('los aliases siguen redirigiendo a sus fichas canónicas', async ({ page }) => {
     const catalog = await loadCatalogFromDir(defaultDataDir());
     const aliasedEvents = catalog.events.filter((event) => event.slugAliases?.length);
     expect(aliasedEvents.length).toBeGreaterThan(0);
     for (const event of aliasedEvents) {
       for (const alias of event.slugAliases ?? []) {
-        await page.goto(eventPath(alias));
+        expect((await page.goto(eventPath(alias)))?.ok()).toBe(true);
         await expect(page).toHaveURL(eventPath(event.slug));
-        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-          'href', publicUrl(eventPath(event.slug)),
-        );
-        await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(event.title);
       }
     }
   });
 
   for (const access of ['free', 'paid', 'unknown'] as const) {
-    test(`una ficha ${access} conserva MusicEvent válido, canonical y acceso sin Offer`, async ({ page }) => {
+    test(`una ficha ${access} conserva MusicEvent válido y acceso sin Offer`, async ({ page }) => {
       const catalog = await loadCatalogFromDir(defaultDataDir());
       const event = catalog.events.find((event) => event.access === access);
       expect(event).toBeDefined();
       await page.goto(eventPath(event!.slug));
-      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-        'href', publicUrl(eventPath(event!.slug)),
-      );
-      await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
       const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();
       const items = jsonLd.flatMap((text) => JSON.parse(text)) as Record<string, unknown>[];
       const musicEvents = items.filter((item) => item['@type'] === 'MusicEvent');

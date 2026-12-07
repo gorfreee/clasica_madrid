@@ -1,9 +1,11 @@
 import type { SitemapItem } from '@astrojs/sitemap';
 import type { Catalog } from '../domain/catalog.ts';
 import { systemClock, type Clock } from '../domain/dates.ts';
+import { listCanonicalEvents } from '../domain/queries.ts';
 import { loadPublishedCatalog } from '../repository/load.ts';
 import { isAgendaLandingSlug } from './agenda-landings.ts';
 import { blogContentDir, blogLastmodsFromDirectory } from '../blog/files.ts';
+import { isEventSitemapEligible } from './event-seo.ts';
 import { buildVenuePageModel } from './venue.ts';
 import { eventPath, publicPath, venuePath, VENUES_INDEX_PATH } from './urls.ts';
 
@@ -35,11 +37,17 @@ export function sitemapPageFilter(page: string): boolean {
   return true;
 }
 
-/** All canonical events, plus only venues whose public scope has programme/history. */
 export function sitemapCatalogPaths(catalog: Catalog, clock: Clock = systemClock): Set<string> {
-  const paths = new Set(catalog.events.map((event) => eventPath(event.slug)));
+  const now = clock.now();
+  const fixedClock: Clock = { now: () => now };
+  const paths = new Set<string>();
+  for (const resolved of listCanonicalEvents(catalog)) {
+    if (isEventSitemapEligible(resolved, now)) {
+      paths.add(eventPath(resolved.event.slug));
+    }
+  }
   for (const venue of catalog.venues) {
-    if (buildVenuePageModel(catalog, venue.slug, clock)?.indexable) {
+    if (buildVenuePageModel(catalog, venue.slug, fixedClock)?.indexable) {
       paths.add(venuePath(venue.slug));
     }
   }
