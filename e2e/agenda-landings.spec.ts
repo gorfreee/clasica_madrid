@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { defaultDataDir } from '../src/lib/repository/fs.ts';
 import { loadCatalogFromDir } from '../src/lib/repository/load.ts';
@@ -41,20 +42,25 @@ test.describe('SEO de eventos', () => {
     }
   });
 
-  test('los aliases siguen redirigiendo a sus fichas canónicas indexables', async ({ page }) => {
+  test('el build publica los aliases como reglas 301 hacia fichas canónicas indexables', async ({ page }) => {
     const catalog = await loadCatalogFromDir(defaultDataDir());
     const aliasedEvents = catalog.events.filter((event) => event.slugAliases?.length);
     expect(aliasedEvents.length).toBeGreaterThan(0);
+    // Astro preview serves the assets but does not apply Cloudflare Pages rules.
+    const rules = readFileSync('dist/_redirects', 'utf8').trim().split('\n');
+    const expectedRules: string[] = [];
     for (const event of aliasedEvents) {
+      const canonical = eventPath(event.slug);
       for (const alias of event.slugAliases ?? []) {
-        await page.goto(eventPath(alias));
-        await expect(page).toHaveURL(eventPath(event.slug));
-        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
-          'href', publicUrl(eventPath(event.slug)),
-        );
-        await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+        const path = eventPath(alias);
+        expectedRules.push(`${path.slice(0, -1)} ${canonical} 301`, `${path} ${canonical} 301`);
+        expect(existsSync(`dist${path}index.html`), path).toBe(false);
       }
+      expect((await page.goto(canonical))?.status()).toBe(200);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', publicUrl(canonical));
+      await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
     }
+    expect(rules.sort()).toEqual(expectedRules.sort());
   });
 
   for (const access of ['free', 'paid', 'unknown'] as const) {

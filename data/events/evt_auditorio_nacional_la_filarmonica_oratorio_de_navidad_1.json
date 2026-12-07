@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_la_filarmonica_oratorio_de_navidad_1",
   "slug": "cndm-la-filarmonica-oratorio-de-navidad",
+  "slugAliases": [
+    "collegium-vocale-gent-p-herreweghe-oratorio-de-navidad-j-s-bach"
+  ],
   "title": "CNDM. La Filarmónica. Oratorio de Navidad",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_sinfonica",

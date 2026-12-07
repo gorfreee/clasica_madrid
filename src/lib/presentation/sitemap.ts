@@ -11,7 +11,7 @@ export async function serializeSitemapItem(item: SitemapItem): Promise<SitemapIt
   const path = pathnameOf(item.url);
   const { catalogPaths, blogLastmods } = await sitemapMetadata();
   // Canonical identity and venue indexability are explicit rules, independent
-  // of modification dates. Astro also discovers historical redirect routes.
+  // of modification dates.
   if (isCatalogDetailPath(path) && !catalogPaths.has(path)) return undefined;
   if (isCatalogPagePath(path)) {
     // Verification dates (and the build clock) are not material modifications.

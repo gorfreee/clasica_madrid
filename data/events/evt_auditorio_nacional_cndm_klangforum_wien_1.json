@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_klangforum_wien_1",
   "slug": "cndm-klangforum-wien",
+  "slugAliases": [
+    "klangforum-wien-ingo-metzmacher"
+  ],
   "title": "CNDM. Klangforum Wien",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_camara",
