@@ -37,7 +37,6 @@ const programme = showArchive ? model.previous : model.upcoming.map((item) => ({
   description={model.description}
   canonicalPath={model.canonicalPath}
   indexable={model.indexable}
-  noindexFollow={Boolean(model.parentVenue)}
   jsonLd={model.jsonLd}
   analytics={{ page_type: 'venue', venue_id: model.id, venue_name: model.name }}
 >

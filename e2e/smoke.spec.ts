@@ -18,6 +18,12 @@ function visibleOccurrences(page: Page) {
   return page.locator('[data-agenda-list] [data-occurrence-id]').filter({ visible: true });
 }
 
+test('la página 404 declara noindex, follow', async ({ request }) => {
+  const response = await request.get('/pagina-inexistente-para-la-prueba/');
+  expect(response.status()).toBe(404);
+  expect(await response.text()).toContain('<meta name="robots" content="noindex, follow">');
+});
+
 test.describe('agenda', () => {
   test('precarga una única fuente autohospedada y la aplica a la interfaz', async ({ page }) => {
     const fontRequests: string[] = [];

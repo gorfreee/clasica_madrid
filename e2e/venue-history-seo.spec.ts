@@ -38,7 +38,7 @@ test('las fichas públicas y el sitemap comparten indexabilidad; solo el blog ti
     const url = publicUrl(model.canonicalPath);
     const robots = html.match(/<meta name="robots" content="([^"]+)"/)?.[1];
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-    expect(robots, model.slug).toBe(indexable ? undefined : isChild ? 'noindex, follow' : 'noindex');
+    expect(robots, model.slug).toBe(indexable ? undefined : 'noindex, follow');
     expect(canonical, model.slug).toBe(indexable ? url : undefined);
     expect(entries.has(url), model.slug).toBe(indexable);
     expect(entries.get(url), model.slug).toBeUndefined();
