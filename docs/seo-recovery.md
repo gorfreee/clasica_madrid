@@ -388,6 +388,10 @@ On the same catalogue and build clock (2026-12-07, 15:00 Madrid), titles with th
 
 References: [Google noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing), [robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro), [Cloudflare Pages redirects](https://developers.cloudflare.com/pages/configuration/redirects/), [Pages limits](https://developers.cloudflare.com/pages/platform/limits/).
 
+### Editorial transparency follow-up
+
+The About and Methodology pages explain the project's independent cultural purpose, source selection, scope, verification, editorial criteria and corrections. Keep the existing institutional blog byline, link to methodology from articles and the footer, and leave the event source sections unchanged. Do not invent personal credentials, team size, technical process guarantees or individual human review. A basic legal-information page is proposed with the project contact address supplied by the owner; confirm the actual legal holder and applicable identification and privacy obligations before publication. This is a user-trust improvement, not evidence of a ranking recovery.
+
 ## 5. Technical references (re-check current main)
 
 - [astro.config.ts](../astro.config.ts): canonical domain, trailing slash and sitemap integration.

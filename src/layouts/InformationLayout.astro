@@ -1,0 +1,58 @@
+---
+import Layout from './Layout.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import { buildInformationPageJsonLd } from '../lib/presentation/json-ld.ts';
+
+type Props = {
+  title: string;
+  heading: string;
+  description: string;
+  canonicalPath: string;
+};
+const { title, heading, description, canonicalPath } = Astro.props;
+---
+
+<Layout title={title} description={description} canonicalPath={canonicalPath}
+  jsonLd={buildInformationPageJsonLd({ name: heading, description, path: canonicalPath })}>
+  <header class="page-label"><Eyebrow label={title} /></header>
+  <div class="page-rule">
+    <article class="information-copy">
+      <h1>{heading}</h1>
+      <div class="information-copy__body"><slot /></div>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .information-copy {
+    display: grid;
+    grid-template-columns: minmax(13rem, .55fr) minmax(0, 1fr);
+    gap: 3rem;
+    max-width: 58rem;
+    padding: 2.25rem 0 2rem;
+  }
+  .information-copy h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: var(--type-tracking-heading);
+    line-height: 1.05;
+  }
+  .information-copy__body { max-width: 38rem; min-width: 0; overflow-wrap: anywhere; }
+  .information-copy__body :global(p) {
+    margin: 0 0 1rem;
+    color: var(--color-text-muted);
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    line-height: 1.55;
+  }
+  .information-copy__body :global(h2) {
+    margin: 2rem 0 .65rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .information-copy__body :global(a) { text-decoration: underline; text-underline-offset: .15em; }
+  @media (max-width: 620px) {
+    .information-copy { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  }
+</style>

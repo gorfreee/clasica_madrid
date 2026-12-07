@@ -1,6 +1,6 @@
 import type { Catalog } from '../domain/catalog.ts';
 import { findVenueBySlug, isChildVenue } from '../domain/index.ts';
-import { ABOUT_PATH, AGENDA_PATH, agendaLandingPath, BLOG_PATH, CONTACT_PATH, venuePath, VENUES_INDEX_PATH } from './urls.ts';
+import { ABOUT_PATH, AGENDA_PATH, agendaLandingPath, BLOG_PATH, CONTACT_PATH, LEGAL_PATH, METHODOLOGY_PATH, venuePath, VENUES_INDEX_PATH } from './urls.ts';
 
 export type NavItemDefinition = {
   href: string;
@@ -92,7 +92,7 @@ export function footerNavigation(catalog: Catalog) {
   return [
     { label: 'Explorar', links: [AGENDA_NAV, ...EXPLORE_NAV] },
     { label: 'Lugares destacados', links: featuredVenues },
-    { label: 'Clásica Madrid', links: SECONDARY_NAV },
+    { label: 'Clásica Madrid', links: [...SECONDARY_NAV, { href: METHODOLOGY_PATH, label: 'Metodología' }, { href: LEGAL_PATH, label: 'Aviso legal' }] },
   ].filter((group) => group.links.length > 0);
 }
 
