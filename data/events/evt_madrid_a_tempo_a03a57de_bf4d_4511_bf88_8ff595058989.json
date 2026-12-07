@@ -5,7 +5,9 @@
   "title": "Concierto de piano – V Aniversario Madrid a Tempo",
   "status": "scheduled",
   "venueId": "ven_casa_vacas_retiro",
-  "organizerIds": [],
+  "organizerIds": [
+    "org_madrid_a_tempo"
+  ],
   "seriesId": null,
   "occurrences": [
     {
@@ -19,6 +21,22 @@
     {
       "name": "Sergio Rastrilla Tabernero",
       "role": "soloist"
+    },
+    {
+      "name": "Bruno Rodríguez Delgado",
+      "role": "soloist"
+    },
+    {
+      "name": "Mario Fernández Rey",
+      "role": "soloist"
+    },
+    {
+      "name": "Ofelia Cabello Sanz",
+      "role": "soloist"
+    },
+    {
+      "name": "Julio Alberto Flores",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -30,6 +48,12 @@
     },
     {
       "name": "Serguéi Rajmáninov"
+    },
+    {
+      "name": "Domenico Scarlatti"
+    },
+    {
+      "name": "Johannes Brahms"
     }
   ],
   "works": [
@@ -52,6 +76,34 @@
     {
       "title": "Momento musical n.º 4, op. 16",
       "composerName": "Serguéi Rajmáninov"
+    },
+    {
+      "title": "Preludio op. 32 n.º 5",
+      "composerName": "Serguéi Rajmáninov"
+    },
+    {
+      "title": "Preludio op. 23 n.º 3",
+      "composerName": "Serguéi Rajmáninov"
+    },
+    {
+      "title": "Preludio op. 23 n.º 6",
+      "composerName": "Serguéi Rajmáninov"
+    },
+    {
+      "title": "Sonata K. 208",
+      "composerName": "Domenico Scarlatti"
+    },
+    {
+      "title": "Sonata K. 428",
+      "composerName": "Domenico Scarlatti"
+    },
+    {
+      "title": "Balada n.º 3 en la bemol mayor, op. 47",
+      "composerName": "Frédéric Chopin"
+    },
+    {
+      "title": "Sonata para piano n.º 3, op. 5 (I. Allegro maestoso; II. Andante espressivo)",
+      "composerName": "Johannes Brahms"
     }
   ],
   "eras": [
@@ -67,10 +119,15 @@
     {
       "sourceId": "src_madrid_a_tempo",
       "url": "https://www.madridatempo.com/post/concierto-de-piano-v-aniversario-mat",
-      "checkedAt": "2026-11-21",
+      "checkedAt": "2026-12-07",
       "externalId": "a03a57de-bf4d-4511-bf88-8ff595058989"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Actividades-y-eventos/Concierto-de-piano-Especial-Navidad/?vgnextchannel=6381f073808fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=137349a64c4d1a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-07"
     }
   ],
   "primarySourceId": "src_madrid_a_tempo",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-07"
 }
