@@ -286,7 +286,7 @@ export function toEventPageModel(resolved: ResolvedEvent, clock: Clock = systemC
     sourceAction: buildEventSourceAction(sources),
     calendar: buildCalendarAction(calendarSourceFromResolved(resolved), now),
     lastVerifiedAt: event.lastVerifiedAt,
-    jsonLd: buildMusicEventJsonLd(resolved),
+    jsonLd: buildMusicEventJsonLd(resolved, now),
     relatedConcerts: [],
     relatedProgramme: null,
   };

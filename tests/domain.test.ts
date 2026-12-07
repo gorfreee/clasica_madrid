@@ -288,7 +288,7 @@ describe('modelos de presentación', () => {
     expect(page).not.toBeNull();
     expect(page?.isPast).toBe(true);
     expect(page?.occurrences).toHaveLength(1);
-    expect(page?.jsonLd[0]?.['@type']).toBe('MusicEvent');
+    expect(page?.jsonLd.map((node) => node['@type'])).toEqual(['BreadcrumbList']);
   });
 
   it('genera página de lugar aunque no tenga conciertos próximos', () => {

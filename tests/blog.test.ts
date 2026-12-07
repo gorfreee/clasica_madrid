@@ -192,8 +192,8 @@ describe('rutas, sitemap y JSON-LD', () => {
       datePublished: '2026-02-02',
       dateModified: '2026-02-10',
       image: ['https://clasicamadrid.com/_astro/hero.jpg'],
-      author: { '@type': 'Organization', name: 'Clásica Madrid', url: 'https://clasicamadrid.com/acerca-de/' },
-      publisher: { '@type': 'Organization', name: 'Clásica Madrid' },
+      author: { '@type': 'Organization', '@id': 'https://clasicamadrid.com/#organization', name: 'Clásica Madrid' },
+      publisher: { '@id': 'https://clasicamadrid.com/#organization' },
     });
     expect(jsonLd[0]).toMatchObject({
       mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://clasicamadrid.com/blog/una-guia/' },

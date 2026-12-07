@@ -2,9 +2,12 @@
 import Eyebrow from '../components/Eyebrow.astro';
 import Layout from '../layouts/Layout.astro';
 import { resolveTurnstileSiteKey } from '../lib/contact/turnstile-site-key.ts';
+import { PUBLIC_EMAIL } from '../lib/presentation/constants.ts';
+import { buildOrganizationPageJsonLd } from '../lib/presentation/json-ld.ts';
 import { CONTACT_PATH } from '../lib/presentation/urls.ts';
 
-const PUBLIC_EMAIL = 'hola@clasicamadrid.com';
+const name = 'Contacto';
+const description = 'Contacta con Clásica Madrid para corregir información, añadir un concierto o proponer una colaboración.';
 const turnstileSiteKey = resolveTurnstileSiteKey({
   configuredSiteKey: import.meta.env.PUBLIC_TURNSTILE_SITE_KEY,
   cloudflarePages: process.env['CF_PAGES'],
@@ -13,9 +16,10 @@ const turnstileSiteKey = resolveTurnstileSiteKey({
 ---
 
 <Layout
-  title="Contacto"
-  description="Contacta con Clásica Madrid para corregir información, añadir un concierto o proponer una colaboración."
+  title={name}
+  description={description}
   canonicalPath={CONTACT_PATH}
+  jsonLd={buildOrganizationPageJsonLd('ContactPage', { name, description, path: CONTACT_PATH })}
 >
   <header class="page-label">
     <Eyebrow label="Contacto" />

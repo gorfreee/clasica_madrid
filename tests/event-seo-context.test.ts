@@ -82,8 +82,9 @@ describe('diferenciación factual de fichas', () => {
     expect(historical.documentTitle).toContain('28 oct 2026');
     expect(historical.description).toContain('28 oct 2026, 19:30');
     const entities = future.jsonLd.filter((item) => item['@type'] === 'MusicEvent');
-    expect(entities).toHaveLength(2);
-    expect(new Set(entities.map((item) => item['@id'])).size).toBe(2);
+    expect(entities).toHaveLength(1);
+    expect(entities[0]?.['@id']).toMatch(/#occ_evt_a$/);
+    expect(historical.jsonLd.map((item) => item['@type'])).toEqual(['BreadcrumbList']);
     expect(entities.every((item) => item.name === event.title)).toBe(true);
   });
 

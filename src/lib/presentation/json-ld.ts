@@ -1,55 +1,117 @@
-import { madridDateTimeIso } from '../domain/dates.ts';
+import { compareDateTime, isUpcomingOccurrence, madridDateTimeIso } from '../domain/dates.ts';
 import type { ResolvedEvent } from '../domain/resolve.ts';
 import type { Event, Performer } from '../schemas/event.ts';
 import type { Venue } from '../schemas/venue.ts';
-import { DEFAULT_DESCRIPTION, SITE_NAME } from './constants.ts';
+import { DEFAULT_DESCRIPTION, PUBLIC_EMAIL, SITE_NAME, WHATSAPP_CHANNEL_URL } from './constants.ts';
 import { musicEventSchemaStatus } from './event-status.ts';
 import { formatLabels } from './labels.ts';
-import { ABOUT_PATH, AGENDA_PATH, BLOG_PATH, eventUrl, publicAssetUrl, publicUrl, venueUrl, VENUES_INDEX_PATH } from './urls.ts';
+import { AGENDA_PATH, BLOG_PATH, CONTACT_PATH, eventUrl, publicAssetUrl, publicUrl, venueUrl, VENUES_INDEX_PATH } from './urls.ts';
 
-export function buildCollectionPageJsonLd(params: {
+const SITE_URL = publicUrl(AGENDA_PATH);
+const WEBSITE_ID = `${SITE_URL}#website`;
+export const ORGANIZATION_ID = `${SITE_URL}#organization`;
+
+const organizationReference = {
+  '@id': ORGANIZATION_ID,
+  '@type': 'Organization',
+  name: SITE_NAME,
+  url: SITE_URL,
+};
+
+type PageMetadata = {
   name: string;
   description: string;
   path: string;
+};
+
+function sitePage(type: 'CollectionPage' | 'AboutPage' | 'ContactPage', params: PageMetadata) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': type,
+    name: params.name,
+    description: params.description,
+    url: publicUrl(params.path),
+    inLanguage: 'es-ES',
+    isPartOf: { '@id': WEBSITE_ID },
+  };
+}
+
+export function buildCollectionPageJsonLd(params: PageMetadata & {
+  entries?: readonly { name: string; href: string }[];
 }): Record<string, unknown>[] {
-  const url = publicUrl(params.path);
-  const siteUrl = publicUrl(AGENDA_PATH);
+  const page = sitePage('CollectionPage', params);
+  const listId = `${page.url}#list`;
+  const entries = params.entries;
   return [
     {
-      '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      name: params.name,
-      description: params.description,
-      url,
-      inLanguage: 'es-ES',
-      isPartOf: {
-        '@type': 'WebSite',
-        name: SITE_NAME,
-        url: siteUrl,
-      },
+      ...page,
+      ...(entries ? { mainEntity: { '@id': listId } } : {}),
     },
     breadcrumbList([
-      { name: 'Agenda', url: siteUrl },
-      { name: params.name, url },
+      { name: 'Agenda', url: SITE_URL },
+      { name: params.name, url: page.url },
     ]),
+    ...(entries ? [{
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      '@id': listId,
+      numberOfItems: entries.length,
+      itemListElement: entries.map(({ name, href }, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name,
+        url: publicUrl(href),
+      })),
+    }] : []),
   ];
 }
 
-export function buildWebsiteJsonLd(): Record<string, unknown> {
-  const url = publicUrl(AGENDA_PATH);
+function buildOrganizationJsonLd(): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: SITE_NAME,
-    url,
-    description: DEFAULT_DESCRIPTION,
-    inLanguage: 'es-ES',
-    publisher: {
-      '@type': 'Organization',
-      name: SITE_NAME,
-      url,
+    ...organizationReference,
+    logo: {
+      '@type': 'ImageObject',
+      url: publicAssetUrl('/brand/clasica-madrid-icon-512.png'),
+      width: 512,
+      height: 512,
     },
+    email: PUBLIC_EMAIL,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: PUBLIC_EMAIL,
+      url: publicUrl(CONTACT_PATH),
+    },
+    areaServed: 'Madrid',
+    foundingDate: '2026',
+    sameAs: [WHATSAPP_CHANNEL_URL],
   };
+}
+
+export function buildWebsiteJsonLd(): Record<string, unknown>[] {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: DEFAULT_DESCRIPTION,
+      inLanguage: 'es-ES',
+      publisher: { '@id': ORGANIZATION_ID },
+    },
+    buildOrganizationJsonLd(),
+  ];
+}
+
+export function buildOrganizationPageJsonLd(
+  type: 'AboutPage' | 'ContactPage',
+  params: PageMetadata,
+): Record<string, unknown>[] {
+  return [
+    { ...sitePage(type, params), mainEntity: organizationReference },
+    ...(type === 'AboutPage' ? [buildOrganizationJsonLd()] : []),
+  ];
 }
 
 export function buildBlogPostingJsonLd(input: {
@@ -76,16 +138,8 @@ export function buildBlogPostingJsonLd(input: {
       datePublished: input.publishedAt,
       dateModified: input.updatedAt ?? input.publishedAt,
       inLanguage: 'es-ES',
-      author: {
-        '@type': 'Organization',
-        name: SITE_NAME,
-        url: publicUrl(ABOUT_PATH),
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: SITE_NAME,
-        url: publicUrl(AGENDA_PATH),
-      },
+      author: organizationReference,
+      publisher: organizationReference,
       image: [image],
     },
     breadcrumbList([
@@ -99,18 +153,10 @@ export function buildBlogPostingJsonLd(input: {
 export function buildVenueJsonLd(venue: Venue, principal: Venue = venue): Record<string, unknown>[] {
   const url = venueUrl(venue.slug);
   const isRoom = principal.id !== venue.id;
-  const place: Record<string, unknown> = {
+  const place = {
     '@context': 'https://schema.org',
-    '@type': (isRoom ? principal.url : venue.url) ? 'MusicVenue' : 'Place',
-    '@id': url,
-    name: isRoom ? (venue.spaceName ?? venue.name) : venue.name,
-    url,
-    address: postalAddress(principal.address ? principal : venue),
+    ...jsonLdVenuePlace(venue, principal),
   };
-  if (!isRoom && venue.url) place.sameAs = venue.url;
-  if (isRoom) {
-    place.containedInPlace = jsonLdPrincipalPlace(principal);
-  }
   const crumbName = isRoom ? (venue.spaceName ?? venue.name) : venue.name;
   const crumbs = [
     { name: 'Agenda', url: publicUrl(AGENDA_PATH) },
@@ -121,14 +167,28 @@ export function buildVenueJsonLd(venue: Venue, principal: Venue = venue): Record
   return [place, breadcrumbList(crumbs)];
 }
 
-export function buildMusicEventJsonLd(resolved: ResolvedEvent): Record<string, unknown>[] {
-  const { event, organizers, series } = resolved;
+export function buildMusicEventJsonLd(resolved: ResolvedEvent, now: Date): Record<string, unknown>[] {
+  const { event, venue, rootVenue, organizers, series } = resolved;
   const pageUrl = eventUrl(event.slug);
-  const location = jsonLdLocation(resolved);
+  const breadcrumbs = breadcrumbList([
+    { name: 'Agenda', url: SITE_URL },
+    { name: 'Lugares', url: publicUrl(VENUES_INDEX_PATH) },
+    { name: rootVenue.name, url: venueUrl(rootVenue.slug) },
+    { name: event.title, url: pageUrl },
+  ]);
+  const upcoming = new Set(event.occurrences.filter(({ date, time }) => isUpcomingOccurrence(date, time, now)));
+  if (upcoming.size === 0) return [breadcrumbs];
+
+  const location = jsonLdVenuePlace(venue, rootVenue);
   const description = buildMusicEventDescription(event);
+  const workPerformed = event.works.map(({ title, composerName }) => ({
+    '@type': 'MusicComposition',
+    name: title,
+    ...(composerName ? { composer: { '@type': 'Person', name: composerName } } : {}),
+  }));
   const events = event.occurrences
-    .slice()
-    .sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? '').localeCompare(b.time ?? ''))
+    .filter((occurrence) => upcoming.has(occurrence) || event.status !== 'scheduled' || occurrence.status === 'cancelled')
+    .sort((a, b) => compareDateTime(a.date, a.time, b.date, b.time))
     .map((occurrence) => {
       const data: Record<string, unknown> = {
         '@context': 'https://schema.org',
@@ -156,6 +216,7 @@ export function buildMusicEventJsonLd(resolved: ResolvedEvent): Record<string, u
       if (event.performers.length > 0) {
         data.performer = event.performers.map(jsonLdPerformer);
       }
+      if (workPerformed.length > 0) data.workPerformed = workPerformed;
       if (series) {
         data.superEvent = {
           '@type': 'EventSeries',
@@ -165,38 +226,26 @@ export function buildMusicEventJsonLd(resolved: ResolvedEvent): Record<string, u
       }
       return data;
     });
-  return [
-    ...events,
-    breadcrumbList([
-      { name: 'Agenda', url: publicUrl(AGENDA_PATH) },
-      { name: event.title, url: pageUrl },
-    ]),
-  ];
+  return [...events, breadcrumbs];
 }
 
-function jsonLdLocation(resolved: ResolvedEvent): Record<string, unknown> {
-  const { venue, rootVenue, spaceName } = resolved;
-  if (!spaceName) {
-    const location: Record<string, unknown> = {
-      '@type': rootVenue.url ? 'MusicVenue' : 'Place',
-      name: rootVenue.name,
-      address: postalAddress(rootVenue),
-    };
-    if (rootVenue.url) location.url = rootVenue.url;
-    return location;
-  }
+function jsonLdVenuePlace(venue: Venue, principal: Venue): Record<string, unknown> {
+  if (principal.id === venue.id) return jsonLdPrincipalPlace(venue);
+  const url = venueUrl(venue.slug);
   return {
     '@type': 'Place',
-    name: spaceName,
-    address: postalAddress(rootVenue.address ? rootVenue : venue),
-    containedInPlace: jsonLdPrincipalPlace(rootVenue),
+    '@id': url,
+    name: venue.spaceName ?? venue.name,
+    url,
+    address: postalAddress(principal.address ? principal : venue),
+    containedInPlace: jsonLdPrincipalPlace(principal),
   };
 }
 
 function jsonLdPrincipalPlace(venue: Venue): Record<string, unknown> {
   const url = venueUrl(venue.slug);
   const location: Record<string, unknown> = {
-    '@type': venue.url ? 'MusicVenue' : 'Place',
+    '@type': 'MusicVenue',
     '@id': url,
     name: venue.name,
     url,

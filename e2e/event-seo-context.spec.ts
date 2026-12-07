@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { isUpcomingOccurrence } from '../src/lib/domain/dates.ts';
 import { loadCatalogFromDir } from '../src/lib/repository/load.ts';
 import { defaultDataDir } from '../src/lib/repository/fs.ts';
 import { listUpcomingOccurrences } from '../src/lib/domain/index.ts';
@@ -13,7 +14,7 @@ const LONDON = [
   { slug: 'ibermusica-london-philharmonic-orchestra-2', date: '29 oct 2026', composer: 'Piotr Ilich Chaikovski', excluded: 'Jean Sibelius' },
 ];
 
-test('London Philharmonic mantiene H1 y MusicEvent, pero diferencia title y description', async ({ page }) => {
+test('London Philharmonic mantiene el H1 y diferencia title y description', async ({ page }) => {
   const descriptions: string[] = [];
   for (const event of LONDON) {
     await page.goto(`/eventos/${event.slug}/`);
@@ -33,10 +34,13 @@ test('London Philharmonic mantiene H1 y MusicEvent, pero diferencia title y desc
         const data = JSON.parse(script.textContent!);
         return Array.isArray(data) ? data : [data];
       }).filter((item) => item['@type'] === 'MusicEvent'));
-    expect(entities).toHaveLength(1);
-    expect(entities[0].name).toBe(TITLE);
-    expect(entities[0].startDate).toMatch(/2026-10-(28|29)T19:30:00\+01:00/);
-    expect(entities[0]).not.toHaveProperty('offers');
+    const date = `2026-10-${event.date.slice(0, 2)}`;
+    const upcoming = isUpcomingOccurrence(date, '19:30');
+    expect(entities).toHaveLength(upcoming ? 1 : 0);
+    if (upcoming) {
+      expect(entities[0]).toMatchObject({ name: TITLE, startDate: `${date}T19:30:00+01:00` });
+      expect(entities[0]).not.toHaveProperty('offers');
+    }
   }
   expect(descriptions[0]).not.toBe(descriptions[1]);
 });

@@ -97,8 +97,9 @@ export function buildAgendaLandingPageModel(
   const now = clock.now();
   const copy = LANDING_COPY[slug];
   const upcoming = listUpcomingOccurrences(catalog, clock);
-  const matched = filterOccurrences(upcoming, agendaLandingFilters(slug, now));
+  const matched = filterOccurrences(upcoming, agendaLandingFilters(slug, now)).map(toAgendaItem);
   const canonicalPath = agendaLandingPath(slug);
+  const entries = new Map(matched.map(({ title, href }) => [href, { name: title, href }]));
   return {
     slug,
     title: copy.title,
@@ -108,11 +109,12 @@ export function buildAgendaLandingPageModel(
     intro: copy.intro(now),
     emptyTitle: copy.emptyTitle,
     emptyBody: copy.emptyBody(now),
-    days: groupAgendaDays(matched.map(toAgendaItem), now),
+    days: groupAgendaDays(matched, now),
     jsonLd: buildCollectionPageJsonLd({
       name: copy.title,
       description: copy.description,
       path: canonicalPath,
+      entries: [...entries.values()],
     }),
   };
 }
