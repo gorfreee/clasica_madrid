@@ -231,12 +231,18 @@ export function buildMusicEventJsonLd(resolved: ResolvedEvent, now: Date): Recor
 
 function jsonLdVenuePlace(venue: Venue, principal: Venue): Record<string, unknown> {
   if (principal.id === venue.id) return jsonLdPrincipalPlace(venue);
-  const url = venueUrl(venue.slug);
+  const roomName = venue.spaceName ?? venue.name;
+  // Keep the room's identity distinct from the building, but expose a
+  // standalone, unambiguous name. The principal Place carries its own URL;
+  // the room page remains public but is intentionally not indexed.
+  const normalize = (name: string) => name.normalize('NFC').toLocaleLowerCase('es').replace(/\s+/g, ' ').trim();
+  const name = normalize(roomName).includes(normalize(principal.name))
+    ? roomName
+    : `${principal.name} — ${roomName}`;
   return {
     '@type': 'Place',
-    '@id': url,
-    name: venue.spaceName ?? venue.name,
-    url,
+    '@id': venueUrl(venue.slug),
+    name,
     address: postalAddress(principal.address ? principal : venue),
     containedInPlace: jsonLdPrincipalPlace(principal),
   };
