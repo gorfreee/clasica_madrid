@@ -146,22 +146,18 @@ export function buildEventDescription(resolved: ResolvedEvent, occurrence?: Occu
   const composer = composers.find((name) => isNew(name) && metadataSentence(`Música de ${name}`).length <= remaining());
   if (composer) named.push(composer);
 
-  // Reserve the first composer before choosing a performer, then extend the
-  // composer list only when both kinds of information still fit.
-  const composerSentence = composer ? metadataSentence(`Música de ${composer}`) : '';
+  // Reserve a second distinct composer when possible before adding a performer.
+  // Consecutive concerts by the same ensemble may differ mainly in repertoire.
+  const second = composer ? composers.find((name) => isNew(name)
+    && metadataSentence(`Música de ${composer} y ${name}`).length <= remaining()) : undefined;
+  if (second) named.push(second);
+  const composerSentence = composer
+    ? metadataSentence(`Música de ${composer}${second ? ` y ${second}` : ''}`)
+    : '';
   const performer = event.performers.find(({ name }) => isNew(name)
     && metadataSentence(`Con ${name}`).length + (composerSentence ? composerSentence.length + 1 : 0) <= remaining());
   if (performer && add(`Con ${performer.name}`)) named.push(performer.name);
-  if (composer) {
-    const second = composers.find((name) => isNew(name)
-      && metadataSentence(`Música de ${composer} y ${name}`).length <= remaining());
-    if (second) {
-      add(`Música de ${composer} y ${second}`);
-      named.push(second);
-    } else {
-      add(composerSentence);
-    }
-  }
+  add(composerSentence);
   const work = event.works.find(({ title }) => isNew(title)
     && metadataSentence(`Programa: ${title}`).length <= remaining());
   if (work && add(`Programa: ${work.title}`)) named.push(work.title);
