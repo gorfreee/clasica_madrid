@@ -25,6 +25,19 @@ Canonical event data lives in `data/` and is validated at build/CI time. An empt
 
 Scripts live in `package.json`. Use those names rather than duplicating flags here. The usual loop is `dev`, `validate`, `test`, `test:e2e` (Playwright smokes against `dist/`; needs a prior `build`), `check` (Astro/TS diagnostics; there is no ESLint/Prettier), `build` (static output to `dist/`), and `preview`. Harvesting is `ingest:sync` / `ingest:source`. Discovery context export is `ingest:discovery-context`; importing a batch locally is `ingest:discovery`. Production Discovery is the manual GitHub Action described in `docs/run-discovery-agent.md`. `ingest:promote` is the legacy candidate-file path. Live AI checks are `ai:smoke` (connectivity) and `ai:qualify` (quality benchmark); both are manual, never part of PR CI.
 
+### Testing policy: minimum useful coverage
+
+Tests are maintenance costs, not deliverables. Adding tests is not a default step for every change. Prefer the smallest suite that protects meaningful product and operational guarantees; deleting redundant or brittle tests is encouraged.
+
+- Before adding a test, identify the concrete user-visible failure, data integrity risk, security/cost invariant or difficult regression it would catch, and why existing tests, schema validation, type checking or build checks do not already catch it. If there is no distinct material risk, do not add a test.
+- Prefer testing observable behavior and stable contracts with representative cases. Do not freeze implementation details, exact CSS/classes/markup, icons, copy, internal identifiers, workflow step names, or incidental configuration literals. Exceptions require a documented functional, accessibility, security, cost or compatibility contract.
+- Ordinary content, catalogue updates, editorial posts, copy, visual redesigns and equivalent refactors should normally add zero tests. Run existing checks instead. A regression test is justified only when it protects against a meaningful recurring failure, not merely because a bug or CI failure occurred.
+- Use small, controlled fixtures and deterministic clocks; do not assert mutable production content counts, current titles, specific editorial dates, ordering or inventory unless they are actual permanent product requirements.
+- Preserve strong coverage of high-risk ingestion, identity/deduplication, publication gates, date/time semantics, permanent URLs, data validation and security/free-tier boundaries. Prefer representative table-driven cases and a few user journeys to repeated tests at every layer.
+- When touching an area, remove or consolidate obsolete and duplicate assertions where safe. If CI fails after an intentional change, distinguish a genuine broken contract from an over-specified test before changing production code or the test; never blindly update expected values or disable meaningful protections.
+- New or expanded test coverage must be justified briefly in the PR description (what failure it catches and why existing coverage is insufficient); explain any removals or replaced coverage. Do not use coverage percentages, test count, or automatic test generation as success targets. Review net growth skeptically; there is no mandatory quota or arbitrary hard cap.
+- Keep the existing CI workflow and run the relevant checks. Do not add a test, lint rule, CI workflow or other enforcement machinery just to enforce this policy.
+
 ### Documentation
 
 | Need | Where |
