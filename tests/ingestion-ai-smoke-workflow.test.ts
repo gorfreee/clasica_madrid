@@ -9,7 +9,7 @@ it('las comprobaciones live de IA son manuales, de sólo lectura y sin coste', a
   for (const [file, command, step] of [
     ['ai-live-smoke.yml', 'ai:smoke', 'smoke'],
     ['ai-live-qualification.yml', 'ai:qualify', 'qualify'],
-  ]) {
+  ] as const) {
     const yaml = await readFile(path.join(workflows, file), 'utf8');
     expect(yaml, file).toMatch(/^\s+workflow_dispatch:/m);
     expect(yaml, file).not.toMatch(/^\s*(?:pull_request(?:_target)?|push|schedule):/m);
