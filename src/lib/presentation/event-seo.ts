@@ -1,8 +1,33 @@
-import { compareDateTime, nextUpcomingOccurrence } from '../domain/dates.ts';
+import { compareDateTime, madridToday, nextUpcomingOccurrence, shiftIsoDate } from '../domain/dates.ts';
 import type { ResolvedEvent } from '../domain/resolve.ts';
 import type { Occurrence } from '../schemas/event.ts';
 import { formatLabels, seriesKindLabels } from './labels.ts';
 import { isMadridMunicipality } from '../domain/normalize.ts';
+
+const EVENT_INDEX_GRACE_DAYS = 30;
+
+function hasMusicalDetails({ event }: ResolvedEvent): boolean {
+  return event.works.length > 0 || event.performers.length > 0 || event.composers.length > 0;
+}
+
+/** Keep a scheduled event in the sitemap through the local day of its final performance. */
+export function isEventSitemapEligible(resolved: ResolvedEvent, now: Date): boolean {
+  const { event } = resolved;
+  if (event.status !== 'scheduled' || !hasMusicalDetails(resolved)) return false;
+  const today = madridToday(now);
+  return event.occurrences.some(({ date, status }) => status === 'scheduled' && date >= today);
+}
+
+/** Keep musical details and timely cancellation or postponement notices indexable. */
+export function isEventIndexable(resolved: ResolvedEvent, now: Date): boolean {
+  if (!hasMusicalDetails(resolved)) return false;
+  const { event } = resolved;
+  const cutoff = shiftIsoDate(madridToday(now), -EVENT_INDEX_GRACE_DAYS);
+  // Cancelled performances cannot extend a scheduled run. For event-wide
+  // cancellation or postponement, the original dates anchor the notice.
+  return event.occurrences.some(({ date, status }) =>
+    (status === 'scheduled' || event.status !== 'scheduled') && date >= cutoff);
+}
 
 /** Layout appends the brand. Unique titles retain the established scheme. */
 export function eventDocumentTitle(title: string, venueName: string): string {

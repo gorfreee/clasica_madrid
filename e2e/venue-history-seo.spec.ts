@@ -3,7 +3,7 @@ import { defaultDataDir } from '../src/lib/repository/fs.ts';
 import { loadCatalogFromDir } from '../src/lib/repository/load.ts';
 import { blogContentDir, blogLastmodsFromDirectory } from '../src/lib/blog/files.ts';
 import { buildVenuePageModel, VENUE_HISTORY_LIMIT } from '../src/lib/presentation/venue.ts';
-import { eventPath, publicUrl } from '../src/lib/presentation/urls.ts';
+import { publicUrl } from '../src/lib/presentation/urls.ts';
 
 async function venuePages() {
   const catalog = await loadCatalogFromDir(defaultDataDir());
@@ -11,7 +11,7 @@ async function venuePages() {
   return { catalog, pages };
 }
 
-test('las fichas públicas y el sitemap comparten indexabilidad; solo el blog tiene lastmod', async ({ request }) => {
+test('las fichas de lugar y el sitemap comparten indexabilidad; solo el blog tiene lastmod', async ({ request }) => {
   const { catalog, pages } = await venuePages();
   const index = await request.get('/sitemap-index.xml');
   expect(index.ok()).toBe(true);
@@ -65,12 +65,6 @@ test('las fichas públicas y el sitemap comparten indexabilidad; solo el blog ti
     expect(entries.has(publicUrl(path)), path).toBe(true);
     expect(entries.get(publicUrl(path)), path).toBeUndefined();
   }
-  for (const event of catalog.events) {
-    const url = publicUrl(eventPath(event.slug));
-    expect(entries.has(url), event.slug).toBe(true);
-    expect(entries.get(url), event.slug).toBeUndefined();
-    for (const alias of event.slugAliases ?? []) expect(entries.has(publicUrl(eventPath(alias)))).toBe(false);
-  }
   const blogDates = blogLastmodsFromDirectory(blogContentDir());
   expect(blogDates.size).toBeGreaterThan(0);
   for (const [path, date] of blogDates) expect(entries.get(publicUrl(path))?.slice(0, 10), path).toBe(date);
@@ -100,7 +94,7 @@ test('el archivo cabe en móvil/escritorio y mantiene navegación evento → lug
   const item = model.previous[0]!;
   await page.locator('.agenda-item__title a').first().click();
   await expect(page).toHaveURL(item.href);
-  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Fechas', exact: true })).toBeVisible();
   await page.locator(`article a[href="${item.venueHref}"]`).first().click();
   await expect(page).toHaveURL(item.venueHref);
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);

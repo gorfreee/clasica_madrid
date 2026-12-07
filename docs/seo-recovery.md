@@ -202,6 +202,24 @@ The API reported one submitted sitemap index, last read Dec 2, with 1,252 report
 
 The old-URL results establish that Google can still retain entries for confirmed broken links. Restore verified one-to-one historical aliases independently of the wider ranking investigation. The high-visibility URLs in this small sample had successful crawls and matching canonicals in December. Their indexed state on Sep 27 remains unverified.
 
+### Event sitemap and indexation lifecycle
+
+Joined the 515 discovery drilldown URLs to the audited catalogue at `5dd4eb9`. All 399 event URLs matched canonical slugs. The table uses the November 30 report date in Madrid and the last scheduled performance of each event. Sparse means the works, performers and composers lists are all empty.
+
+| Last scheduled performance relative to Nov 30 | With musical details | Sparse | Total |
+|---|---:|---:|---:|
+| Nov 30 or later | 180 | 14 | 194 |
+| 1–14 days earlier | 60 | 9 | 69 |
+| 15–30 days earlier | 40 | 5 | 45 |
+| More than 30 days earlier | 89 | 2 | 91 |
+| **Total event URLs** | **369** | **30** | **399** |
+
+Use the 30-day indexation grace period. A 14-day cutoff would add `noindex` to another 40 event URLs with musical details in this cohort. Both options remove all 205 expired URLs from new sitemap builds, along with the 14 sparse current or upcoming URLs. The drilldown captures Google's status for these examples and cannot establish the best cutoff for already-indexed pages.
+
+Current and future events with musical details stay in the sitemap through the local calendar day of their final scheduled performance. Expired pages with musical details remain indexable for 30 calendar days. Sparse pages and pages outside the grace period emit `noindex, follow`. The policy preserves HTTP 200 and permits crawling so crawlers can see the directive. See [the data model](data-model.md#ciclo-de-indexación-de-las-fichas) for status handling. The static HTML and sitemap update with each build and deployment.
+
+Use the eligible event cohort to track crawl and indexing of upcoming events and compare visibility for already-indexed archive controls. Changes in those metrics require measurement after deployment and recrawl.
+
 ### Live sitemap and historical landing URL audit (2026-12-06)
 
 The public [sitemap index](https://clasicamadrid.com/sitemap-index.xml) points to one [child sitemap](https://clasicamadrid.com/sitemap-0.xml) with 1,348 unique URLs, including 1,122 under `/eventos/` and 218 under `/lugares/` (including the venue index). Production `robots.txt` allows crawling and points to that sitemap index. Joining the sitemap to all 764 URL rows from the Sep 7–Dec 4 Web performance export by exact URL returned 691 matches. The 657 sitemap URLs with no matching export row are candidates for sampling. Their presence in the sitemap and absence from the export give no indexed verdict.
@@ -317,12 +335,46 @@ PR dates below are merge dates; exact Cloudflare deployments have not been estab
 
 Aggregate recovery not demonstrated through Dec 4. CI proves tested implementation, not Google acceptance. Ingestion/discovery improvements continue but are not individually demonstrated SEO remedies. Do not revert useful changes merely because aggregate visibility remains low.
 
+### December 2026 SEO recovery batch — integration record (2026-12-07)
+
+The four PRs below are separate interventions. All had successful individual GitHub CI runs at initial review. SEO-05–07 have since merged with successful integration CI; SEO-08 remains proposed in #446, with final combined CI pending. Production deployment and Google recrawl have not been independently verified in this integration review. The first three were based on `5dd4eb9`; the lifecycle PR was based on `aa8cf07` (the intervening main change was documentation only).
+
+| ID | PR and decision | Evidence and scope | Expected signal, risk and verification |
+|---|---|---|---|
+| SEO-05 | [#442](https://github.com/gorfreee/clasica_madrid/pull/442): restore 21 verified CNDM aliases retired by #102, replace Astro HTML refresh redirects with Cloudflare static HTTP 301s. | Twenty of the 21 aliases accounted for 45/48 historical clicks to now-404 URLs. The PR adds only alias fields to 21 event records; build generates 56 rules for 28 total aliases, both slash variants, with direct canonical targets. [CI](https://github.com/gorfreee/clasica_madrid/actions/runs/47701891525); the PR reports local Pages and deployed preview checks for all rules. | Restore URL continuity and reduce broken historical landings, not a proven remedy for the ranking collapse. Verify all variants return a single 301 and the destination 200 with correct event content, aliases absent from sitemap, no alias HTML. After SEO-08 a destination may validly be noindex or outside the sitemap; do not remove redirects on that account. Monitor Cloudflare's static redirect limit (2,000 rules) and prevent any future build hook from silently overwriting unrelated rules. |
+| SEO-06 | [#443](https://github.com/gorfreee/clasica_madrid/pull/443): exclude child-room venues from sitemap and index, keep public HTTP 200 pages, link prominently to principal venue. | 44 child-room URLs removed in same-base build (1,348 → 1,304); 18 appear in the 515 discovery examples. The PR reports all 44 pages verified for robots and parent links. [CI](https://github.com/gorfreee/clasica_madrid/actions/runs/47702491533). | Reduce redundant indexed surfaces. Keep each room's own programme/history and root venue's aggregate programme/history; no deletion, redirect or robots.txt block. Verify all 44 cases, root venue eligibility, event → root navigation and room → parent navigation. Measure child-room removals and principal-venue impressions/index status separately; room-specific search visibility may decline. |
+| SEO-07 | [#444](https://github.com/gorfreee/clasica_madrid/pull/444): restrict crawling of plain .ics URLs and internal /_agenda/ fragment, mark download/feedback links nofollow, conditionally noindex feedback variants of /contacto/, use shared noindex, follow in Layout. | Conditional header for motivo, event_id, event_slug or origin; bare contact and tracking-only variants unaffected. Corrects invalid two-wildcard .ics header rule. [CI](https://github.com/gorfreee/clasica_madrid/actions/runs/47704762936); PR reports local Pages GET/HEAD and download checks. | Reduce unnecessary discovery, but do not claim thousands of actual wasted requests: 94.9% of the Other file type requests were permanent redirects, with at most 74 remaining requests in that category. robots.txt prevents Google seeing the noindex header on blocked URLs; this is crawl control, not guaranteed deindexation. Keep contact variants crawlable for their noindex. Check actual Pages routing, canonical/feedback header isolation (including cache and query variants), working contact submission, .ics downloads and agenda rendering. Monitor observed path-level crawls only if available. |
+| SEO-08 | [#446](https://github.com/gorfreee/clasica_madrid/pull/446): event indexation lifecycle, 30 Madrid calendar days of grace and sparse-event exclusion. | See [event lifecycle evidence](#event-sitemap-and-indexation-lifecycle). Dec 7 standalone build: 572 sitemap event URLs, 198 additional indexable pages, 352 noindex, out of 1,122 canonical event pages. [CI](https://github.com/gorfreee/clasica_madrid/actions/runs/47792361009), 3,437 unit tests and 170 Playwright tests reported. | Focus sitemap on current/future events with at least one musical detail; preserve archive and permanent URLs. Loss of indexed historical long-tail traffic is a real risk. Keep date/status notices, links and MusicEvent data; sparse records can regain eligibility after verified enrichment. Rebuild/deploy for the date-based policy to advance even if the catalogue does not change; verify deployment cadence and address if necessary. Monitor upcoming eligible, recent archive, older archive and sparse cohorts separately. |
+
+**Integration order and gates:** #442 → #443 → #444 → #446. Update each branch against the then-current main, resolve overlaps, and require a fresh successful validate/test/check/build/e2e run on the integrated revision before merging. At review GitHub reported the first three as not mergeable and #446 as mergeable against main; this is not evidence that the combined changes are safe. Do not merge on the basis of historical green runs alone.
+
+- #442 establishes real edge redirects before lifecycle restrictions. Keep its generated-rule and absence-of-alias-HTML assertions, not a requirement that every destination always be indexable.
+- #443 and #442 touch sitemap comments. Keep the principal/child venue distinction and the alias exclusion.
+- #444 and #443/#446 overlap in `Layout.astro`. Final implementation should use a single shared `noindex, follow` default, remove the redundant `noindexFollow` prop and its venue/event call sites, and update `e2e/venue-history-seo.spec.ts` so empty principal venues also expect `noindex, follow`. Do not weaken assertions by dropping checks entirely.
+- #446 and #442 overlap in `e2e/agenda-landings.spec.ts` and the event route. Keep #442's canonical-only static paths and Cloudflare rules, verify HTTP 200 and H1 on the destination, and assert robots/canonical/sitemap eligibility independently according to lifecycle. Astro preview does not implement Cloudflare redirects. Keep #444's feedback-link nofollow. Combine #443's child-room tests with #446's removal of the obsolete all-events-in-sitemap expectation; retain root-venue and archive navigation checks.
+- Final integrated check: ensure the sitemap contains only eligible canonical events, principal venues with programme/history, and eligible stable pages; no aliases, child rooms, expired or sparse events. Preserve the 30-day grace distinction (indexable does not imply sitemap membership), all 200 archive URLs and all 301 aliases. With an unchanged catalogue/date, the standalone event and room removals would imply 754 total sitemap URLs (1,348 − 550 − 44); recompute against the actual combined build rather than treating this as a fixed target.
+
+**Merge ledger (UTC, verified in GitHub on Dec 7):**
+
+| ID | Merge date/time | Merge SHA | Integration CI | Production / recrawl |
+|---|---|---|---|---|
+| SEO-05 / #442 | 2026-12-07 09:57:59 | `4c9ab6291313abd20cfe8ebd66d36e1da76147de` | [Passed](https://github.com/gorfreee/clasica_madrid/actions/runs/47794452049) | Not verified |
+| SEO-06 / #443 | 2026-12-07 10:34:22 | `5037138f1a98c1b57f74b9b9c19465966cc68a24` | [Passed](https://github.com/gorfreee/clasica_madrid/actions/runs/47795564378) | Not verified |
+| SEO-07 / #444 | 2026-12-07 10:43:35 | `98b20c91a90fdd082610ee0f40c884f43a7e499c` | [Passed](https://github.com/gorfreee/clasica_madrid/actions/runs/47801686796) | Not verified |
+| SEO-08 / #446 | Pending owner merge | Pending | Final integrated run pending | Not verified |
+
+The #446 integration preserves the Cloudflare alias rules and canonical-only static routes, principal venue eligibility and parent navigation, and the shared robots directive and contact/calendar controls. The sitemap test now checks robots and canonical tags in every generated canonical event HTML file, and the alias test checks destination content and lifecycle-specific metadata. Keep the final CI result and merge/deployment details in the next update.
+
+**Measurement:** Record remaining merge SHAs, Cloudflare production deploy UTC timestamps, first confirmed Google recrawls and any rollback separately for each intervention. Deployment and recovery evidence remain unknown. Establish fixed pre-deploy URL cohorts from the December 6 audit, use a stable upcoming comparison cohort and indexed archive controls; review at 14/28/56 days after deployment/recrawl per section 8. Expect intentional increases in noindex/redirect exclusions and a lower submitted sitemap count; neither is intrinsically a recovery nor a failure. Do not attribute any ranking recovery or Google classifier change to these PRs without evidence. If deploying close together, individual ranking effects cannot be isolated. Prioritize genuine catalogue enrichment and preserve public access.
+
+References for interpretation: [Google noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing), [robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro), [Cloudflare Pages redirects](https://developers.cloudflare.com/pages/configuration/redirects/), [Pages limits](https://developers.cloudflare.com/pages/platform/limits/).
+
 ## 5. Technical references (re-check current main)
 
 - [astro.config.ts](../astro.config.ts): canonical domain, trailing slash and sitemap integration.
-- [public/robots.txt](../public/robots.txt): allows crawling; sitemap-index.xml.
-- [sitemap.ts](../src/lib/presentation/sitemap.ts): canonical events and eligible venue paths, explicit landings, excludes aliases, 404, internal fragment and ICS; catalogue lastmod omitted because verification dates are not material changes.
-- [functions/index.ts](../functions/index.ts): recognized filter query parameters get noindex at request time. Astro preview does not exercise Cloudflare Pages Functions. Check production or actual Pages runtime.
+- [public/robots.txt](../public/robots.txt): allows public HTML crawling, disallows plain ICS downloads and the internal agenda fragment; sitemap-index.xml.
+- [sitemap.ts](../src/lib/presentation/sitemap.ts): eligible canonical events and venue paths, explicit landings, excludes aliases, 404, internal fragment and ICS; catalogue lastmod omitted because verification dates are not material changes.
+- [functions/index.ts](../functions/index.ts) and [functions/contacto/index.ts](../functions/contacto/index.ts): recognized home filter and contact feedback query parameters respectively get noindex at request time. Astro preview does not exercise Cloudflare Pages Functions. Check production or actual Pages runtime.
 - [README.md](../README.md), [AGENTS.md](../AGENTS.md), [data-model.md](data-model.md), [analytics.md](analytics.md), [presentation-seo tests](../tests/presentation-seo.test.ts).
 - Preserve permanent event/venue slugs, real historical records and source citations. Current ingestion/classification policy and actual code govern publication.
 
@@ -390,6 +442,8 @@ Baseline is now verified: 44.70 clicks/day, 840.10 impressions/day over Sep 7–
 | 2026-12-06 | Page indexing and Crawl Stats drilldowns | Classified the 515 discovery examples and verified the 178 redirect URLs in production. Of 967 permanent-redirect request examples, 958 were trailing-slash variants. | Verified for the stated snapshots. Full per-path request attribution requires request logs. |
 | 2026-12-06 | Residual HTTP 404 audit | Reproduced the 32 historical 404s, researched the 12 outside #102 and compared the separate 15-row GSC 404 report. | Verified responses and candidate destinations. No routing changes in this audit. |
 | 2026-12-06 | Community follow-up | Reviewed the original post and replies in the owner-confirmed transcript. | Community opinion recorded. Formal feedback status unverified. |
+| 2026-12-07 | Proposed SEO interventions / integration review | SEO-05–08 (#442, #443, #444, #446): individual CI successful; reviewed overlapping sitemap, layout and event/venue regression tests. Ordered integration and production/measurement gates recorded in section 4. | Proposed; combined CI, merge, production deployment and Google recrawl pending. |
+| 2026-12-07 | Integration | #442, #443 and #444 merged after successful integration CI; #446 reconciled with all three, preserving edge redirects, child-room rules and shared robots directives. | SEO-05–07 merged; SEO-08 proposed; final combined CI, production checks and Google recrawl pending. |
 
 Use the following template for subsequent material investigations or interventions, including those with no code change.
 
