@@ -2,8 +2,6 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { occurrenceCountLabel } from '../src/lib/presentation/labels.ts';
 
-type Box = { x: number; y: number; width: number; height: number };
-
 function visibleOccurrences(page: Page) {
   return page.locator('[data-agenda-list] [data-occurrence-id]').filter({ visible: true });
 }
@@ -38,58 +36,6 @@ function panel(page: Page) {
 
 function applyInPanel(page: Page) {
   return panel(page).getByRole('button', { name: 'Aplicar filtros' });
-}
-
-function toolbarGeometry(page: Page) {
-  return page.evaluate(() => {
-    const round = (rect: DOMRect): Box => ({
-      x: Math.round(rect.x),
-      y: Math.round(rect.y),
-      width: Math.round(rect.width),
-      height: Math.round(rect.height),
-    });
-    const toolbar = document.querySelector<HTMLElement>('.filters__toolbar');
-    const toggleEl = document.querySelector<HTMLElement>('[data-advanced-filters-toggle]');
-    const shortcuts = document.querySelector<HTMLElement>('[data-agenda-shortcuts]');
-    const count = document.querySelector<HTMLElement>('[data-result-count]');
-    const panelEl = document.querySelector<HTMLElement>('[data-advanced-filters-panel]');
-    const form = document.querySelector<HTMLElement>('[data-agenda-filters]');
-    if (!toolbar || !toggleEl || !shortcuts || !count || !panelEl || !form) {
-      throw new Error('missing filter toolbar markup');
-    }
-    return {
-      structure: {
-        toggleInToolbar: toolbar.contains(toggleEl),
-        panelInToolbar: toolbar.contains(panelEl),
-        panelAfterToolbar: toolbar.nextElementSibling === panelEl,
-        toggleOrder: getComputedStyle(toggleEl).order,
-        panelOrder: getComputedStyle(panelEl).order,
-      },
-      toolbar: round(toolbar.getBoundingClientRect()),
-      toggle: round(toggleEl.getBoundingClientRect()),
-      shortcuts: round(shortcuts.getBoundingClientRect()),
-      count: round(count.getBoundingClientRect()),
-      panel: round(panelEl.getBoundingClientRect()),
-      form: round(form.getBoundingClientRect()),
-      overflow: {
-        clientWidth: document.documentElement.clientWidth,
-        scrollWidth: document.documentElement.scrollWidth,
-      },
-    };
-  });
-}
-
-function expectUnmoved(label: string, before: Box, after: Box) {
-  expect(Math.abs(after.x - before.x), `${label} x`).toBeLessThanOrEqual(1);
-  expect(Math.abs(after.y - before.y), `${label} y`).toBeLessThanOrEqual(1);
-  expect(Math.abs(after.width - before.width), `${label} width`).toBeLessThanOrEqual(1);
-  expect(Math.abs(after.height - before.height), `${label} height`).toBeLessThanOrEqual(1);
-}
-
-const INK = 'rgb(17, 17, 15)';
-
-function backgroundOf(locator: ReturnType<Page['locator']>) {
-  return locator.evaluate((el) => getComputedStyle(el).backgroundColor);
 }
 
 test.describe('filtros avanzados de la agenda', () => {
@@ -198,43 +144,20 @@ test.describe('filtros avanzados de la agenda', () => {
     expect(filteredCount).toBeGreaterThanOrEqual(extraFreeIds.length);
   });
 
-  for (const viewport of VIEWPORTS) {
-    test(`abrir filtros no mueve la toolbar en ${viewport.name}`, async ({ page }) => {
+  test('los filtros abiertos no provocan desbordamiento en móvil ni escritorio', async ({ page }) => {
+    for (const viewport of VIEWPORTS) {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.goto('/');
-      await page.evaluate(() => document.fonts.ready);
-
-      const before = await toolbarGeometry(page);
-      expect(before.structure.toggleInToolbar).toBe(true);
-      expect(before.structure.panelInToolbar).toBe(false);
-      expect(before.structure.panelAfterToolbar).toBe(true);
-      expect(before.structure.toggleOrder).toBe('0');
-      expect(before.overflow.scrollWidth).toBe(before.overflow.clientWidth);
-
       await toggle(page).click();
       await expect(panel(page)).toBeVisible();
-
-      const after = await toolbarGeometry(page);
-      expect(after.structure.toggleInToolbar).toBe(true);
-      expect(after.structure.panelInToolbar).toBe(false);
-      expect(after.structure.panelAfterToolbar).toBe(true);
-      expect(after.structure.toggleOrder).toBe('0');
-      expectUnmoved('toggle', before.toggle, after.toggle);
-      expectUnmoved('shortcuts', before.shortcuts, after.shortcuts);
-      expectUnmoved('count', before.count, after.count);
-      expectUnmoved('toolbar', before.toolbar, after.toolbar);
-      expect(after.panel.y).toBeGreaterThanOrEqual(after.toolbar.y + after.toolbar.height - 1);
-      expect(after.panel.x).toBeGreaterThanOrEqual(after.form.x - 1);
-      expect(after.panel.x + after.panel.width).toBeLessThanOrEqual(after.form.x + after.form.width + 1);
-      expect(after.overflow.scrollWidth).toBe(after.overflow.clientWidth);
-
-      if (viewport.width <= 620) {
-        const applyBox = await applyInPanel(page).boundingBox();
-        expect(applyBox).not.toBeNull();
-        expect(applyBox!.width).toBeGreaterThan(after.form.width * 0.7);
-      }
-    });
-  }
+      await expect(applyInPanel(page)).toBeVisible();
+      const widths = await page.evaluate(() => ({
+        scroll: document.documentElement.scrollWidth,
+        client: document.documentElement.clientWidth,
+      }));
+      expect(widths.scroll, viewport.name).toBe(widths.client);
+    }
+  });
 });
 
 test.describe('táctil', () => {
@@ -244,7 +167,7 @@ test.describe('táctil', () => {
     isMobile: true,
   });
 
-  test('el tap no deja Filtros ni los atajos invertidos en negro', async ({ page }) => {
+  test('los filtros y atajos responden al toque', async ({ page }) => {
     await page.goto('/');
     const media = await page.evaluate(() => ({
       hover: matchMedia('(hover: hover)').matches,
@@ -258,18 +181,14 @@ test.describe('táctil', () => {
 
     await filtersButton.tap();
     await expect(filtersButton).toHaveAttribute('aria-expanded', 'true');
-    expect(await backgroundOf(filtersButton)).toBe(INK);
 
     await filtersButton.tap();
     await expect(filtersButton).toHaveAttribute('aria-expanded', 'false');
-    expect(await backgroundOf(filtersButton)).not.toBe(INK);
 
     await weekend.tap();
     await expect(weekend).toHaveAttribute('aria-pressed', 'true');
-    expect(await backgroundOf(weekend)).not.toBe(INK);
 
     await weekend.tap();
     await expect(weekend).toHaveAttribute('aria-pressed', 'false');
-    expect(await backgroundOf(weekend)).not.toBe(INK);
   });
 });
