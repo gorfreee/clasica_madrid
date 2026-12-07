@@ -354,12 +354,13 @@ describe('sitemap', () => {
     }
   });
 
-  it('serializa lugares según indexabilidad explícita, sin lastmod', async () => {
+  it('excluye las salas publicadas y serializa los lugares principales elegibles sin lastmod', async () => {
     const catalog = await loadCatalogFromDir(defaultDataDir());
     for (const venue of catalog.venues) {
       const model = buildVenuePageModel(catalog, venue.slug)!;
       const item = { url: publicUrl(model.canonicalPath), lastmod: '2026-09-30' };
-      expect(await serializeSitemapItem(item), venue.slug).toEqual(model.indexable ? { url: item.url } : undefined);
+      const eligible = !venue.parentVenueId && (model.upcoming.length > 0 || model.hasHistory);
+      expect(await serializeSitemapItem(item), venue.slug).toEqual(eligible ? { url: item.url } : undefined);
     }
   });
 

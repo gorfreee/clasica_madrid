@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { madridToday } from '../src/lib/domain/dates.ts';
 import { listCanonicalEvents } from '../src/lib/domain/queries.ts';
@@ -37,6 +38,13 @@ test.describe('SEO de eventos', () => {
       const { event } = resolved;
       const canonical = publicUrl(eventPath(event.slug));
       expect(entries.has(canonical), event.slug).toBe(isEventSitemapEligible(resolved, now));
+      // Inspect every static canonical page, including archive and sparse records.
+      const html = readFileSync(`dist${eventPath(event.slug)}index.html`, 'utf8');
+      const indexable = isEventIndexable(resolved, now);
+      expect(html.match(/<meta name="robots" content="([^"]+)"/)?.[1], event.slug)
+        .toBe(indexable ? undefined : 'noindex, follow');
+      expect(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1], event.slug)
+        .toBe(indexable ? canonical : undefined);
       expect(entries.get(canonical), event.slug).toBeUndefined();
       for (const alias of event.slugAliases ?? []) {
         const url = publicUrl(eventPath(alias));
@@ -72,17 +80,36 @@ test.describe('SEO de eventos', () => {
     }
   });
 
-  test('los aliases siguen redirigiendo a sus fichas canónicas', async ({ page }) => {
+  test('el build publica los aliases como reglas 301 hacia fichas canónicas públicas', async ({ page }) => {
     const catalog = await loadCatalogFromDir(defaultDataDir());
-    const aliasedEvents = catalog.events.filter((event) => event.slugAliases?.length);
+    const now = new Date();
+    const aliasedEvents = listCanonicalEvents(catalog).filter(({ event }) => event.slugAliases?.length);
     expect(aliasedEvents.length).toBeGreaterThan(0);
-    for (const event of aliasedEvents) {
+    // Astro preview serves the assets but does not apply Cloudflare Pages rules.
+    const rules = readFileSync('dist/_redirects', 'utf8').trim().split('\n');
+    const expectedRules: string[] = [];
+    for (const resolved of aliasedEvents) {
+      const { event } = resolved;
+      const canonical = eventPath(event.slug);
       for (const alias of event.slugAliases ?? []) {
-        expect((await page.goto(eventPath(alias)))?.ok()).toBe(true);
-        await expect(page).toHaveURL(eventPath(event.slug));
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText(event.title);
+        const path = eventPath(alias);
+        expectedRules.push(`${path.slice(0, -1)} ${canonical} 301`, `${path} ${canonical} 301`);
+        expect(existsSync(`dist${path}index.html`), path).toBe(false);
+      }
+      expect((await page.goto(canonical))?.status()).toBe(200);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(event.title);
+      const indexable = isEventIndexable(resolved, now);
+      const canonicalLink = page.locator('link[rel="canonical"]');
+      const robots = page.locator('meta[name="robots"]');
+      if (indexable) {
+        await expect(canonicalLink).toHaveAttribute('href', publicUrl(canonical));
+        await expect(robots).toHaveCount(0);
+      } else {
+        await expect(canonicalLink).toHaveCount(0);
+        await expect(robots).toHaveAttribute('content', 'noindex, follow');
       }
     }
+    expect(rules.sort()).toEqual(expectedRules.sort());
   });
 
   for (const access of ['free', 'paid', 'unknown'] as const) {
@@ -118,7 +145,7 @@ test.describe('landings SEO de agenda', () => {
       'href',
       'https://clasicamadrid.com/agenda/gratis/',
     );
-    await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(0);
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
 
     const freeItems = page.locator('[data-occurrence-id]');
     const freeEmpty = page.getByRole('status');
@@ -132,7 +159,7 @@ test.describe('landings SEO de agenda', () => {
       'href',
       'https://clasicamadrid.com/agenda/fin-de-semana/',
     );
-    await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(0);
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
     const weekendList = page.locator('[data-agenda-list]');
     const weekendEmpty = page.getByRole('status');
     expect((await weekendList.count()) + (await weekendEmpty.count())).toBeGreaterThan(0);

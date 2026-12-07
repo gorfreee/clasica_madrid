@@ -47,6 +47,7 @@ export type VenuePageModel = {
   id: string;
   name: string;
   slug: string;
+  parentVenue: { name: string; href: string } | null;
   municipality: string;
   showMunicipality: boolean;
   areaLabel: string;
@@ -104,7 +105,8 @@ export function buildVenuePageModel(
 ): VenuePageModel | null {
   const venue = findVenueBySlug(catalog, slug);
   if (!venue) return null;
-  const scopeIds = isChildVenue(venue) ? new Set([venue.id]) : familyVenueIds(venue, catalog);
+  const isChild = isChildVenue(venue);
+  const scopeIds = isChild ? new Set([venue.id]) : familyVenueIds(venue, catalog);
   const now = clock.now();
   const scheduled: ResolvedOccurrence[] = [];
   const historical: ResolvedOccurrence[] = [];
@@ -138,7 +140,7 @@ export function buildVenuePageModel(
   const place = isMadridMunicipality(principal.municipality)
     ? principal.name
     : `${principal.name}, ${principal.municipality}`;
-  const pageName = isChildVenue(venue) ? venue.name : principal.name;
+  const pageName = isChild ? venue.name : principal.name;
   const showMunicipality = !isMadridMunicipality(principal.municipality);
   const address = principal.address ?? venue.address ?? null;
   const url = principal.url ?? venue.url ?? null;
@@ -152,6 +154,7 @@ export function buildVenuePageModel(
     id: venue.id,
     name: pageName,
     slug: venue.slug,
+    parentVenue: principal.id === venue.id ? null : { name: principal.name, href: venuePath(principal.slug) },
     municipality: principal.municipality,
     showMunicipality,
     areaLabel: areaLabels[principal.area],
@@ -166,7 +169,7 @@ export function buildVenuePageModel(
     upcoming,
     previous,
     hasHistory,
-    indexable: upcoming.length > 0 || hasHistory,
+    indexable: !isChild && (upcoming.length > 0 || hasHistory),
     jsonLd: buildVenueJsonLd(venue, principal),
   };
 }

@@ -26,10 +26,19 @@ for (const path of [
 
 test('la build conserva las rutas de Pages y las landings indexables', async ({ request }) => {
   const routes = JSON.parse(readFileSync(new URL('../dist/_routes.json', import.meta.url), 'utf8'));
-  expect(routes).toEqual({ version: 1, include: ['/', '/api/contacto'], exclude: [] });
+  expect(routes).toEqual({ version: 1, include: ['/', '/api/contacto', '/contacto/'], exclude: [] });
   for (const path of ['/agenda/gratis/', '/agenda/fin-de-semana/']) {
     const response = await request.get(path);
     expect(response.ok()).toBe(true);
     expect(await response.text()).not.toMatch(/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/);
   }
+});
+
+test('robots.txt excluye las descargas de calendario y el fragmento interno', async ({ request }) => {
+  const response = await request.get('/robots.txt');
+  expect(response.ok()).toBe(true);
+  expect((await response.text()).match(/^Disallow: .*$/gm)).toEqual(expect.arrayContaining([
+    'Disallow: /*.ics$',
+    'Disallow: /_agenda/',
+  ]));
 });

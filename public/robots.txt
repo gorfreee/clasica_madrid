@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /*.ics$
+Disallow: /_agenda/
 
 Sitemap: https://clasicamadrid.com/sitemap-index.xml

@@ -95,8 +95,8 @@ describe('noindex de filtros en Pages request time', () => {
     expect(await response.text()).toBe('Static agenda');
   });
 
-  it('limita las invocaciones a la home y al endpoint de contacto existente', () => {
+  it('limita las invocaciones a la home, contacto y al endpoint de envío', () => {
     const routes = JSON.parse(readFileSync(new URL('../public/_routes.json', import.meta.url), 'utf8'));
-    expect(routes).toEqual({ version: 1, include: ['/', '/api/contacto'], exclude: [] });
+    expect(routes).toEqual({ version: 1, include: ['/', '/api/contacto', '/contacto/'], exclude: [] });
   });
 });

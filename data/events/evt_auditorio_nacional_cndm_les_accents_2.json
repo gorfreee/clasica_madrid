@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_les_accents_2",
   "slug": "cndm-les-accents",
+  "slugAliases": [
+    "les-accents-agrippina-g-f-haendel"
+  ],
   "title": "CNDM. Les Accents",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_sinfonica",

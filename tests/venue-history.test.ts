@@ -66,10 +66,11 @@ describe('archivo e indexabilidad de lugares', () => {
     const siblingPage = buildVenuePageModel(catalog, sibling.slug, testClock)!;
     expect(parentPage.previous.map((item) => item.occurrenceId)).toEqual(['occ_past']);
     expect(childPage.previous).toEqual(parentPage.previous);
+    expect(childPage.indexable).toBe(false);
     expect(siblingPage).toMatchObject({ indexable: false, hasHistory: false, previous: [] });
     const paths = sitemapCatalogPaths(catalog, testClock);
     expect(paths.has(parentPage.canonicalPath)).toBe(true);
-    expect(paths.has(childPage.canonicalPath)).toBe(true);
+    expect(paths.has(childPage.canonicalPath)).toBe(false);
     expect(paths.has(siblingPage.canonicalPath)).toBe(false);
   });
 
@@ -79,16 +80,20 @@ describe('archivo e indexabilidad de lugares', () => {
       makeEvent({ id: 'evt_future', slug: 'futuro', venueId: sibling.id }),
     ] });
     expect(buildVenuePageModel(catalog, parent.slug, testClock)?.upcoming).toHaveLength(1);
-    expect(buildVenuePageModel(catalog, child.slug, testClock)).toMatchObject({ upcoming: [], hasHistory: true, indexable: true });
-    expect(buildVenuePageModel(catalog, sibling.slug, testClock)).toMatchObject({ previous: [], hasHistory: false, indexable: true });
+    expect(buildVenuePageModel(catalog, child.slug, testClock)).toMatchObject({ upcoming: [], hasHistory: true, indexable: false });
+    expect(buildVenuePageModel(catalog, sibling.slug, testClock)).toMatchObject({
+      upcoming: [{ eventSlug: 'futuro' }],
+      previous: [],
+      hasHistory: false,
+      indexable: false,
+    });
   });
 
-  it('mantiene enlaces de eventos históricos a la ficha principal y la sala', () => {
+  it('mantiene el enlace del evento histórico a la ficha principal indexable', () => {
     const catalog = makeCatalog({ venues: [parent, child], events: [pastEvent({ venueId: child.id })] });
     const event = buildEventPageModel(catalog, catalog.events[0]!.slug, testClock)!;
     expect(event.venueHref).toBe('/lugares/auditorio-nacional/');
     expect(buildVenuePageModel(catalog, parent.slug, testClock)?.indexable).toBe(true);
-    expect(buildVenuePageModel(catalog, child.slug, testClock)?.indexable).toBe(true);
   });
 
   it('la frontera pasado/próximo usa hora de Madrid y conserva hoy sin hora', () => {

@@ -38,6 +38,7 @@ test.describe('aviso de corrección en la ficha', () => {
     await expect(page.getByRole('link', { name: 'Avísanos', exact: true })).toHaveCount(1);
     await expect(fuentes.locator('.source-feedback')).toHaveText('¿Ves algún error o cambio? Avísanos');
     await expect(link).toHaveAttribute('data-event-feedback', 'after_sources');
+    await expect(link).toHaveAttribute('rel', 'nofollow');
 
     const href = await link.getAttribute('href');
     const url = new URL(href ?? '', 'http://localhost');

@@ -335,9 +335,9 @@ PR dates below are merge dates; exact Cloudflare deployments have not been estab
 
 Aggregate recovery not demonstrated through Dec 4. CI proves tested implementation, not Google acceptance. Ingestion/discovery improvements continue but are not individually demonstrated SEO remedies. Do not revert useful changes merely because aggregate visibility remains low.
 
-### December 2026 SEO recovery batch — proposed, not deployed (2026-12-07)
+### December 2026 SEO recovery batch — integration record (2026-12-07)
 
-The four PRs below are separate interventions. All had successful individual GitHub CI runs at review time; the combined tree and production have not yet been verified. Do not mark them implemented, deployed or effective until the corresponding evidence exists. The first three were based on `5dd4eb9`; the lifecycle PR was based on `aa8cf07` (the intervening main change was documentation only).
+The four PRs below are separate interventions. All had successful individual GitHub CI runs at initial review. SEO-05–07 have since merged with successful integration CI; SEO-08 remains proposed in #446, with final combined CI pending. Production deployment and Google recrawl have not been independently verified in this integration review. The first three were based on `5dd4eb9`; the lifecycle PR was based on `aa8cf07` (the intervening main change was documentation only).
 
 | ID | PR and decision | Evidence and scope | Expected signal, risk and verification |
 |---|---|---|---|
@@ -354,16 +354,27 @@ The four PRs below are separate interventions. All had successful individual Git
 - #446 and #442 overlap in `e2e/agenda-landings.spec.ts` and the event route. Keep #442's canonical-only static paths and Cloudflare rules, verify HTTP 200 and H1 on the destination, and assert robots/canonical/sitemap eligibility independently according to lifecycle. Astro preview does not implement Cloudflare redirects. Keep #444's feedback-link nofollow. Combine #443's child-room tests with #446's removal of the obsolete all-events-in-sitemap expectation; retain root-venue and archive navigation checks.
 - Final integrated check: ensure the sitemap contains only eligible canonical events, principal venues with programme/history, and eligible stable pages; no aliases, child rooms, expired or sparse events. Preserve the 30-day grace distinction (indexable does not imply sitemap membership), all 200 archive URLs and all 301 aliases. With an unchanged catalogue/date, the standalone event and room removals would imply 754 total sitemap URLs (1,348 − 550 − 44); recompute against the actual combined build rather than treating this as a fixed target.
 
-**Measurement:** Record actual merge SHAs, Cloudflare production deploy UTC timestamps, first confirmed Google recrawls and any rollback separately for each intervention. All four are currently proposed; deployment and recovery evidence unknown. Establish fixed pre-deploy URL cohorts from the December 6 audit, use a stable upcoming comparison cohort and indexed archive controls; review at 14/28/56 days after deployment/recrawl per section 8. Expect intentional increases in noindex/redirect exclusions and a lower submitted sitemap count; neither is intrinsically a recovery nor a failure. Do not attribute any ranking recovery or Google classifier change to these PRs without evidence. If deploying close together, individual ranking effects cannot be isolated. Prioritize genuine catalogue enrichment and preserve public access.
+**Merge ledger (UTC, verified in GitHub on Dec 7):**
+
+| ID | Merge date/time | Merge SHA | Integration CI | Production / recrawl |
+|---|---|---|---|---|
+| SEO-05 / #442 | 2026-12-07 09:57:59 | `4c9ab6291313abd20cfe8ebd66d36e1da76147de` | [Passed](https://github.com/gorfreee/clasica_madrid/actions/runs/47794452049) | Not verified |
+| SEO-06 / #443 | 2026-12-07 10:34:22 | `5037138f1a98c1b57f74b9b9c19465966cc68a24` | [Passed](https://github.com/gorfreee/clasica_madrid/actions/runs/47795564378) | Not verified |
+| SEO-07 / #444 | 2026-12-07 10:43:35 | `98b20c91a90fdd082610ee0f40c884f43a7e499c` | [Passed](https://github.com/gorfreee/clasica_madrid/actions/runs/47801686796) | Not verified |
+| SEO-08 / #446 | Pending owner merge | Pending | Final integrated run pending | Not verified |
+
+The #446 integration preserves the Cloudflare alias rules and canonical-only static routes, principal venue eligibility and parent navigation, and the shared robots directive and contact/calendar controls. The sitemap test now checks robots and canonical tags in every generated canonical event HTML file, and the alias test checks destination content and lifecycle-specific metadata. Keep the final CI result and merge/deployment details in the next update.
+
+**Measurement:** Record remaining merge SHAs, Cloudflare production deploy UTC timestamps, first confirmed Google recrawls and any rollback separately for each intervention. Deployment and recovery evidence remain unknown. Establish fixed pre-deploy URL cohorts from the December 6 audit, use a stable upcoming comparison cohort and indexed archive controls; review at 14/28/56 days after deployment/recrawl per section 8. Expect intentional increases in noindex/redirect exclusions and a lower submitted sitemap count; neither is intrinsically a recovery nor a failure. Do not attribute any ranking recovery or Google classifier change to these PRs without evidence. If deploying close together, individual ranking effects cannot be isolated. Prioritize genuine catalogue enrichment and preserve public access.
 
 References for interpretation: [Google noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing), [robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro), [Cloudflare Pages redirects](https://developers.cloudflare.com/pages/configuration/redirects/), [Pages limits](https://developers.cloudflare.com/pages/platform/limits/).
 
 ## 5. Technical references (re-check current main)
 
 - [astro.config.ts](../astro.config.ts): canonical domain, trailing slash and sitemap integration.
-- [public/robots.txt](../public/robots.txt): allows crawling; sitemap-index.xml.
+- [public/robots.txt](../public/robots.txt): allows public HTML crawling, disallows plain ICS downloads and the internal agenda fragment; sitemap-index.xml.
 - [sitemap.ts](../src/lib/presentation/sitemap.ts): eligible canonical events and venue paths, explicit landings, excludes aliases, 404, internal fragment and ICS; catalogue lastmod omitted because verification dates are not material changes.
-- [functions/index.ts](../functions/index.ts): recognized filter query parameters get noindex at request time. Astro preview does not exercise Cloudflare Pages Functions. Check production or actual Pages runtime.
+- [functions/index.ts](../functions/index.ts) and [functions/contacto/index.ts](../functions/contacto/index.ts): recognized home filter and contact feedback query parameters respectively get noindex at request time. Astro preview does not exercise Cloudflare Pages Functions. Check production or actual Pages runtime.
 - [README.md](../README.md), [AGENTS.md](../AGENTS.md), [data-model.md](data-model.md), [analytics.md](analytics.md), [presentation-seo tests](../tests/presentation-seo.test.ts).
 - Preserve permanent event/venue slugs, real historical records and source citations. Current ingestion/classification policy and actual code govern publication.
 
@@ -432,6 +443,7 @@ Baseline is now verified: 44.70 clicks/day, 840.10 impressions/day over Sep 7–
 | 2026-12-06 | Residual HTTP 404 audit | Reproduced the 32 historical 404s, researched the 12 outside #102 and compared the separate 15-row GSC 404 report. | Verified responses and candidate destinations. No routing changes in this audit. |
 | 2026-12-06 | Community follow-up | Reviewed the original post and replies in the owner-confirmed transcript. | Community opinion recorded. Formal feedback status unverified. |
 | 2026-12-07 | Proposed SEO interventions / integration review | SEO-05–08 (#442, #443, #444, #446): individual CI successful; reviewed overlapping sitemap, layout and event/venue regression tests. Ordered integration and production/measurement gates recorded in section 4. | Proposed; combined CI, merge, production deployment and Google recrawl pending. |
+| 2026-12-07 | Integration | #442, #443 and #444 merged after successful integration CI; #446 reconciled with all three, preserving edge redirects, child-room rules and shared robots directives. | SEO-05–07 merged; SEO-08 proposed; final combined CI, production checks and Google recrawl pending. |
 
 Use the following template for subsequent material investigations or interventions, including those with no code change.
 

@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_il_fervore",
   "slug": "cndm-il-fervore",
+  "slugAliases": [
+    "il-fervore-jupiter-y-calisto-g-b-mele"
+  ],
   "title": "CNDM. IL Fervore",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_sinfonica",

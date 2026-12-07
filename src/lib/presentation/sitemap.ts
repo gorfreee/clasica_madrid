@@ -12,8 +12,7 @@ import { eventPath, publicPath, venuePath, VENUES_INDEX_PATH } from './urls.ts';
 export async function serializeSitemapItem(item: SitemapItem): Promise<SitemapItem | undefined> {
   const path = pathnameOf(item.url);
   const { catalogPaths, blogLastmods } = await sitemapMetadata();
-  // Canonical identity and venue indexability are explicit rules, independent
-  // of modification dates. Astro also discovers historical redirect routes.
+  // Event eligibility and principal-venue indexability are independent of modification dates.
   if (isCatalogDetailPath(path) && !catalogPaths.has(path)) return undefined;
   if (isCatalogPagePath(path)) {
     // Verification dates (and the build clock) are not material modifications.
@@ -37,6 +36,7 @@ export function sitemapPageFilter(page: string): boolean {
   return true;
 }
 
+/** Eligible canonical events and principal venues with programme or history. */
 export function sitemapCatalogPaths(catalog: Catalog, clock: Clock = systemClock): Set<string> {
   const now = clock.now();
   const fixedClock: Clock = { now: () => now };

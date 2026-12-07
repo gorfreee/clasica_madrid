@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_cndm_10",
   "slug": "cndm",
+  "slugAliases": [
+    "cantoria"
+  ],
   "title": "CNDM. Cantoría",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_sinfonica",
