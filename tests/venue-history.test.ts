@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildEventPageModel } from '../src/lib/presentation/event.ts';
 import { sitemapCatalogPaths } from '../src/lib/presentation/sitemap.ts';
-import { buildVenuePageModel, buildVenuesIndexModel, VENUE_HISTORY_LIMIT } from '../src/lib/presentation/venue.ts';
+import { buildVenuePageModel, buildVenuesIndexModel, VENUE_DESCRIPTION_MAX_LENGTH, VENUE_HISTORY_LIMIT } from '../src/lib/presentation/venue.ts';
 import { makeCatalog, makeEvent, makeVenue, richCatalog, testClock } from './helpers.ts';
 
 const parent = makeVenue();
@@ -123,6 +123,23 @@ describe('archivo e indexabilidad de lugares', () => {
     });
     const later = { now: () => new Date('2026-10-01T00:00:00Z') };
     expect(buildVenuePageModel(catalog, venue.slug, later)).toMatchObject({ summary: venue.summary, programme: null });
+  });
+
+  it('conserva información editorial aunque no quepa con la introducción genérica', () => {
+    const venue = makeVenue({
+      name: 'Escuela Municipal de Música y Artes Escénicas',
+      summary: 'El auditorio acoge recitales de alumnos de las especialidades instrumentales y conciertos de música de cámara. La entrada se anuncia en cada convocatoria.',
+    });
+    const catalog = makeCatalog({ venues: [venue] });
+    for (const [clock, label] of [[testClock, 'Próximos conciertos en '],
+      [{ now: () => new Date('2027-01-01T12:00:00Z') }, 'Conciertos en ']] as const) {
+      const page = buildVenuePageModel(catalog, venue.slug, clock)!;
+      expect(page.description).toContain(label + venue.name);
+      expect(page.description).toMatch(/El auditorio acoge|La entrada se anuncia/u);
+      expect(page.description.length).toBeLessThanOrEqual(VENUE_DESCRIPTION_MAX_LENGTH);
+      expect(page.description).not.toMatch(/[.,;:!?]…/u);
+      expect(page.summary).toBe(venue.summary);
+    }
   });
 
   it('la frontera pasado/próximo usa hora de Madrid y conserva hoy sin hora', () => {

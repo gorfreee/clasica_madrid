@@ -16,7 +16,7 @@ import {
 import { isMadridMunicipality } from '../domain/normalize.ts';
 import { eventComposerNames } from '../domain/repertoire.ts';
 import type { Format } from '../schemas/taxonomies.ts';
-import { compactText } from './search-metadata.ts';
+import { compactText, metadataSentence } from './search-metadata.ts';
 import type { Venue } from '../schemas/venue.ts';
 import { areaLabels, eventStatusLabel, formatLabels, occurrenceStatusLabels } from './labels.ts';
 import { buildVenueJsonLd } from './json-ld.ts';
@@ -197,13 +197,28 @@ export function venueDocumentTitle(venueName: string): string {
 function venueDescription(venue: Venue, programme: VenueProgramme | null): string {
   const place = isMadridMunicipality(venue.municipality) ? venue.name : `${venue.name}, ${venue.municipality}`;
   const prefix = programme ? 'Próximos conciertos de música clásica en ' : 'Conciertos de música clásica en ';
-  const description = `${prefix}${compactText(place, VENUE_DESCRIPTION_MAX_LENGTH - prefix.length - 1)}.`;
-  const summary = venue.summary?.match(/^.*?[.!?](?=\s|$)/u)?.[0] ?? venue.summary;
+  const description = metadataSentence(`${prefix}${compactText(place, VENUE_DESCRIPTION_MAX_LENGTH - prefix.length - 1)}`);
+  const summary = venue.summary?.trim().replace(/\s+/gu, ' ');
+  if (summary) {
+    const first = metadataSentence(summary.match(/^.*?[.!?](?=\s|$)/u)?.[0] ?? summary);
+    if (description.length + first.length + 1 <= VENUE_DESCRIPTION_MAX_LENGTH) {
+      return `${description} ${first}`;
+    }
+    // The editorial fact takes precedence over repetitive boilerplate.
+    const short = metadataSentence(`${programme ? 'Próximos conciertos en ' : 'Conciertos en '}${place}`);
+    const budget = VENUE_DESCRIPTION_MAX_LENGTH - short.length - 1;
+    if (first.length <= budget) return `${short} ${first}`;
+    if (budget >= 30) {
+      // Prefer a complete sourced sentence; an explicit excerpt is the fallback.
+      const sentences = summary.match(/[^.!?]+[.!?](?=\s|$)/gu) ?? [];
+      const complete = sentences.map(metadataSentence).find((sentence) => sentence.length <= budget);
+      return `${short} ${complete ?? metadataSentence(compactText(first, budget))}`;
+    }
+  }
   const free = programme?.freeCount ?? 0;
   const freeLabel = free === 1 ? '1 función gratuita.' : `${free} funciones gratuitas.`;
-  const details = [summary, free > 0 ? freeLabel : undefined];
-  const detail = details.find((item) => item && description.length + item.length + 1 <= VENUE_DESCRIPTION_MAX_LENGTH);
-  return detail ? `${description} ${detail}` : description;
+  return free > 0 && description.length + freeLabel.length + 1 <= VENUE_DESCRIPTION_MAX_LENGTH
+    ? `${description} ${freeLabel}` : description;
 }
 
 function summariseProgramme(scheduled: ResolvedOccurrence[]): VenueProgramme {
