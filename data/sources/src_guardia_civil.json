@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "src_guardia_civil",
+  "slug": "guardia-civil",
+  "name": "Guardia Civil",
+  "kind": "official",
+  "url": "https://web.guardiacivil.es/"
+}

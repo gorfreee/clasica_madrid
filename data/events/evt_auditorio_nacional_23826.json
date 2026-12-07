@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_23826",
   "slug": "obni",
-  "title": "OBNI",
+  "title": "OBNI — La escuela veneciana en Dresde: «Per monsieur Pisendel»",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_camara",
   "organizerIds": [],
@@ -17,10 +17,12 @@
   ],
   "performers": [
     {
-      "name": "Miriam Hontana"
+      "name": "Miriam Hontana",
+      "role": "soloist"
     },
     {
-      "name": "OBNI"
+      "name": "OBNI",
+      "role": "ensemble"
     }
   ],
   "composers": [
@@ -61,7 +63,7 @@
     "baroque"
   ],
   "formats": [
-    "recital"
+    "chamber"
   ],
   "kind": "established",
   "access": "paid",
@@ -77,8 +79,14 @@
       "url": "https://cndm.inaem.gob.es/node/23826",
       "checkedAt": "2026-12-02",
       "externalId": "23826"
+    },
+    {
+      "sourceId": "src_cndm",
+      "url": "https://cndm.inaem.gob.es/index.php/node/23826",
+      "checkedAt": "2026-12-07",
+      "externalId": "23826"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-07"
 }

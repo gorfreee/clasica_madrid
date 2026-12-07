@@ -15,7 +15,12 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Dominic Murcott",
+      "role": "other"
+    }
+  ],
   "composers": [
     {
       "name": "Conlon Nancarrow"
@@ -30,7 +35,9 @@
   "eras": [
     "twentieth"
   ],
-  "formats": [],
+  "formats": [
+    "recital"
+  ],
   "kind": "alternative",
   "access": "paid",
   "citations": [
@@ -43,8 +50,13 @@
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Todas-las-noticias/Los-ciclos-musicales-de-CentroCentro-regresan-en-2026-con-18-nuevos-conciertos/?vgnextchannel=e40362215c483510VgnVCM2000001f4a900aRCRD&vgnextfmt=default&vgnextoid=4f979eec5e54b910VgnVCM200000f921e388RCRD",
       "checkedAt": "2026-09-24"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Movilidad-y-transportes/Direcciones-y-telefonos/Conlon-Nancarrow-Estudios-para-pianola/?vgnextchannel=4ab28fb9458fe410VgnVCM1000000b205a0aRCRD&vgnextfmt=default&vgnextoid=f0e335066b712a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-07"
     }
   ],
   "primarySourceId": "src_ayuntamiento_madrid",
-  "lastVerifiedAt": "2026-09-24"
+  "lastVerifiedAt": "2026-12-07"
 }

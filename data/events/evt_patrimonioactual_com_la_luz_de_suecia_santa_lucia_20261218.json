@@ -11,7 +11,13 @@
     {
       "id": "occ_patrimonioactual_com_la_luz_de_suecia_santa_lucia_20261218_01",
       "date": "2026-12-18",
-      "time": null,
+      "time": "18:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_patrimonioactual_com_la_luz_de_suecia_santa_lucia_20261218_02",
+      "date": "2026-12-18",
+      "time": "20:00",
       "status": "scheduled"
     }
   ],
@@ -47,8 +53,13 @@
       "sourceId": "src_patrimonioactual_com",
       "url": "https://patrimonioactual.com/page/la-embajada-sueca-en-espana-y-el-museo-nacional-del-prado-se-unen/",
       "checkedAt": "2026-10-14"
+    },
+    {
+      "sourceId": "src_sinfonica_contemporanea_espana",
+      "url": "https://sinfonicacontemporaneadeespana.es/noticias/osce-museo-prado-concierto-santa-lucia-2026/",
+      "checkedAt": "2026-12-07"
     }
   ],
-  "primarySourceId": "src_patrimonioactual_com",
-  "lastVerifiedAt": "2026-10-14"
+  "primarySourceId": "src_sinfonica_contemporanea_espana",
+  "lastVerifiedAt": "2026-12-07"
 }

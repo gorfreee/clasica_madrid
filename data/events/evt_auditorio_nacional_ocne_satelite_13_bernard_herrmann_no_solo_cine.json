@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_ocne_satelite_13_bernard_herrmann_no_solo_cine",
   "slug": "ocne-satelite-13-bernard-herrmann-no-solo-cine",
-  "title": "OCNE. Satélite 13. Bernard Herrmann, No Solo Cine",
+  "title": "OCNE Satélite 13 — Bernard Herrmann, no solo cine",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_camara",
   "organizerIds": [],
@@ -17,7 +17,8 @@
   ],
   "performers": [
     {
-      "name": "Diverso Ensemble"
+      "name": "Diverso Ensemble",
+      "role": "ensemble"
     },
     {
       "name": "Kremena Gancheva"

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_teatros_canal_99906",
   "slug": "joven-camerata-de-la-orcam",
-  "title": "Joven Camerata de la ORCAM",
+  "title": "Joven Camerata de la ORCAM — Concierto de fin de curso",
   "status": "scheduled",
   "venueId": "ven_teatros_canal_sala_verde",
   "organizerIds": [],
@@ -15,7 +15,12 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Joven Camerata de la ORCAM",
+      "role": "ensemble"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [],
@@ -34,9 +39,9 @@
     {
       "sourceId": "src_teatros_canal",
       "url": "https://www.cdcm.madrid/teatroscanal/espectaculo/joven-camerata-orcam-1",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-07"
     }
   ],
   "primarySourceId": "src_teatros_canal",
-  "lastVerifiedAt": "2026-11-13"
+  "lastVerifiedAt": "2026-12-07"
 }

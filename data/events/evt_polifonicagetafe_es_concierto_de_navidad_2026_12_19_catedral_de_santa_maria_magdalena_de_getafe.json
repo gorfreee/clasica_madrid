@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_polifonicagetafe_es_concierto_de_navidad_2026_12_19_catedral_de_santa_maria_magdalena_de_getafe",
   "slug": "concierto-de-navidad-3",
-  "title": "Concierto de Navidad",
+  "title": "Concierto de Navidad — Coral Polifónica de Getafe",
   "status": "scheduled",
   "venueId": "ven_catedral_de_santa_maria_magdalena_de_getafe",
   "organizerIds": [
@@ -50,8 +50,13 @@
       "sourceId": "src_polifonicagetafe_es",
       "url": "https://www.polifonicagetafe.es/conciertos-2",
       "checkedAt": "2026-10-29"
+    },
+    {
+      "sourceId": "src_polifonicagetafe_es",
+      "url": "https://www.polifonicagetafe.es/eventos/lista/",
+      "checkedAt": "2026-12-07"
     }
   ],
   "primarySourceId": "src_polifonicagetafe_es",
-  "lastVerifiedAt": "2026-10-29"
+  "lastVerifiedAt": "2026-12-07"
 }

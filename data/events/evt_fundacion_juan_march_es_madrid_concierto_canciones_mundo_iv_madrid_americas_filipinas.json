@@ -41,7 +41,9 @@
   "eras": [
     "twentieth"
   ],
-  "formats": [],
+  "formats": [
+    "lied"
+  ],
   "kind": "established",
   "access": "free",
   "citations": [
