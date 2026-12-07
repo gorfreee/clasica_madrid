@@ -163,11 +163,13 @@ test.describe('añadir al calendario', () => {
 
   test('una hora por confirmar se guarda como día completo', async ({ page }) => {
     await page.goto(UNCONFIRMED);
+    const title = (await page.getByRole('heading', { level: 1 }).innerText()).trim();
+    expect(title).not.toBe('');
     await openCalendar(page);
     await expect(page.locator('.calendar-action__when')).toContainText('Hora por confirmar');
 
     const googleUrl = new URL((await page.getByRole('link', { name: /Google Calendar/ }).getAttribute('href')) ?? '');
-    expect(googleUrl.searchParams.get('text')).toBe('Joven Camerata de la ORCAM — hora por confirmar');
+    expect(googleUrl.searchParams.get('text')).toBe(`${title} — hora por confirmar`);
     expect(googleUrl.searchParams.get('dates')).toBe('20270622/20270623');
     expect(googleUrl.searchParams.get('dates')).not.toContain('T');
     expect(googleUrl.searchParams.get('details') ?? '').toMatch(/^Hora por confirmar/);
@@ -181,8 +183,9 @@ test.describe('añadir al calendario', () => {
     expect(body).toContain('DTSTART;VALUE=DATE:20270622');
     expect(body).not.toContain('DTEND');
     expect(body).not.toMatch(/DTSTART:/);
-    expect(body).toContain('hora por confirmar');
-    expect(body).toContain('Hora por confirmar en el momento de guardar este evento');
+    const unfolded = unfoldIcs(body);
+    expect(unfolded).toContain(`SUMMARY:${title} — hora por confirmar`);
+    expect(unfolded).toContain('Hora por confirmar en el momento de guardar este evento');
     expect(body.replaceAll('\r\n', '')).not.toContain('\n');
     expect(body).not.toContain('<');
     expect(body).not.toContain('undefined');

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_cultura_pozuelodealarcon_org_concierto_de_navidad_banda_sinfonica_la_lira_de_pozuelo_duende_de_espana",
   "slug": "concierto-de-navidad-duende-de-espana",
-  "title": "Concierto de Navidad: Duende de España",
+  "title": "Banda Sinfónica La Lira de Pozuelo — Concierto de Navidad: Duende de España",
   "status": "scheduled",
   "venueId": "ven_teatro_mira",
   "organizerIds": [],
@@ -23,10 +23,12 @@
   ],
   "performers": [
     {
-      "name": "Banda Sinfónica La Lira de Pozuelo"
+      "name": "Banda Sinfónica La Lira de Pozuelo",
+      "role": "ensemble"
     },
     {
-      "name": "Maxi Santos (director)"
+      "name": "Maxi Santos",
+      "role": "conductor"
     }
   ],
   "composers": [
@@ -35,17 +37,22 @@
     }
   ],
   "works": [],
-  "eras": [],
-  "formats": [],
+  "eras": [
+    "contemporary"
+  ],
+  "formats": [
+    "symphonic",
+    "zarzuela"
+  ],
   "kind": "established",
   "access": "paid",
   "citations": [
     {
       "sourceId": "src_cultura_pozuelodealarcon_org",
       "url": "https://cultura.pozuelodealarcon.org/agenda/concierto-de-navidad-banda-sinfonica-la-lira-de-pozuelo-duende-de-espana",
-      "checkedAt": "2026-09-28"
+      "checkedAt": "2026-12-07"
     }
   ],
   "primarySourceId": "src_cultura_pozuelodealarcon_org",
-  "lastVerifiedAt": "2026-09-28"
+  "lastVerifiedAt": "2026-12-07"
 }

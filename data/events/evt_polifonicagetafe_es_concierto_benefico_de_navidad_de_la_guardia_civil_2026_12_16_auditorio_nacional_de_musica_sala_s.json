@@ -13,7 +13,7 @@
     {
       "id": "occ_polifonicagetafe_es_concierto_benefico_de_navidad_de_la_guardia_civil_2026_12_16_auditorio_nacional_de_musica_sala_s",
       "date": "2026-12-16",
-      "time": null,
+      "time": "19:30",
       "status": "scheduled"
     }
   ],
@@ -21,6 +21,22 @@
     {
       "name": "Coral Polifónica de Getafe",
       "role": "choir"
+    },
+    {
+      "name": "Unidad de Música de la Guardia Civil",
+      "role": "ensemble"
+    },
+    {
+      "name": "Máriam Guerra",
+      "role": "soloist"
+    },
+    {
+      "name": "José Manuel Conde",
+      "role": "soloist"
+    },
+    {
+      "name": "Banda de Cornetines y Tambores del Colegio de Guardias Jóvenes de Valdemoro",
+      "role": "ensemble"
     }
   ],
   "composers": [
@@ -59,14 +75,19 @@
     "choral"
   ],
   "kind": "established",
-  "access": "unknown",
+  "access": "paid",
   "citations": [
     {
       "sourceId": "src_polifonicagetafe_es",
       "url": "https://www.polifonicagetafe.es/conciertos-2",
       "checkedAt": "2026-10-29"
+    },
+    {
+      "sourceId": "src_guardia_civil",
+      "url": "https://web.guardiacivil.es/es/destacados/eventos/Tradicional-Concierto-de-Navidad-de-la-Guardia-Civil/",
+      "checkedAt": "2026-12-07"
     }
   ],
-  "primarySourceId": "src_polifonicagetafe_es",
-  "lastVerifiedAt": "2026-10-29"
+  "primarySourceId": "src_guardia_civil",
+  "lastVerifiedAt": "2026-12-07"
 }
