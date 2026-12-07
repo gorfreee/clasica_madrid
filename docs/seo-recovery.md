@@ -356,6 +356,8 @@ All seven December interventions are merged, in order #442 → #443 → #444 →
 
 **SEO-10 follow-up.** Event titles keep the complete concert name, principal venue and any factual qualifiers needed for distinct pages. Venue titles always use `Conciertos en {venueName}` with the full name. Layout applies the existing site brand. Use 65–75 characters as a review range for display, since Google truncates title links to fit the available width. The description budget and editorial content from #449 still apply. [Google Search Central](https://developers.google.com/search/docs/appearance/title-link).
 
+**SEO-10 metadata quality follow-up (proposed).** Keep the 160-character internal budget while placing the concert title ahead of optional musical context, using whole-name normalized deduplication and coherent phrases. Preserve status, free access, date, principal venue and format. Venue descriptions prioritize sourced editorial summaries over boilerplate, with a shorter introduction or a bounded excerpt when necessary. No change to titles, URL identity, indexation policy or sitemap. Validate rendered descriptions and representative regression fixtures before merge; no search outcome is implied.
+
 On the same catalogue and build clock (2026-12-07, 15:00 Madrid), titles with the principal venue went from 179 to 572 across the 572 sitemap event pages and from 50 to 198 across the 198 additional indexable event pages. All 1,122 event titles now include their principal venue, and all 223 venue detail titles start with `Conciertos en`. There were zero duplicate detail titles in both builds. The only rendered changes were HTML, Open Graph and Twitter titles.
 
 **Merge ledger (2026-12-07 UTC, GitHub verified):**

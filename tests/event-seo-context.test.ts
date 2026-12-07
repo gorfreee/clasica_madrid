@@ -169,8 +169,11 @@ describe('descriptions desde datos canónicos', () => {
     const event = makeEvent({ title: 'Recital', performers: [{ name: 'Ana Ruiz' }], composers: [{ name: 'Bach' }],
       works: [{ title: 'Preludio', composerName: 'Bach' }], access: 'free', formats: ['organ'] });
     const description = buildEventPageModel(makeCatalog({ events: [event] }), event.slug, testClock)!.description;
-    expect(description).toMatch(/^Entrada gratuita\. 15 sept 2026, 19:30 · Auditorio Nacional de Música\. Órgano\./u);
-    expect(description).toContain('Bach. Ana Ruiz.');
+    expect(description).toMatch(/^Entrada gratuita\. Recital\./u);
+    expect(description).toContain('15 sept 2026, 19:30 · Auditorio Nacional de Música');
+    expect(description).toContain('Órgano');
+    expect(description).toContain('Con Ana Ruiz.');
+    expect(description).toContain('Música de Bach.');
     expect(description).toContain('Programa: Preludio.');
     expect(description).toContain('Ciclo de Cámara.');
   });
@@ -186,8 +189,11 @@ describe('descriptions desde datos canónicos', () => {
     expect(model.description.length).toBeLessThanOrEqual(EVENT_DESCRIPTION_MAX_LENGTH);
     const long = buildEventPageModel(makeCatalog({ venues: [makeVenue({ name: 'Lugar '.repeat(50) })],
       events: [{ ...event, title: 'Título '.repeat(50), access: 'free' }] }), event.slug, testClock)!;
-    expect(long.description).toMatch(/^Entrada gratuita\. 15 sept 2026, 19:30 · Lugar.*?Sinfónico\./u);
-    expect(long.description).toContain('Compositor 0');
+    expect(long.description).toMatch(/^Entrada gratuita\. Título/u);
+    expect(long.description).toContain('15 sept 2026, 19:30');
+    expect(long.description).toContain('Lugar');
+    expect(long.description).toContain('Sinfónico');
+    expect(long.description).not.toMatch(/[.,;:!?]…/u);
     expect(long.description.length).toBeLessThanOrEqual(EVENT_DESCRIPTION_MAX_LENGTH);
     expect(long.performers).toHaveLength(40);
   });
@@ -195,9 +201,23 @@ describe('descriptions desde datos canónicos', () => {
   it('mantiene fichas sin datos musicales y no inventa el acceso desconocido', () => {
     const event = makeEvent({ title: 'Concierto', performers: [], composers: [], works: [], formats: [], access: 'unknown', seriesId: null });
     const page = buildEventPageModel(makeCatalog({ events: [event] }), event.slug, testClock)!;
-    expect(page.description).toBe('15 sept 2026, 19:30 · Auditorio Nacional de Música. Concierto.');
+    expect(page.description).toBe('Concierto. 15 sept 2026, 19:30 · Auditorio Nacional de Música.');
     expect(page.performers).toEqual([]);
     expect(page.jsonLd[0]).not.toHaveProperty('performer');
+  });
+
+  it('evita nombres repetidos en todo el título y conserva el aviso de cancelación', () => {
+    const event = makeEvent({ title: 'Recital de Navidad: Agrupación coral de Coslada.',
+      status: 'cancelled', access: 'free', seriesId: null,
+      performers: [{ name: 'Agrupación Coral de Coslada' }],
+      composers: [{ name: 'Bach' }, { name: 'BACH' }, { name: 'Händel' }], works: [] });
+    const description = buildEventPageModel(makeCatalog({ events: [event] }), event.slug, testClock)!.description;
+    expect(description).toMatch(/^Cancelado\. Entrada gratuita\./u);
+    expect(description.match(/agrupación coral de coslada/giu)).toHaveLength(1);
+    expect(description.match(/bach/giu)).toHaveLength(1);
+    expect(description).toContain(event.title);
+    expect(description).not.toMatch(/[.,;:!?]…/u);
+    expect(description.length).toBeLessThanOrEqual(EVENT_DESCRIPTION_MAX_LENGTH);
   });
 
   it('conserva obras sin compositores ni intérpretes', () => {

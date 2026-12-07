@@ -2,7 +2,7 @@ import { compareDateTime, madridToday, nextUpcomingOccurrence, shiftIsoDate } fr
 import type { ResolvedEvent } from '../domain/resolve.ts';
 import type { Occurrence } from '../schemas/event.ts';
 import { eventStatusLabel, formatLabels, seriesKindLabels } from './labels.ts';
-import { compactText } from './search-metadata.ts';
+import { compactText, metadataSentence } from './search-metadata.ts';
 import { isMadridMunicipality, normalizeText } from '../domain/normalize.ts';
 import { eventComposerNames } from '../domain/repertoire.ts';
 
@@ -97,7 +97,13 @@ export function buildEventDocumentTitles(events: readonly ResolvedEvent[], now: 
 
 export const EVENT_DESCRIPTION_MAX_LENGTH = 160;
 
-/** Lead with access, date, place and format. Keep names and programme facts whole. */
+/** Whole-name matching avoids casing, accents and partial-word false positives. */
+function mentions(text: string, name: string): boolean {
+  const normalized = normalizeText(name);
+  return Boolean(normalized) && ` ${normalizeText(text)} `.includes(` ${normalized} `);
+}
+
+/** Keep practical facts and the concert identity ahead of optional musical context. */
 export function buildEventDescription(resolved: ResolvedEvent, occurrence?: Occurrence): string {
   const { event, rootVenue, series } = resolved;
   const status = event.status === 'scheduled'
@@ -108,29 +114,60 @@ export function buildEventDescription(resolved: ResolvedEvent, occurrence?: Occu
   const when = date && occurrence?.time ? `${date}, ${occurrence.time}` : date;
   const place = isMadridMunicipality(rootVenue.municipality)
     ? rootVenue.name : `${rootVenue.name}, ${rootVenue.municipality}`;
-  const format = event.formats[0] ? `${formatLabels[event.formats[0]]}.` : '';
-  const parts = [status, access, [when, compactText(place, 56)].filter(Boolean).join(' · ') + '.', format]
-    .filter(Boolean);
+  const format = event.formats[0] ? metadataSentence(formatLabels[event.formats[0]]) : '';
+  const compose = (title: string, location: string) => [
+    status, access, metadataSentence(title),
+    metadataSentence([when, location].filter(Boolean).join(' · ')), format,
+  ].filter(Boolean);
+  let title = event.title.trim();
+  let location = place;
+  if (compose(title, location).join(' ').length > EVENT_DESCRIPTION_MAX_LENGTH) {
+    // Only compact the core if the full facts do not fit; never truncate optional names.
+    location = compactText(place, 56);
+    const available = EVENT_DESCRIPTION_MAX_LENGTH - compose('', location).join(' ').length - 2;
+    if (available < Math.min(title.length, 40)) {
+      location = compactText(place, Math.max(12, 56 - (Math.min(title.length, 40) - available)));
+    }
+    const titleBudget = EVENT_DESCRIPTION_MAX_LENGTH - compose('', location).join(' ').length - 2;
+    title = compactText(title, titleBudget);
+  }
+  const parts = compose(title, location);
   const remaining = () => EVENT_DESCRIPTION_MAX_LENGTH - parts.join(' ').length - 1;
   const add = (value: string) => {
-    if (!value) return;
-    const sentence = /[.!?…]$/u.test(value) ? value : `${value}.`;
-    if (sentence.length <= remaining()) parts.push(sentence);
+    const sentence = metadataSentence(value);
+    if (!sentence || sentence.length > remaining()) return false;
+    parts.push(sentence);
+    return true;
   };
-  const titleReserve = Math.min(event.title.length, 24) + 2;
-  const titleStart = event.title.slice(0, titleReserve - 2);
-  const composers = eventComposerNames(event).filter((name) => !titleStart.includes(name));
-  const performer = event.performers.find(({ name }) =>
-    !titleStart.includes(name) && name.length + titleReserve + 1 <= remaining());
-  for (const name of new Set([composers[0], performer?.name, composers[1]])) {
-    if (name && name.length + titleReserve + 1 <= remaining()) add(name);
+
+  const named = [event.title, place];
+  const isNew = (name: string) => !named.some((text) => mentions(text, name));
+  const composers = eventComposerNames(event);
+  const composer = composers.find((name) => isNew(name) && metadataSentence(`Música de ${name}`).length <= remaining());
+  if (composer) named.push(composer);
+
+  // Reserve the first composer before choosing a performer, then extend the
+  // composer list only when both kinds of information still fit.
+  const composerSentence = composer ? metadataSentence(`Música de ${composer}`) : '';
+  const performer = event.performers.find(({ name }) => isNew(name)
+    && metadataSentence(`Con ${name}`).length + (composerSentence ? composerSentence.length + 1 : 0) <= remaining());
+  if (performer && add(`Con ${performer.name}`)) named.push(performer.name);
+  if (composer) {
+    const second = composers.find((name) => isNew(name)
+      && metadataSentence(`Música de ${composer} y ${name}`).length <= remaining());
+    if (second) {
+      add(`Música de ${composer} y ${second}`);
+      named.push(second);
+    } else {
+      add(composerSentence);
+    }
   }
-  add(compactText(event.title, remaining() - 1));
-  const work = event.works.find(({ title }) => !event.title.includes(title) && title.length + 11 <= remaining());
-  if (work) add(`Programa: ${work.title}`);
-  if (series && !event.title.includes(series.name)) {
+  const work = event.works.find(({ title }) => isNew(title)
+    && metadataSentence(`Programa: ${title}`).length <= remaining());
+  if (work && add(`Programa: ${work.title}`)) named.push(work.title);
+  if (series && isNew(series.name)) {
     const kind = seriesKindLabels[series.kind];
-    add(series.name.startsWith(`${kind} `) ? series.name : `${kind}: ${series.name}`);
+    add(mentions(series.name, kind) ? series.name : `${kind}: ${series.name}`);
   }
   return parts.join(' ');
 }
