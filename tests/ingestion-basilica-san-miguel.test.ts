@@ -120,6 +120,25 @@ describe('Basílica de San Miguel listing', () => {
     ]);
   });
 
+  it('uses the verified programme only for the exact TEC performance with an empty venue', async () => {
+    const row = {
+      id: 4994, title: 'Concierto «Splendor» por Grupo Coral Antara Korai',
+      url: 'https://basilicadesanmiguel.org/actividad/concierto-splendor-por-antara-korai/',
+      start_date: '2026-12-23 19:30:00', end_date: '2026-12-23 21:00:00', venue: [],
+    };
+    const venue = async (change: object) => {
+      const [event] = await adapter.extract(JSON.stringify({ events: [{ ...row, ...change }] }), listingUrl, ctx);
+      return event?.observed.venueText;
+    };
+    expect(await venue({})).toBe('Basílica Pontificia de San Miguel');
+    expect(await venue({ venue: { venue: 'Otra iglesia' } })).toBe('Otra iglesia');
+    expect(await venue({ venue: [{ venue: 'Otra iglesia' }] })).toBe('Otra iglesia');
+    expect(await venue({ id: 9999 })).toBeUndefined();
+    expect(await venue({ id: 9999, description: '<p>Lugar: Basílica de San Miguel</p>' }))
+      .toBe('Basílica Pontificia de San Miguel');
+    expect(await venue({ start_date: '2026-12-23 20:00:00' })).toBeUndefined();
+  });
+
   it('keeps liturgical posts and HTML descriptions without mining a programme', async () => {
     const events = await adapter.extract(await fixture('listing-sample.json'), listingUrl, ctx);
     expect(events).toHaveLength(4);
