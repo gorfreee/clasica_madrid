@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "src_buscaconciertos",
+  "slug": "buscaconciertos",
+  "name": "BuscaConciertos",
+  "kind": "aggregator",
+  "url": "https://www.buscaconciertos.es/"
+}

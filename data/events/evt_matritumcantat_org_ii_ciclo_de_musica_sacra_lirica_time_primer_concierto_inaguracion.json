@@ -6,7 +6,7 @@
   "status": "scheduled",
   "venueId": "ven_iglesia_san_antonio_alemanes",
   "organizerIds": [],
-  "seriesId": null,
+  "seriesId": "ser_lirica_time_ii_ciclo_musica_sacra",
   "occurrences": [
     {
       "id": "occ_matritumcantat_org_ii_ciclo_de_musica_sacra_lirica_time_primer_concierto_inaguracion_01",
