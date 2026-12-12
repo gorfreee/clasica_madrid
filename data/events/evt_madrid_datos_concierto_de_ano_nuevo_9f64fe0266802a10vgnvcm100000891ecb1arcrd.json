@@ -46,7 +46,8 @@
     {
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-de-Ano-Nuevo?vgnextfmt=default&vgnextoid=9f64fe0266802a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
-      "checkedAt": "2026-11-28"
+      "checkedAt": "2026-12-12",
+      "externalId": "50492817"
     },
     {
       "sourceId": "src_ayuntamiento_madrid",
@@ -56,5 +57,5 @@
     }
   ],
   "primarySourceId": "src_ayuntamiento_madrid",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-12"
 }

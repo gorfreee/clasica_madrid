@@ -109,16 +109,16 @@
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/23797",
-      "checkedAt": "2026-11-12",
+      "checkedAt": "2026-12-12",
       "externalId": "23797"
     },
     {
       "sourceId": "src_teatro_zarzuela",
       "url": "https://teatrodelazarzuela.inaem.gob.es/es/temporada/ciclo-de-lied-2026-2027/julia-kleiter",
-      "checkedAt": "2026-10-11",
+      "checkedAt": "2026-12-12",
       "externalId": "/es/temporada/ciclo-de-lied-2026-2027/julia-kleiter"
     }
   ],
   "primarySourceId": "src_cndm",
-  "lastVerifiedAt": "2026-11-12"
+  "lastVerifiedAt": "2026-12-12"
 }

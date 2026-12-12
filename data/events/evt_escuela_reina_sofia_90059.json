@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_escuela_reina_sofia_90059",
+  "slug": "clasica-yudania-de-el-manisero-a-rosalia-2",
+  "title": "Clásica & Yudania. De «El manisero» a Rosalía",
+  "status": "scheduled",
+  "venueId": "ven_escuela_superior_musica_reina_sofia_auditorio_sony",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_escuela_reina_sofia_90059_01",
+      "date": "2027-01-23",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [],
+  "composers": [
+    {
+      "name": "México"
+    },
+    {
+      "name": "Cuba"
+    },
+    {
+      "name": "Puerto Rico"
+    },
+    {
+      "name": "Silvestre Revueltas"
+    }
+  ],
+  "works": [],
+  "eras": [
+    "twentieth"
+  ],
+  "formats": [],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_escuela_superior_musica_reina_sofia",
+      "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/clasica-yudania-de-el-manisero-a-magnolias-2",
+      "checkedAt": "2026-12-12",
+      "externalId": "90059"
+    }
+  ],
+  "primarySourceId": "src_escuela_superior_musica_reina_sofia",
+  "lastVerifiedAt": "2026-12-12"
+}

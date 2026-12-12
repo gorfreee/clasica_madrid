@@ -90,7 +90,7 @@
     {
       "sourceId": "src_fundacion_orcam",
       "url": "https://fundacionorcam.org/conciertos/2026-27/concierto-de-navidad",
-      "checkedAt": "2026-10-21",
+      "checkedAt": "2026-12-12",
       "externalId": "4945"
     },
     {
@@ -102,9 +102,9 @@
     {
       "sourceId": "src_teatro_auditorio_escorial",
       "url": "https://www.cdcm.madrid/auditorioescorial/espectaculo/concierto-navidad-2026",
-      "checkedAt": "2026-11-12"
+      "checkedAt": "2026-12-12"
     }
   ],
   "primarySourceId": "src_fundacion_orcam",
-  "lastVerifiedAt": "2026-11-12"
+  "lastVerifiedAt": "2026-12-12"
 }

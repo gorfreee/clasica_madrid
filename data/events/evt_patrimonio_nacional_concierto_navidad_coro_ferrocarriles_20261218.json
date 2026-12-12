@@ -13,6 +13,12 @@
       "date": "2026-12-18",
       "time": "20:00",
       "status": "scheduled"
+    },
+    {
+      "id": "occ_patrimonio_nacional_concierto_navidad_coro_ferrocarriles_20261218_02",
+      "date": "2026-12-18",
+      "time": "20:30",
+      "status": "scheduled"
     }
   ],
   "performers": [
@@ -117,10 +123,10 @@
     {
       "sourceId": "src_patrimonio_nacional",
       "url": "https://www.patrimonionacional.es/actualidad/concierto/2026/concierto-de-navidad-santa-isabel-2026-2026-12-18",
-      "checkedAt": "2026-11-21",
+      "checkedAt": "2026-12-12",
       "externalId": "2fb21e41-4eb6-4647-884d-11bee965597e"
     }
   ],
   "primarySourceId": "src_patrimonio_nacional",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-12"
 }

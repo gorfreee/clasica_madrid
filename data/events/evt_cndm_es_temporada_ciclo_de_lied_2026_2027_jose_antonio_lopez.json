@@ -122,16 +122,16 @@
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/23798",
-      "checkedAt": "2026-11-12",
+      "checkedAt": "2026-12-12",
       "externalId": "23798"
     },
     {
       "sourceId": "src_teatro_zarzuela",
       "url": "https://teatrodelazarzuela.inaem.gob.es/es/temporada/ciclo-de-lied-2026-2027/jose-antonio-lopez",
-      "checkedAt": "2026-10-14",
+      "checkedAt": "2026-12-12",
       "externalId": "/es/temporada/ciclo-de-lied-2026-2027/jose-antonio-lopez"
     }
   ],
   "primarySourceId": "src_cndm",
-  "lastVerifiedAt": "2026-11-12"
+  "lastVerifiedAt": "2026-12-12"
 }

@@ -39,9 +39,10 @@
     {
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Actividades-y-eventos/Coral-Jacara/?vgnextchannel=6381f073808fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=71e6d52749212a10VgnVCM200000f921e388RCRD",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-12",
+      "externalId": "50496522"
     }
   ],
   "primarySourceId": "src_ayuntamiento_madrid",
-  "lastVerifiedAt": "2026-12-07"
+  "lastVerifiedAt": "2026-12-12"
 }

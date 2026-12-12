@@ -39,7 +39,8 @@
     {
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Actividades-y-eventos/Coro-Matritum-Cantat/?vgnextchannel=6381f073808fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=b161f2ede9212a10VgnVCM200000f921e388RCRD",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-12",
+      "externalId": "50496540"
     },
     {
       "sourceId": "src_ayuntamiento_madrid",
@@ -53,5 +54,5 @@
     }
   ],
   "primarySourceId": "src_ayuntamiento_madrid",
-  "lastVerifiedAt": "2026-12-07"
+  "lastVerifiedAt": "2026-12-12"
 }
