@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_matritum_cantat_white_christmas_20261219",
+  "slug": "white-christmas-la-navidad-en-el-mundo-matritum-cantat-2026",
+  "title": "White Christmas «La Navidad en el Mundo»",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_santa_maria_habla_alemana",
+  "organizerIds": [
+    "org_lirica_time"
+  ],
+  "seriesId": "ser_lirica_time_ii_ciclo_musica_sacra",
+  "occurrences": [
+    {
+      "id": "occ_matritum_cantat_white_christmas_20261219_01",
+      "date": "2026-12-19",
+      "time": "20:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Matritum Cantat",
+      "role": "orchestra"
+    },
+    {
+      "name": "Coro Matritum Cantat",
+      "role": "choir"
+    },
+    {
+      "name": "Javier Blanco",
+      "role": "conductor"
+    },
+    {
+      "name": "Nacho Bas",
+      "role": "soloist"
+    },
+    {
+      "name": "Eva del Moral",
+      "role": "soloist"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "symphonic",
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_eventim_light_lirica_time",
+      "url": "https://www.eventim-light.com/es/a/675c3f8eb610c666c8f0a3da/e/6aee1d7667412dafda639c56",
+      "checkedAt": "2026-12-12",
+      "externalId": "6aee1d7667412dafda639c56"
+    },
+    {
+      "sourceId": "src_buscaconciertos",
+      "url": "https://www.buscaconciertos.es/concierto/orquesta-y-coro-matritum-cantat-parroquia-de-santa-maria-de-habla-alemana-19-diciembre",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "primarySourceId": "src_eventim_light_lirica_time",
+  "lastVerifiedAt": "2026-12-12"
+}
