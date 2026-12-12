@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_real_academia_bellas_artes_nueva_era_sinfonica_la_marimba_como_instrumento_solista",
+  "slug": "nueva-era-sinfonica-la-marimba-como-instrumento-solista",
+  "title": "Nueva era sinfónica: la marimba como instrumento solista",
+  "status": "scheduled",
+  "venueId": "ven_real_academia_bellas_artes_salon_actos",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_real_academia_bellas_artes_nueva_era_sinfonica_la_marimba_como_instrumento_solista_01",
+      "date": "2027-01-12",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Conrado Moya"
+    },
+    {
+      "name": "Salvador Vázquez",
+      "role": "conductor"
+    },
+    {
+      "name": "Gonzalo Lahoz"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Emmanuel Séjourné"
+    },
+    {
+      "name": "Anna Ignatowicz-Glinska"
+    },
+    {
+      "name": "Joaquín Rodrigo"
+    },
+    {
+      "name": "Lorenzo Palomo"
+    }
+  ],
+  "works": [
+    {
+      "title": "Romántica",
+      "composerName": "Emmanuel Séjourné"
+    },
+    {
+      "title": "Tocata",
+      "composerName": "Anna Ignatowicz-Glinska"
+    },
+    {
+      "title": "Cadencia del Concierto heroico",
+      "composerName": "Joaquín Rodrigo"
+    },
+    {
+      "title": "Cadencia de El jardín de Baco",
+      "composerName": "Lorenzo Palomo"
+    }
+  ],
+  "eras": [
+    "twentieth",
+    "contemporary"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_real_academia_bellas_artes_san_fernando",
+      "url": "https://www.realacademiabellasartessanfernando.com/actividades/conciertos/nueva-era-sinfonica-la-marimba-como-instrumento-solista",
+      "checkedAt": "2026-12-12",
+      "externalId": "nueva-era-sinfonica-la-marimba-como-instrumento-solista"
+    }
+  ],
+  "primarySourceId": "src_real_academia_bellas_artes_san_fernando",
+  "lastVerifiedAt": "2026-12-12"
+}

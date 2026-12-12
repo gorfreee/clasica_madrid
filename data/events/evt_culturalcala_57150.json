@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_culturalcala_57150",
+  "slug": "las-cortes-de-catalina",
+  "title": "Las Cortes de Catalina",
+  "status": "scheduled",
+  "venueId": "ven_corral_comedias_alcala",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_culturalcala_57150_01",
+      "date": "2027-01-27",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Sapere Aude Antiqua",
+      "role": "ensemble"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [
+    "renaissance",
+    "baroque"
+  ],
+  "formats": [
+    "chamber",
+    "early-music",
+    "recital"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_culturalcala",
+      "url": "https://culturalcala.es/item_event/las-cortes-de-catalina",
+      "checkedAt": "2026-12-12",
+      "externalId": "57150"
+    }
+  ],
+  "primarySourceId": "src_culturalcala",
+  "lastVerifiedAt": "2026-12-12"
+}

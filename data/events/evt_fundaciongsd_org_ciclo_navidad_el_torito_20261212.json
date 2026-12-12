@@ -39,9 +39,14 @@
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=7604236e548f1a10VgnVCM200000f921e388RCRD",
       "externalId": "50491266",
-      "checkedAt": "2026-11-21"
+      "checkedAt": "2026-12-12"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=ded4225d3b032a10VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-12"
     }
   ],
   "primarySourceId": "src_fundaciongsd_org",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-12"
 }

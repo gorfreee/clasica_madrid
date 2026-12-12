@@ -43,9 +43,10 @@
     {
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Concierto-especial-de-Navidad/?vgnextfmt=default&vgnextoid=dec064ede4802a10VgnVCM100000891ecb1aRCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
-      "checkedAt": "2026-12-06"
+      "checkedAt": "2026-12-12",
+      "externalId": "50492709"
     }
   ],
   "primarySourceId": "src_ayuntamiento_madrid",
-  "lastVerifiedAt": "2026-12-06"
+  "lastVerifiedAt": "2026-12-12"
 }

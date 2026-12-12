@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50509193",
+  "slug": "concierto-de-navidad-5",
+  "title": "Concierto de Navidad",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_1949",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50509193_01",
+      "date": "2026-12-20",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Pablo J. Berlanga",
+      "role": "soloist"
+    },
+    {
+      "name": "Carlos Serna",
+      "role": "soloist"
+    },
+    {
+      "name": "Hevila Cardeña",
+      "role": "soloist"
+    },
+    {
+      "name": "Maite Aguado",
+      "role": "soloist"
+    },
+    {
+      "name": "Lorenzo Moncloa",
+      "role": "soloist"
+    },
+    {
+      "name": "Álvaro Gallego",
+      "role": "soloist"
+    },
+    {
+      "name": "Javier Albarés",
+      "role": "soloist"
+    },
+    {
+      "name": "Vicente Fernández",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Camille Saint-Saëns"
+    },
+    {
+      "name": "Georges Bizet"
+    },
+    {
+      "name": "Reynaldo Hahn"
+    },
+    {
+      "name": "Ludwig van Beethoven"
+    },
+    {
+      "name": "Franz Joseph Haydn"
+    },
+    {
+      "name": "Dmitri Shostakóvich"
+    },
+    {
+      "name": "Georg Eduard Goltermann"
+    },
+    {
+      "name": "Leonard Cohen"
+    },
+    {
+      "name": "Antonio Vivaldi"
+    },
+    {
+      "name": "Andrew Lloyd Webber"
+    },
+    {
+      "name": "John Francis Wade"
+    },
+    {
+      "name": "Franz Xaver Gruber"
+    }
+  ],
+  "works": [
+    {
+      "title": "Tollite hostias",
+      "composerName": "Camille Saint-Saëns"
+    },
+    {
+      "title": "Agnus Dei",
+      "composerName": "Georges Bizet"
+    },
+    {
+      "title": "L’heure exquise",
+      "composerName": "Reynaldo Hahn"
+    },
+    {
+      "title": "Dúo de los anteojos",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "El cisne",
+      "composerName": "Camille Saint-Saëns"
+    },
+    {
+      "title": "La creación (dúo)",
+      "composerName": "Franz Joseph Haydn"
+    },
+    {
+      "title": "Ovod (romanza)",
+      "composerName": "Dmitri Shostakóvich"
+    },
+    {
+      "title": "À Chloris",
+      "composerName": "Reynaldo Hahn"
+    },
+    {
+      "title": "La foi",
+      "composerName": "Georg Eduard Goltermann"
+    },
+    {
+      "title": "Hallelujah",
+      "composerName": "Leonard Cohen"
+    },
+    {
+      "title": "Concierto para oboe (Larghetto)",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "Pie Jesu",
+      "composerName": "Andrew Lloyd Webber"
+    },
+    {
+      "title": "Adeste fideles",
+      "composerName": "John Francis Wade"
+    },
+    {
+      "title": "El tamborilero"
+    },
+    {
+      "title": "¡Ay, del chiquirritín!"
+    },
+    {
+      "title": "Dime niño, ¿de quién eres?"
+    },
+    {
+      "title": "Campana sobre campana"
+    },
+    {
+      "title": "Noche de paz",
+      "composerName": "Franz Xaver Gruber"
+    }
+  ],
+  "eras": [],
+  "formats": [
+    "chamber",
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=bb9cd48b8ec32a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-12",
+      "externalId": "50509193"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-12"
+}

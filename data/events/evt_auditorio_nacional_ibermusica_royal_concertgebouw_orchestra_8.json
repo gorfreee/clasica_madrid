@@ -10,17 +10,19 @@
   "occurrences": [
     {
       "id": "occ_auditorio_nacional_ibermusica_royal_concertgebouw_orchestra_8_01",
-      "date": "2027-02-08",
+      "date": "2027-02-07",
       "time": "19:30",
       "status": "scheduled"
     }
   ],
   "performers": [
     {
-      "name": "Royal Concertgebouw Orchestra"
+      "name": "Royal Concertgebouw Orchestra",
+      "role": "orchestra"
     },
     {
-      "name": "Klaus Mäkelä"
+      "name": "Klaus Mäkelä",
+      "role": "conductor"
     }
   ],
   "composers": [
@@ -37,7 +39,7 @@
       "composerName": "Robert Schumann"
     },
     {
-      "title": "Sinfonía Fantástic",
+      "title": "Sinfonía fantástica",
       "composerName": "Hector Berlioz"
     }
   ],
@@ -53,10 +55,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/ibermusica-royal-concertgebouw-orchestra-8",
-      "checkedAt": "2026-11-21",
+      "checkedAt": "2026-12-12",
       "externalId": "ibermusica-royal-concertgebouw-orchestra-8"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-12"
 }

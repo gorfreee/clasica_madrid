@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_escuela_reina_sofia_89944",
+  "slug": "concierto-academico-catedra-de-viola-adrien-la-marca-2026-12-16",
+  "title": "Concierto académico de la Cátedra de Viola — Profesor Adrien La Marca",
+  "status": "scheduled",
+  "venueId": "ven_escuela_superior_musica_reina_sofia_auditorio_sony",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_escuela_reina_sofia_89944_01",
+      "date": "2026-12-16",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Alumnado de la Cátedra de Viola de la Escuela Superior de Música Reina Sofía"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_escuela_superior_musica_reina_sofia",
+      "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/concierto-academico-de-la-catedra-de-viola-profesor-adrien-la-marca/",
+      "checkedAt": "2026-12-12",
+      "externalId": "89944"
+    }
+  ],
+  "primarySourceId": "src_escuela_superior_musica_reina_sofia",
+  "lastVerifiedAt": "2026-12-12"
+}

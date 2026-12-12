@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_cndm_es_temporada_ciclo_de_lied_2026_2027_julian_pregardien",
   "slug": "julian-pregardien",
-  "title": "Julian Prégardien",
+  "title": "Julian Prégardien y Kristian Bezuidenhout",
   "status": "scheduled",
   "venueId": "ven_teatro_zarzuela",
   "organizerIds": [],
@@ -32,7 +32,7 @@
   ],
   "works": [
     {
-      "title": "Winterreise , D 911 (1827)",
+      "title": "Winterreise, D 911",
       "composerName": "Franz Schubert"
     }
   ],
@@ -49,7 +49,7 @@
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/23796",
-      "checkedAt": "2026-11-21",
+      "checkedAt": "2026-12-12",
       "externalId": "23796"
     },
     {
@@ -60,5 +60,5 @@
     }
   ],
   "primarySourceId": "src_cndm",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-12"
 }

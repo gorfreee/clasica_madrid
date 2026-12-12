@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50496744",
+  "slug": "concierto-navidad-valses-polcas-villancicos-grupo-adagio",
+  "title": "Concierto de Navidad: valses, polcas y villancicos",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_72862",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50496744_01",
+      "date": "2026-12-13",
+      "time": "18:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Grupo Adagio",
+      "role": "ensemble"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=87046d4edd212a10VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-12",
+      "externalId": "50496744"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-12"
+}

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_fundacion_juan_march_es_madrid_concierto_guadalupe_martin",
   "slug": "guadalupe-martin",
-  "title": "Guadalupe Martín",
+  "title": "Silvia Escamilla",
   "status": "scheduled",
   "venueId": "ven_fundacion_juan_march_auditorio",
   "organizerIds": [],
@@ -23,47 +23,54 @@
   ],
   "performers": [
     {
-      "name": "Guadalupe Martín"
+      "name": "Silvia Escamilla",
+      "role": "soloist"
     }
   ],
   "composers": [
     {
-      "name": "Salvador Bacarisse"
+      "name": "Manuel Ponce"
     },
     {
-      "name": "Rosa García Ascot"
+      "name": "Manuel de Falla"
     },
     {
-      "name": "Óscar Esplá"
+      "name": "Mario Castelnuovo-Tedesco"
     },
     {
-      "name": "Antonio José"
+      "name": "Gaspar Cassadó"
+    },
+    {
+      "name": "Federico Moreno Torroba"
+    },
+    {
+      "name": "Alberto Ginastera"
     }
   ],
   "works": [
     {
-      "title": "La fille aux yeux d’or [La muchacha de los ojos de oro]",
-      "composerName": "Salvador Bacarisse"
+      "title": "Sonata III",
+      "composerName": "Manuel Ponce"
     },
     {
-      "title": "Petite Suite",
-      "composerName": "Rosa García Ascot"
+      "title": "Homenaje. Pièce de guitare écrite pour «Le tombeau de Claude Debussy»",
+      "composerName": "Manuel de Falla"
     },
     {
-      "title": "Tempo di sonata",
-      "composerName": "Óscar Esplá"
+      "title": "Porque fue sensible, de 24 caprichos de Goya para guitarra, op. 195",
+      "composerName": "Mario Castelnuovo-Tedesco"
     },
     {
-      "title": "Romancillo infantil",
-      "composerName": "Antonio José"
+      "title": "Leyenda catalana",
+      "composerName": "Gaspar Cassadó"
     },
     {
-      "title": "Petite suite, op. 120",
-      "composerName": "Salvador Bacarisse"
+      "title": "Piezas características",
+      "composerName": "Federico Moreno Torroba"
     },
     {
-      "title": "Sonata para guitarra",
-      "composerName": "Antonio José"
+      "title": "Sonata para guitarra, op. 47",
+      "composerName": "Alberto Ginastera"
     }
   ],
   "eras": [
@@ -77,11 +84,11 @@
   "citations": [
     {
       "sourceId": "src_fundacion_juan_march",
-      "url": "https://www.march.es/es/madrid/concierto/guadalupe-martin",
-      "checkedAt": "2026-11-21",
-      "externalId": "/es/madrid/concierto/guadalupe-martin"
+      "url": "https://www.march.es/es/madrid/concierto/silvia-escamilla",
+      "checkedAt": "2026-12-12",
+      "externalId": "/es/madrid/concierto/silvia-escamilla"
     }
   ],
   "primarySourceId": "src_fundacion_juan_march",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-12"
 }

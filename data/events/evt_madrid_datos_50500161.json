@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50500161",
+  "slug": "o-nata-lux-de-lumine",
+  "title": "O nata lux de lumine",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_3468",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50500161_01",
+      "date": "2026-12-21",
+      "time": "21:15",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Alaia Ensemble",
+      "role": "choir"
+    },
+    {
+      "name": "Cecilia Blanco Fraile",
+      "role": "soloist"
+    },
+    {
+      "name": "Juan Pablo de Juan",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=d5ac6c16a8c22a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-12",
+      "externalId": "50500161"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-12"
+}

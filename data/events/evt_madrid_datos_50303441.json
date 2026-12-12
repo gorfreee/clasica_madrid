@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50303441",
+  "slug": "no-todo-es-blanco-o-negro-es-grieg",
+  "title": "No todo es blanco o negro, es Grieg",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_139451",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50303441_01",
+      "date": "2026-12-13",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Conjunto Orquestal Académico de Madrid (COAM)",
+      "role": "orchestra"
+    },
+    {
+      "name": "Francisco Espinosa",
+      "role": "conductor"
+    },
+    {
+      "name": "Chen Yuan Zhuang",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Edvard Grieg"
+    }
+  ],
+  "works": [
+    {
+      "title": "Concierto para piano en la menor, op. 16",
+      "composerName": "Edvard Grieg"
+    },
+    {
+      "title": "Suite lírica, op. 54",
+      "composerName": "Edvard Grieg"
+    },
+    {
+      "title": "Suite Sigurd Jorsalfar",
+      "composerName": "Edvard Grieg"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=015eab8fb6cfd910VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-12",
+      "externalId": "50303441"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-12"
+}

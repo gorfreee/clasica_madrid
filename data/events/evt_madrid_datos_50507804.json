@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50507804",
+  "slug": "concierto-sinfonia-navidena",
+  "title": "Sinfonía navideña — Cuarteto Irati",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_50095204",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50507804_01",
+      "date": "2026-12-27",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Cuarteto Irati",
+      "role": "ensemble"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Arcangelo Corelli"
+    },
+    {
+      "name": "Johann Sebastian Bach"
+    },
+    {
+      "name": "Georg Friedrich Händel"
+    },
+    {
+      "name": "Antonio Vivaldi"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    }
+  ],
+  "works": [],
+  "eras": [
+    "baroque",
+    "classical"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=fac600c7b6732a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-12",
+      "externalId": "50507804"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-12"
+}

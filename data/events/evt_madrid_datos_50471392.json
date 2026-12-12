@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50471392",
+  "slug": "luz-de-invierno-musica-antigua-2",
+  "title": "Luz de invierno: música antigua",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_12205092",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50471392_01",
+      "date": "2026-12-20",
+      "time": "17:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Margarita López",
+      "role": "orchestra"
+    },
+    {
+      "name": "Alba Clemente",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "early-music"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=e4ddc6139ec81a10VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-12",
+      "externalId": "50471392"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-12"
+}

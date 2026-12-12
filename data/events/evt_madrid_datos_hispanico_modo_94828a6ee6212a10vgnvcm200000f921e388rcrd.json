@@ -41,9 +41,10 @@
     {
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Actividades-y-eventos/Hispanico-modo/?vgnextfmt=default&vgnextoid=94828a6ee6212a10VgnVCM200000f921e388RCRD&vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD",
-      "checkedAt": "2026-12-06"
+      "checkedAt": "2026-12-12",
+      "externalId": "50496440"
     }
   ],
   "primarySourceId": "src_ayuntamiento_madrid",
-  "lastVerifiedAt": "2026-12-06"
+  "lastVerifiedAt": "2026-12-12"
 }
