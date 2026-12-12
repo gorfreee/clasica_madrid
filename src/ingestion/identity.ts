@@ -608,6 +608,14 @@ function slotConflictLabel(venueId: string, observed: IdentityFacts): string {
 
 function eventMatchesStrong(event: Event, observed: IdentityFacts, venueId: string, catalogSourceId: string): boolean {
   if (event.venueId !== venueId) return false;
+  // Both title paths require a compatible slot. Reject unrelated dates before
+  // comparing repertoire and credits, even at venues with a large archive.
+  const compatibleSlot = event.occurrences.some((existing) =>
+    observed.occurrences.some((incoming) =>
+      incoming.date === existing.date && timesCompatible(incoming.time, existing.time),
+    ),
+  );
+  if (!compatibleSlot) return false;
   if (compareMusicalFacts({ ...musicalFactsFrom(event), title: '' }, { ...musicalFactsFrom(observed), title: '' }).kind === 'conflict') return false;
   if (normalizeText(event.title) !== normalizeText(observed.title)) {
     const equivalent = [
@@ -623,12 +631,7 @@ function eventMatchesStrong(event: Event, observed: IdentityFacts, venueId: stri
       a.date === b.date && Boolean(a.time) && a.time === b.time,
     ));
   }
-  return event.occurrences.some((existing) =>
-    observed.occurrences.some(
-      (incoming) =>
-        incoming.date === existing.date && timesCompatible(incoming.time, existing.time),
-    ),
-  );
+  return true;
 }
 
 /** Auditorio prefixes ORCAM's official title with the cycle and concert
