@@ -121,6 +121,7 @@ export const SOURCE_REGISTRY: SourceDefinition[] = [
     name: 'Datos abiertos del Ayuntamiento de Madrid',
     urls: ['https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json'],
     adapterId: madridDatosAdapter.id,
+    detailTransports: { 'www.madrid.es': 'direct-then-relay' },
     catalogSourceId: srcAyuntamiento.id,
     seedSource: srcAyuntamiento,
   },
@@ -396,6 +397,7 @@ export const SOURCE_REGISTRY: SourceDefinition[] = [
     name: 'Real Conservatorio Superior de Música de Madrid',
     urls: ['https://rcsmm.eu/eventos'],
     adapterId: rcsmmAdapter.id,
+    fetchTransport: 'direct-then-relay',
     catalogSourceId: 'src_rcsmm',
     seedSource: {
       schemaVersion: 1,
@@ -600,10 +602,11 @@ export function listSourceDefinitions(): SourceDefinition[] {
   return SOURCE_REGISTRY;
 }
 
-/** Listing hostnames that may use the fetch relay. The Worker has no copy of this list. */
+/** Listing and detail hostnames that may use the fetch relay. The Worker has no copy of this list. */
 export function fetchRelayHosts(sources: readonly SourceDefinition[] = SOURCE_REGISTRY): string[] {
   const hosts = new Set<string>();
   for (const source of sources) {
+    for (const host of Object.keys(source.detailTransports ?? {})) hosts.add(host);
     if (!usesFetchRelay(source)) continue;
     for (const url of source.urls) {
       try {
@@ -628,6 +631,9 @@ export function fetchTransportForHost(
 ): 'direct' | 'relay' | 'direct-then-relay' | 'relay-then-direct' {
   const host = hostname.toLowerCase().replace(/\.$/, '');
   for (const source of sources) {
+    if (source.detailTransports && Object.hasOwn(source.detailTransports, host)) {
+      return source.detailTransports[host]!;
+    }
     const strategy = source.fetchTransport ?? (source.useFetchRelay ? 'relay' : 'direct');
     if (strategy === 'direct') continue;
     for (const url of source.urls) {
