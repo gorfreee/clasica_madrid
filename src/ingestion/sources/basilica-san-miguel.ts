@@ -153,9 +153,12 @@ function toRawEvent(value: unknown, ctx: AdapterContext): RawEvent | undefined {
   const sameDay = startOcc.date === endOcc.date;
   const categories = categoryNames(item.categories);
   const cancelled = categories.some((item) => /^(cancelado|suspendido)$/i.test(item.slug));
-  const venueText = venueName(item.venue);
-  const organizerText = organizerName(item.organizer);
   const description = htmlText(item.description);
+  const venueText = venueName(Array.isArray(item.venue) && item.venue.length === 1 ? item.venue[0] : item.venue)
+    ?? (sameDay && startOcc.time && Array.isArray(item.venue) && item.venue.length === 0
+      ? confirmedConcertVenue(id, sourceUrl, start, title, description)
+      : undefined);
+  const organizerText = organizerName(item.organizer);
   const accessText = basilicaAccessText(item);
   const cycle = categories.find((item) => /ciclo/i.test(item.name) || /ciclo/i.test(item.slug));
   return {
@@ -190,6 +193,26 @@ function categoryNames(value: unknown): Array<{ name: string; slug: string }> {
     if (name && slug) names.push({ name, slug });
   }
   return names;
+}
+
+// The official Christmas programme names the venue omitted by TEC (venue: []).
+// https://basilicadesanmiguel.org/wp-content/uploads/2026/12/PROGRAMACION-MUSICAL-NAVIDAD-2026.jpg
+// Keep poster evidence tied to the exact performance, never to the whole calendar.
+const confirmedConcerts = new Set([
+  '4970|villancicos-para-el-recuerdo|2026-12-16 19:30:00',
+  '4973|gran-concierto-solidario-de-navidad-orquesta-filarmonica-proarte|2026-12-18 19:30:00',
+  '4976|aba-taano|2026-12-21 19:30:00',
+  '4994|concierto-splendor-por-antara-korai|2026-12-23 19:30:00',
+]);
+
+function confirmedConcertVenue(
+  id: string, url: string, start: string, title: string, description?: string,
+): string | undefined {
+  const name = 'Basílica Pontificia de San Miguel';
+  if (/^Lugar:\s*Basílica (?:Pontificia )?de San Miguel\.?$/iu.test(description ?? '')) return name;
+  const slug = new URL(url).pathname.split('/').at(-1);
+  return !description && /\bconcierto\b/iu.test(title) && confirmedConcerts.has(`${id}|${slug}|${start}`)
+    ? name : undefined;
 }
 
 function venueName(value: unknown): string | undefined {
