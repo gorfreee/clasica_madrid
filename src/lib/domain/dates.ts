@@ -8,8 +8,16 @@ export const systemClock: Clock = {
   now: () => new Date(),
 };
 
+const madridDateFormatter = new Intl.DateTimeFormat('en-CA', { timeZone: MADRID_TIME_ZONE });
+const madridTimeFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: MADRID_TIME_ZONE,
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+});
+
 export function madridToday(now = new Date()): string {
-  return now.toLocaleDateString('en-CA', { timeZone: MADRID_TIME_ZONE });
+  return madridDateFormatter.format(now);
 }
 
 export type IsoDateRange = {
@@ -55,12 +63,7 @@ function isoDateWeekday(date: string): number {
 }
 
 export function madridNowTime(now = new Date()): string {
-  return now.toLocaleTimeString('en-GB', {
-    timeZone: MADRID_TIME_ZONE,
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  });
+  return madridTimeFormatter.format(now);
 }
 
 export function compareDateTime(
@@ -81,11 +84,15 @@ export function isUpcomingOccurrence(
   time: string | null,
   now = new Date(),
 ): boolean {
+  return upcomingAt(now)(date, time);
+}
+
+/** Resolve Madrid civil time once for the whole list, including dates without a time. */
+export function upcomingAt(now: Date) {
   const today = madridToday(now);
-  if (date > today) return true;
-  if (date < today) return false;
-  if (time === null) return true;
-  return time >= madridNowTime(now);
+  const currentTime = madridNowTime(now);
+  return (date: string, time: string | null): boolean =>
+    date > today || (date === today && (time === null || time >= currentTime));
 }
 
 export type DatedOccurrence = {
@@ -143,14 +150,7 @@ export function fromMadridLocal(date: string, time: string): Date {
 
 function wallTime(ms: number): string {
   const instant = new Date(ms);
-  const ymd = instant.toLocaleDateString('en-CA', { timeZone: MADRID_TIME_ZONE });
-  const hm = instant.toLocaleTimeString('en-GB', {
-    timeZone: MADRID_TIME_ZONE,
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  });
-  return `${ymd}T${hm}`;
+  return `${madridToday(instant)}T${madridNowTime(instant)}`;
 }
 
 function formatOffset(instant: Date): string {
