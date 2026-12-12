@@ -190,10 +190,36 @@ describe('agenda del Coro de Cámara de Madrid', () => {
     )).toThrow(/no identifica/);
   });
 
+  it('recupera anuncios puntuales sin reciclar años ni aceptar giras o acreditar una temporada', async () => {
+    const lead = 'El sábado 19 de diciembre, a las 20h, bajo la dirección de Francisco Ruiz Montes ofreceremos un concierto en la Iglesia de las Religiosas de María Inmaculada, calle Fuencarral, 97.';
+    const post = {
+      id: 5552, date: '2026-12-09T23:05:33', link: 'https://www.corodecamarademadrid.com/concierto-de-navidad-2/',
+      title: { rendered: 'Concierto de Navidad' }, content: { rendered: `<p>${lead}</p><p>Entrada libre.</p>` },
+    };
+    const reported: SourceTemporalCoverage[] = [];
+    const events = await adapter.extract(await fixture(), listingUrl, {
+      ...context(TEST_WINDOW), reportTemporalCoverage: value => reported.push(value),
+      get: async () => JSON.stringify([
+        post, { ...post, date: '2025-12-09T23:05:33' },
+        ...['viernes', 'otra sede', 'cancelado'].map(change => ({ ...post, content: {
+          rendered: `<p>${change === 'viernes' ? lead.replace('sábado', change) : lead.replace('Fuencarral', change)}</p>`,
+        } })),
+      ]),
+    });
+    expect(events).toMatchObject([{
+      sourceUrl: post.link, observed: {
+        venueText: 'Iglesia de las Religiosas de María Inmaculada',
+        occurrences: [{ date: '2026-12-19', time: '20:00' }],
+        performers: [{ name: 'Coro de Cámara de Madrid' }, { name: 'Francisco Ruiz Montes' }],
+      },
+    }]);
+    expect(reported).toEqual([expect.objectContaining({ status: 'unknown' })]);
+  });
+
   it('marca una temporada antigua como cobertura incompleta y protege possiblyMissing', async () => {
     let coverage: SourceTemporalCoverage | undefined;
-    expect(adapter.extract(await fixture(), listingUrl, {
-      ...context(TEST_WINDOW), reportTemporalCoverage: value => { coverage = value; },
+    expect(await adapter.extract(await fixture(), listingUrl, {
+      ...context(TEST_WINDOW), get: async () => '[]', reportTemporalCoverage: value => { coverage = value; },
     })).toEqual([]);
     expect(coverage).toMatchObject({ status: 'stale', interval: { from: '2025-08-01', to: '2026-07-31' } });
 
@@ -239,8 +265,9 @@ describe('agenda del Coro de Cámara de Madrid', () => {
       sourceIds: [source.id],
       dataDir: await mkdtemp(path.join(os.tmpdir(), 'coro-camara-madrid-')),
       get: async (url) => {
-        expect(url).toBe(listingUrl);
-        return fixture();
+        if (url === listingUrl) return fixture();
+        expect(new URL(url).pathname).toBe('/wp-json/wp/v2/posts');
+        return '[]';
       },
     });
     expect(run.summary.sourcesSucceeded).toEqual([source.id]);
