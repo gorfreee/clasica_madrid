@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_fundacion_cultural_las_rozas_6856",
+  "slug": "mananas-de-clasica-recital-de-piano-2026-12-13",
+  "title": "Mañanas de Clásica: recital de piano",
+  "status": "scheduled",
+  "venueId": "ven_escuela_musica_joaquin_rodrigo_las_rozas_sala_polivalente",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_fundacion_cultural_las_rozas_6856_01",
+      "date": "2026-12-13",
+      "time": "12:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Marta Garijo García",
+      "role": "soloist"
+    },
+    {
+      "name": "Anastasia Procofiev",
+      "role": "soloist"
+    },
+    {
+      "name": "Pablo García Aguilera",
+      "role": "soloist"
+    },
+    {
+      "name": "Adriano Guajardo Santos",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Frédéric Chopin"
+    },
+    {
+      "name": "Domenico Scarlatti"
+    },
+    {
+      "name": "Alexander Scriabin"
+    },
+    {
+      "name": "Ludwig van Beethoven"
+    },
+    {
+      "name": "Serguéi Rajmáninov"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata n.º 18 en re mayor, K. 576",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Estudio op. 10, n.º 4",
+      "composerName": "Frédéric Chopin"
+    },
+    {
+      "title": "Sonata en re menor, K. 141",
+      "composerName": "Domenico Scarlatti"
+    },
+    {
+      "title": "Sonata en re menor, K. 213",
+      "composerName": "Domenico Scarlatti"
+    },
+    {
+      "title": "Preludios op. 16",
+      "composerName": "Alexander Scriabin"
+    },
+    {
+      "title": "Estudio op. 10, n.º 12",
+      "composerName": "Frédéric Chopin"
+    },
+    {
+      "title": "Estudio op. 25, n.º 11",
+      "composerName": "Frédéric Chopin"
+    },
+    {
+      "title": "Sonata n.º 21, op. 53: I. Allegro con brio",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Preludio op. 28, n.º 24",
+      "composerName": "Frédéric Chopin"
+    },
+    {
+      "title": "Momento musical op. 16, n.º 4",
+      "composerName": "Serguéi Rajmáninov"
+    }
+  ],
+  "eras": [
+    "baroque",
+    "classical",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_fundacion_cultural_las_rozas",
+      "url": "https://fundacionculturalasrozas.org/agenda/mananas-de-clasica-2/",
+      "checkedAt": "2026-12-12",
+      "externalId": "6856"
+    }
+  ],
+  "primarySourceId": "src_fundacion_cultural_las_rozas",
+  "lastVerifiedAt": "2026-12-12"
+}
