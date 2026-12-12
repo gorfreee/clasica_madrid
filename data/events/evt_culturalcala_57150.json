@@ -15,10 +15,18 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Sapere Aude Antiqua",
+      "role": "ensemble"
+    }
+  ],
   "composers": [],
   "works": [],
-  "eras": [],
+  "eras": [
+    "renaissance",
+    "baroque"
+  ],
   "formats": [
     "chamber",
     "early-music",

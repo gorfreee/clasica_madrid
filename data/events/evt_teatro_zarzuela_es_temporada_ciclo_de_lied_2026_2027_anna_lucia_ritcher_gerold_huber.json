@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_teatro_zarzuela_es_temporada_ciclo_de_lied_2026_2027_anna_lucia_ritcher_gerold_huber",
   "slug": "anna-lucia-ritcher-y-gerold-huber",
-  "title": "Anna Lucia Ritcher y Gerold Huber",
+  "title": "Anna Lucia Richter y Gerold Huber",
   "status": "scheduled",
   "venueId": "ven_teatro_zarzuela",
   "organizerIds": [],
@@ -17,10 +17,12 @@
   ],
   "performers": [
     {
-      "name": "Anna Lucia Richter"
+      "name": "Anna Lucia Richter",
+      "role": "soloist"
     },
     {
-      "name": "Gerold Huber"
+      "name": "Gerold Huber",
+      "role": "soloist"
     }
   ],
   "composers": [],

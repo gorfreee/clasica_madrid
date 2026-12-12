@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_madrid_datos_50500161",
   "slug": "o-nata-lux-de-lumine",
-  "title": "O Nata Lux De Lumine",
+  "title": "O nata lux de lumine",
   "status": "scheduled",
   "venueId": "ven_md_fac_3468",
   "organizerIds": [],
@@ -15,7 +15,20 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Alaia Ensemble",
+      "role": "choir"
+    },
+    {
+      "name": "Cecilia Blanco Fraile",
+      "role": "soloist"
+    },
+    {
+      "name": "Juan Pablo de Juan",
+      "role": "conductor"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [],

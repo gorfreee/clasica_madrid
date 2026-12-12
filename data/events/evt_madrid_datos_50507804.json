@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_madrid_datos_50507804",
   "slug": "concierto-sinfonia-navidena",
-  "title": "Concierto: `Sinfonía Navideña´",
+  "title": "Sinfonía navideña — Cuarteto Irati",
   "status": "scheduled",
   "venueId": "ven_md_fac_50095204",
   "organizerIds": [],
@@ -15,11 +15,37 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
+  "performers": [
+    {
+      "name": "Cuarteto Irati",
+      "role": "ensemble"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Arcangelo Corelli"
+    },
+    {
+      "name": "Johann Sebastian Bach"
+    },
+    {
+      "name": "Georg Friedrich Händel"
+    },
+    {
+      "name": "Antonio Vivaldi"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    }
+  ],
   "works": [],
-  "eras": [],
-  "formats": [],
+  "eras": [
+    "baroque",
+    "classical"
+  ],
+  "formats": [
+    "chamber"
+  ],
   "kind": "alternative",
   "access": "free",
   "citations": [

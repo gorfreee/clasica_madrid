@@ -15,7 +15,12 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "La Soubrette",
+      "role": "ensemble"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [],

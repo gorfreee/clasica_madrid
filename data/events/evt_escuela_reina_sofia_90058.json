@@ -13,36 +13,94 @@
       "date": "2027-01-22",
       "time": "20:00",
       "status": "scheduled"
+    },
+    {
+      "id": "occ_escuela_reina_sofia_90059_01",
+      "date": "2027-01-23",
+      "time": "20:00",
+      "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Yudania Gómez Heredia",
+      "role": "conductor"
+    },
+    {
+      "name": "Ensemble de cuerdas de la Escuela Superior de Música Reina Sofía",
+      "role": "ensemble"
+    }
+  ],
   "composers": [
     {
-      "name": "México"
-    },
-    {
-      "name": "Cuba"
-    },
-    {
-      "name": "Puerto Rico"
-    },
-    {
       "name": "Silvestre Revueltas"
+    },
+    {
+      "name": "José Elizondo"
+    },
+    {
+      "name": "Moisés Simons"
+    },
+    {
+      "name": "Sonia Morales Matos"
+    },
+    {
+      "name": "Jenny Peña"
+    },
+    {
+      "name": "Aldemaro Romero"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Cuauhnáhuac",
+      "composerName": "Silvestre Revueltas"
+    },
+    {
+      "title": "Danzas latinoamericanas",
+      "composerName": "José Elizondo"
+    },
+    {
+      "title": "Improvisación sobre El manisero",
+      "composerName": "Moisés Simons"
+    },
+    {
+      "title": "Improvisación sobre canciones de Rosalía"
+    },
+    {
+      "title": "Fiesta n.º 1",
+      "composerName": "Sonia Morales Matos"
+    },
+    {
+      "title": "Sambason",
+      "composerName": "Jenny Peña"
+    },
+    {
+      "title": "Fuga con pajarillo, de la Suite n.º 1 para cuerdas",
+      "composerName": "Aldemaro Romero"
+    }
+  ],
   "eras": [
     "twentieth"
   ],
-  "formats": [],
+  "formats": [
+    "chamber",
+    "organ"
+  ],
   "kind": "alternative",
-  "access": "unknown",
+  "access": "paid",
   "citations": [
     {
       "sourceId": "src_escuela_superior_musica_reina_sofia",
       "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/clasica-yudania-de-el-manisero-a-magnolias",
       "checkedAt": "2026-12-12",
       "externalId": "90058"
+    },
+    {
+      "sourceId": "src_escuela_superior_musica_reina_sofia",
+      "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/clasica-yudania-de-el-manisero-a-magnolias-2",
+      "checkedAt": "2026-12-12",
+      "externalId": "90059"
     }
   ],
   "primarySourceId": "src_escuela_superior_musica_reina_sofia",

@@ -23,12 +23,39 @@
   ],
   "performers": [
     {
+      "name": "Joven Orquesta Allegro Vivace (JOAV)",
+      "role": "orchestra"
+    },
+    {
       "name": "Enrique García Asensio",
       "role": "conductor"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Ludwig van Beethoven"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Piotr Ilich Chaikovski"
+    }
+  ],
+  "works": [
+    {
+      "title": "Obertura Egmont, op. 84",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Sinfonía n.º 36 en do mayor, K. 425 «Linz»",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Sinfonía n.º 4 en fa menor, op. 36",
+      "composerName": "Piotr Ilich Chaikovski"
+    }
+  ],
   "eras": [
     "classical",
     "romantic"

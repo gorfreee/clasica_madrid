@@ -15,10 +15,42 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
-  "works": [],
-  "eras": [],
+  "performers": [
+    {
+      "name": "Conjunto Orquestal Académico de Madrid (COAM)",
+      "role": "orchestra"
+    },
+    {
+      "name": "Francisco Espinosa",
+      "role": "conductor"
+    },
+    {
+      "name": "Chen Yuan Zhuang",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Edvard Grieg"
+    }
+  ],
+  "works": [
+    {
+      "title": "Concierto para piano en la menor, op. 16",
+      "composerName": "Edvard Grieg"
+    },
+    {
+      "title": "Suite lírica, op. 54",
+      "composerName": "Edvard Grieg"
+    },
+    {
+      "title": "Suite Sigurd Jorsalfar",
+      "composerName": "Edvard Grieg"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
   "formats": [
     "symphonic"
   ],

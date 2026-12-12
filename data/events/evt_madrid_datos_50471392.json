@@ -15,7 +15,16 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Orquesta Margarita López",
+      "role": "orchestra"
+    },
+    {
+      "name": "Alba Clemente",
+      "role": "conductor"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [],

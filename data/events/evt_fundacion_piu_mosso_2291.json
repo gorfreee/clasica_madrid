@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_fundacion_piu_mosso_2291",
   "slug": "festival-alicia-de-larrocha-jovenes-talentos-en-la-musica-gratis-hasta-completar-aforo",
-  "title": "Festival Alicia de Larrocha. Jóvenes talentos en la música. Gratis hasta completar aforo",
+  "title": "Festival Alicia de Larrocha. Jóvenes talentos en la música",
   "status": "scheduled",
   "venueId": "ven_casa_vacas_retiro",
   "organizerIds": [],
@@ -23,7 +23,7 @@
     "recital"
   ],
   "kind": "alternative",
-  "access": "unknown",
+  "access": "free",
   "citations": [
     {
       "sourceId": "src_fundacionpiumosso_com",

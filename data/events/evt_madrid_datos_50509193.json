@@ -17,13 +17,151 @@
   ],
   "performers": [
     {
-      "name": "Pablo J"
+      "name": "Pablo J. Berlanga",
+      "role": "soloist"
+    },
+    {
+      "name": "Carlos Serna",
+      "role": "soloist"
+    },
+    {
+      "name": "Hevila Cardeña",
+      "role": "soloist"
+    },
+    {
+      "name": "Maite Aguado",
+      "role": "soloist"
+    },
+    {
+      "name": "Lorenzo Moncloa",
+      "role": "soloist"
+    },
+    {
+      "name": "Álvaro Gallego",
+      "role": "soloist"
+    },
+    {
+      "name": "Javier Albarés",
+      "role": "soloist"
+    },
+    {
+      "name": "Vicente Fernández",
+      "role": "soloist"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Camille Saint-Saëns"
+    },
+    {
+      "name": "Georges Bizet"
+    },
+    {
+      "name": "Reynaldo Hahn"
+    },
+    {
+      "name": "Ludwig van Beethoven"
+    },
+    {
+      "name": "Joseph Haydn"
+    },
+    {
+      "name": "Dmitri Shostakovich"
+    },
+    {
+      "name": "Georg Eduard Goltermann"
+    },
+    {
+      "name": "Leonard Cohen"
+    },
+    {
+      "name": "Antonio Vivaldi"
+    },
+    {
+      "name": "Andrew Lloyd Webber"
+    },
+    {
+      "name": "John Francis Wade"
+    },
+    {
+      "name": "Franz Xaver Gruber"
+    }
+  ],
+  "works": [
+    {
+      "title": "Tollite hostias",
+      "composerName": "Camille Saint-Saëns"
+    },
+    {
+      "title": "Agnus Dei",
+      "composerName": "Georges Bizet"
+    },
+    {
+      "title": "L’heure exquise",
+      "composerName": "Reynaldo Hahn"
+    },
+    {
+      "title": "Dúo de los anteojos",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "El cisne",
+      "composerName": "Camille Saint-Saëns"
+    },
+    {
+      "title": "La creación (dúo)",
+      "composerName": "Joseph Haydn"
+    },
+    {
+      "title": "Ovod (romanza)",
+      "composerName": "Dmitri Shostakovich"
+    },
+    {
+      "title": "À Chloris",
+      "composerName": "Reynaldo Hahn"
+    },
+    {
+      "title": "La foi",
+      "composerName": "Georg Eduard Goltermann"
+    },
+    {
+      "title": "Hallelujah",
+      "composerName": "Leonard Cohen"
+    },
+    {
+      "title": "Concierto para oboe (Larghetto)",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "Pie Jesu",
+      "composerName": "Andrew Lloyd Webber"
+    },
+    {
+      "title": "Adeste fideles",
+      "composerName": "John Francis Wade"
+    },
+    {
+      "title": "El tamborilero"
+    },
+    {
+      "title": "¡Ay, del chiquirritín!"
+    },
+    {
+      "title": "Dime niño, ¿de quién eres?"
+    },
+    {
+      "title": "Campana sobre campana"
+    },
+    {
+      "title": "Noche de paz",
+      "composerName": "Franz Xaver Gruber"
+    }
+  ],
   "eras": [],
-  "formats": [],
+  "formats": [
+    "chamber",
+    "recital"
+  ],
   "kind": "alternative",
   "access": "free",
   "citations": [

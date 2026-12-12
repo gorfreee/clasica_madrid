@@ -33,9 +33,23 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
-  "works": [],
+  "performers": [
+    {
+      "name": "Cuarteto de cuerda Mozart’s",
+      "role": "ensemble"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Antonio Vivaldi"
+    }
+  ],
+  "works": [
+    {
+      "title": "Las cuatro estaciones (selección)",
+      "composerName": "Antonio Vivaldi"
+    }
+  ],
   "eras": [
     "baroque"
   ],
