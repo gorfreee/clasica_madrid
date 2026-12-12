@@ -37,10 +37,21 @@ export async function hydrateEvents(
   }
 
   const hydrated: RawEvent[] = [];
+  // The municipal JSON already contains the essential facts. Stop optional
+  // HTML requests only after persistent denials on distinct official fichas.
+  const madridBlocks = new Set<string>();
   const zarzuelaGet = adapter.id === 'teatro-zarzuela' ? createZarzuelaDetailClient(ctx.get) : undefined;
   try {
     for (const event of events) {
       const detailUrl = event.sourceUrl;
+      const municipal = adapter.id === 'madrid-datos' && detailUrl.startsWith('https://www.madrid.es/');
+      if (municipal && madridBlocks.size >= 3) {
+        hydrated.push(withHydration(event, {
+          status: 'not-requested', detailUrl, reason: 'circuit-open', requestAttempts: 0,
+          message: 'Madrid Datos: tres fichas distintas consecutivas con HTTP 403',
+        }));
+        continue;
+      }
       if (zarzuelaGet && zarzuelaOutsideWindow(event, ctx.window)) {
         hydrated.push(withHydration(event, { status: 'not-requested', detailUrl, reason: 'outside-window', message: 'listing completamente fuera de ventana', requestAttempts: 0 }));
         continue;
@@ -50,6 +61,7 @@ export async function hydrateEvents(
         const response = zarzuelaGet
           ? await zarzuelaGet(detailUrl)
           : { body: await readDetailBody(adapter, ctx, detailUrl), hydration: meta };
+        if (municipal) madridBlocks.clear();
         meta = response.hydration;
         if (response.body === undefined) {
           hydrated.push(withHydration(event, meta));
@@ -70,6 +82,13 @@ export async function hydrateEvents(
         }
         hydrated.push(hydratedEvent);
       } catch (error) {
+        if (municipal) {
+          if (error && typeof error === 'object' && 'status' in error && error.status === 403) {
+            madridBlocks.add(normalizeUrl(detailUrl));
+          } else {
+            madridBlocks.clear();
+          }
+        }
         if (error instanceof ZarzuelaStructuralSkipError) {
           hydrated.push(withHydration(event, {
             ...meta,

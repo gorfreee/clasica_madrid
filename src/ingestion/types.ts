@@ -124,6 +124,8 @@ export type PipelineSource = {
 
 export type SourceDefinition = PipelineSource & {
   urls: string[];
+  /** Official detail hosts with their own transport, independent of listing URLs. */
+  detailTransports?: Readonly<Record<string, 'direct-then-relay'>>;
   /** Public-site HTTP client, verified in Actions; independent of relay routing. */
   httpClient?: 'curl';
   adapterId: string;

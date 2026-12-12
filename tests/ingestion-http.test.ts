@@ -180,7 +180,9 @@ describe('getText fetch relay', () => {
     expect(fetchRelayHosts()).toEqual([
       'auditorionacional.inaem.gob.es',
       'cndm.inaem.gob.es',
+      'rcsmm.eu',
       'teatrodelazarzuela.inaem.gob.es',
+      'www.madrid.es',
       'www.march.es',
     ]);
     expect(fetchTransportForHost('realhermandaddelrefugio.org')).toBe('direct');
@@ -202,6 +204,25 @@ describe('getText fetch relay', () => {
     expect(fetchRelayHosts([extra])).toEqual(['www.teatroreal.es']);
     expect(worker).not.toContain('auditorionacional.inaem.gob.es');
   });
+
+  it.each(['https://rcsmm.eu/eventos', 'https://www.madrid.es/sites/v/index.jsp?vgnextoid=abc'])(
+    'tries the authenticated relay once after a direct block on %s', async url => {
+      expect(resolveFetchRelay(getSourceDefinition('madrid-datos').urls[0]!, relayEnv)).toBeUndefined();
+      const fetch = vi.fn(async (target: string, init?: RequestInit) => {
+        if (target === url) {
+          expect(header(init, 'authorization')).toBeUndefined();
+          return new Response('blocked', { status: 403 });
+        }
+        expect(new URL(target).origin).toBe(relayOrigin);
+        expect(new URL(target).searchParams.get('url')).toBe(url);
+        expect(header(init, 'authorization')).toBe(`Bearer ${token}`);
+        return new Response('official HTML');
+      });
+      vi.stubGlobal('fetch', fetch);
+      await expect(getText(url, 5_000, relayEnv)).resolves.toBe('official HTML');
+      expect(fetch).toHaveBeenCalledTimes(2);
+    },
+  );
 
   it('keeps ordinary URLs on the direct transport even when the relay is configured', async () => {
     const fetch = vi.fn(async (url: string) => {
