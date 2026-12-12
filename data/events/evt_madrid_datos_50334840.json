@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50334840",
+  "slug": "dadme-albricias-coro-magerit",
+  "title": "Dadme Albricias — Coro Magerit",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_142944",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50334840_01",
+      "date": "2026-12-18",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro Magerit",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=3fb11ca7fa0be910VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-12",
+      "externalId": "50334840"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-12"
+}

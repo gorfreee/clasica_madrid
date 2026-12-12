@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50496475",
+  "slug": "gloria-al-salvador-coral-genesis",
+  "title": "Gloria al Salvador — Coral Génesis",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_3508",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50496475_01",
+      "date": "2026-12-27",
+      "time": "20:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coral Génesis",
+      "role": "choir"
+    },
+    {
+      "name": "Víctor Daniel Lozada",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=39d132d1f8212a10VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-12",
+      "externalId": "50496475"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-12"
+}

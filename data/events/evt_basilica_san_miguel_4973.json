@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_basilica_san_miguel_4973",
+  "slug": "gran-concierto-solidario-de-navidad-orquesta-filarmonica-proarte",
+  "title": "Gran concierto solidario de Navidad — Orquesta Filarmónica ProArte",
+  "status": "scheduled",
+  "venueId": "ven_basilica_pontificia_san_miguel",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_basilica_san_miguel_4973_01",
+      "date": "2026-12-18",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Filarmónica ProArte",
+      "role": "orchestra"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_basilica_san_miguel",
+      "url": "https://basilicadesanmiguel.org/actividad/gran-concierto-solidario-de-navidad-orquesta-filarmonica-proarte",
+      "checkedAt": "2026-12-12",
+      "externalId": "4973"
+    }
+  ],
+  "primarySourceId": "src_basilica_san_miguel",
+  "lastVerifiedAt": "2026-12-12"
+}

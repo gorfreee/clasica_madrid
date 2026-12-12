@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_basilica_san_miguel_4994",
+  "slug": "concierto-splendor-por-antara-korai",
+  "title": "Splendor — Grupo Coral Antara Korai",
+  "status": "scheduled",
+  "venueId": "ven_basilica_pontificia_san_miguel",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_basilica_san_miguel_4994_01",
+      "date": "2026-12-23",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Grupo Coral Antara Korai",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_basilica_san_miguel",
+      "url": "https://basilicadesanmiguel.org/actividad/concierto-splendor-por-antara-korai",
+      "checkedAt": "2026-12-12",
+      "externalId": "4994"
+    }
+  ],
+  "primarySourceId": "src_basilica_san_miguel",
+  "lastVerifiedAt": "2026-12-12"
+}

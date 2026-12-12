@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_basilica_san_miguel_4970",
+  "slug": "villancicos-para-el-recuerdo",
+  "title": "Villancicos para el Recuerdo — Escolanía Nuestra Señora del Recuerdo",
+  "status": "scheduled",
+  "venueId": "ven_basilica_pontificia_san_miguel",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_basilica_san_miguel_4970_01",
+      "date": "2026-12-16",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Escolanía Nuestra Señora del Recuerdo",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_basilica_san_miguel",
+      "url": "https://basilicadesanmiguel.org/actividad/villancicos-para-el-recuerdo",
+      "checkedAt": "2026-12-12",
+      "externalId": "4970"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Actividades-y-eventos/Coro-escolania-El-Recuerdo/?vgnextchannel=6381f073808fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=2ac327d23b532a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "primarySourceId": "src_basilica_san_miguel",
+  "lastVerifiedAt": "2026-12-12"
+}
