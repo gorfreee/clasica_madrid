@@ -16,7 +16,7 @@ import {
 } from '../src/lib/presentation/constants.ts';
 import { buildEventPageModel } from '../src/lib/presentation/event.ts';
 import { buildSocialImageMetadata } from '../src/lib/presentation/social.ts';
-import { serializeSitemapItem, sitemapCatalogPaths, sitemapPageFilter } from '../src/lib/presentation/sitemap.ts';
+import { createSitemapSerializer, sitemapCatalogPaths, sitemapPageFilter } from '../src/lib/presentation/sitemap.ts';
 import {
   eventPath,
   publicAssetUrl,
@@ -316,6 +316,8 @@ describe('JSON-LD de presentación', () => {
 });
 
 describe('sitemap', () => {
+  const serializeSitemapItem = createSitemapSerializer(testClock);
+
   it('excluye la URL de 404 y la agenda completa interna', () => {
     expect(sitemapPageFilter('https://clasicamadrid.com/404')).toBe(false);
     expect(sitemapPageFilter('https://clasicamadrid.com/_agenda/completa/')).toBe(false);
@@ -341,7 +343,7 @@ describe('sitemap', () => {
 
   it('serializa los eventos publicados sin lastmod y omite todos sus redirects históricos', async () => {
     const catalog = await loadCatalogFromDir(defaultDataDir());
-    const paths = sitemapCatalogPaths(catalog);
+    const paths = sitemapCatalogPaths(catalog, testClock);
     const aliasedEvents = catalog.events.filter((event) => event.slugAliases?.length);
     expect(aliasedEvents.length).toBeGreaterThan(0);
     for (const event of aliasedEvents) {
@@ -368,7 +370,7 @@ describe('sitemap', () => {
   it('excluye las salas publicadas y serializa los lugares principales elegibles sin lastmod', async () => {
     const catalog = await loadCatalogFromDir(defaultDataDir());
     for (const venue of catalog.venues) {
-      const model = buildVenuePageModel(catalog, venue.slug)!;
+      const model = buildVenuePageModel(catalog, venue.slug, testClock)!;
       const item = { url: publicUrl(model.canonicalPath), lastmod: '2026-09-30' };
       const eligible = !venue.parentVenueId && (model.upcoming.length > 0 || model.hasHistory);
       expect(await serializeSitemapItem(item), venue.slug).toEqual(eligible ? { url: item.url } : undefined);

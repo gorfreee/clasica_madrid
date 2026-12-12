@@ -1,11 +1,12 @@
 import type { APIRoute } from 'astro';
 import { listCalendarStaticPaths, renderIcs, type CalendarIcsProps } from '../../../lib/presentation/calendar.ts';
+import { siteClock } from '../../../lib/presentation/site-clock.ts';
 import { loadPublishedCatalog } from '../../../lib/repository/load.ts';
 
 export const prerender = true;
 
 export async function getStaticPaths() {
-  return listCalendarStaticPaths(await loadPublishedCatalog());
+  return listCalendarStaticPaths(await loadPublishedCatalog(), siteClock.now());
 }
 
 /** Static file. Cloudflare Pages applies `public/_headers` for the media type. */

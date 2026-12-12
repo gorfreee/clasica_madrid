@@ -1,5 +1,6 @@
 ---
 import AgendaList from '../components/AgendaList.astro';
+import { siteClock } from '../lib/presentation/site-clock.ts';
 import { loadFullAgendaFragment } from '../lib/presentation/site.ts';
 import { serializeJsonForScript } from '../lib/util/json-script.ts';
 
@@ -8,7 +9,7 @@ export const prerender = true;
 const model = await loadFullAgendaFragment();
 ---
 
-<html lang="es">
+<html lang="es" data-catalog-as-of={siteClock.now().toISOString()}>
   <head>
     <meta charset="UTF-8" />
     <meta name="robots" content="noindex" />

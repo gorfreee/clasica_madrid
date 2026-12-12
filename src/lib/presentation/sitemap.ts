@@ -9,19 +9,24 @@ import { isEventSitemapEligible } from './event-seo.ts';
 import { buildVenuePageModel } from './venue.ts';
 import { eventPath, publicPath, venuePath, VENUES_INDEX_PATH } from './urls.ts';
 
-export async function serializeSitemapItem(item: SitemapItem): Promise<SitemapItem | undefined> {
-  const path = pathnameOf(item.url);
-  const { catalogPaths, blogLastmods } = await sitemapMetadata();
-  // Event eligibility and principal-venue indexability are independent of modification dates.
-  if (isCatalogDetailPath(path) && !catalogPaths.has(path)) return undefined;
-  if (isCatalogPagePath(path)) {
-    // Verification dates (and the build clock) are not material modifications.
-    // There is currently no reliable lastmod for catalog-derived pages.
-    const { lastmod: _lastmod, ...withoutLastmod } = item;
-    return withoutLastmod;
-  }
-  const lastmod = blogLastmods.get(path);
-  return lastmod ? { ...item, lastmod } : item;
+export function createSitemapSerializer(clock: Clock) {
+  // Share the metadata promise across concurrent items within this build only.
+  let metadata: ReturnType<typeof sitemapMetadata> | undefined;
+  return async (item: SitemapItem): Promise<SitemapItem | undefined> => {
+    metadata ??= sitemapMetadata(clock);
+    const { catalogPaths, blogLastmods } = await metadata;
+    const path = pathnameOf(item.url);
+    // Event eligibility and principal-venue indexability are independent of modification dates.
+    if (isCatalogDetailPath(path) && !catalogPaths.has(path)) return undefined;
+    if (isCatalogPagePath(path)) {
+      // Verification dates (and the build clock) are not material modifications.
+      // There is currently no reliable lastmod for catalog-derived pages.
+      const { lastmod: _lastmod, ...withoutLastmod } = item;
+      return withoutLastmod;
+    }
+    const lastmod = blogLastmods.get(path);
+    return lastmod ? { ...item, lastmod } : item;
+  };
 }
 
 export function sitemapPageFilter(page: string): boolean {
@@ -54,19 +59,13 @@ export function sitemapCatalogPaths(catalog: Catalog, clock: Clock = systemClock
   return paths;
 }
 
-async function sitemapMetadata() {
-  // Memoize the promise too: sitemap serialization can run concurrently.
-  cachedMetadata ??= loadPublishedCatalog().then((catalog) => ({
-    catalogPaths: sitemapCatalogPaths(catalog),
+async function sitemapMetadata(clock: Clock) {
+  const catalog = await loadPublishedCatalog();
+  return {
+    catalogPaths: sitemapCatalogPaths(catalog, clock),
     blogLastmods: blogLastmodsFromDirectory(blogContentDir()),
-  }));
-  return cachedMetadata;
+  };
 }
-
-let cachedMetadata: Promise<{
-  catalogPaths: Set<string>;
-  blogLastmods: Map<string, string>;
-}> | undefined;
 
 function isCatalogDetailPath(path: string): boolean {
   return path.startsWith('/eventos/') || (path.startsWith('/lugares/') && path !== VENUES_INDEX_PATH);

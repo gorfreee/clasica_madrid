@@ -1,6 +1,7 @@
 import { loadPublishedCatalog } from '../repository/load.ts';
 import type { Catalog } from '../domain/catalog.ts';
-import { systemClock, type Clock } from '../domain/dates.ts';
+import type { Clock } from '../domain/dates.ts';
+import { siteClock } from './site-clock.ts';
 import {
   buildAgendaPageModel,
   buildFullAgendaFragmentModel,
@@ -26,12 +27,12 @@ export async function getPublishedCatalog(): Promise<Catalog> {
   return loadPublishedCatalog();
 }
 
-export async function loadAgendaPage(url: URL, clock: Clock = systemClock): Promise<AgendaPageModel> {
+export async function loadAgendaPage(url: URL, clock: Clock = siteClock): Promise<AgendaPageModel> {
   return buildAgendaPageModel(await getPublishedCatalog(), url, clock);
 }
 
 export async function loadFullAgendaFragment(
-  clock: Clock = systemClock,
+  clock: Clock = siteClock,
 ): Promise<FullAgendaFragmentModel> {
   return buildFullAgendaFragmentModel(await getPublishedCatalog(), clock);
 }
@@ -40,14 +41,14 @@ export { listAgendaLandingSlugs };
 
 export async function loadAgendaLandingPage(
   slug: string,
-  clock: Clock = systemClock,
+  clock: Clock = siteClock,
 ): Promise<AgendaLandingPageModel | null> {
   return buildAgendaLandingPageModel(await getPublishedCatalog(), slug, clock);
 }
 
 export async function loadEventPage(
   slug: string,
-  clock: Clock = systemClock,
+  clock: Clock = siteClock,
 ): Promise<EventPageModel | null> {
   return buildEventPageModel(await getPublishedCatalog(), slug, clock);
 }
@@ -60,13 +61,13 @@ export async function loadEventStaticPaths(): Promise<EventStaticPath[]> {
   return listEventStaticPaths(await getPublishedCatalog());
 }
 
-export async function loadVenuesIndex(clock: Clock = systemClock): Promise<VenuesIndexModel> {
+export async function loadVenuesIndex(clock: Clock = siteClock): Promise<VenuesIndexModel> {
   return buildVenuesIndexModel(await getPublishedCatalog(), clock);
 }
 
 export async function loadVenuePage(
   slug: string,
-  clock: Clock = systemClock,
+  clock: Clock = siteClock,
 ): Promise<VenuePageModel | null> {
   return buildVenuePageModel(await getPublishedCatalog(), slug, clock);
 }

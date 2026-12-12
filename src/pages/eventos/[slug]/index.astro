@@ -10,23 +10,22 @@ import ShareAction from '../../../components/ShareAction.astro';
 import { daysUntilEvent, isFreeAccess } from '../../../lib/analytics/page.ts';
 import { formatSourceCitationMeta } from '../../../lib/presentation/labels.ts';
 import { buildEventShare } from '../../../lib/presentation/share.ts';
+import { siteClock } from '../../../lib/presentation/site-clock.ts';
 import { loadEventPage, loadEventStaticPaths } from '../../../lib/presentation/site.ts';
 import { AGENDA_PATH, eventFeedbackPath } from '../../../lib/presentation/urls.ts';
 
 export async function getStaticPaths() {
   const paths = await loadEventStaticPaths();
-  const snapshot = Date.now();
   return paths
     .filter((item) => !item.redirectTo)
-    .map(({ slug }) => ({ params: { slug }, props: { snapshot } }));
+    .map(({ slug }) => ({ params: { slug } }));
 }
 
 const { slug } = Astro.params;
 if (!slug) {
   throw new Error('Falta el slug del evento');
 }
-const { snapshot } = Astro.props;
-const model = await loadEventPage(slug, { now: () => new Date(snapshot) });
+const model = await loadEventPage(slug);
 if (!model) {
   throw new Error(`Evento no encontrado: ${slug}`);
 }
@@ -41,7 +40,7 @@ const analytics = {
   is_free: isFreeAccess(model.access.id),
   format: model.formats[0]?.id,
   era: model.eras[0]?.id,
-  days_until_event: daysUntilEvent(model.featuredOccurrence?.date),
+  days_until_event: daysUntilEvent(model.featuredOccurrence?.date, siteClock.now()),
 };
 const share = buildEventShare({
   title: model.title,

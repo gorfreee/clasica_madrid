@@ -1,6 +1,6 @@
 import type { Catalog } from '../domain/catalog.ts';
 import type { Clock } from '../domain/dates.ts';
-import { systemClock } from '../domain/dates.ts';
+import { siteClock } from './site-clock.ts';
 import {
   familyVenueIds,
   findVenueBySlug,
@@ -24,7 +24,7 @@ export type UpcomingEventsModel = {
 export function upcomingEventsForArticle(
   catalog: Catalog,
   options: { venueSlug?: string; limit?: number } = {},
-  clock: Clock = systemClock,
+  clock: Clock = siteClock,
 ): UpcomingEventsModel {
   const limit = normalizeLimit(options.limit);
   const venue = options.venueSlug ? findVenueBySlug(catalog, options.venueSlug) : null;
@@ -56,7 +56,7 @@ export type RelatedVenueCard = {
 export function relatedVenueCard(
   catalog: Catalog,
   slug: string,
-  clock: Clock = systemClock,
+  clock: Clock = siteClock,
 ): RelatedVenueCard {
   const page = buildVenuePageModel(catalog, slug, clock);
   if (!page) throw new Error(`RelatedVenue: no existe el lugar «${slug}»`);

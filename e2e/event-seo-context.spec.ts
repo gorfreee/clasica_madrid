@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { buildClock } from './build-clock.ts';
 import { isUpcomingOccurrence } from '../src/lib/domain/dates.ts';
 import { loadCatalogFromDir } from '../src/lib/repository/load.ts';
 import { defaultDataDir } from '../src/lib/repository/fs.ts';
@@ -32,7 +33,7 @@ test('London Philharmonic mantiene el H1 y diferencia title y description', asyn
         return Array.isArray(data) ? data : [data];
       }).filter((item) => item['@type'] === 'MusicEvent'));
     const date = `2026-10-${event.date.slice(0, 2)}`;
-    const upcoming = isUpcomingOccurrence(date, '19:30');
+    const upcoming = isUpcomingOccurrence(date, '19:30', buildClock.now());
     expect(entities).toHaveLength(upcoming ? 1 : 0);
     if (upcoming) {
       expect(entities[0]).toMatchObject({ name: TITLE, startDate: `${date}T19:30:00+01:00` });
@@ -46,11 +47,11 @@ test('la navegación contextual funciona en fichas futuras y de archivo, tambié
   const catalog = await loadCatalogFromDir(defaultDataDir());
   for (const route of ['/eventos/ibermusica-london-philharmonic-orchestra/', '/eventos/recital-de-piano/']) {
     const current = catalog.events.find((event) => route === `/eventos/${event.slug}/`)!;
-    const upcoming = listUpcomingOccurrences(catalog);
+    const upcoming = listUpcomingOccurrences(catalog, buildClock);
     const currentVenue = catalog.venues.find((venue) => venue.id === current.venueId)!;
     const principalId = currentVenue.parentVenueId ?? currentVenue.id;
     const principal = catalog.venues.find((venue) => venue.id === principalId)!;
-    const musicalMatches = buildEventPageModel(catalog, current.slug)!.relatedProgramme?.concerts ?? [];
+    const musicalMatches = buildEventPageModel(catalog, current.slug, buildClock)!.relatedProgramme?.concerts ?? [];
     const seen = new Set([current.id, ...musicalMatches.map((item) => item.eventId)]);
     const expected = upcoming.filter(({ resolved }) => {
       if (resolved.rootVenue.id !== principalId || seen.has(resolved.event.id)) return false;
@@ -85,7 +86,7 @@ test('la navegación contextual funciona en fichas futuras y de archivo, tambié
 test('omite el bloque del lugar cuando no tiene otros conciertos próximos', async ({ page }) => {
   const catalog = await loadCatalogFromDir(defaultDataDir());
   const candidate = catalog.events.find((event) => {
-    const model = buildEventPageModel(catalog, event.slug)!;
+    const model = buildEventPageModel(catalog, event.slug, buildClock)!;
     return !model.relatedProgramme && !model.relatedConcerts.length;
   });
   expect(candidate).toBeTruthy();
@@ -97,7 +98,7 @@ test('omite el bloque del lugar cuando no tiene otros conciertos próximos', asy
 
 test('la ficha enlaza conciertos del mismo compositor en otros lugares sin JavaScript', async ({ baseURL, browser }) => {
   const catalog = await loadCatalogFromDir(defaultDataDir());
-  const source = buildEventPageModel(catalog, 'ibermusica-london-philharmonic-orchestra')!;
+  const source = buildEventPageModel(catalog, 'ibermusica-london-philharmonic-orchestra', buildClock)!;
   const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
   try {
     const page = await context.newPage();
@@ -109,7 +110,7 @@ test('la ficha enlaza conciertos del mismo compositor en otros lugares sin JavaS
     expect(hrefs.length).toBeGreaterThan(0);
     expect(new Set(hrefs).size).toBe(hrefs.length);
     expect(hrefs).not.toContain(source.canonicalPath);
-    const upcoming = listUpcomingOccurrences(catalog);
+    const upcoming = listUpcomingOccurrences(catalog, buildClock);
     const matches = hrefs.map((href) => upcoming.find(({ resolved }) => `/eventos/${resolved.event.slug}/` === href));
     expect(matches.every((item) => item && eventComposerNames(item.resolved.event).includes(composer))).toBe(true);
     expect(matches.some((item) => item?.resolved.rootVenue.id !== source.venueId)).toBe(true);
