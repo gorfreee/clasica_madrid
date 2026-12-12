@@ -13,6 +13,7 @@ import {
   type RawEvent,
   type RawOccurrence,
   type SourceAdapter,
+  type SourceTemporalCoverage,
 } from '../types.ts';
 
 const SOURCE_ID = 'coro-camara-madrid';
@@ -109,7 +110,7 @@ export function parseCoroCamaraAgenda(
   body: string,
   apiUrl: string,
   ctx: AdapterContext,
-): RawEvent[] {
+): RawEvent[] | Promise<RawEvent[]> {
   assertAgendaApiUrl(apiUrl, ctx.source.urls[0]);
   const page = parseAgendaPage(body);
   const sourceUrl = typeof page.link === 'string'
@@ -131,16 +132,19 @@ export function parseCoroCamaraAgenda(
 
   const content = renderedField(page.content, false);
   if (content === undefined) throw new Error(`${SOURCE_ID}: agenda sin contenido HTML`);
-  if (explicitEmptyAgenda(content)) {
-    reportSeasonCoverage(season, ctx);
-    return [];
-  }
-  const events = parseAgendaContent(content, sourceUrl, season);
-  if (events.length === 0) {
+  const empty = explicitEmptyAgenda(content);
+  const events = empty ? [] : parseAgendaContent(content, sourceUrl, season);
+  if (!empty && events.length === 0) {
     throw new Error(`${SOURCE_ID}: calendario vacío sin estado vacío explícito`);
   }
 
-  reportSeasonCoverage(season, ctx);
+  const coverage = publishedIntervalCoverage(
+    { from: `${season.startYear}-08-01`, to: `${season.endYear}-07-31` },
+    ctx.window,
+    `AGENDA ${season.startYear}-${season.endYear}`,
+  );
+  if (coverage.status === 'stale') return recentAnnouncements(ctx, coverage);
+  ctx.reportTemporalCoverage?.(coverage);
 
   return events.flatMap((event) => {
     const occurrences = event.observed.occurrences.filter(
@@ -339,12 +343,62 @@ function explicitEmptyAgenda(content: string): boolean {
   return /\bno hay (?:conciertos|actuaciones|eventos) programad[oa]s\b/u.test(text);
 }
 
-function reportSeasonCoverage(season: Season, ctx: AdapterContext): void {
-  ctx.reportTemporalCoverage?.(publishedIntervalCoverage(
-    { from: `${season.startYear}-08-01`, to: `${season.endYear}-07-31` },
-    ctx.window,
-    `AGENDA ${season.startYear}-${season.endYear}`,
-  ));
+// News is point evidence only. Never use publication dates as performances
+// or advance an archived programme to the current season.
+async function recentAnnouncements(ctx: AdapterContext, stale: SourceTemporalCoverage): Promise<RawEvent[]> {
+  const url = `https://${HOST}/wp-json/wp/v2/posts?per_page=10&_fields=id,date,link,title,content`;
+  let posts: unknown;
+  try {
+    posts = JSON.parse(await ctx.get(url));
+    if (!Array.isArray(posts)) throw new Error('respuesta de noticias no reconocida');
+  } catch (error) {
+    ctx.reportTemporalCoverage?.(stale);
+    throw new Error(`${SOURCE_ID}: noticias no disponibles (${error instanceof Error ? error.message : 'error'})`);
+  }
+  const events = posts.flatMap(post => parseAnnouncement(post, ctx) ?? []);
+  ctx.reportTemporalCoverage?.(events.length
+    ? { status: 'unknown', evidence: `${stale.evidence} caducada. Noticias individuales sin programa completo` }
+    : stale);
+  return events;
+}
+
+function parseAnnouncement(post: unknown, ctx: AdapterContext): RawEvent | undefined {
+  if (!isRecord(post) || typeof post.id !== 'number' || !Number.isSafeInteger(post.id) || post.id <= 0 ||
+      typeof post.date !== 'string' || typeof post.link !== 'string' ||
+      !post.link.startsWith(`https://${HOST}/`) || !/^\/[a-z0-9-]+\/$/.test(post.link.slice(`https://${HOST}`.length))) return;
+  const title = renderedField(post.title);
+  const content = renderedField(post.content, false);
+  if (!title || !content || !/^concierto\b/iu.test(title)) return;
+  const blocks = textBlocks(content);
+  const lead = blocks[0]?.text ?? '';
+  const description = blocks.map(block => block.text).join('\n');
+  if (/\b(?:cancelad|aplazad|suspendid|trasladad)/iu.test(description)) return;
+  const date = /^El (\p{L}+ \d{1,2} de \p{L}+)\s*,\s*a las (\d{1,2})(?::(\d{2})\s*(?:horas?|h)?|h)\s*,/iu.exec(lead);
+  const credit = /bajo la dirección de ([\p{L} .'-]+?)\s*,?\s+ofreceremos un concierto en la (.+?)\s*,\s*calle (.+?)\s*\.?$/iu.exec(lead);
+  if (!date || !credit || !/^\d{4}-\d{2}-\d{2}T/.test(post.date)) return;
+  const year = Number(post.date.slice(0, 4));
+  const month = Number(post.date.slice(5, 7));
+  const startYear = month >= 8 ? year : year - 1;
+  const occurrence = parseCoroCamaraOccurrence(`${date[1]}, ${date[2]}:${date[3] ?? '00'}`, { startYear, endYear: startYear + 1 });
+  if (!occurrence?.date || occurrence.date.slice(0, 7) !== post.date.slice(0, 7) ||
+      occurrence.date < post.date.slice(0, 10) || !isDateInWindow(occurrence.date, ctx.window)) return;
+
+  // The choir also tours outside Madrid. Require both the venue and its street.
+  const venueText = credit[2]!.trim();
+  const address = credit[3]!.trim();
+  const location = normalizeText(`${venueText} ${address}`);
+  if (location !== 'iglesia de las religiosas de maria inmaculada fuencarral 97' &&
+      location !== 'iglesia del monasterio de la purisima concepcion luis de gongora 5') return;
+  const accessText = explicitAccessText(description.match(/entrada libre[^.\n]*/iu)?.[0]);
+  return {
+    sourceId: SOURCE_ID, sourceUrl: post.link, externalId: String(post.id),
+    listingSurface: 'wp-rest', listingDateText: date[0], venueAddress: `Calle ${address}`,
+    observed: {
+      ...emptyObservedLists(), title, venueText, description, occurrences: [occurrence],
+      ...(accessText ? { accessText } : {}),
+      performers: [{ name: ctx.source.name, roleText: 'coro' }, { name: credit[1]!.trim(), roleText: 'director' }],
+    },
+  };
 }
 
 function assertAgendaApiUrl(value: string, agendaBase: string | undefined): void {

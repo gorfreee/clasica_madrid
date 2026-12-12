@@ -105,7 +105,7 @@ describe('independent extraction, temporal coverage and hydration outcomes (#375
     let coverage: SourceTemporalCoverage | undefined;
     const raw = await getAdapter(choirId).extract(choirAgenda(season),
       getAdapter(choirId).resolveFetchUrls(getSourceDefinition(choirId), now, requested)[0]!, {
-        ...context(choirId), window: requested, reportTemporalCoverage: value => { coverage = value; },
+        ...context(choirId), window: requested, get: async () => '[]', reportTemporalCoverage: value => { coverage = value; },
       });
     expect(coverage).toMatchObject({ status, interval: {
       from: `${season.slice(0, 4)}-08-01`, to: `${season.slice(-4)}-07-31`,
