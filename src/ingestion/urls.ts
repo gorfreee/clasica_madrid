@@ -1,4 +1,18 @@
-export function normalizeUrl(value: string): string {
+// Identity matching revisits each listing and citation across the catalogue.
+// Cache only facts derived from the exact URL, never a match or a mutable URL object.
+function memoizeUrl<T>(compute: (url: string) => T): (url: string) => T {
+  const values = new Map<string, T>();
+  return (url) => {
+    // A missing Madrid object id is itself a reusable result.
+    if (values.has(url)) return values.get(url)!;
+    const value = compute(url);
+    if (values.size >= 8192) values.clear();
+    values.set(url, value);
+    return value;
+  };
+}
+
+export const normalizeUrl = memoizeUrl((value: string): string => {
   let url: URL;
   try {
     url = new URL(value.trim());
@@ -11,7 +25,7 @@ export function normalizeUrl(value: string): string {
     url.pathname = url.pathname.replace(/\/+$/, '');
   }
   return url.href;
-}
+});
 
 export function resolveUrl(href: string, base: string): string {
   return normalizeUrl(new URL(href, base).href);
@@ -232,7 +246,7 @@ function calendarSuiteEventIdentity(url: URL): string | undefined {
   return id && /^\d{5,}$/.test(id) ? id : undefined;
 }
 
-export function sourceUrlKind(url: string): SourceUrlKind {
+export const sourceUrlKind = memoizeUrl((url: string): SourceUrlKind => {
   try {
     const parsed = new URL(normalizeUrl(url));
     const page = new URL(parsed);
@@ -248,7 +262,7 @@ export function sourceUrlKind(url: string): SourceUrlKind {
   } catch {
     return 'listing';
   }
-}
+});
 
 export function urlIdentifiesSingleEvent(url: string): boolean {
   return sourceUrlKind(url) === 'event-detail';
@@ -365,7 +379,7 @@ export function urlsEquivalent(left: string, right: string): boolean {
  * and the `sites/v/index.jsp` listing links. Channel (`vgnextchannel`) is
  * presentation, not identity.
  */
-export function madridVgnextoid(value: string): string | undefined {
+export const madridVgnextoid = memoizeUrl((value: string): string | undefined => {
   try {
     const url = new URL(value.trim());
     const host = url.hostname.replace(/^www\./i, '').toLowerCase();
@@ -375,4 +389,4 @@ export function madridVgnextoid(value: string): string | undefined {
   } catch {
     return undefined;
   }
-}
+});
