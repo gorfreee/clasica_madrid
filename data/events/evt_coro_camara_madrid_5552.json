@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_coro_camara_madrid_5552",
+  "slug": "concierto-de-navidad-coro-de-camara-de-madrid",
+  "title": "Concierto de Navidad — Coro de Cámara de Madrid",
+  "status": "scheduled",
+  "venueId": "ven_iglesia_de_las_religiosas_de_maria_inmaculada",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_coro_camara_madrid_5552_01",
+      "date": "2026-12-19",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro de Cámara de Madrid",
+      "role": "choir"
+    },
+    {
+      "name": "Francisco Ruiz Montes",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "William Boyce"
+    },
+    {
+      "name": "Maurice Greene"
+    },
+    {
+      "name": "Antonio Salieri"
+    },
+    {
+      "name": "Franz Joseph Haydn"
+    },
+    {
+      "name": "Carl Loewe"
+    },
+    {
+      "name": "Felix Mendelssohn"
+    },
+    {
+      "name": "Jean Sibelius"
+    },
+    {
+      "name": "Tomás Luis de Victoria"
+    },
+    {
+      "name": "Mateo Flecha"
+    }
+  ],
+  "works": [],
+  "eras": [
+    "renaissance",
+    "baroque",
+    "classical",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_corodecamarademadrid_com",
+      "url": "https://www.corodecamarademadrid.com/concierto-de-navidad-2",
+      "checkedAt": "2026-12-12",
+      "externalId": "5552"
+    }
+  ],
+  "primarySourceId": "src_corodecamarademadrid_com",
+  "lastVerifiedAt": "2026-12-12"
+}
