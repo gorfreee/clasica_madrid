@@ -53,7 +53,7 @@ export const escuelaReinaSofiaAdapter: SourceAdapter = {
   },
   async extract(body, url, ctx) {
     assertAgendaPageUrl(url, 1);
-    const first = parseAgendaPage(body, url, 1, ctx);
+    const first = await parseAgendaPage(body, url, 1, ctx);
     if (first.explicitEmpty) return [];
     if (first.totalPages > MAX_PAGES) {
       throw new Error(`${SOURCE_ID}: demasiadas páginas (${first.totalPages})`);
@@ -64,7 +64,7 @@ export const escuelaReinaSofiaAdapter: SourceAdapter = {
       const pageUrl = reinaSofiaAgendaPageUrl(url, pageNumber);
       try {
         assertAgendaPageUrl(pageUrl, pageNumber);
-        const page = parseAgendaPage(await ctx.get(pageUrl), pageUrl, pageNumber, ctx);
+        const page = await parseAgendaPage(await ctx.get(pageUrl), pageUrl, pageNumber, ctx);
         assertCoverage(page, first, pageNumber);
         // Validate identity across pages before accepting the next page.
         validatedEvents([...pages.flatMap((item) => item.events), ...page.events], ctx);
@@ -179,21 +179,19 @@ function assertAgendaPageUrl(url: string, page: number): void {
   }
 }
 
-function parseAgendaPage(
+async function parseAgendaPage(
   body: string,
   pageUrl: string,
   expectedPage: number,
   ctx: AdapterContext,
-): AgendaPage {
+): Promise<AgendaPage> {
   if (!/<h1\b[^>]*>[\s\S]*?Agenda de conciertos[\s\S]*?<\/h1>/i.test(body)) {
     throw new Error(`${SOURCE_ID}: no se reconoce la página oficial de agenda`);
   }
   const listing = findDivByClass(body, 'evnt-encuentro-filter-items');
   if (!listing) throw new Error(`${SOURCE_ID}: falta el contenedor de eventos`);
 
-  const cards = findDivs(listing.inner, (opening) =>
-    attribute(opening, 'data-elementor-type') === 'loop-item'
-      && classTokens(opening).includes('evento'));
+  const cards = agendaCards(listing.inner);
   if (cards.length === 0) {
     const explicitEmpty = /No encontrado para esta coincidencia!?/i.test(stripTags(listing.inner));
     if (!explicitEmpty || expectedPage !== 1) {
@@ -215,6 +213,10 @@ function parseAgendaPage(
   try {
     const pagination = findDivByClass(body, 'evnt-encuentro-paginaiton-block');
     if (!pagination) throw new Error(`${SOURCE_ID}: falta la cobertura de paginación`);
+    if (expectedPage === 1 && !pagination.inner.trim()) {
+      await verifySinglePage(cards.length, events, ctx);
+      return { events, itemCount: cards.length, currentPage: 1, totalPages: 1, explicitEmpty: false };
+    }
     ({ currentPage, totalPages } = parsePagination(pagination.inner, pageUrl));
     if (currentPage !== expectedPage) {
       throw new Error(`${SOURCE_ID}: página actual inesperada (${currentPage}/${expectedPage})`);
@@ -232,6 +234,40 @@ function parseAgendaPage(
     totalPages,
     explicitEmpty: false,
   };
+}
+
+function agendaCards(html: string): BalancedDiv[] {
+  return findDivs(html, (opening) =>
+    attribute(opening, 'data-elementor-type') === 'loop-item'
+      && classTokens(opening).some(name => name === 'evento' || name === 'type-evento'));
+}
+
+// The public, unfiltered AJAX response reports the full query total, even
+// when WordPress renders no pager. Compare before applying our date window.
+async function verifySinglePage(count: number, events: RawEvent[], ctx: AdapterContext): Promise<void> {
+  const url = `https://${CANONICAL_HOST}/wp-admin/admin-ajax.php?action=agenda_event_filter_ajax_handler`;
+  try {
+    const data = JSON.parse(await ctx.get(url));
+    if (data?.total_posts !== count || data.pagination_data !== null ||
+        typeof data.event_post_data !== 'string' || events.length !== count) {
+      throw new Error('total o paginación AJAX incompatible');
+    }
+    const cards = agendaCards(data.event_post_data);
+    const pending = new Map(events.map(event => [event.externalId, event]));
+    for (const card of cards) {
+      const row = parseCard(card, url, { ...ctx, reportDiscard: undefined });
+      const original = row && pending.get(row.externalId);
+      if (!row || !original || row.sourceUrl !== original.sourceUrl ||
+          row.observed.venueText !== original.observed.venueText ||
+          row.observed.occurrences[0]?.raw !== original.observed.occurrences[0]?.raw) {
+        throw new Error('tarjeta AJAX incompatible');
+      }
+      pending.delete(row.externalId);
+    }
+    if (pending.size) throw new Error('faltan tarjetas AJAX');
+  } catch (error) {
+    throw new Error(`${SOURCE_ID}: paginación AJAX no verificada (${error instanceof Error ? error.message : 'respuesta inválida'})`);
+  }
 }
 
 function validatedEvents(events: RawEvent[], ctx: AdapterContext): RawEvent[] {

@@ -612,11 +612,26 @@ describe('recuperación de cobertura de Reina Sofía (#396)', () => {
     return error as IncompleteListingError;
   }
 
+  it('acepta una página sin enlaces sólo si el total y las identidades AJAX acreditan todas las tarjetas', async () => {
+    const body = await fixture('listing-20261101.html');
+    const context = await adapterContext(undefined, { from: '2026-11-01', to: '2027-07-31' });
+    const data = { total_posts: 6, pagination_data: null, event_post_data: body.replaceAll(' evento type-evento ', ' type-evento ') };
+    context.get = async () => JSON.stringify(data);
+    expect(await adapter.extract(body, listingUrl, context)).toHaveLength(6);
+    for (const change of [
+      { total_posts: 7 }, { pagination_data: '<a>2</a>' },
+      { event_post_data: body.replaceAll('86099', '96099') },
+    ]) {
+      context.get = async () => JSON.stringify({ ...data, ...change });
+      expect((await incomplete(adapter.extract(body, listingUrl, context))).events).toHaveLength(6);
+    }
+  });
+
   it('conserva las seis tarjetas reales sin inventar cobertura por la paginación vacía', async () => {
     const body = await fixture('listing-20261101.html');
     const context = await adapterContext(undefined, { from: '2026-11-01', to: '2027-07-31' });
     const error = await incomplete(adapter.extract(body, listingUrl, context));
-    expect(error.message).toMatch(/paginación sin página actual única.*cobertura no verificable/);
+    expect(error.message).toMatch(/paginación.*cobertura no verificable/);
     expect(error.events).toHaveLength(6);
     expect(error.events.every(event => event.externalId && event.sourceUrl && event.observed.occurrences[0]?.date)).toBe(true);
     const again = await incomplete(adapter.extract(body, listingUrl, context));
