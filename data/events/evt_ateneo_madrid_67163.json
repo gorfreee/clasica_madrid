@@ -15,23 +15,76 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
+  "performers": [
+    {
+      "name": "Susana Gómez Vázquez"
+    },
+    {
+      "name": "José Ramón García"
+    },
+    {
+      "name": "Mario Fierro"
+    },
+    {
+      "name": "Francisco Fierro"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Amy Beach"
+    },
+    {
+      "name": "Enrique Granados"
+    },
+    {
+      "name": "Gabriel Fauré"
+    },
+    {
+      "name": "Serguéi Rajmáninov"
+    },
+    {
+      "name": "Johannes Brahms"
+    },
+    {
+      "name": "Keith Jarrett"
+    },
+    {
+      "name": "Antonín Dvořák"
+    }
+  ],
   "works": [],
-  "eras": [],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
   "formats": [
-    "recital"
+    "recital",
+    "chamber"
   ],
   "kind": "alternative",
-  "access": "unknown",
+  "access": "paid",
   "citations": [
     {
       "sourceId": "src_ateneo_madrid",
       "url": "https://ateneodemadrid.com/evento/iv-festival-alicia-de-larrocha-schubertiada",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-12",
       "externalId": "67163"
+    },
+    {
+      "sourceId": "src_fundacionpiumosso_com",
+      "url": "https://www.fundacionpiumosso.com/evento/festival-alicia-de-larrocha-iv-edicion-schubertiada",
+      "checkedAt": "2026-12-12",
+      "externalId": "2215"
+    },
+    {
+      "sourceId": "src_eventbrite_es",
+      "url": "https://www.eventbrite.es/e/festival-alicia-de-larrocha-iv-ed-schubertiada-ver-informacion-tickets-1996197305878",
+      "checkedAt": "2026-12-12"
     }
   ],
   "primarySourceId": "src_ateneo_madrid",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-12",
+  "slugAliases": [
+    "festival-alicia-de-larrocha-iv-edicion-schubertiada"
+  ]
 }

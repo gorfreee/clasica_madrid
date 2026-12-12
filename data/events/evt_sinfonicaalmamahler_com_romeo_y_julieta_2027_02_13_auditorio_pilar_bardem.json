@@ -17,21 +17,46 @@
   ],
   "performers": [
     {
-      "name": "Orquesta Sinfónica de Rivas Alma Mahler"
+      "name": "Orquesta Sinfónica de Rivas Alma Mahler",
+      "role": "orchestra"
+    },
+    {
+      "name": "Luis Cabrera",
+      "role": "soloist"
     }
   ],
   "composers": [
     {
-      "name": "Piotr Ilich Chaikovski"
+      "name": "Emilie Mayer"
     },
     {
       "name": "Nino Rota"
     },
     {
-      "name": "Emilie Meyer"
+      "name": "Bedřich Smetana"
+    },
+    {
+      "name": "Piotr Ilich Chaikovski"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Obertura Fausto",
+      "composerName": "Emilie Mayer"
+    },
+    {
+      "title": "Divertimento concertante",
+      "composerName": "Nino Rota"
+    },
+    {
+      "title": "El Moldava",
+      "composerName": "Bedřich Smetana"
+    },
+    {
+      "title": "Romeo y Julieta, obertura-fantasía",
+      "composerName": "Piotr Ilich Chaikovski"
+    }
+  ],
   "eras": [
     "romantic",
     "twentieth"
@@ -40,14 +65,19 @@
     "symphonic"
   ],
   "kind": "established",
-  "access": "unknown",
+  "access": "paid",
   "citations": [
     {
       "sourceId": "src_sinfonicaalmamahler_com",
       "url": "https://www.sinfonicaalmamahler.com/conciertos",
       "checkedAt": "2026-11-13"
+    },
+    {
+      "sourceId": "src_rivasciudad_es",
+      "url": "https://www.rivasciudad.es/noticias/cultura/2026/12/09/la-novena-de-beethoven-chaikovsky-y-brahms-nuevo-abono-de-la-sinfonica/862600290221/",
+      "checkedAt": "2026-12-12"
     }
   ],
   "primarySourceId": "src_sinfonicaalmamahler_com",
-  "lastVerifiedAt": "2026-11-13"
+  "lastVerifiedAt": "2026-12-12"
 }

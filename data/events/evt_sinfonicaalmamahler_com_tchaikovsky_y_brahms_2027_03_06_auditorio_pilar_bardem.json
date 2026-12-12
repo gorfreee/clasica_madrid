@@ -17,36 +17,60 @@
   ],
   "performers": [
     {
-      "name": "Orquesta Sinfónica de Rivas Alma Mahler"
+      "name": "Orquesta Sinfónica de Rivas Alma Mahler",
+      "role": "orchestra"
+    },
+    {
+      "name": "Miguel Colom",
+      "role": "soloist"
     }
   ],
   "composers": [
+    {
+      "name": "Rosa García Ascot"
+    },
     {
       "name": "Piotr Ilich Chaikovski"
     },
     {
       "name": "Johannes Brahms"
-    },
-    {
-      "name": "Rosa G. Ascot"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Suite para orquesta",
+      "composerName": "Rosa García Ascot"
+    },
+    {
+      "title": "Concierto para violín y orquesta en re mayor, op. 35",
+      "composerName": "Piotr Ilich Chaikovski"
+    },
+    {
+      "title": "Sinfonía n.º 3 en fa mayor, op. 90",
+      "composerName": "Johannes Brahms"
+    }
+  ],
   "eras": [
-    "romantic"
+    "romantic",
+    "twentieth"
   ],
   "formats": [
     "symphonic"
   ],
   "kind": "established",
-  "access": "unknown",
+  "access": "paid",
   "citations": [
     {
       "sourceId": "src_sinfonicaalmamahler_com",
       "url": "https://www.sinfonicaalmamahler.com/conciertos",
       "checkedAt": "2026-11-13"
+    },
+    {
+      "sourceId": "src_rivasciudad_es",
+      "url": "https://www.rivasciudad.es/noticias/cultura/2026/12/09/la-novena-de-beethoven-chaikovsky-y-brahms-nuevo-abono-de-la-sinfonica/862600290221/",
+      "checkedAt": "2026-12-12"
     }
   ],
   "primarySourceId": "src_sinfonicaalmamahler_com",
-  "lastVerifiedAt": "2026-11-13"
+  "lastVerifiedAt": "2026-12-12"
 }

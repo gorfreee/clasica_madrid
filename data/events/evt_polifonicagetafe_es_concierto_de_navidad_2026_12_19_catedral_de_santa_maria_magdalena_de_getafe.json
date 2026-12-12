@@ -13,7 +13,7 @@
     {
       "id": "occ_polifonicagetafe_es_concierto_de_navidad_2026_12_19_catedral_de_santa_maria_magdalena_de_getafe_01",
       "date": "2026-12-19",
-      "time": null,
+      "time": "20:00",
       "status": "scheduled"
     }
   ],
@@ -21,6 +21,14 @@
     {
       "name": "Coral Polifónica de Getafe",
       "role": "choir"
+    },
+    {
+      "name": "Orquesta Sinfónica Ciudad de Getafe",
+      "role": "orchestra"
+    },
+    {
+      "name": "Carlos Díez",
+      "role": "conductor"
     }
   ],
   "composers": [
@@ -41,10 +49,11 @@
     "baroque"
   ],
   "formats": [
-    "choral"
+    "choral",
+    "symphonic"
   ],
   "kind": "alternative",
-  "access": "unknown",
+  "access": "free",
   "citations": [
     {
       "sourceId": "src_polifonicagetafe_es",
@@ -55,8 +64,13 @@
       "sourceId": "src_polifonicagetafe_es",
       "url": "https://www.polifonicagetafe.es/eventos/lista/",
       "checkedAt": "2026-12-07"
+    },
+    {
+      "sourceId": "src_getafe_es",
+      "url": "https://getafe.es/wp-content/uploads/getafe_boletin_82_navidad.pdf#page=19",
+      "checkedAt": "2026-12-12"
     }
   ],
   "primarySourceId": "src_polifonicagetafe_es",
-  "lastVerifiedAt": "2026-12-07"
+  "lastVerifiedAt": "2026-12-12"
 }

@@ -13,6 +13,36 @@
       "date": "2027-04-06",
       "time": "19:00",
       "status": "scheduled"
+    },
+    {
+      "id": "occ_atgtickets_es_2_la_traviata_vi_festival_de_zarzuela_y_opera_de_madrid_02",
+      "date": "2027-04-07",
+      "time": "19:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_atgtickets_es_2_la_traviata_vi_festival_de_zarzuela_y_opera_de_madrid_03",
+      "date": "2027-04-08",
+      "time": "19:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_atgtickets_es_2_la_traviata_vi_festival_de_zarzuela_y_opera_de_madrid_04",
+      "date": "2027-04-09",
+      "time": "20:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_atgtickets_es_2_la_traviata_vi_festival_de_zarzuela_y_opera_de_madrid_05",
+      "date": "2027-04-10",
+      "time": "20:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_atgtickets_es_2_la_traviata_vi_festival_de_zarzuela_y_opera_de_madrid_06",
+      "date": "2027-04-12",
+      "time": "19:00",
+      "status": "scheduled"
     }
   ],
   "performers": [],
@@ -39,9 +69,9 @@
     {
       "sourceId": "src_atgtickets_es_2",
       "url": "https://atgtickets.es/espectaculo/la-traviata-vi-festival-de-zarzuela-y-opera-de-madrid",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-12"
     }
   ],
   "primarySourceId": "src_atgtickets_es_2",
-  "lastVerifiedAt": "2026-12-07"
+  "lastVerifiedAt": "2026-12-12"
 }
