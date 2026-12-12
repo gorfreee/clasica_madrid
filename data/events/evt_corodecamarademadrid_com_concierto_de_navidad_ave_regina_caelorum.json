@@ -10,7 +10,7 @@
   "occurrences": [
     {
       "id": "occ_corodecamarademadrid_com_concierto_de_navidad_ave_regina_caelorum_01",
-      "date": "2026-12-13",
+      "date": "2025-12-13",
       "time": "19:00",
       "status": "scheduled"
     }
@@ -62,9 +62,9 @@
     {
       "sourceId": "src_corodecamarademadrid_com",
       "url": "https://www.corodecamarademadrid.com/concierto-de-navidad-ave-regina-caelorum",
-      "checkedAt": "2026-09-15"
+      "checkedAt": "2026-12-12"
     }
   ],
   "primarySourceId": "src_corodecamarademadrid_com",
-  "lastVerifiedAt": "2026-09-15"
+  "lastVerifiedAt": "2026-12-12"
 }
