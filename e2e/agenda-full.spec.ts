@@ -26,11 +26,8 @@ test.describe('carga diferida de la agenda', () => {
     expect(fullIds.length).toBeGreaterThan(INITIAL_AGENDA_OCCURRENCE_LIMIT);
     expect(initialIds.length).toBeGreaterThanOrEqual(INITIAL_AGENDA_OCCURRENCE_LIMIT);
     expect(initialIds.length).toBeLessThan(fullIds.length);
-    const extraIds = fullIds.filter((id) => !initialIds.includes(id));
-    expect(extraIds.length).toBeGreaterThan(0);
-    for (const id of extraIds) {
-      expect(indexHtml).not.toContain(`data-occurrence-id="${id}"`);
-    }
+    expect(initialIds).toEqual(fullIds.slice(0, initialIds.length));
+    expect(indexHtml).toContain(`data-upcoming-count="${fullIds.length}"`);
     const indexJson = indexHtml.match(/id="agenda-filter-data"[^>]*>(.*?)<\/script>/)?.[1] ?? '';
     const fullJson = fullHtml.match(/id="agenda-filter-data"[^>]*>(.*?)<\/script>/)?.[1] ?? '';
     expect(indexJson.length).toBeGreaterThan(0);

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { buildClock } from './build-clock.ts';
 import { defaultDataDir } from '../src/lib/repository/fs.ts';
 import { loadCatalogFromDir } from '../src/lib/repository/load.ts';
 import { blogContentDir, blogLastmodsFromDirectory } from '../src/lib/blog/files.ts';
@@ -7,7 +8,7 @@ import { publicUrl } from '../src/lib/presentation/urls.ts';
 
 async function venuePages() {
   const catalog = await loadCatalogFromDir(defaultDataDir());
-  const pages = catalog.venues.map((venue) => buildVenuePageModel(catalog, venue.slug)!);
+  const pages = catalog.venues.map((venue) => buildVenuePageModel(catalog, venue.slug, buildClock)!);
   return { catalog, pages };
 }
 

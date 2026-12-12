@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { buildClock } from './build-clock.ts';
 import { madridToday } from '../src/lib/domain/dates.ts';
 import { listCanonicalEvents, listUpcomingOccurrences } from '../src/lib/domain/queries.ts';
 import { isEventIndexable, isEventSitemapEligible } from '../src/lib/presentation/event-seo.ts';
@@ -26,7 +27,7 @@ async function sitemapXml(request: { get: (url: string) => Promise<{ ok: () => b
 test.describe('SEO de eventos', () => {
   test('el sitemap incluye solo eventos vigentes con datos musicales y omite redirects históricos', async ({ request }) => {
     const catalog = await loadCatalogFromDir(defaultDataDir());
-    const now = new Date();
+    const now = buildClock.now();
     const xml = await sitemapXml(request);
     const entries = new Map([...xml.matchAll(/<url>(.*?)<\/url>/gs)].map((match) => [
       match[1]!.match(/<loc>([^<]+)<\/loc>/)?.[1],
@@ -57,7 +58,7 @@ test.describe('SEO de eventos', () => {
   test('las fichas vigentes, recientes, archivadas y vacías siguen sirviendo HTTP 200', async ({ request }) => {
     const catalog = await loadCatalogFromDir(defaultDataDir());
     const events = listCanonicalEvents(catalog);
-    const now = new Date();
+    const now = buildClock.now();
     const today = madridToday(now);
     const current = events.find((event) => isEventSitemapEligible(event, now));
     const recent = events.find((event) => isEventIndexable(event, now) && !isEventSitemapEligible(event, now));
@@ -82,7 +83,7 @@ test.describe('SEO de eventos', () => {
 
   test('el build publica los aliases como reglas 301 hacia fichas canónicas públicas', async ({ page }) => {
     const catalog = await loadCatalogFromDir(defaultDataDir());
-    const now = new Date();
+    const now = buildClock.now();
     const aliasedEvents = listCanonicalEvents(catalog).filter(({ event }) => event.slugAliases?.length);
     expect(aliasedEvents.length).toBeGreaterThan(0);
     // Astro preview serves the assets but does not apply Cloudflare Pages rules.
@@ -115,7 +116,7 @@ test.describe('SEO de eventos', () => {
   for (const access of ['free', 'paid', 'unknown'] as const) {
     test(`una ficha vigente ${access} conserva MusicEvent y acceso sin Offer`, async ({ page }) => {
       const catalog = await loadCatalogFromDir(defaultDataDir());
-      const upcoming = listUpcomingOccurrences(catalog).find(({ resolved }) => resolved.event.access === access);
+      const upcoming = listUpcomingOccurrences(catalog, buildClock).find(({ resolved }) => resolved.event.access === access);
       test.skip(!upcoming, 'El catálogo no tiene funciones próximas con este tipo de acceso');
       const path = eventPath(upcoming!.resolved.event.slug);
       await page.goto(path);

@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import type { AstroIntegration } from 'astro';
 import { loadEventStaticPaths } from './src/lib/presentation/site.ts';
-import { serializeSitemapItem, sitemapPageFilter } from './src/lib/presentation/sitemap.ts';
+import { createSitemapSerializer, sitemapPageFilter } from './src/lib/presentation/sitemap.ts';
 import { eventPath, FULL_AGENDA_FRAGMENT_PATH } from './src/lib/presentation/urls.ts';
 
 function fullAgendaFragment(): AstroIntegration {
@@ -43,6 +43,9 @@ function eventAliasRedirects(): AstroIntegration {
   };
 }
 
+// Capture the catalogue cutoff once, before either prerendering or sitemap generation.
+const buildTime = Date.now();
+
 export default defineConfig({
   site: 'https://clasicamadrid.com',
   trailingSlash: 'always',
@@ -52,7 +55,7 @@ export default defineConfig({
     eventAliasRedirects(),
     sitemap({
       filter: sitemapPageFilter,
-      serialize: serializeSitemapItem,
+      serialize: createSitemapSerializer({ now: () => new Date(buildTime) }),
     }),
   ],
   markdown: {
@@ -61,6 +64,7 @@ export default defineConfig({
   // Keep HTML-aware whitespace; Astro 7 defaults to JSX collapsing.
   compressHTML: true,
   vite: {
+    define: { __CATALOG_BUILD_TIME__: buildTime },
     plugins: [tailwindcss()],
   },
 });
