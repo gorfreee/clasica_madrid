@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_madrid_datos_musica_coral_galileo_2",
   "slug": "concierto-de-alumnos-del-centro-katarina-gurska-2",
-  "title": "Concierto de alumnos del Centro Katarina Gurska",
+  "title": "Escenario Joven — Compositores del Centro Katarina Gurska",
   "status": "scheduled",
   "venueId": "ven_md_fac_1921",
   "organizerIds": [],
@@ -17,12 +17,126 @@
   ],
   "performers": [
     {
-      "name": "Alumnado del Centro Katarina Gurska"
+      "name": "Elena Rubio",
+      "role": "soloist"
+    },
+    {
+      "name": "Alberto Agudo",
+      "role": "soloist"
+    },
+    {
+      "name": "Armando Yagüe",
+      "role": "soloist"
+    },
+    {
+      "name": "Edwin Tangarife",
+      "role": "soloist"
+    },
+    {
+      "name": "Víctor Cano",
+      "role": "soloist"
+    },
+    {
+      "name": "Cristina Sanz Hernán",
+      "role": "soloist"
+    },
+    {
+      "name": "Julia López Arce",
+      "role": "soloist"
+    },
+    {
+      "name": "Ithan Lopez",
+      "role": "soloist"
+    },
+    {
+      "name": "Kevin Siles",
+      "role": "soloist"
+    },
+    {
+      "name": "Nina Dimitrova",
+      "role": "soloist"
+    },
+    {
+      "name": "Yingxuan Hu",
+      "role": "soloist"
+    },
+    {
+      "name": "Petro Poznianskyi",
+      "role": "soloist"
+    },
+    {
+      "name": "Emilia Haligowska",
+      "role": "soloist"
+    },
+    {
+      "name": "Wiktor Gasior",
+      "role": "soloist"
+    },
+    {
+      "name": "David del Puerto",
+      "role": "other"
+    },
+    {
+      "name": "Jaime Casper",
+      "role": "other"
     }
   ],
-  "composers": [],
-  "works": [],
-  "eras": [],
+  "composers": [
+    {
+      "name": "Alejandro Lozano"
+    },
+    {
+      "name": "Alberto Agudo"
+    },
+    {
+      "name": "Armando Yagüe"
+    },
+    {
+      "name": "Julia López Arce"
+    },
+    {
+      "name": "Blanca Manglano Jiménez"
+    },
+    {
+      "name": "Yingxuan Hu"
+    },
+    {
+      "name": "Mario Galicia"
+    }
+  ],
+  "works": [
+    {
+      "title": "Silvarium, op. 1",
+      "composerName": "Alejandro Lozano"
+    },
+    {
+      "title": "Canciones del amor oscuro, op. 3",
+      "composerName": "Alberto Agudo"
+    },
+    {
+      "title": "Sonata para viola y piano",
+      "composerName": "Armando Yagüe"
+    },
+    {
+      "title": "Poema, para violonchelo y piano",
+      "composerName": "Julia López Arce"
+    },
+    {
+      "title": "Procella in nebula, op. 1",
+      "composerName": "Blanca Manglano Jiménez"
+    },
+    {
+      "title": "Velar la luna",
+      "composerName": "Yingxuan Hu"
+    },
+    {
+      "title": "Trío n.º 1 en re menor, op. 1",
+      "composerName": "Mario Galicia"
+    }
+  ],
+  "eras": [
+    "contemporary"
+  ],
   "formats": [
     "chamber"
   ],
@@ -33,8 +147,14 @@
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Servicios-sociales-y-salud/Salud/Actividades-y-eventos/Musica-coral-Galileo-2?vgnextfmt=default&vgnextoid=3361fd8b035d1a10VgnVCM200000f921e388RCRD&vgnextchannel=56a88fb9458fe410VgnVCM1000000b205a0aRCRD",
       "checkedAt": "2026-11-22"
+    },
+    {
+      "sourceId": "src_katarinagurska_com",
+      "url": "https://katarinagurska.com/evento/escenario-joven-15-diciembre-2026/",
+      "checkedAt": "2026-12-12",
+      "externalId": "27520"
     }
   ],
-  "primarySourceId": "src_ayuntamiento_madrid",
-  "lastVerifiedAt": "2026-11-22"
+  "primarySourceId": "src_katarinagurska_com",
+  "lastVerifiedAt": "2026-12-12"
 }

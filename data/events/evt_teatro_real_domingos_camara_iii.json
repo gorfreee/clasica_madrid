@@ -15,7 +15,12 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Solistas de la Orquesta Titular del Teatro Real",
+      "role": "ensemble"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [
@@ -31,11 +36,11 @@
   "citations": [
     {
       "sourceId": "src_teatro_real",
-      "url": "https://www.teatroreal.es/es/espectaculo/domingos-camara-iii",
-      "checkedAt": "2026-11-12",
-      "externalId": "domingos-camara-iii"
+      "url": "https://www.teatroreal.es/es/espectaculo/domingos-camara-ii",
+      "checkedAt": "2026-12-12",
+      "externalId": "domingos-camara-ii"
     }
   ],
   "primarySourceId": "src_teatro_real",
-  "lastVerifiedAt": "2026-11-12"
+  "lastVerifiedAt": "2026-12-12"
 }

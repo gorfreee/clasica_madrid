@@ -86,8 +86,14 @@
       "sourceId": "src_guardia_civil",
       "url": "https://web.guardiacivil.es/es/destacados/eventos/Tradicional-Concierto-de-Navidad-de-la-Guardia-Civil/",
       "checkedAt": "2026-12-07"
+    },
+    {
+      "sourceId": "src_auditorio_nacional",
+      "url": "https://auditorionacional.inaem.gob.es/es/programacion/concierto-de-la-guardia-civil-1",
+      "checkedAt": "2026-12-12",
+      "externalId": "concierto-de-la-guardia-civil-1"
     }
   ],
   "primarySourceId": "src_guardia_civil",
-  "lastVerifiedAt": "2026-12-07"
+  "lastVerifiedAt": "2026-12-12"
 }

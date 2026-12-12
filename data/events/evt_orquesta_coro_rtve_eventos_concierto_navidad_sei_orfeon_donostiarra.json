@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_orquesta_coro_rtve_eventos_concierto_navidad_sei_orfeon_donostiarra",
+  "slug": "concierto-navidad-sei-orfeon-donostiarra-2026",
+  "title": "Concierto de Navidad SEI junto al Orfeón Donostiarra",
+  "status": "scheduled",
+  "venueId": "ven_teatro_monumental",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_orquesta_coro_rtve_eventos_concierto_navidad_sei_orfeon_donostiarra_01",
+      "date": "2026-12-19",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Sinfónica SEI",
+      "role": "orchestra"
+    },
+    {
+      "name": "Coro SEI",
+      "role": "choir"
+    },
+    {
+      "name": "Orfeón Donostiarra",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral",
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_orquesta_coro_rtve",
+      "url": "https://www.teatromonumental.es/eventos/concierto-de-navidad-sei-junto-al-orfeon-donostiarra/",
+      "checkedAt": "2026-12-12",
+      "externalId": "/eventos/concierto-de-navidad-sei-junto-al-orfeon-donostiarra/"
+    }
+  ],
+  "primarySourceId": "src_orquesta_coro_rtve",
+  "lastVerifiedAt": "2026-12-12"
+}

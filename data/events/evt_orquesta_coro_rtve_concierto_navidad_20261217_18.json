@@ -97,9 +97,16 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/concierto-de-navidad/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-12",
+      "externalId": "/eventos/concierto-de-navidad/"
+    },
+    {
+      "sourceId": "src_orquesta_coro_rtve",
+      "url": "https://www.teatromonumental.es/eventos/concierto-de-navidad-gala-un-juguete-una-ilusion/",
+      "checkedAt": "2026-12-12",
+      "externalId": "/eventos/concierto-de-navidad-gala-un-juguete-una-ilusion/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-11-23"
+  "lastVerifiedAt": "2026-12-12"
 }
