@@ -63,7 +63,7 @@ import {
   isAgendaShortcutId,
   toggleAgendaShortcut,
 } from './agenda-shortcuts.ts';
-import { occurrenceCountLabel } from './labels.ts';
+import { occurrenceCountLabel, showingOccurrenceCountLabel } from './labels.ts';
 import { FULL_AGENDA_FRAGMENT_PATH } from './urls.ts';
 
 type AgendaRuntime = {
@@ -359,18 +359,25 @@ function apply(): void {
   const channel = list.querySelector<HTMLElement>('[data-agenda-channel]');
   if (channel) channel.hidden = active;
 
+  // The initial slice ends on a complete day. Until the full list arrives,
+  // keep later days in the total while dropping elapsed performances here.
+  const unloaded = runtime.fullLoaded || active ? 0 : runtime.upcomingTotal - runtime.items.length;
+  const total = matching.size + unloaded;
   if (runtime.count) {
-    const displayed = active ? matching.size : runtime.upcomingTotal;
-    runtime.count.textContent = occurrenceCountLabel(displayed);
-    runtime.count.hidden = active && matching.size === 0;
+    runtime.count.textContent = occurrenceCountLabel(total);
+    runtime.count.hidden = active && total === 0;
   }
-  publishAgendaAnalytics(parsed, matching.size);
+  if (truncated) {
+    const showing = runtime.root.querySelector<HTMLElement>('[data-agenda-showing]');
+    if (showing) showing.textContent = showingOccurrenceCountLabel(visible.size, total);
+  }
+  publishAgendaAnalytics(parsed, total);
   syncAgendaResultsEnd(list, {
     truncated,
     filters: parsed,
-    resultsCount: matching.size,
+    resultsCount: total,
   });
-  if (runtime.noResults) runtime.noResults.hidden = matching.size > 0;
+  if (runtime.noResults) runtime.noResults.hidden = total > 0;
   if (runtime.clear) runtime.clear.hidden = !active;
   syncMoreControls(truncated);
   syncForm(runtime.form, filters);

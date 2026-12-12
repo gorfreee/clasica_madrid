@@ -1,7 +1,7 @@
 import type { AccessMode, Area, Era, EventKind, Format } from '../schemas/taxonomies.ts';
 import { ACCESS_MODES, AREAS, ERAS, EVENT_KINDS, FORMATS } from '../schemas/taxonomies.ts';
 import { isRealIsoDate } from '../util/iso-date.ts';
-import { isUpcomingOccurrence } from './dates.ts';
+import { upcomingAt } from './dates.ts';
 import type { ResolvedOccurrence } from './resolve.ts';
 import { textMatchesQuery } from './normalize.ts';
 
@@ -159,8 +159,8 @@ export function selectVisibleOccurrences(
   filters: AgendaFilters,
   now = new Date(),
 ): FilterableOccurrence[] {
-  const upcoming = items.filter((item) => isUpcomingOccurrence(item.date, item.time, now));
-  return filterFilterable(upcoming, filters);
+  const isUpcoming = upcomingAt(now);
+  return items.filter((item) => isUpcoming(item.date, item.time) && matchesFilters(item, filters));
 }
 
 export function matchesFilters(item: FilterableOccurrence, filters: AgendaFilters): boolean {

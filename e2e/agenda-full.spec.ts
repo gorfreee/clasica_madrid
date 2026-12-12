@@ -1,5 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { fromMadridLocal, shiftIsoDate } from '../src/lib/domain/dates.ts';
+import { occurrenceCountLabel, showingOccurrenceCountLabel } from '../src/lib/presentation/labels.ts';
 import { INITIAL_AGENDA_OCCURRENCE_LIMIT } from '../src/lib/presentation/agenda.ts';
 import { FULL_AGENDA_FRAGMENT_PATH } from '../src/lib/presentation/urls.ts';
 
@@ -35,17 +37,25 @@ test.describe('carga diferida de la agenda', () => {
     expect(fullJson.length).toBeGreaterThan(indexJson.length);
   });
 
-  test('«Mostrar todos» carga la agenda completa una vez y desaparece', async ({ page }) => {
+  test('«Mostrar todos» conserva el total vigente cuando ya ha pasado el primer día', async ({ page }) => {
+    const html = readFileSync('dist/index.html', 'utf8');
+    const index = html.match(/id="agenda-filter-data"[^>]*>(.*?)<\/script>/)?.[1] ?? '[]';
+    const [{ date }] = JSON.parse(index) as { date: string }[];
+    await page.clock.setFixedTime(fromMadridLocal(shiftIsoDate(date, 1), '00:00'));
     await page.goto('/');
     const initialCount = await visibleOccurrences(page).count();
     await expect(page.getByRole('button', { name: 'Mostrar todos' })).toBeVisible();
-    await expect(page.locator('[data-agenda-showing]')).toBeVisible();
+    const showing = await page.locator('[data-agenda-showing]').innerText();
+    const total = await page.locator('[data-result-count]').innerText();
 
     await page.getByRole('button', { name: 'Mostrar todos' }).click();
     await expect(page.getByRole('button', { name: 'Mostrar todos' })).toBeHidden();
     await expect(page.locator('[data-agenda-root][data-agenda-complete]')).toHaveCount(1);
     const fullCount = await visibleOccurrences(page).count();
     expect(fullCount).toBeGreaterThan(initialCount);
+    expect(showing).toBe(showingOccurrenceCountLabel(initialCount, fullCount));
+    expect(total).toBe(occurrenceCountLabel(fullCount));
+    await expect(page.locator('[data-result-count]')).toHaveText(total);
   });
 
   test('«Mostrar todos» conserva el punto visual y no salta al final de la agenda', async ({ page }) => {
