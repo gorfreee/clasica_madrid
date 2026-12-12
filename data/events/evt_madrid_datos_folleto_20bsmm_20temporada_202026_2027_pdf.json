@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_madrid_datos_folleto_20bsmm_20temporada_202026_2027_pdf",
   "slug": "madrid-fusion-25-aniversario",
-  "title": "Madrid Fusión 25 Aniversario",
+  "title": "Madrid Fusión. BSMM 25º aniversario",
   "status": "scheduled",
   "venueId": "ven_teatro_monumental",
   "organizerIds": [],
@@ -94,9 +94,9 @@
     {
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Noticias/La-Banda-Sinfonica-Municipal-reune-en-su-nueva-temporada-tradicion-creacion-contemporanea-y-grandes-obras-del-repertorio-sinfonico/?vgnextchannel=a12149fa40ec9410VgnVCM100000171f5a0aRCRD&vgnextfmt=default&vgnextoid=8f5e59c9081f0a10VgnVCM200000f921e388RCRD",
-      "checkedAt": "2026-12-06"
+      "checkedAt": "2026-12-12"
     }
   ],
   "primarySourceId": "src_ayuntamiento_madrid",
-  "lastVerifiedAt": "2026-12-06"
+  "lastVerifiedAt": "2026-12-12"
 }
