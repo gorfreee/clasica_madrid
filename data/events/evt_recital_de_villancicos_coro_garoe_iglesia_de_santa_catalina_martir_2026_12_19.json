@@ -11,7 +11,7 @@
     {
       "id": "occ_recital_de_villancicos_coro_garoe_iglesia_de_santa_catalina_martir_2026_12_19_01",
       "date": "2026-12-19",
-      "time": null,
+      "time": "19:30",
       "status": "scheduled"
     }
   ],
@@ -33,9 +33,9 @@
     {
       "sourceId": "src_noroestemadrid_com",
       "url": "https://www.noroestemadrid.com/2026/11/majadahonda-se-prepara-para-vivir-una-navidad-muy-especial-con-belenes-coros-en-las-iglesias-y-pista-de-hielo/",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-12"
     }
   ],
   "primarySourceId": "src_noroestemadrid_com",
-  "lastVerifiedAt": "2026-12-07"
+  "lastVerifiedAt": "2026-12-12"
 }

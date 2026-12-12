@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_sinfonicaalmamahler_com_la_novena_de_beethoven_2027_04_03_auditorio_pilar_bardem",
+  "slug": "la-novena-de-beethoven-rivas",
+  "title": "La Novena de Beethoven",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_pilar_bardem",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_sinfonicaalmamahler_com_la_novena_de_beethoven_2027_04_03_auditorio_pilar_bardem_01",
+      "date": "2027-04-03",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Sinfónica de Rivas Alma Mahler",
+      "role": "orchestra"
+    },
+    {
+      "name": "Jorge García Cuenllas",
+      "role": "conductor"
+    },
+    {
+      "name": "Coro de la Universidad Politécnica de Madrid",
+      "role": "choir"
+    },
+    {
+      "name": "Coro Rivas",
+      "role": "choir"
+    },
+    {
+      "name": "María Rey-Joly",
+      "role": "soloist"
+    },
+    {
+      "name": "Sandra Ferrández",
+      "role": "soloist"
+    },
+    {
+      "name": "Enrique Ferrer",
+      "role": "soloist"
+    },
+    {
+      "name": "César San Martín",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Gabriela Ortiz"
+    },
+    {
+      "name": "Ludwig van Beethoven"
+    }
+  ],
+  "works": [
+    {
+      "title": "Tzam",
+      "composerName": "Gabriela Ortiz"
+    },
+    {
+      "title": "Sinfonía n.º 9 en re menor, op. 125",
+      "composerName": "Ludwig van Beethoven"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "contemporary"
+  ],
+  "formats": [
+    "symphonic",
+    "choral"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_rivasciudad_es",
+      "url": "https://www.rivasciudad.es/noticias/cultura/2026/12/09/la-novena-de-beethoven-chaikovsky-y-brahms-nuevo-abono-de-la-sinfonica/862600290221/",
+      "checkedAt": "2026-12-12"
+    },
+    {
+      "sourceId": "src_giglon_com",
+      "url": "https://www.giglon.com/todos?idEvent=sinfonica-de-rivas",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "primarySourceId": "src_rivasciudad_es",
+  "lastVerifiedAt": "2026-12-12"
+}

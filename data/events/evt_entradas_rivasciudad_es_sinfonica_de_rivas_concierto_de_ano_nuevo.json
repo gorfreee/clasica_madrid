@@ -71,8 +71,13 @@
       "sourceId": "src_entradas_rivasciudad_es",
       "url": "https://www.giglon.com/todos?idEvent=sinfonica-de-rivas--concierto-de-ano-nuevo",
       "checkedAt": "2026-09-29"
+    },
+    {
+      "sourceId": "src_rivasciudad_es",
+      "url": "https://www.rivasciudad.es/evento/cultura/2026/12/09/concierto-de-ano-nuevo/862600290737/",
+      "checkedAt": "2026-12-12"
     }
   ],
   "primarySourceId": "src_entradas_rivasciudad_es",
-  "lastVerifiedAt": "2026-09-29"
+  "lastVerifiedAt": "2026-12-12"
 }
