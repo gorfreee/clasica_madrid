@@ -70,14 +70,19 @@
     {
       "sourceId": "src_entradas_rivasciudad_es",
       "url": "https://www.giglon.com/todos?idEvent=sinfonica-de-rivas--concierto-de-ano-nuevo",
-      "checkedAt": "2026-09-29"
+      "checkedAt": "2026-12-20"
     },
     {
       "sourceId": "src_rivasciudad_es",
       "url": "https://www.rivasciudad.es/evento/cultura/2026/12/09/concierto-de-ano-nuevo/862600290737/",
-      "checkedAt": "2026-12-12"
+      "checkedAt": "2026-12-20"
+    },
+    {
+      "sourceId": "src_rivasciudad_es",
+      "url": "https://www.rivasciudad.es/noticias/cultura/2026/12/15/concierto-de-ano-nuevo-valses-polcas-y-danzas-para-estrenar-2027/862600290129/",
+      "checkedAt": "2026-12-20"
     }
   ],
   "primarySourceId": "src_entradas_rivasciudad_es",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-20"
 }
