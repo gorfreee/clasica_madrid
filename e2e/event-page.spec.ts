@@ -22,7 +22,11 @@ async function expectNoHorizontalOverflow(page: Page) {
 async function headingNames(page: Page) {
   // Optional contextual navigation follows the ficha's factual sections.
   const names = await page.locator('.detail-section:not(.related-concerts)').getByRole('heading', { level: 2 }).allInnerTexts();
-  return names.map((name) => name.replace(/\s+/g, ' ').trim());
+  const headings = names.map((name) => name.replace(/\s+/g, ' ').trim());
+  // Publishing a venue guide can add this optional section after the facts.
+  // Only accept it at the end so the expected factual order stays strict.
+  if (headings.at(-1) === 'Guías relacionadas') headings.pop();
+  return headings;
 }
 
 const FEEDBACK_EVENT = '/eventos/andromeda-y-perseo-publico-general/';
