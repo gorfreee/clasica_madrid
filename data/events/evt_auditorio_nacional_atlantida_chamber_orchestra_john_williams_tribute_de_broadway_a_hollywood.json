@@ -17,20 +17,24 @@
   ],
   "performers": [
     {
-      "name": "Atlántida Chamber Orchestra"
+      "name": "Atlántida Chamber Orchestra",
+      "role": "orchestra"
     },
     {
-      "name": "Mario Prisuelos"
+      "name": "Mario Prisuelos",
+      "role": "soloist"
     },
     {
-      "name": "Cihat Aşkın"
+      "name": "Cihat Aşkın",
+      "role": "soloist"
     },
     {
       "name": "Manuel Tévar",
       "role": "conductor"
     },
     {
-      "name": "Yunmao Kang"
+      "name": "Yunmao Kang",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -71,10 +75,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/atlantida-chamber-orchestra-john-williams-tribute-de-broadway-a-hollywood",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-20",
       "externalId": "atlantida-chamber-orchestra-john-williams-tribute-de-broadway-a-hollywood"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-20"
 }

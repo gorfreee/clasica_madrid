@@ -31,6 +31,9 @@
     },
     {
       "name": "Javier Albarés"
+    },
+    {
+      "name": "Alicia García"
     }
   ],
   "composers": [
@@ -57,7 +60,7 @@
       "composerName": "Christian Cannabich"
     },
     {
-      "title": "Cuarteto para oboe y cuarteto de cuerda KV 470",
+      "title": "Obra para oboe y cuarteto de cuerda",
       "composerName": "Wolfgang Amadeus Mozart"
     },
     {
@@ -77,10 +80,15 @@
     {
       "sourceId": "src_fundacionpiumosso_com",
       "url": "https://www.fundacionpiumosso.com/evento/cuarteto-avlos-y-la-magia-del-xviii",
-      "checkedAt": "2026-11-21",
+      "checkedAt": "2026-12-20",
       "externalId": "2226"
+    },
+    {
+      "sourceId": "src_eventbrite_es",
+      "url": "https://www.eventbrite.es/e/cuarteto-avlos-y-la-magia-del-xviii-tickets-1996616010234",
+      "checkedAt": "2026-12-20"
     }
   ],
   "primarySourceId": "src_fundacionpiumosso_com",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-20"
 }
