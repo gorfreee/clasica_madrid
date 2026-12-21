@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_auditorio_nacional_ocne_festival_schubert_concierto_de_camara_03",
+  "slug": "ocne-festival-schubert-concierto-de-camara-03",
+  "title": "OCNE. Festival Schubert: Concierto de Cámara 03",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_nacional_sala_camara",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_auditorio_nacional_ocne_festival_schubert_concierto_de_camara_03_01",
+      "date": "2027-02-10",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro Nacional de España"
+    },
+    {
+      "name": "Miguel Ángel García Cañamero",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Franz Schubert"
+    }
+  ],
+  "works": [
+    {
+      "title": "Schubertiade - música coral de Schubert",
+      "composerName": "Franz Schubert"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "choral"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_auditorio_nacional",
+      "url": "https://auditorionacional.inaem.gob.es/es/programacion/ocne-festival-schubert-concierto-de-camara-03",
+      "checkedAt": "2026-12-21",
+      "externalId": "ocne-festival-schubert-concierto-de-camara-03"
+    }
+  ],
+  "primarySourceId": "src_auditorio_nacional",
+  "lastVerifiedAt": "2026-12-21"
+}

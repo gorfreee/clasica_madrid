@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_escuela_reina_sofia_90162",
+  "slug": "bruno-vlahek-organo",
+  "title": "Bruno Vlahek: órgano",
+  "status": "scheduled",
+  "venueId": "ven_escuela_superior_musica_reina_sofia_auditorio_sony",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_escuela_reina_sofia_90162_01",
+      "date": "2027-02-17",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Bruno Vlahek"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Johannes Brahms"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Franz Liszt"
+    },
+    {
+      "name": "Philip Glass"
+    }
+  ],
+  "works": [
+    {
+      "title": "Chacona para violín solo en re menor BWV 1004 (arreglo para piano de U. Matthey)",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Variaciones sobre \"Ah vous dirai-je, maman\" para teclado en do mayor K 265 (arreglo de B. Vlhaek)",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Années de pèlerinage, deuxième année, Italie (Años de peregrinación, segundo año, Italia) para piano S 161",
+      "composerName": "Franz Liszt"
+    },
+    {
+      "title": "Satyagraha (arreglo para teclado de M. Riesman)",
+      "composerName": "Philip Glass"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic",
+    "contemporary"
+  ],
+  "formats": [
+    "organ"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_escuela_superior_musica_reina_sofia",
+      "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/bruno-vlahek-organo",
+      "checkedAt": "2026-12-21",
+      "externalId": "90162"
+    }
+  ],
+  "primarySourceId": "src_escuela_superior_musica_reina_sofia",
+  "lastVerifiedAt": "2026-12-21"
+}

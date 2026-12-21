@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_auditorio_nacional_ocne_festival_schubert_01",
+  "slug": "ocne-festival-schubert-01",
+  "title": "OCNE. Festival Schubert 01",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_nacional_sala_sinfonica",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_auditorio_nacional_ocne_festival_schubert_01_01",
+      "date": "2027-02-05",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Nacional de España"
+    },
+    {
+      "name": "Kent Nagano",
+      "role": "conductor"
+    },
+    {
+      "name": "Joan Espina"
+    },
+    {
+      "name": "Martí Varela"
+    },
+    {
+      "name": "Carlos Sánchez"
+    },
+    {
+      "name": "Toni García Araque"
+    },
+    {
+      "name": "Jesús Gómez Madrigal"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Franz Schubert"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sinfonía núm. 1 en Re mayor, D 82",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Quinteto con piano en La mayor, D 667(op. posth. 114), «La trucha»",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Sinfonía núm. 4 en Do menor, D 417, «Trágica»",
+      "composerName": "Franz Schubert"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_auditorio_nacional",
+      "url": "https://auditorionacional.inaem.gob.es/es/programacion/ocne-festival-schubert-01",
+      "checkedAt": "2026-12-21",
+      "externalId": "ocne-festival-schubert-01"
+    }
+  ],
+  "primarySourceId": "src_auditorio_nacional",
+  "lastVerifiedAt": "2026-12-21"
+}

@@ -64,8 +64,8 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/cndm-barbara-hannigan-bertrand-chamayou",
-      "checkedAt": "2026-10-02",
-      "externalId": "3458720415294d028ad8af92e3777416"
+      "checkedAt": "2026-12-21",
+      "externalId": "cndm-barbara-hannigan-bertrand-chamayou"
     },
     {
       "sourceId": "src_cndm",
@@ -76,10 +76,10 @@
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/24018",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-21",
       "externalId": "24018"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-21"
 }

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_3",
+  "slug": "xxxi-ciclo-musica-de-camara-3",
+  "title": "XXXI Ciclo Música de Cámara",
+  "status": "scheduled",
+  "venueId": "ven_teatro_monumental",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_3_01",
+      "date": "2027-01-30",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Silvia Naranjo"
+    },
+    {
+      "name": "Nancy Catalina Rodríguez"
+    },
+    {
+      "name": "Carlos Jiménez"
+    },
+    {
+      "name": "Juan Antonio Díaz"
+    },
+    {
+      "name": "Enrique Torres"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [
+    "renaissance",
+    "classical",
+    "romantic"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_orquesta_coro_rtve",
+      "url": "https://www.teatromonumental.es/eventos/xxxi-ciclo-musica-de-camara-3",
+      "checkedAt": "2026-12-21",
+      "externalId": "/eventos/xxxi-ciclo-musica-de-camara-3/"
+    }
+  ],
+  "primarySourceId": "src_orquesta_coro_rtve",
+  "lastVerifiedAt": "2026-12-21"
+}

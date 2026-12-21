@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_auditorio_nacional_la_generacion_ascendente_de_la_escuela_reina_sofia_alvaro_lozano",
+  "slug": "la-generacion-ascendente-de-la-escuela-reina-sofia-alvaro-lozano-violonchelo",
+  "title": "La Generación Ascendente de la Escuela Reina Sofía. Álvaro Lozano, Violonchelo",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_nacional_sala_camara",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_auditorio_nacional_la_generacion_ascendente_de_la_escuela_reina_sofia_alvaro_lozano_01",
+      "date": "2027-01-13",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [],
+  "composers": [
+    {
+      "name": "Robert Schumann"
+    },
+    {
+      "name": "Ludwig van Beethoven"
+    },
+    {
+      "name": "Karl Davïdov"
+    },
+    {
+      "name": "Mieczysław Weinberg"
+    },
+    {
+      "name": "Gaspar Cassadó"
+    }
+  ],
+  "works": [
+    {
+      "title": "Adagio y Allegro para violonchelo y piano en la bemol mayor op. 70",
+      "composerName": "Robert Schumann"
+    },
+    {
+      "title": "Sonata para violonchelo y piano en do mayor op. 102 n.º 1",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Fantasía sobre canciones rusas para violonchelo y orquesta op. 7 (reducción para violonchelo y piano)",
+      "composerName": "Karl Davïdov"
+    },
+    {
+      "title": "Sonata para violonchelo y piano núm. 2 op. 63",
+      "composerName": "Mieczysław Weinberg"
+    },
+    {
+      "title": "Requiebros para violonchelo y piano",
+      "composerName": "Gaspar Cassadó"
+    }
+  ],
+  "eras": [
+    "baroque",
+    "classical",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_auditorio_nacional",
+      "url": "https://auditorionacional.inaem.gob.es/es/programacion/la-generacion-ascendente-de-la-escuela-reina-sofia-alvaro-lozano",
+      "checkedAt": "2026-12-21",
+      "externalId": "la-generacion-ascendente-de-la-escuela-reina-sofia-alvaro-lozano"
+    }
+  ],
+  "primarySourceId": "src_auditorio_nacional",
+  "lastVerifiedAt": "2026-12-21"
+}

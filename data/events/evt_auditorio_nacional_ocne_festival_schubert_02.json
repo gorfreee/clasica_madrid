@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_auditorio_nacional_ocne_festival_schubert_02",
+  "slug": "ocne-festival-schubert-02",
+  "title": "OCNE. Festival Schubert 02",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_nacional_sala_sinfonica",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_auditorio_nacional_ocne_festival_schubert_02_01",
+      "date": "2027-02-06",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Nacional de España"
+    },
+    {
+      "name": "Kent Nagano",
+      "role": "conductor"
+    },
+    {
+      "name": "Pablo Martín"
+    },
+    {
+      "name": "Alberto Alonso"
+    },
+    {
+      "name": "Vadim Gladkov"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Franz Schubert"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sinfonía núm. 3 en Re mayor, D 200",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Trío núm. 1 en Si bemol mayor, op. 99, D 898",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Sinfonía núm. 5 en Si bemol mayor,D 485",
+      "composerName": "Franz Schubert"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_auditorio_nacional",
+      "url": "https://auditorionacional.inaem.gob.es/es/programacion/ocne-festival-schubert-02",
+      "checkedAt": "2026-12-21",
+      "externalId": "ocne-festival-schubert-02"
+    }
+  ],
+  "primarySourceId": "src_auditorio_nacional",
+  "lastVerifiedAt": "2026-12-21"
+}

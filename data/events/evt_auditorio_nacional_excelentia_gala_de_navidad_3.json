@@ -15,8 +15,25 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
+  "performers": [
+    {
+      "name": "Ruth Terán"
+    },
+    {
+      "name": "Miguel Borrallo"
+    },
+    {
+      "name": "Manuel Mas"
+    },
+    {
+      "name": "«Mallorca» de I.Albéniz"
+    }
+  ],
+  "composers": [
+    {
+      "name": "A. Williams"
+    }
+  ],
   "works": [],
   "eras": [],
   "formats": [
@@ -29,10 +46,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/excelentia-gala-de-navidad-3",
-      "checkedAt": "2026-11-21",
+      "checkedAt": "2026-12-21",
       "externalId": "excelentia-gala-de-navidad-3"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-21"
 }

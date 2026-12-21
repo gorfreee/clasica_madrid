@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_escuela_reina_sofia_90301",
+  "slug": "ana-maria-valderrama-violin-y-david-kadouch-piano",
+  "title": "Ana María Valderrama (violín) y David Kadouch (piano)",
+  "status": "scheduled",
+  "venueId": "ven_escuela_superior_musica_reina_sofia_auditorio_sony",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_escuela_reina_sofia_90301_01",
+      "date": "2027-03-05",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Ana Mª Valderrama Guerra"
+    },
+    {
+      "name": "David Kadouch"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Francis Poulenc"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata para violín y piano FP 119",
+      "composerName": "Francis Poulenc"
+    }
+  ],
+  "eras": [
+    "twentieth"
+  ],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_escuela_superior_musica_reina_sofia",
+      "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/ana-maria-valderrama-violin-y-david-kadouch-piano",
+      "checkedAt": "2026-12-21",
+      "externalId": "90301"
+    }
+  ],
+  "primarySourceId": "src_escuela_superior_musica_reina_sofia",
+  "lastVerifiedAt": "2026-12-21"
+}

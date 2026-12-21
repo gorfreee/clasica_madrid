@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_9",
+  "slug": "xxxi-ciclo-musica-de-camara-9",
+  "title": "XXXI Ciclo Música de Cámara",
+  "status": "scheduled",
+  "venueId": "ven_teatro_monumental",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_9_01",
+      "date": "2027-03-13",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Novae Currentes Concentus Ensemble"
+    },
+    {
+      "name": "Yulia Iglinova"
+    },
+    {
+      "name": "Carlos Serna"
+    },
+    {
+      "name": "Alicia García-Arroba"
+    },
+    {
+      "name": "Javier Albarés"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [
+    "classical"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_orquesta_coro_rtve",
+      "url": "https://www.teatromonumental.es/eventos/xxxi-ciclo-musica-de-camara-9",
+      "checkedAt": "2026-12-21",
+      "externalId": "/eventos/xxxi-ciclo-musica-de-camara-9/"
+    }
+  ],
+  "primarySourceId": "src_orquesta_coro_rtve",
+  "lastVerifiedAt": "2026-12-21"
+}

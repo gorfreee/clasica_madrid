@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_6",
+  "slug": "xxxi-ciclo-musica-de-camara-6",
+  "title": "XXXI Ciclo Música de Cámara",
+  "status": "scheduled",
+  "venueId": "ven_teatro_monumental",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_6_01",
+      "date": "2027-02-20",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Ennea ensemble"
+    },
+    {
+      "name": "Arantxa Lavín"
+    },
+    {
+      "name": "Salvador Barberá"
+    },
+    {
+      "name": "Emilio Alonso Espadasín"
+    },
+    {
+      "name": "Vicente Alario"
+    },
+    {
+      "name": "Ricardo Sales"
+    },
+    {
+      "name": "Celia Zaballos"
+    },
+    {
+      "name": "Cristina Grifo"
+    },
+    {
+      "name": "Marta Hernando"
+    },
+    {
+      "name": "Paula Romero"
+    },
+    {
+      "name": "Juan Pérez de Albéniz"
+    },
+    {
+      "name": "Miguel Franco"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Bohuslav Martinů"
+    }
+  ],
+  "works": [],
+  "eras": [
+    "twentieth"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_orquesta_coro_rtve",
+      "url": "https://www.teatromonumental.es/eventos/xxxi-ciclo-musica-de-camara-6",
+      "checkedAt": "2026-12-21",
+      "externalId": "/eventos/xxxi-ciclo-musica-de-camara-6/"
+    }
+  ],
+  "primarySourceId": "src_orquesta_coro_rtve",
+  "lastVerifiedAt": "2026-12-21"
+}

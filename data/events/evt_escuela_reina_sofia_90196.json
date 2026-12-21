@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_escuela_reina_sofia_90196",
+  "slug": "musica-espanola-en-tiempos-de-la-generacion-del-27",
+  "title": "Música española en tiempos de la Generación del 27",
+  "status": "scheduled",
+  "venueId": "ven_escuela_superior_musica_reina_sofia_auditorio_sony",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_escuela_reina_sofia_90196_01",
+      "date": "2027-02-08",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Elizaveta Kliuchereva"
+    },
+    {
+      "name": "Carla Isabel Gómez"
+    },
+    {
+      "name": "Teodora Oprisor"
+    },
+    {
+      "name": "Belén Herrero"
+    },
+    {
+      "name": "Matheus Alvarenga Diniz"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Frederic Mompou"
+    },
+    {
+      "name": "Rodolfo Halffter"
+    },
+    {
+      "name": "Manuel de Falla"
+    },
+    {
+      "name": "Óscar Esplá"
+    },
+    {
+      "name": "Ernesto Halffter"
+    }
+  ],
+  "works": [
+    {
+      "title": "Paisajes para piano",
+      "composerName": "Frederic Mompou"
+    },
+    {
+      "title": "Homenaje a Antonio Machado para piano solo op 13",
+      "composerName": "Rodolfo Halffter"
+    },
+    {
+      "title": "Fantasía bética para piano",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "Soledades (L. de Góngora) para soprano y piano",
+      "composerName": "Óscar Esplá"
+    },
+    {
+      "title": "Canciones playeras (R. Alberti) para soprano y piano",
+      "composerName": "Óscar Esplá"
+    },
+    {
+      "title": "6 Canciones portuguesas para voz y piano",
+      "composerName": "Ernesto Halffter"
+    }
+  ],
+  "eras": [
+    "twentieth"
+  ],
+  "formats": [],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_escuela_superior_musica_reina_sofia",
+      "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/musica-espanola-en-tiempos-de-la-generacion-del-27",
+      "checkedAt": "2026-12-21",
+      "externalId": "90196"
+    }
+  ],
+  "primarySourceId": "src_escuela_superior_musica_reina_sofia",
+  "lastVerifiedAt": "2026-12-21"
+}
