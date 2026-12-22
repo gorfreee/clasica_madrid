@@ -5,8 +5,10 @@
   "title": "Atlantic Roots — Enrike Solinís & Euskal Barrokensemble",
   "status": "scheduled",
   "venueId": "ven_centrocentro_auditorio",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_centrocentro"
+  ],
+  "seriesId": "ser_sinetiq_musica_sin_etiquetas_2027",
   "occurrences": [
     {
       "id": "occ_madrid_datos_enrike_solinis_euskal_barrokensemble_4ecfaa233ed72a10vgnvcm200000f921e388rcrd_01",
@@ -17,7 +19,8 @@
   ],
   "performers": [
     {
-      "name": "Enrike Solinís"
+      "name": "Enrike Solinís",
+      "role": "soloist"
     },
     {
       "name": "Euskal Barrokensemble",
@@ -36,7 +39,12 @@
   "citations": [
     {
       "sourceId": "src_ayuntamiento_madrid",
-      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Retiro/Programacion-cultural-de-Retiro/Agenda-de-actividades-en-Retiro/Enrike-Solinis-Euskal-Barrokensemble?vgnextchannel=3f4cedf006a51910VgnVCM1000001d4a900aRCRD&vgnextoid=4ecfaa233ed72a10VgnVCM200000f921e388RCRD",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Retiro/Programacion-cultural-de-Retiro/Agenda-de-actividades-en-Retiro/Enrike-Solinis-Euskal-Barrokensemble/?vgnextchannel=3f4cedf006a51910VgnVCM1000001d4a900aRCRD&vgnextfmt=default&vgnextoid=4ecfaa233ed72a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Novedades/Sinetiq-Musica-sin-etiquetas/?vgnextchannel=bb4edec78489c110VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=ac90aa233ed72a10VgnVCM200000f921e388RCRD",
       "checkedAt": "2026-12-23"
     }
   ],

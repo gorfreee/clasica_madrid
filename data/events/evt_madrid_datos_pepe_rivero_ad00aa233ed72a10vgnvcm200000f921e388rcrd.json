@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_pepe_rivero_ad00aa233ed72a10vgnvcm200000f921e388rcrd",
+  "slug": "entre-raices-y-universos-pepe-rivero",
+  "title": "Entre raíces y universos — Pepe Rivero",
+  "status": "scheduled",
+  "venueId": "ven_centrocentro_auditorio",
+  "organizerIds": [
+    "org_centrocentro"
+  ],
+  "seriesId": "ser_sinetiq_musica_sin_etiquetas_2027",
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_pepe_rivero_ad00aa233ed72a10vgnvcm200000f921e388rcrd_01",
+      "date": "2027-04-22",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Pepe Rivero",
+      "role": "soloist"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "recital"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Actividades-y-eventos/Pepe-Rivero/?vgnextchannel=6381f073808fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=ad00aa233ed72a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Novedades/Sinetiq-Musica-sin-etiquetas/?vgnextchannel=bb4edec78489c110VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=ac90aa233ed72a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-23"
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_un_piano_lleno_de_sorpresas_210fc6de79632a10vgnvcm200000f921e388rcrd",
+  "slug": "un-piano-lleno-de-sorpresas-el-madrono",
+  "title": "Un piano lleno de sorpresas",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_1953",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_un_piano_lleno_de_sorpresas_210fc6de79632a10vgnvcm200000f921e388rcrd_01",
+      "date": "2026-12-26",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Lucas García Marín",
+      "role": "soloist"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Medio-ambiente/Parques-y-jardines/Actividades-y-eventos/Un-piano-lleno-de-sorpresas/?vgnextchannel=0f7679ed268fe410VgnVCM1000000b205a0aRCRD&vgnextfmt=default&vgnextoid=210fc6de79632a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://diario.madrid.es/blog/2026/12/21/navidad-con-ninos-madrid-2026/",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-23"
+}

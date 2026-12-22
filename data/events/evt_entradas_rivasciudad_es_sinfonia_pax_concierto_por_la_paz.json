@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_entradas_rivasciudad_es_sinfonia_pax_concierto_por_la_paz",
+  "slug": "sinfonia-pax-concierto-por-la-paz",
+  "title": "Sinfonía PAX: concierto por la paz",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_pilar_bardem",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_entradas_rivasciudad_es_sinfonia_pax_concierto_por_la_paz_01",
+      "date": "2027-01-31",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta de Profesores por la Pública",
+      "role": "orchestra"
+    },
+    {
+      "name": "Eduardo Córcoles",
+      "role": "conductor"
+    },
+    {
+      "name": "Coro Rivas",
+      "role": "choir"
+    },
+    {
+      "name": "Ars Moderno",
+      "role": "choir"
+    },
+    {
+      "name": "Solfónica",
+      "role": "choir"
+    },
+    {
+      "name": "Meraki",
+      "role": "choir"
+    },
+    {
+      "name": "Orfeón de Madrid",
+      "role": "choir"
+    },
+    {
+      "name": "Coro Impulso",
+      "role": "choir"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Eduardo Ortega Gil"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sinfonía PAX",
+      "composerName": "Eduardo Ortega Gil"
+    }
+  ],
+  "eras": [
+    "contemporary"
+  ],
+  "formats": [
+    "symphonic",
+    "choral"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_entradas_rivasciudad_es",
+      "url": "https://entradas.rivasciudad.es/sinfonia-pax-concierto-por-la-paz/",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_giglon_com",
+      "url": "https://www.giglon.com/todos?idEvent=sinfonia-pax-concierto-por-la-paz",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_entradas_rivasciudad_es",
+  "lastVerifiedAt": "2026-12-23"
+}

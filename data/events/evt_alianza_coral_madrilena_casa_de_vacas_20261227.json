@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_alianza_coral_madrilena_casa_de_vacas_20261227",
+  "slug": "concierto-de-navidad-alianza-coral-madrilena-casa-de-vacas-2026-12-27",
+  "title": "Concierto de Navidad — Alianza Coral Madrileña",
+  "status": "scheduled",
+  "venueId": "ven_casa_vacas_retiro",
+  "organizerIds": [
+    "org_alianza_coral_madrilena",
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_alianza_coral_madrilena_casa_de_vacas_20261227_01",
+      "date": "2026-12-27",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Alianza Coral Madrileña",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_alianzacoral_org",
+      "url": "https://alianzacoral.org/event/concierto-centro-cultural-casa-de-vacas-retiro/",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Retiro/Programacion-cultural-de-Retiro/Actividades-en-el-Centro-Cultural-Casa-de-Vacas/Villancicos-de-Navidad/?vgnextchannel=caebedf006a51910VgnVCM1000001d4a900aRCRD&vgnextfmt=default&vgnextoid=ff4e0403d2e22a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_alianzacoral_org",
+  "lastVerifiedAt": "2026-12-23"
+}

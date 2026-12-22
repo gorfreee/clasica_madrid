@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_duo_lirico_1a471f3243e02a10vgnvcm100000891ecb1arcrd",
+  "slug": "duo-lirico-concierto-de-navidad-lope-de-vega",
+  "title": "Dúo lírico — Concierto de Navidad",
+  "status": "scheduled",
+  "venueId": "ven_centro_cultural_lope_de_vega",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_duo_lirico_1a471f3243e02a10vgnvcm100000891ecb1arcrd_01",
+      "date": "2026-12-23",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Alicia Arenas",
+      "role": "soloist"
+    },
+    {
+      "name": "Javier Blanco",
+      "role": "soloist"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://diario.madrid.es/blog/2026/12/17/conciertos-navidad-madrid-2026/",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_navidadmadrid_com",
+      "url": "https://www.navidadmadrid.com/uploads/media/documento_asociado_files/0001/01/programanavidad-2026-web-20261204-130237.pdf#page=82",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-23"
+}
