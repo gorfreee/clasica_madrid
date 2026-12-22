@@ -68,7 +68,7 @@ import {
 
 export const AI_QUALIFY_USAGE = [
   'Uso: npm run ai:qualify -- [--suite core|full] [--all-routes] [--route provider:model]',
-  '     [--providers groq,mistral] [--models gpt-oss-120b] [--purpose eligibility]',
+  '     [--providers groq,cloudflare] [--models gpt-oss-120b] [--purpose eligibility]',
   '     [--max-cases N] [--report-dir DIR] [--summary FILE] [--timeout-ms 30000]',
   '     Por defecto: suite core, todas las routes del pool. Distinto de npm run ai:smoke.',
 ].join('\n');
@@ -165,6 +165,9 @@ export async function runAiQualify(options: AiQualifyArgs & {
   const discover = options.discover ?? discoverAiSmokeTargets;
   const discovery = discover(env);
   const missingProviders = discovery.providers.filter((item) => item.status !== 'ready' && item.status !== 'disabled');
+  const disabledProviders = discovery.providers
+    .filter((item) => item.status === 'disabled' && (options.providers.length === 0 || options.providers.includes(item.provider)))
+    .map(({ provider, reason }) => ({ provider, reason }));
   const selected = selectQualifyRoutes(discovery, options);
 
   const routeSummaries = new Array<QualifyRouteSummary>(selected.length);
@@ -242,6 +245,7 @@ export async function runAiQualify(options: AiQualifyArgs & {
     cells: allCells,
     routes: routeSummaries,
     rankingByPurpose,
+    ...(options.allRoutes && disabledProviders.length > 0 ? { disabledProviders } : {}),
   };
   const markdown = formatAiQualifyMarkdown({ json, purposes });
   log(redactSecrets(markdown, env as NodeJS.ProcessEnv));

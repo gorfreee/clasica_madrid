@@ -504,8 +504,14 @@ export class AiPoolClassifier implements AiClassifier {
       this.noteAttemptOutcome(route, failureKind, pressure);
       return;
     } else if (error.kind === 'unavailable') {
-      this.disabledRoutes.set(route.routeId, error);
-      addRoute(diagnostics, route, 'unavailable-model-or-config');
+      if (route.provider === 'mistral' && error.status === 402 && error.code === '2314') {
+        // This billing condition applies to the organization, across models.
+        this.fatalProviders.set(route.provider, error);
+        addRoute(diagnostics, route, 'unavailable-provider-billing');
+      } else {
+        this.disabledRoutes.set(route.routeId, error);
+        addRoute(diagnostics, route, 'unavailable-model-or-config');
+      }
     } else if (error.kind === 'auth') {
       this.fatalProviders.set(route.provider, error);
       addRoute(diagnostics, route, 'fatal-auth');

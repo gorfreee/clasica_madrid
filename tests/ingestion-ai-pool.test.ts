@@ -78,6 +78,29 @@ describe('generic ordered routes', () => {
     });
   });
 
+  it('skips all Mistral models after an organization billing error and continues with another provider', async () => {
+    const first = vi.fn(async () => {
+      throw new AiTransportError('mistral HTTP 402', {
+        kind: 'unavailable', status: 402, provider: 'mistral', code: '2314',
+      });
+    });
+    const blocked = vi.fn();
+    const fallback = vi.fn(async () => ({ value: { eligibility: 'include' } }));
+    const classifier = pool([
+      route('mistral', 'first', fakeTransport('mistral', first)),
+      route('mistral', 'second', fakeTransport('mistral', blocked)),
+      route('groq', 'free', fakeTransport('groq', fallback)),
+    ], { maxRetries: 2, clock: immediateClock() });
+
+    await expect(classifier.classify(facts)).resolves.toEqual({ eligibility: 'include' });
+    expect(first).toHaveBeenCalledOnce();
+    expect(blocked).not.toHaveBeenCalled();
+    expect(fallback).toHaveBeenCalledOnce();
+    expect(classifier.lastDiagnostics()?.failures).toEqual([
+      expect.objectContaining({ provider: 'mistral', kind: 'unavailable', code: '2314' }),
+    ]);
+  });
+
   it('treats a valid editorial uncertain as final', async () => {
     const first = vi.fn(async () => ({ value: { eligibility: 'uncertain', evidence: ['insuficiente'] } }));
     const second = vi.fn(async () => ({ value: { eligibility: 'include' } }));
