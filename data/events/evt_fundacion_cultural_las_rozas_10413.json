@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_fundacion_cultural_las_rozas_10413",
+  "slug": "cello-evolution-josetxu-obregon",
+  "title": "Cello Evolution — Josetxu Obregón",
+  "status": "scheduled",
+  "venueId": "ven_cafe_teatro_la_marazuela_las_rozas",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_fundacion_cultural_las_rozas_10413_01",
+      "date": "2027-01-29",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Josetxu Obregón",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Domenico Gabrielli"
+    },
+    {
+      "name": "Johann Sebastian Bach"
+    },
+    {
+      "name": "Giovanni Battista Vitali"
+    },
+    {
+      "name": "Domenico Galli"
+    },
+    {
+      "name": "Giulio de Ruvo"
+    },
+    {
+      "name": "Giuseppe Maria Dall’Abaco"
+    },
+    {
+      "name": "Francesco Paolo Supriano"
+    },
+    {
+      "name": "Giuseppe Colombi"
+    }
+  ],
+  "works": [
+    {
+      "title": "Dos ricercari para violonchelo solo",
+      "composerName": "Domenico Gabrielli"
+    },
+    {
+      "title": "Movimientos de las seis suites para violonchelo solo",
+      "composerName": "Johann Sebastian Bach"
+    }
+  ],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "recital",
+    "early-music"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_fundacion_cultural_las_rozas",
+      "url": "https://fundacionculturalasrozas.org/agenda/cello-evolution-josetxu-obregon/",
+      "checkedAt": "2026-12-22",
+      "externalId": "10413"
+    }
+  ],
+  "primarySourceId": "src_fundacion_cultural_las_rozas",
+  "lastVerifiedAt": "2026-12-22"
+}

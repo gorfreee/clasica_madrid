@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_auditorio_nacional_ocne_festival_schubert_03",
+  "slug": "ocne-festival-schubert-03",
+  "title": "OCNE. Festival Schubert 03",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_nacional_sala_sinfonica",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_auditorio_nacional_ocne_festival_schubert_03_01",
+      "date": "2027-02-12",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Nacional de España",
+      "role": "orchestra"
+    },
+    {
+      "name": "Kent Nagano",
+      "role": "conductor"
+    },
+    {
+      "name": "Valerie Steenken"
+    },
+    {
+      "name": "Montserrat Egea"
+    },
+    {
+      "name": "Juan Barahona"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Franz Schubert"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sinfonía núm. 6 en Do mayor, D. 589 «Pequeña Do mayor»",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Trío núm. 2 en Mi bemol mayor, op. 100 D. 929",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Sinfonía en Si menor, D. 759 «Inacabada»",
+      "composerName": "Franz Schubert"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "symphonic",
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_auditorio_nacional",
+      "url": "https://auditorionacional.inaem.gob.es/es/programacion/ocne-festival-schubert-03",
+      "checkedAt": "2026-12-21",
+      "externalId": "ocne-festival-schubert-03"
+    }
+  ],
+  "primarySourceId": "src_auditorio_nacional",
+  "lastVerifiedAt": "2026-12-21"
+}

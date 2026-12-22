@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50520060",
+  "slug": "concierto-de-ano-nuevo-3",
+  "title": "Concierto de Año Nuevo",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_1949",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50520060_01",
+      "date": "2027-01-10",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Carlos Serna",
+      "role": "soloist"
+    },
+    {
+      "name": "Maite Aguado",
+      "role": "soloist"
+    },
+    {
+      "name": "Alicia Calabuig",
+      "role": "soloist"
+    },
+    {
+      "name": "Javier Albarés",
+      "role": "soloist"
+    },
+    {
+      "name": "Vicente Fernández",
+      "role": "soloist"
+    },
+    {
+      "name": "Pablo Berlanga",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Federico Chueca y Joaquín Valverde"
+    },
+    {
+      "name": "Juventino Rosas"
+    },
+    {
+      "name": "Antonio Álvarez Alonso"
+    },
+    {
+      "name": "Johann Strauss II"
+    },
+    {
+      "name": "Josef Strauss"
+    },
+    {
+      "name": "Johann Strauss II y Josef Strauss"
+    }
+  ],
+  "works": [
+    {
+      "title": "La Gran Vía",
+      "composerName": "Federico Chueca y Joaquín Valverde"
+    },
+    {
+      "title": "Sobre las olas",
+      "composerName": "Juventino Rosas"
+    },
+    {
+      "title": "Suspiros de España",
+      "composerName": "Antonio Álvarez Alonso"
+    },
+    {
+      "title": "Bajo truenos y relámpagos",
+      "composerName": "Johann Strauss II"
+    },
+    {
+      "title": "Tritsch-Tratsch-Polka",
+      "composerName": "Johann Strauss II"
+    },
+    {
+      "title": "En viaje de vacaciones",
+      "composerName": "Josef Strauss"
+    },
+    {
+      "title": "Sport-Polka",
+      "composerName": "Josef Strauss"
+    },
+    {
+      "title": "Pizzicato-Polka",
+      "composerName": "Johann Strauss II y Josef Strauss"
+    },
+    {
+      "title": "Annen-Polka",
+      "composerName": "Johann Strauss II"
+    },
+    {
+      "title": "Marcha egipcia",
+      "composerName": "Johann Strauss II"
+    },
+    {
+      "title": "El bello Danubio azul",
+      "composerName": "Johann Strauss II"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=41ae3e7a1d482a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-21",
+      "externalId": "50520060"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-21"
+}

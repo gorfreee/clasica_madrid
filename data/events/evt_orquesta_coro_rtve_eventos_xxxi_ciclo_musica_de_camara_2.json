@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_2",
+  "slug": "xxxi-ciclo-musica-de-camara-2",
+  "title": "XXXI Ciclo Música de Cámara — Vínculos y ausencias: el ciclo de la vida",
+  "status": "scheduled",
+  "venueId": "ven_teatro_monumental",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_2_01",
+      "date": "2027-01-23",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Floreus",
+      "role": "ensemble"
+    },
+    {
+      "name": "Raquel González Albarrán"
+    },
+    {
+      "name": "Juan Díaz Saá"
+    },
+    {
+      "name": "Carlos Serna"
+    },
+    {
+      "name": "Ángel Ruiz"
+    },
+    {
+      "name": "Álvaro Gallego"
+    },
+    {
+      "name": "Juan Pérez de Albéniz"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Robert Schumann"
+    },
+    {
+      "name": "Giacomo Puccini"
+    },
+    {
+      "name": "Franz Schubert"
+    }
+  ],
+  "works": [
+    {
+      "title": "Frauenliebe und Leben (arr. Aribert Reimann)",
+      "composerName": "Robert Schumann"
+    },
+    {
+      "title": "Crisantemi para cuarteto de cuerda",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "Winterreise, D 911 (selección, arr. Richard Krug)",
+      "composerName": "Franz Schubert"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "chamber",
+    "lied"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_orquesta_coro_rtve",
+      "url": "https://www.teatromonumental.es/eventos/xxxi-ciclo-musica-de-camara-2",
+      "checkedAt": "2026-12-21",
+      "externalId": "/eventos/xxxi-ciclo-musica-de-camara-2/"
+    }
+  ],
+  "primarySourceId": "src_orquesta_coro_rtve",
+  "lastVerifiedAt": "2026-12-21"
+}

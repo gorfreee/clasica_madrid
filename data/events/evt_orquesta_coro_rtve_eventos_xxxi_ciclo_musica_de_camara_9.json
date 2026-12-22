@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_9",
+  "slug": "xxxi-ciclo-musica-de-camara-9",
+  "title": "XXXI Ciclo Música de Cámara — Las siete últimas palabras de Cristo en la cruz",
+  "status": "scheduled",
+  "venueId": "ven_teatro_monumental",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_9_01",
+      "date": "2027-03-13",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Novae Currentes Concentus Ensemble",
+      "role": "ensemble"
+    },
+    {
+      "name": "Yulia Iglinova"
+    },
+    {
+      "name": "Carlos Serna"
+    },
+    {
+      "name": "Alicia García-Arroba"
+    },
+    {
+      "name": "Javier Albarés"
+    },
+    {
+      "name": "Galyna Gurina"
+    },
+    {
+      "name": "Lore Agustí"
+    },
+    {
+      "name": "Nancy Catalina Rodríguez"
+    },
+    {
+      "name": "Ekaterina Antipova"
+    },
+    {
+      "name": "Elvira Padrino"
+    },
+    {
+      "name": "Sonia Suárez"
+    },
+    {
+      "name": "César Arrieta"
+    },
+    {
+      "name": "Diego Neira"
+    },
+    {
+      "name": "Igor Peral"
+    },
+    {
+      "name": "Juan Antonio Díaz"
+    },
+    {
+      "name": "Pablo Pardo"
+    },
+    {
+      "name": "Enrique Torres"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Franz Joseph Haydn"
+    }
+  ],
+  "works": [
+    {
+      "title": "Las siete últimas palabras de Cristo en la cruz (versión coral)",
+      "composerName": "Franz Joseph Haydn"
+    }
+  ],
+  "eras": [
+    "classical"
+  ],
+  "formats": [
+    "chamber",
+    "choral"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_orquesta_coro_rtve",
+      "url": "https://www.teatromonumental.es/eventos/xxxi-ciclo-musica-de-camara-9",
+      "checkedAt": "2026-12-21",
+      "externalId": "/eventos/xxxi-ciclo-musica-de-camara-9/"
+    }
+  ],
+  "primarySourceId": "src_orquesta_coro_rtve",
+  "lastVerifiedAt": "2026-12-21"
+}

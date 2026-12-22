@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_caixaforum_org_orquesta_barroca_de_sevilla_vivaldi_concerti_da_camera_madrid",
+  "slug": "orquesta-barroca-de-sevilla-vivaldi-concerti-da-camera",
+  "title": "Orquesta Barroca de Sevilla. Vivaldi: Concerti da camera",
+  "status": "scheduled",
+  "venueId": "ven_caixaforum_madrid",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_caixaforum_org_orquesta_barroca_de_sevilla_vivaldi_concerti_da_camera_madrid_01",
+      "date": "2027-04-27",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Barroca de Sevilla",
+      "role": "ensemble"
+    },
+    {
+      "name": "Pedro Castro",
+      "role": "conductor"
+    },
+    {
+      "name": "Rafael Ruibérriz de Torres",
+      "role": "soloist"
+    },
+    {
+      "name": "Fumiko Morie",
+      "role": "soloist"
+    },
+    {
+      "name": "Alberto Grazzi",
+      "role": "soloist"
+    },
+    {
+      "name": "Mercedes Ruiz",
+      "role": "soloist"
+    },
+    {
+      "name": "Ventura Rico",
+      "role": "soloist"
+    },
+    {
+      "name": "Alejandro Casal",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Antonio Vivaldi"
+    }
+  ],
+  "works": [
+    {
+      "title": "Concerti da camera",
+      "composerName": "Antonio Vivaldi"
+    }
+  ],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "chamber",
+    "early-music"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_caixaforum_org",
+      "url": "https://caixaforum.org/es/madrid/p/orquesta-barroca-de-sevilla.-vivaldi-concerti-da-camera-madrid",
+      "checkedAt": "2026-12-22"
+    }
+  ],
+  "primarySourceId": "src_caixaforum_org",
+  "lastVerifiedAt": "2026-12-22"
+}

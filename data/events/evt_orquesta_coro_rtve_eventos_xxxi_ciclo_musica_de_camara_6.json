@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_6",
+  "slug": "xxxi-ciclo-musica-de-camara-6",
+  "title": "XXXI Ciclo Música de Cámara — El crisol de la música de cámara del siglo XX: nonetos",
+  "status": "scheduled",
+  "venueId": "ven_teatro_monumental",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_6_01",
+      "date": "2027-02-20",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Ennea ensemble",
+      "role": "ensemble"
+    },
+    {
+      "name": "Arantxa Lavín"
+    },
+    {
+      "name": "Salvador Barberá"
+    },
+    {
+      "name": "Emilio Alonso Espadasín"
+    },
+    {
+      "name": "Vicente Alario"
+    },
+    {
+      "name": "Ricardo Sales"
+    },
+    {
+      "name": "Celia Zaballos"
+    },
+    {
+      "name": "Cristina Grifo"
+    },
+    {
+      "name": "Marta Hernando"
+    },
+    {
+      "name": "Paula Romero"
+    },
+    {
+      "name": "Juan Pérez de Albéniz"
+    },
+    {
+      "name": "Miguel Franco"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Francis Poulenc"
+    },
+    {
+      "name": "Arnold Bax"
+    },
+    {
+      "name": "Ernst Krenek"
+    },
+    {
+      "name": "Bohuslav Martinů"
+    }
+  ],
+  "works": [
+    {
+      "title": "Mouvements perpétuels",
+      "composerName": "Francis Poulenc"
+    },
+    {
+      "title": "Nonet",
+      "composerName": "Arnold Bax"
+    },
+    {
+      "title": "Música sinfónica para nueve solistas, op. 11",
+      "composerName": "Ernst Krenek"
+    },
+    {
+      "title": "Nonet H. 374",
+      "composerName": "Bohuslav Martinů"
+    }
+  ],
+  "eras": [
+    "twentieth"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_orquesta_coro_rtve",
+      "url": "https://www.teatromonumental.es/eventos/xxxi-ciclo-musica-de-camara-6",
+      "checkedAt": "2026-12-21",
+      "externalId": "/eventos/xxxi-ciclo-musica-de-camara-6/"
+    }
+  ],
+  "primarySourceId": "src_orquesta_coro_rtve",
+  "lastVerifiedAt": "2026-12-21"
+}

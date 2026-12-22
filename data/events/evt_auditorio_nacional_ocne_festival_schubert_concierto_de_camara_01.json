@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_auditorio_nacional_ocne_festival_schubert_concierto_de_camara_01",
+  "slug": "ocne-festival-schubert-concierto-de-camara-01",
+  "title": "OCNE. Festival Schubert: Concierto de Cámara 01",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_nacional_sala_camara",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_auditorio_nacional_ocne_festival_schubert_concierto_de_camara_01_01",
+      "date": "2027-02-02",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Alejandra Navarro"
+    },
+    {
+      "name": "Sei Morishima"
+    },
+    {
+      "name": "Alberto Clé"
+    },
+    {
+      "name": "Mireya Peñarroja"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Franz Schubert"
+    }
+  ],
+  "works": [
+    {
+      "title": "Cuarteto núm. 10 en Mi bemol mayor, D 87",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Cuarteto núm. 14 en Re menor, «La muerte y la doncella», D 810",
+      "composerName": "Franz Schubert"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_auditorio_nacional",
+      "url": "https://auditorionacional.inaem.gob.es/es/programacion/ocne-festival-schubert-concierto-de-camara-01",
+      "checkedAt": "2026-12-21",
+      "externalId": "ocne-festival-schubert-concierto-de-camara-01"
+    }
+  ],
+  "primarySourceId": "src_auditorio_nacional",
+  "lastVerifiedAt": "2026-12-21"
+}

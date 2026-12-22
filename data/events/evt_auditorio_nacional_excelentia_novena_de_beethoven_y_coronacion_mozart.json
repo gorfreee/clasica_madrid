@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_auditorio_nacional_excelentia_novena_de_beethoven_y_coronacion_mozart",
+  "slug": "excelentia-novena-de-beethoven-y-coronacion-mozart",
+  "title": "Excelentia. Novena de Beethoven y Coronación Mozart",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_nacional_sala_sinfonica",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_auditorio_nacional_excelentia_novena_de_beethoven_y_coronacion_mozart_01",
+      "date": "2027-03-30",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Sociedad Coral Excelentia de Madrid",
+      "role": "choir"
+    },
+    {
+      "name": "Orquesta Clásica Santa Cecilia",
+      "role": "orchestra"
+    },
+    {
+      "name": "Kynan Jones",
+      "role": "conductor"
+    },
+    {
+      "name": "Ruth Terán"
+    },
+    {
+      "name": "Olga Syniakova"
+    },
+    {
+      "name": "Eduardo Sandoval"
+    },
+    {
+      "name": "David Cervera"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Ludwig van Beethoven"
+    }
+  ],
+  "works": [
+    {
+      "title": "Misa en do mayor, KV 317, «Misa de la Coronación»",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Sinfonía n.º 9 en re menor, op. 125, «Coral»",
+      "composerName": "Ludwig van Beethoven"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic"
+  ],
+  "formats": [
+    "symphonic",
+    "choral"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_auditorio_nacional",
+      "url": "https://auditorionacional.inaem.gob.es/es/programacion/excelentia-novena-de-beethoven-y-coronacion-mozart",
+      "checkedAt": "2026-12-21",
+      "externalId": "excelentia-novena-de-beethoven-y-coronacion-mozart"
+    }
+  ],
+  "primarySourceId": "src_auditorio_nacional",
+  "lastVerifiedAt": "2026-12-21"
+}

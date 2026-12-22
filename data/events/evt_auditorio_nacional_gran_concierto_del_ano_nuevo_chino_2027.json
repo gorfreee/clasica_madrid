@@ -17,14 +17,30 @@
   ],
   "performers": [
     {
-      "name": "Wuxi Chinese Orchestra"
+      "name": "Wuxi Chinese Orchestra",
+      "role": "orchestra"
     },
     {
       "name": "Sun Peng",
       "role": "conductor"
+    },
+    {
+      "name": "Guo We",
+      "role": "soloist"
+    },
+    {
+      "name": "Shen Jinwei",
+      "role": "soloist"
+    },
+    {
+      "name": "Liu Wenwen",
+      "role": "soloist"
     }
   ],
   "composers": [
+    {
+      "name": "Li Huanzhi"
+    },
     {
       "name": "Zhou Yuguo"
     },
@@ -38,25 +54,68 @@
       "name": "Zhang Chao"
     },
     {
+      "name": "Peng Xiuwen"
+    },
+    {
+      "name": "Cai Huiquan"
+    },
+    {
       "name": "Yang Liqing"
+    },
+    {
+      "name": "Zhao Jiping"
+    },
+    {
+      "name": "Jiang Ying"
     }
   ],
   "works": [
     {
-      "title": "Splendor of the Xi and Hui Mountains",
+      "title": "Obertura del Festival de la Primavera",
+      "composerName": "Li Huanzhi"
+    },
+    {
+      "title": "Rima de la montaña: el arroyo",
+      "composerName": "Zhou Yuguo"
+    },
+    {
+      "title": "Esplendor de las montañas Xi y Hui",
       "composerName": "Kong Zhixuan"
     },
     {
-      "title": "Carmen Overture: Habanera",
+      "title": "Habanera («L’amour est un oiseau rebelle»), de Carmen",
       "composerName": "Georges Bizet"
     },
     {
-      "title": "Introduction, Chanting and Allegro",
+      "title": "Armonía de siete colores — Verde: canción del viento",
+      "composerName": "Zhang Chao"
+    },
+    {
+      "title": "Gongs y tambores de la cosecha",
+      "composerName": "Peng Xiuwen y Cai Huiquan"
+    },
+    {
+      "title": "Introducción, canto y allegro",
       "composerName": "Yang Liqing"
+    },
+    {
+      "title": "Guo Feng",
+      "composerName": "Zhao Jiping"
+    },
+    {
+      "title": "El culto de cientos de pájaros al fénix (tradicional china)"
+    },
+    {
+      "title": "La Ruta de la Seda",
+      "composerName": "Jiang Ying"
+    },
+    {
+      "title": "Paisajes de Wuxi (tradicional de Jiangsu)"
     }
   ],
   "eras": [
-    "romantic"
+    "romantic",
+    "twentieth"
   ],
   "formats": [
     "symphonic"
@@ -67,10 +126,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/gran-concierto-del-ano-nuevo-chino-2027",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-22",
       "externalId": "gran-concierto-del-ano-nuevo-chino-2027"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-22"
 }

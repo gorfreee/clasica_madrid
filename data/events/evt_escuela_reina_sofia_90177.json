@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_escuela_reina_sofia_90177",
+  "slug": "integral-de-las-sonatas-de-beethoven-para-violin-y-piano-ii",
+  "title": "Integral de las Sonatas de Beethoven para violín y piano II",
+  "status": "scheduled",
+  "venueId": "ven_escuela_superior_musica_reina_sofia_auditorio_sony",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_escuela_reina_sofia_90177_01",
+      "date": "2027-02-21",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Inés Dupont Gil"
+    },
+    {
+      "name": "Tomás Alegre"
+    },
+    {
+      "name": "Theodor Kaskiv"
+    },
+    {
+      "name": "David Martínez González"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Ludwig van Beethoven"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata para violín y piano en fa mayor op 24 \"Primavera\"",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Sonata para violín y piano en la mayor op 30 núm. 1",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Sonata para violín y piano en do menor op 30 núm. 2",
+      "composerName": "Ludwig van Beethoven"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_escuela_superior_musica_reina_sofia",
+      "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/integral-de-las-sonatas-de-beethoven-para-violin-y-piano-ii",
+      "checkedAt": "2026-12-21",
+      "externalId": "90177"
+    }
+  ],
+  "primarySourceId": "src_escuela_superior_musica_reina_sofia",
+  "lastVerifiedAt": "2026-12-21"
+}

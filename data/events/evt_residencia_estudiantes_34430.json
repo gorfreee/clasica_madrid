@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_residencia_estudiantes_34430",
+  "slug": "musica-interior",
+  "title": "Música interior",
+  "status": "scheduled",
+  "venueId": "ven_residencia_estudiantes",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_residencia_estudiantes_34430_01",
+      "date": "2027-01-17",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Alumnos del Real Conservatorio Superior de Música de Madrid",
+      "role": "ensemble"
+    },
+    {
+      "name": "Sofia Maravella",
+      "role": "soloist"
+    },
+    {
+      "name": "Carlota Iglesias",
+      "role": "soloist"
+    },
+    {
+      "name": "Daniel Garvín",
+      "role": "soloist"
+    },
+    {
+      "name": "Judith Vergnac",
+      "role": "soloist"
+    },
+    {
+      "name": "Julia Vega",
+      "role": "soloist"
+    },
+    {
+      "name": "Agustín Campos",
+      "role": "soloist"
+    },
+    {
+      "name": "Sergio Roldán",
+      "role": "soloist"
+    },
+    {
+      "name": "Noelia Pazos",
+      "role": "soloist"
+    },
+    {
+      "name": "Juan Marchal",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Ludwig van Beethoven"
+    },
+    {
+      "name": "Gabriel Fauré"
+    },
+    {
+      "name": "Jean Françaix"
+    }
+  ],
+  "works": [
+    {
+      "title": "Trío en sol mayor, op. 1 n.º 2",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Trío en re menor, op. 120",
+      "composerName": "Gabriel Fauré"
+    },
+    {
+      "title": "Cuarteto para vientos",
+      "composerName": "Jean Françaix"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_residencia_estudiantes",
+      "url": "https://residenciadeestudiantes.com/actividades/musica-interior",
+      "checkedAt": "2026-12-21",
+      "externalId": "34430"
+    }
+  ],
+  "primarySourceId": "src_residencia_estudiantes",
+  "lastVerifiedAt": "2026-12-21"
+}

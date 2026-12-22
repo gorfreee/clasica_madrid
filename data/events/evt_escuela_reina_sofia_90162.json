@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_escuela_reina_sofia_90162",
+  "slug": "bruno-vlahek-organo",
+  "title": "Bruno Vlahek: órgano",
+  "status": "scheduled",
+  "venueId": "ven_escuela_superior_musica_reina_sofia_auditorio_sony",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_escuela_reina_sofia_90162_01",
+      "date": "2027-02-17",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Bruno Vlahek",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Johann Sebastian Bach"
+    },
+    {
+      "name": "Bruno Vlahek"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Nadia Boulanger"
+    },
+    {
+      "name": "Franz Liszt"
+    },
+    {
+      "name": "Philip Glass"
+    }
+  ],
+  "works": [
+    {
+      "title": "Chacona de la Partita n.º 2 en re menor, BWV 1004 (arr. U. Matthey)",
+      "composerName": "Johann Sebastian Bach"
+    },
+    {
+      "title": "Improvisación I: Fantasía",
+      "composerName": "Bruno Vlahek"
+    },
+    {
+      "title": "Doce variaciones sobre «Ah vous dirai-je, maman», K 265 (arr. B. Vlahek)",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Improvisación en mi bemol menor",
+      "composerName": "Nadia Boulanger"
+    },
+    {
+      "title": "Sposalizio, de Années de pèlerinage II, S 161 (arr. Edwin Lemare)",
+      "composerName": "Franz Liszt"
+    },
+    {
+      "title": "Toccata digital improvisada",
+      "composerName": "Bruno Vlahek"
+    },
+    {
+      "title": "Satyagraha: Conclusión (arr. M. Riesman)",
+      "composerName": "Philip Glass"
+    }
+  ],
+  "eras": [
+    "baroque",
+    "classical",
+    "romantic",
+    "twentieth",
+    "contemporary"
+  ],
+  "formats": [
+    "organ",
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_escuela_superior_musica_reina_sofia",
+      "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/bruno-vlahek-organo",
+      "checkedAt": "2026-12-21",
+      "externalId": "90162"
+    }
+  ],
+  "primarySourceId": "src_escuela_superior_musica_reina_sofia",
+  "lastVerifiedAt": "2026-12-21"
+}

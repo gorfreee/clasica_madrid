@@ -43,6 +43,9 @@
     {
       "name": "Iván López-Reynoso",
       "role": "conductor"
+    },
+    {
+      "name": "Germán Olvera"
     }
   ],
   "composers": [
@@ -90,7 +93,7 @@
     {
       "sourceId": "src_fundacion_orcam",
       "url": "https://fundacionorcam.org/conciertos/2026-27/concierto-de-navidad",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-21",
       "externalId": "4945"
     },
     {
@@ -106,5 +109,5 @@
     }
   ],
   "primarySourceId": "src_fundacion_orcam",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-21"
 }

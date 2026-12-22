@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_auditorio_nacional_ocne_festival_schubert_concierto_de_camara_02",
+  "slug": "ocne-festival-schubert-concierto-de-camara-02",
+  "title": "OCNE. Festival Schubert: Concierto de Cámara 02",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_nacional_sala_camara",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_auditorio_nacional_ocne_festival_schubert_concierto_de_camara_02_01",
+      "date": "2027-02-03",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Silvina Álvarez"
+    },
+    {
+      "name": "Álvaro Octavio"
+    },
+    {
+      "name": "Ane Matxain"
+    },
+    {
+      "name": "Laura Salcedo"
+    },
+    {
+      "name": "Irene Val"
+    },
+    {
+      "name": "Javier Martínez Campos"
+    },
+    {
+      "name": "Juan Carlos Garvayo"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Franz Schubert"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata «Arpeggione» en La menor, para viola y piano D 821",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Introducción y variaciones para flauta y piano, D 802",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Cuarteto núm. 13 en La menor, «Rosamunda», D 804",
+      "composerName": "Franz Schubert"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "chamber",
+    "recital"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_auditorio_nacional",
+      "url": "https://auditorionacional.inaem.gob.es/es/programacion/ocne-festival-schubert-concierto-de-camara-02",
+      "checkedAt": "2026-12-21",
+      "externalId": "ocne-festival-schubert-concierto-de-camara-02"
+    }
+  ],
+  "primarySourceId": "src_auditorio_nacional",
+  "lastVerifiedAt": "2026-12-21"
+}
