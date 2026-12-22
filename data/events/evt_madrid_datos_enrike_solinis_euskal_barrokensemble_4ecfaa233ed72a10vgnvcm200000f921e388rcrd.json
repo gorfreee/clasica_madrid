@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_enrike_solinis_euskal_barrokensemble_4ecfaa233ed72a10vgnvcm200000f921e388rcrd",
+  "slug": "atlantic-roots-enrike-solinis-euskal-barrokensemble",
+  "title": "Atlantic Roots — Enrike Solinís & Euskal Barrokensemble",
+  "status": "scheduled",
+  "venueId": "ven_centrocentro_auditorio",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_enrike_solinis_euskal_barrokensemble_4ecfaa233ed72a10vgnvcm200000f921e388rcrd_01",
+      "date": "2027-02-18",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Enrike Solinís"
+    },
+    {
+      "name": "Euskal Barrokensemble",
+      "role": "ensemble"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "early-music",
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Retiro/Programacion-cultural-de-Retiro/Agenda-de-actividades-en-Retiro/Enrike-Solinis-Euskal-Barrokensemble?vgnextchannel=3f4cedf006a51910VgnVCM1000001d4a900aRCRD&vgnextoid=4ecfaa233ed72a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-23"
+}
