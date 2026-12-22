@@ -913,6 +913,10 @@ const SOURCE_VENUE_KEYS: Record<string, Record<string, string>> = {
   'escuela-reina-sofia': {
     'auditorio sony madrid': 'ven_escuela_superior_musica_reina_sofia_auditorio_sony',
     'sala sinfonica auditorio nacional de musica': 'ven_auditorio_nacional_sala_sinfonica',
+    'sala de camara auditorio nacional de musica': 'ven_auditorio_nacional_sala_camara',
+  },
+  rcsmm: {
+    'auditorio del museo del prado': 'ven_museo_prado_auditorio',
   },
   'fundacion-mutua': {
     'auditorio mutua': 'ven_auditorio_mutua_madrilena',

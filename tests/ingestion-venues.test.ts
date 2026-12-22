@@ -129,6 +129,24 @@ describe('resolución de venue — aliases existentes', () => {
   });
 });
 
+describe('resolución de venue — salas explícitas de centros musicales', () => {
+  it.each([
+    ['escuela-reina-sofia', 'Sala de Cámara, Auditorio Nacional de Música', 'ven_auditorio_nacional_sala_camara'],
+    ['rcsmm', 'Auditorio del Museo del Prado', 'ven_museo_prado_auditorio'],
+  ])('reconoce la sala oficial de %s sin resolverla globalmente', (sourceId, venueText, venueId) => {
+    const room = makeVenue({
+      id: 'ven_museo_prado_auditorio',
+      slug: 'museo-nacional-del-prado-auditorio',
+      name: 'Museo Nacional del Prado — Auditorio',
+      parentVenueId: 'ven_museo_prado',
+      spaceName: 'Auditorio',
+    });
+    const catalog = catalogWith(room);
+    expect(matchVenue({ venueText, sourceId }, catalog)?.venue.id).toBe(venueId);
+    expect(matchVenue({ venueText, sourceId: 'madrid-datos' }, catalog)).toBeUndefined();
+  });
+});
+
 describe('resolución de venue — Teatro Real / Sala Principal', () => {
   it('con source teatro-real, Sala Principal resuelve al Teatro Real canónico', () => {
     const catalog = catalogWith(teatroReal);
