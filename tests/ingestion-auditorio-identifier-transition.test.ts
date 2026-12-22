@@ -170,7 +170,7 @@ describe('transición UUID/slug del Auditorio', () => {
     expect(catalog.events).toEqual(before);
   });
 
-  it('mantiene id, slug y occurrence al repetir la fecha publicada con el slug', async () => {
+  it('mantiene id, slug, occurrence y UUID sin reescritura al reverificar por slug', async () => {
     const checa = await publishedEvent(CHECA_ID);
     const incoming = minimalObservation(checa, {
       occurrences: [{ date: '2026-11-13', time: '22:30' }],
@@ -182,16 +182,16 @@ describe('transición UUID/slug del Auditorio', () => {
       window: WINDOW,
       observations: [observation(0, incoming)],
     });
-    expect(result.stats).toMatchObject({ newEvents: 0, ambiguous: 0 });
-    expect(result.candidates).toHaveLength(1);
-    const updated = result.candidates[0]!.event;
+    expect(result.stats).toMatchObject({ newEvents: 0, ambiguous: 0, updatedEvents: 0, unchangedEvents: 1 });
+    expect(result.candidates).toEqual([]);
+    const updated = result.byIndex.get(0)!.candidate!.event;
     expect(updated.id).toBe(checa.id);
     expect(updated.slug).toBe(checa.slug);
     expect(updated.occurrences).toEqual(checa.occurrences);
     expect(updated.organizerIds).toEqual(checa.organizerIds);
     expect(updated.citations[0]).toMatchObject({
       url: checa.citations[0]!.url,
-      externalId: incoming.externalId,
+      externalId: CHECA_UUID,
     });
   });
 
@@ -383,6 +383,7 @@ describe('transición UUID/slug del Auditorio', () => {
     });
     expect(paired.stats).toMatchObject({ newEvents: 1, ambiguous: 0 });
     expect(paired.candidates).toHaveLength(1);
+    expect(paired.candidates[0]!.event.citations).toEqual([expect.objectContaining({ externalId: uuid.externalId })]);
     const separate = reconcileHarvest({
       catalog: hallCatalog([]),
       now: NOW,

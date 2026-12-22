@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { matchEventIdentity } from '../src/ingestion/identity.ts';
+import { mergeCitationLists } from '../src/ingestion/merge.ts';
 import { getSourceDefinition } from '../src/ingestion/registry.ts';
 import { loadCatalogFromDir } from '../src/lib/repository/load.ts';
 import { defaultDataDir } from '../src/lib/repository/fs.ts';
@@ -191,10 +192,20 @@ describe('provenance source-aware de citations publicadas', () => {
     });
   });
 
-  it('reconoce el FullCalendar id de Hannigan aunque la fecha observada cambie', async () => {
+  it('conserva el FullCalendar id de Hannigan tras reverificar por slug y reconoce un traslado posterior', async () => {
     const catalog = await loadCatalogFromDir(defaultDataDir());
     const published = requireEvent(catalog, 'evt_auditorio_nacional_24018');
-    const match = matchEventIdentity(catalog, {
+    const citation = citationOf(published, auditorio.catalogSourceId)!;
+    const reverification = {
+      ...citation,
+      externalId: 'cndm-barbara-hannigan-bertrand-chamayou',
+      checkedAt: '2027-01-11',
+    };
+    const citations = mergeCitationLists(published.citations, [reverification]);
+    expect(citations).toEqual(published.citations.map(item => item === citation
+      ? { ...citation, checkedAt: reverification.checkedAt }
+      : item));
+    const match = matchEventIdentity({ ...catalog, events: [{ ...published, citations }] }, {
       sourceUrl: 'https://auditorionacional.inaem.gob.es/es/programacion/cndm-barbara-hannigan-bertrand-chamayou',
       externalId: '3458720415294d028ad8af92e3777416',
       title: 'CNDM. Barbara Hannigan & Bertrand Chamayou',
@@ -209,5 +220,33 @@ describe('provenance source-aware de citations publicadas', () => {
       method: 'externalId',
       event: { id: 'evt_auditorio_nacional_24018' },
     });
+  });
+
+  it('prefiere UUID frente al slug sólo para la misma ficha de Auditorio y deja pasar correcciones', () => {
+    const slug = 'recital-de-piano-2';
+    const uuid = 'a'.repeat(32);
+    const correctedUuid = 'b'.repeat(32);
+    const base = {
+      sourceId: auditorio.catalogSourceId,
+      url: `https://auditorionacional.inaem.gob.es/es/programacion/${slug}`,
+      checkedAt: '2026-12-01',
+      externalId: slug,
+    };
+    const observed = { ...base, checkedAt: '2026-12-21', externalId: uuid };
+    // La transición inversa recupera el identificador de mayor autoridad.
+    expect(mergeCitationLists([base], [observed])).toEqual([observed]);
+    // No se congela cualquier externalId anterior: una corrección UUID → UUID se mantiene.
+    const corrected = { ...observed, externalId: correctedUuid };
+    expect(mergeCitationLists([observed], [corrected])).toEqual([corrected]);
+    // Un ID con forma UUID también puede ser el último segmento de la URL.
+    const uuidPath = `https://auditorionacional.inaem.gob.es/es/programacion/${correctedUuid}`;
+    expect(mergeCitationLists([{ ...observed, url: uuidPath }], [{ ...corrected, url: uuidPath }]))
+      .toEqual([{ ...corrected, url: uuidPath }]);
+    // Ningún otro origen hereda la excepción, incluso citando la misma URL.
+    const foreign = { ...observed, sourceId: cndm.catalogSourceId };
+    const foreignRecheck = { ...foreign, externalId: slug };
+    expect(mergeCitationLists([observed, foreign], [foreignRecheck])).toEqual([observed, foreignRecheck]);
+    const otherUrl = { ...base, url: `${base.url}-otro` };
+    expect(mergeCitationLists([observed], [otherUrl])).toEqual([observed, otherUrl]);
   });
 });
