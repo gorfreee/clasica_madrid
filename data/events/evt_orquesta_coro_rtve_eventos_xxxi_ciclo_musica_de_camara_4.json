@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_4",
   "slug": "xxxi-ciclo-musica-de-camara-4",
-  "title": "XXXI Ciclo Música de Cámara",
+  "title": "XXXI Ciclo Música de Cámara — Pulso y tradición: tres siglos de identidad",
   "status": "scheduled",
   "venueId": "ven_teatro_monumental",
   "organizerIds": [],
@@ -17,7 +17,8 @@
   ],
   "performers": [
     {
-      "name": "Quinteto Pentacordio"
+      "name": "Quinteto Pentacordio",
+      "role": "ensemble"
     },
     {
       "name": "Marian Moraru"
@@ -35,8 +36,31 @@
       "name": "Roberto Terrón"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Luigi Boccherini"
+    },
+    {
+      "name": "Antonín Dvořák"
+    },
+    {
+      "name": "Béla Bartók"
+    }
+  ],
+  "works": [
+    {
+      "title": "Quinteto de cuerda en mi mayor, op. 11 n.º 5",
+      "composerName": "Luigi Boccherini"
+    },
+    {
+      "title": "Quinteto de cuerda n.º 2 en sol mayor, op. 77",
+      "composerName": "Antonín Dvořák"
+    },
+    {
+      "title": "Danzas populares rumanas",
+      "composerName": "Béla Bartók"
+    }
+  ],
   "eras": [
     "classical",
     "romantic",

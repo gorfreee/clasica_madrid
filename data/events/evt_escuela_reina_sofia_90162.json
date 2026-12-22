@@ -17,15 +17,22 @@
   ],
   "performers": [
     {
-      "name": "Bruno Vlahek"
+      "name": "Bruno Vlahek",
+      "role": "soloist"
     }
   ],
   "composers": [
     {
-      "name": "Johannes Brahms"
+      "name": "Johann Sebastian Bach"
+    },
+    {
+      "name": "Bruno Vlahek"
     },
     {
       "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Nadia Boulanger"
     },
     {
       "name": "Franz Liszt"
@@ -36,29 +43,44 @@
   ],
   "works": [
     {
-      "title": "Chacona para violín solo en re menor BWV 1004 (arreglo para piano de U. Matthey)",
-      "composerName": "Johannes Brahms"
+      "title": "Chacona de la Partita n.º 2 en re menor, BWV 1004 (arr. U. Matthey)",
+      "composerName": "Johann Sebastian Bach"
     },
     {
-      "title": "Variaciones sobre \"Ah vous dirai-je, maman\" para teclado en do mayor K 265 (arreglo de B. Vlhaek)",
+      "title": "Improvisación I: Fantasía",
+      "composerName": "Bruno Vlahek"
+    },
+    {
+      "title": "Doce variaciones sobre «Ah vous dirai-je, maman», K 265 (arr. B. Vlahek)",
       "composerName": "Wolfgang Amadeus Mozart"
     },
     {
-      "title": "Années de pèlerinage, deuxième année, Italie (Años de peregrinación, segundo año, Italia) para piano S 161",
+      "title": "Improvisación en mi bemol menor",
+      "composerName": "Nadia Boulanger"
+    },
+    {
+      "title": "Sposalizio, de Années de pèlerinage II, S 161 (arr. Edwin Lemare)",
       "composerName": "Franz Liszt"
     },
     {
-      "title": "Satyagraha (arreglo para teclado de M. Riesman)",
+      "title": "Toccata digital improvisada",
+      "composerName": "Bruno Vlahek"
+    },
+    {
+      "title": "Satyagraha: Conclusión (arr. M. Riesman)",
       "composerName": "Philip Glass"
     }
   ],
   "eras": [
+    "baroque",
     "classical",
     "romantic",
+    "twentieth",
     "contemporary"
   ],
   "formats": [
-    "organ"
+    "organ",
+    "recital"
   ],
   "kind": "alternative",
   "access": "unknown",

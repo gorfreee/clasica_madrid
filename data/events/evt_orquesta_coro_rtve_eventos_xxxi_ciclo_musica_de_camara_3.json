@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_3",
   "slug": "xxxi-ciclo-musica-de-camara-3",
-  "title": "XXXI Ciclo Música de Cámara",
+  "title": "XXXI Ciclo Música de Cámara — De la espiritualidad antigua a la emoción contemporánea",
   "status": "scheduled",
   "venueId": "ven_teatro_monumental",
   "organizerIds": [],
@@ -16,6 +16,10 @@
     }
   ],
   "performers": [
+    {
+      "name": "Voces tempori",
+      "role": "ensemble"
+    },
     {
       "name": "Silvia Naranjo"
     },
@@ -32,15 +36,117 @@
       "name": "Enrique Torres"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Tomás Luis de Victoria"
+    },
+    {
+      "name": "Thomas Tallis"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Anton Bruckner"
+    },
+    {
+      "name": "Josef Rheinberger"
+    },
+    {
+      "name": "Morten Lauridsen"
+    },
+    {
+      "name": "Javier Busto"
+    },
+    {
+      "name": "Ricardo Lafuente"
+    },
+    {
+      "name": "Bernat Vivancos"
+    },
+    {
+      "name": "Kim André Arnesen"
+    },
+    {
+      "name": "Ramón Noble"
+    },
+    {
+      "name": "Coldplay"
+    },
+    {
+      "name": "Roberto Iniesta"
+    }
+  ],
+  "works": [
+    {
+      "title": "Ubi caritas (canto anónimo)"
+    },
+    {
+      "title": "O magnum mysterium",
+      "composerName": "Tomás Luis de Victoria"
+    },
+    {
+      "title": "If ye love me",
+      "composerName": "Thomas Tallis"
+    },
+    {
+      "title": "Tourdion (anónimo, Francia, siglo XVI)"
+    },
+    {
+      "title": "Ave verum corpus",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Locus iste",
+      "composerName": "Anton Bruckner"
+    },
+    {
+      "title": "Abendlied",
+      "composerName": "Josef Rheinberger"
+    },
+    {
+      "title": "O nata lux",
+      "composerName": "Morten Lauridsen"
+    },
+    {
+      "title": "Habanera a tu lado",
+      "composerName": "Javier Busto"
+    },
+    {
+      "title": "Habanera salada",
+      "composerName": "Ricardo Lafuente"
+    },
+    {
+      "title": "El cant dels ocells",
+      "composerName": "Bernat Vivancos"
+    },
+    {
+      "title": "Even when he is silent",
+      "composerName": "Kim André Arnesen"
+    },
+    {
+      "title": "La llorona",
+      "composerName": "Ramón Noble"
+    },
+    {
+      "title": "Viva la vida",
+      "composerName": "Coldplay"
+    },
+    {
+      "title": "Si te vas",
+      "composerName": "Roberto Iniesta"
+    }
+  ],
   "eras": [
+    "early",
     "renaissance",
     "classical",
-    "romantic"
+    "romantic",
+    "twentieth",
+    "contemporary"
   ],
   "formats": [
-    "chamber"
+    "choral"
   ],
   "kind": "established",
   "access": "paid",

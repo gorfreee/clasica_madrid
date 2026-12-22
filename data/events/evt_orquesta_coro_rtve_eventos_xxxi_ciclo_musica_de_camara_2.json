@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_2",
   "slug": "xxxi-ciclo-musica-de-camara-2",
-  "title": "XXXI Ciclo Música de Cámara",
+  "title": "XXXI Ciclo Música de Cámara — Vínculos y ausencias: el ciclo de la vida",
   "status": "scheduled",
   "venueId": "ven_teatro_monumental",
   "organizerIds": [],
@@ -16,6 +16,10 @@
     }
   ],
   "performers": [
+    {
+      "name": "Floreus",
+      "role": "ensemble"
+    },
     {
       "name": "Raquel González Albarrán"
     },
@@ -35,10 +39,34 @@
       "name": "Juan Pérez de Albéniz"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Robert Schumann"
+    },
+    {
+      "name": "Giacomo Puccini"
+    },
+    {
+      "name": "Franz Schubert"
+    }
+  ],
+  "works": [
+    {
+      "title": "Frauenliebe und Leben (arr. Aribert Reimann)",
+      "composerName": "Robert Schumann"
+    },
+    {
+      "title": "Crisantemi para cuarteto de cuerda",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "Winterreise, D 911 (selección, arr. Richard Krug)",
+      "composerName": "Franz Schubert"
+    }
+  ],
   "eras": [
-    "romantic"
+    "romantic",
+    "twentieth"
   ],
   "formats": [
     "chamber",

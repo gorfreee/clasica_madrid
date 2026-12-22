@@ -102,8 +102,7 @@
     }
   ],
   "eras": [
-    "romantic",
-    "twentieth"
+    "romantic"
   ],
   "formats": [
     "recital",
@@ -115,7 +114,7 @@
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/24055",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-22",
       "externalId": "24055"
     },
     {
@@ -126,5 +125,5 @@
     }
   ],
   "primarySourceId": "src_cndm",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-22"
 }

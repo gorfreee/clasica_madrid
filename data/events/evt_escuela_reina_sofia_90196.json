@@ -17,19 +17,24 @@
   ],
   "performers": [
     {
-      "name": "Elizaveta Kliuchereva"
+      "name": "Elizaveta Kliuchereva",
+      "role": "soloist"
     },
     {
-      "name": "Carla Isabel Gómez"
+      "name": "Carla Isabel Gómez del Pulgar",
+      "role": "soloist"
     },
     {
-      "name": "Teodora Oprisor"
+      "name": "Teodora Oprisor",
+      "role": "soloist"
     },
     {
-      "name": "Belén Herrero"
+      "name": "Belén Herrero Pérez",
+      "role": "soloist"
     },
     {
-      "name": "Matheus Alvarenga Diniz"
+      "name": "Matheus Alvarenga Diniz",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -44,6 +49,9 @@
     },
     {
       "name": "Óscar Esplá"
+    },
+    {
+      "name": "Matilde Salvador"
     },
     {
       "name": "Ernesto Halffter"
@@ -71,6 +79,10 @@
       "composerName": "Óscar Esplá"
     },
     {
+      "title": "Cinc cançons de bres",
+      "composerName": "Matilde Salvador"
+    },
+    {
       "title": "6 Canciones portuguesas para voz y piano",
       "composerName": "Ernesto Halffter"
     }
@@ -78,7 +90,9 @@
   "eras": [
     "twentieth"
   ],
-  "formats": [],
+  "formats": [
+    "recital"
+  ],
   "kind": "alternative",
   "access": "free",
   "citations": [

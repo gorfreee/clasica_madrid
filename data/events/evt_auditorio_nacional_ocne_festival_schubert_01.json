@@ -17,7 +17,8 @@
   ],
   "performers": [
     {
-      "name": "Orquesta Nacional de España"
+      "name": "Orquesta Nacional de España",
+      "role": "orchestra"
     },
     {
       "name": "Kent Nagano",
@@ -62,7 +63,8 @@
     "romantic"
   ],
   "formats": [
-    "symphonic"
+    "symphonic",
+    "chamber"
   ],
   "kind": "established",
   "access": "paid",

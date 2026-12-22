@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_7",
   "slug": "xxxi-ciclo-musica-de-camara-7",
-  "title": "XXXI Ciclo Música de Cámara",
+  "title": "XXXI Ciclo Música de Cámara — La canción de la tierra: el último adiós",
   "status": "scheduled",
   "venueId": "ven_teatro_monumental",
   "organizerIds": [],
@@ -17,7 +17,8 @@
   ],
   "performers": [
     {
-      "name": "Ensemble de cámara OCRTVE"
+      "name": "Ensemble de cámara OCRTVE",
+      "role": "ensemble"
     },
     {
       "name": "Raúl Benavent",
@@ -67,10 +68,22 @@
     },
     {
       "name": "César Arrieta"
+    },
+    {
+      "name": "David Fernández"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Gustav Mahler"
+    }
+  ],
+  "works": [
+    {
+      "title": "La canción de la tierra",
+      "composerName": "Gustav Mahler"
+    }
+  ],
   "eras": [
     "romantic"
   ],

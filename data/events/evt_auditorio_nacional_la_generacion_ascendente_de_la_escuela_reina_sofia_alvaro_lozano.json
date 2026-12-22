@@ -15,7 +15,12 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Álvaro Lozano Cames",
+      "role": "soloist"
+    }
+  ],
   "composers": [
     {
       "name": "Robert Schumann"
@@ -56,13 +61,12 @@
     }
   ],
   "eras": [
-    "baroque",
     "classical",
     "romantic",
     "twentieth"
   ],
   "formats": [
-    "chamber"
+    "recital"
   ],
   "kind": "established",
   "access": "paid",
@@ -72,6 +76,12 @@
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/la-generacion-ascendente-de-la-escuela-reina-sofia-alvaro-lozano",
       "checkedAt": "2026-12-21",
       "externalId": "la-generacion-ascendente-de-la-escuela-reina-sofia-alvaro-lozano"
+    },
+    {
+      "sourceId": "src_escuela_superior_musica_reina_sofia",
+      "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/alvaro-lozano-violonchelo",
+      "checkedAt": "2026-12-21",
+      "externalId": "90153"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_6",
   "slug": "xxxi-ciclo-musica-de-camara-6",
-  "title": "XXXI Ciclo Música de Cámara",
+  "title": "XXXI Ciclo Música de Cámara — El crisol de la música de cámara del siglo XX: nonetos",
   "status": "scheduled",
   "venueId": "ven_teatro_monumental",
   "organizerIds": [],
@@ -17,7 +17,8 @@
   ],
   "performers": [
     {
-      "name": "Ennea ensemble"
+      "name": "Ennea ensemble",
+      "role": "ensemble"
     },
     {
       "name": "Arantxa Lavín"
@@ -55,10 +56,36 @@
   ],
   "composers": [
     {
+      "name": "Francis Poulenc"
+    },
+    {
+      "name": "Arnold Bax"
+    },
+    {
+      "name": "Ernst Krenek"
+    },
+    {
       "name": "Bohuslav Martinů"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Mouvements perpétuels",
+      "composerName": "Francis Poulenc"
+    },
+    {
+      "title": "Nonet",
+      "composerName": "Arnold Bax"
+    },
+    {
+      "title": "Música sinfónica para nueve solistas, op. 11",
+      "composerName": "Ernst Krenek"
+    },
+    {
+      "title": "Nonet H. 374",
+      "composerName": "Bohuslav Martinů"
+    }
+  ],
   "eras": [
     "twentieth"
   ],

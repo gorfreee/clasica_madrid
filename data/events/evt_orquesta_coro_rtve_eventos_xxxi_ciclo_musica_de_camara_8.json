@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_8",
   "slug": "xxxi-ciclo-musica-de-camara-8",
-  "title": "XXXI Ciclo Música de Cámara",
+  "title": "XXXI Ciclo Música de Cámara — Exilios internos femeninos en América en la primera mitad del siglo XX",
   "status": "scheduled",
   "venueId": "ven_teatro_monumental",
   "organizerIds": [],
@@ -17,7 +17,8 @@
   ],
   "performers": [
     {
-      "name": "Quinteto Price-Beach"
+      "name": "Quinteto Price-Beach",
+      "role": "ensemble"
     },
     {
       "name": "Marta Hernando"
@@ -37,10 +38,22 @@
   ],
   "composers": [
     {
-      "name": "Allegro Allegro"
+      "name": "Florence Beatrice Price"
+    },
+    {
+      "name": "Amy Beach"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Quinteto con piano en la menor",
+      "composerName": "Florence Beatrice Price"
+    },
+    {
+      "title": "Quinteto con piano en fa sostenido menor, op. 67",
+      "composerName": "Amy Beach"
+    }
+  ],
   "eras": [
     "romantic",
     "twentieth"

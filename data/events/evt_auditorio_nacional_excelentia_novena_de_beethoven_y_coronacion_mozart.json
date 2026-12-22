@@ -17,10 +17,12 @@
   ],
   "performers": [
     {
-      "name": "Sociedad Coral Excelentia de Madrid"
+      "name": "Sociedad Coral Excelentia de Madrid",
+      "role": "choir"
     },
     {
-      "name": "Orquesta Clásica Santa Cecilia"
+      "name": "Orquesta Clásica Santa Cecilia",
+      "role": "orchestra"
     },
     {
       "name": "Kynan Jones",
@@ -62,7 +64,8 @@
     "romantic"
   ],
   "formats": [
-    "symphonic"
+    "symphonic",
+    "choral"
   ],
   "kind": "established",
   "access": "paid",

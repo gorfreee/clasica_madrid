@@ -17,31 +17,152 @@
   ],
   "performers": [
     {
-      "name": "Ruth Terán"
+      "name": "Ruth Terán",
+      "role": "soloist"
     },
     {
-      "name": "Miguel Borrallo"
+      "name": "Miguel Borrallo",
+      "role": "soloist"
     },
     {
-      "name": "Manuel Mas"
+      "name": "Manuel Mas",
+      "role": "soloist"
     },
     {
-      "name": "«Mallorca» de I.Albéniz"
+      "name": "José Ramón Martín",
+      "role": "soloist"
     }
   ],
   "composers": [
     {
-      "name": "A. Williams"
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Gioachino Rossini"
+    },
+    {
+      "name": "Giacomo Puccini"
+    },
+    {
+      "name": "Francisco Asenjo Barbieri"
+    },
+    {
+      "name": "Reveriano Soutullo y Juan Vert"
+    },
+    {
+      "name": "Federico Moreno Torroba"
+    },
+    {
+      "name": "José Serrano"
+    },
+    {
+      "name": "Agustín Lara"
+    },
+    {
+      "name": "Jacinto Guerrero"
+    },
+    {
+      "name": "Adolphe Adam"
+    },
+    {
+      "name": "Irving Berlin"
+    },
+    {
+      "name": "Isaac Albéniz"
     }
   ],
-  "works": [],
-  "eras": [],
+  "works": [
+    {
+      "title": "Un’aura amorosa (Così fan tutte)",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Largo al factotum (El barbero de Sevilla)",
+      "composerName": "Gioachino Rossini"
+    },
+    {
+      "title": "O mio babbino caro (Gianni Schicchi)",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "O Mimì, tu più non torni (La bohème)",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "Quando me’n vo’ (La bohème)",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "Nessun dorma (Turandot)",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "Là ci darem la mano (Don Giovanni)",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "O soave fanciulla (La bohème)",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "Canción de Paloma (El barberillo de Lavapiés)",
+      "composerName": "Francisco Asenjo Barbieri"
+    },
+    {
+      "title": "Bella enamorada (El último romántico)",
+      "composerName": "Reveriano Soutullo y Juan Vert"
+    },
+    {
+      "title": "En mi tierra extremeña (Luisa Fernanda)",
+      "composerName": "Federico Moreno Torroba"
+    },
+    {
+      "title": "Qué te importa que no venga (Los claveles)",
+      "composerName": "José Serrano"
+    },
+    {
+      "title": "Granada",
+      "composerName": "Agustín Lara"
+    },
+    {
+      "title": "Mi aldea (Los gavilanes)",
+      "composerName": "Jacinto Guerrero"
+    },
+    {
+      "title": "Déjame besar tu mano generosa (La dolorosa)",
+      "composerName": "José Serrano"
+    },
+    {
+      "title": "Cantique de Noël",
+      "composerName": "Adolphe Adam"
+    },
+    {
+      "title": "Adeste Fideles"
+    },
+    {
+      "title": "White Christmas",
+      "composerName": "Irving Berlin"
+    },
+    {
+      "title": "It’s the Most Wonderful Time of the Year"
+    },
+    {
+      "title": "Mallorca",
+      "composerName": "Isaac Albéniz"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic",
+    "twentieth"
+  ],
   "formats": [
-    "chamber",
-    "early-music"
+    "recital",
+    "opera",
+    "zarzuela"
   ],
   "kind": "established",
-  "access": "unknown",
+  "access": "paid",
   "citations": [
     {
       "sourceId": "src_auditorio_nacional",

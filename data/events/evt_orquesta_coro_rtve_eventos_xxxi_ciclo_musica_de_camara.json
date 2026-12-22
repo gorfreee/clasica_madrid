@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara",
   "slug": "xxxi-ciclo-musica-de-camara-10",
-  "title": "XXXI Ciclo Música de Cámara",
+  "title": "XXXI Ciclo Música de Cámara — La música de cámara de los otros románticos",
   "status": "scheduled",
   "venueId": "ven_teatro_monumental",
   "organizerIds": [],
@@ -16,6 +16,10 @@
     }
   ],
   "performers": [
+    {
+      "name": "Alia classica música",
+      "role": "ensemble"
+    },
     {
       "name": "Iván López"
     },
@@ -41,8 +45,24 @@
       "name": "Manuel Fernández"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Giovanni Bottesini"
+    },
+    {
+      "name": "Ferdinand Thieriot"
+    }
+  ],
+  "works": [
+    {
+      "title": "Gran Quinteto en do menor, op. 99",
+      "composerName": "Giovanni Bottesini"
+    },
+    {
+      "title": "Octeto en si bemol mayor, op. 62",
+      "composerName": "Ferdinand Thieriot"
+    }
+  ],
   "eras": [
     "romantic"
   ],

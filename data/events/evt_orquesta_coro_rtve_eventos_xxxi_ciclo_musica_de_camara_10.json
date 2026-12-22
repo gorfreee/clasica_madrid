@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_10",
   "slug": "xxxi-ciclo-musica-de-camara",
-  "title": "XXXI Ciclo Música de Cámara",
+  "title": "XXXI Ciclo Música de Cámara — Crucifixus: catorce estaciones a capela",
   "status": "scheduled",
   "venueId": "ven_teatro_monumental",
   "organizerIds": [],
@@ -16,6 +16,10 @@
     }
   ],
   "performers": [
+    {
+      "name": "Los bardos corales",
+      "role": "ensemble"
+    },
     {
       "name": "José Ángel Silva",
       "role": "conductor"
@@ -39,15 +43,111 @@
       "name": "José Ángel Silva"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Thomas Tallis"
+    },
+    {
+      "name": "Anton Bruckner"
+    },
+    {
+      "name": "Tomás Luis de Victoria"
+    },
+    {
+      "name": "Giovanni Pierluigi da Palestrina"
+    },
+    {
+      "name": "Ola Gjeilo"
+    },
+    {
+      "name": "Maurice Duruflé"
+    },
+    {
+      "name": "Francis Poulenc"
+    },
+    {
+      "name": "Pau Casals"
+    },
+    {
+      "name": "William Byrd"
+    },
+    {
+      "name": "Antonio Lotti"
+    },
+    {
+      "name": "Albert Alcaraz"
+    },
+    {
+      "name": "Gustav Holst"
+    }
+  ],
+  "works": [
+    {
+      "title": "Why fum’th in fight",
+      "composerName": "Thomas Tallis"
+    },
+    {
+      "title": "Christus factus est",
+      "composerName": "Anton Bruckner"
+    },
+    {
+      "title": "Vere languores nostros",
+      "composerName": "Tomás Luis de Victoria"
+    },
+    {
+      "title": "Stabat Mater",
+      "composerName": "Giovanni Pierluigi da Palestrina"
+    },
+    {
+      "title": "Ubi Caritas",
+      "composerName": "Ola Gjeilo"
+    },
+    {
+      "title": "Notre Père",
+      "composerName": "Maurice Duruflé"
+    },
+    {
+      "title": "Timor et tremor",
+      "composerName": "Francis Poulenc"
+    },
+    {
+      "title": "O vos omnes",
+      "composerName": "Pau Casals"
+    },
+    {
+      "title": "Vinea mea electa",
+      "composerName": "Francis Poulenc"
+    },
+    {
+      "title": "Civitas sancti tui",
+      "composerName": "William Byrd"
+    },
+    {
+      "title": "Crucifixus",
+      "composerName": "Antonio Lotti"
+    },
+    {
+      "title": "Tenebrae factae sunt",
+      "composerName": "Francis Poulenc"
+    },
+    {
+      "title": "Ecce quomodo moritur",
+      "composerName": "Albert Alcaraz"
+    },
+    {
+      "title": "Nunc dimittis",
+      "composerName": "Gustav Holst"
+    }
+  ],
   "eras": [
     "renaissance",
+    "baroque",
     "romantic",
-    "twentieth"
+    "twentieth",
+    "contemporary"
   ],
   "formats": [
-    "chamber"
+    "choral"
   ],
   "kind": "established",
   "access": "paid",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_orquesta_coro_rtve_eventos_xxxi_ciclo_musica_de_camara_5",
   "slug": "xxxi-ciclo-musica-de-camara-5",
-  "title": "XXXI Ciclo Música de Cámara",
+  "title": "XXXI Ciclo Música de Cámara — Sicut dolor meus",
   "status": "scheduled",
   "venueId": "ven_teatro_monumental",
   "organizerIds": [],
@@ -17,7 +17,8 @@
   ],
   "performers": [
     {
-      "name": "Aequus ensemble"
+      "name": "Aequus ensemble",
+      "role": "ensemble"
     },
     {
       "name": "Raquel González"
@@ -32,15 +33,65 @@
       "name": "Víctor Perea García"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Claudio Monteverdi"
+    },
+    {
+      "name": "Carlo Gesualdo"
+    },
+    {
+      "name": "Felipe Anerio"
+    },
+    {
+      "name": "Francisco Guerrero"
+    },
+    {
+      "name": "Dietrich Buxtehude"
+    },
+    {
+      "name": "Giacomo Carissimi"
+    }
+  ],
+  "works": [
+    {
+      "title": "Adoramus te Christe",
+      "composerName": "Claudio Monteverdi"
+    },
+    {
+      "title": "Lamento della Ninfa",
+      "composerName": "Claudio Monteverdi"
+    },
+    {
+      "title": "O vos omnes",
+      "composerName": "Carlo Gesualdo"
+    },
+    {
+      "title": "Christus factus est",
+      "composerName": "Felipe Anerio"
+    },
+    {
+      "title": "Si tus penas no pruebo",
+      "composerName": "Francisco Guerrero"
+    },
+    {
+      "title": "Membra Jesu Nostri (selección)",
+      "composerName": "Dietrich Buxtehude"
+    },
+    {
+      "title": "Plorate filii Israel, de Jephte",
+      "composerName": "Giacomo Carissimi"
+    }
+  ],
   "eras": [
+    "renaissance",
     "baroque"
   ],
   "formats": [
     "choral",
     "chamber",
-    "organ"
+    "organ",
+    "early-music"
   ],
   "kind": "established",
   "access": "paid",

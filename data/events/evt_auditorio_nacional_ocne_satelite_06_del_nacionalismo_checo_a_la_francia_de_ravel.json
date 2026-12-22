@@ -5,7 +5,9 @@
   "title": "OCNE. Satélite 06 Del Nacionalismo Checo a la Francia de Ravel",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_camara",
-  "organizerIds": [],
+  "organizerIds": [
+    "org_ocne"
+  ],
   "seriesId": null,
   "occurrences": [
     {
@@ -71,8 +73,13 @@
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/ocne-satelite-06-del-nacionalismo-checo-a-la-francia-de-ravel",
       "checkedAt": "2026-11-21",
       "externalId": "0355e2623c5b47e79aa1fa899cec3a9e"
+    },
+    {
+      "sourceId": "src_ocne",
+      "url": "https://ocne.inaem.gob.es/abonos/tipos-de-abono/satelites",
+      "checkedAt": "2026-12-22"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-22"
 }
