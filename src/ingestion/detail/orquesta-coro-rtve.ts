@@ -1,12 +1,17 @@
 import { parseObservedDateTime, parseObservedTime } from '../dates.ts';
 import { flattenHtmlBlocks, decodeHtmlEntities, stripTags } from '../html.ts';
+import { stripTrailingBiographicalYears } from '../knowledge/composers.ts';
 import {
   hasComposerYears,
+  isUnreliableComposerName,
+  looksLikeComposerLine,
   looksLikeEnsembleName,
+  looksLikeMovementLine,
   looksLikePartHeader,
   looksLikeProgramHeader,
+  looksLikeWorkLine,
 } from '../observed-cleanup.ts';
-import { normalizePersonList, type ObservedFactPatch, type ObservedPerson } from '../observed.ts';
+import { composersFromWorks, normalizePersonList, normalizeWorkList, type ObservedFactPatch, type ObservedPerson, type ObservedWork } from '../observed.ts';
 import type { RawEvent, RawOccurrence } from '../types.ts';
 import { parseAuditorioPersonCredits } from './auditorio-segments.ts';
 
@@ -63,7 +68,9 @@ export function parseRtveDetail(event: RawEvent, body: string): ObservedFactPatc
   const description = stripTags(content) || undefined;
   const lines = flattenHtmlBlocks(content).split('\n').map((line) => line.trim()).filter(Boolean);
   const programStart = lines.findIndex(isRtveProgramFrontier);
-  const programText = programStart >= 0 ? lines.slice(programStart).join(' ') : undefined;
+  const chamber = event.observed.categoryText === 'Conciertos de Radio Clásica'
+    ? extractRtveChamberProgramme(content) : undefined;
+  const programText = chamber ? chamber.programText : (programStart >= 0 ? lines.slice(programStart).join(' ') : undefined);
   return {
     occurrences: [...occurrences.values()].sort((a, b) => `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`)),
     // This is the theatre's own on-site catalogue (linked by RTVE), not the
@@ -73,9 +80,119 @@ export function parseRtveDetail(event: RawEvent, body: string): ObservedFactPatc
     description,
     ...(programText ? { programText } : {}),
     performers: extractRtvePerformers(content),
-    // Composers and works stay with the common pipeline: names in the programme
-    // are preserved as text rather than guessed from bold type.
+    ...(chamber ? { composers: chamber.composers, works: chamber.works } : {}),
   };
+}
+
+/**
+ * Radio Clásica's chamber fichas use a stable programme grammar: the first
+ * paragraph is the group and (optionally) the concert subtitle; each author
+ * starts a paragraph with a lifespan, followed by the work on a new line.
+ * A heading alone can own the following indented paragraph (several songs).
+ * Once a work is named, subsequent standalone paragraphs may be movements,
+ * liner notes, or biographies. Neither their titles nor people are inferred.
+ * The complete editorial copy remains in description.
+ */
+function extractRtveChamberProgramme(html: string): Pick<ObservedFactPatch, 'programText' | 'composers' | 'works'> {
+  const paragraphs = [...html.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/gi)]
+    .map((match) => ({ attrs: match[1]!, lines: match[2]!.split(/<br\s*\/?>/i)
+      .map((html) => ({ text: stripTags(html), italic: /<em\b[^>]*>.+?<\/em>/is.test(html) }))
+      .filter((line) => line.text) }))
+    .filter((paragraph) => paragraph.lines.length > 0);
+  const header = paragraphs[0]?.lines;
+  // The actual heading (not a guessed event title) is retained as a separate
+  // programme label. The H1/listing title remains the identity authority.
+  const subtitle = header?.length === 2 && !rtveChamberAuthor(header[0]!) &&
+    !parseRtveCreditLine(header[0]!.text, true).length && /\p{Lu}/u.test(header[1]!.text) &&
+    !/\p{Ll}/u.test(header[1]!.text) && !hasComposerYears(header[1]!.text) ? header[1]!.text : undefined;
+  const programme: string[] = [];
+  let previousAuthor: RtveChamberAuthor | undefined;
+  const works: ObservedWork[] = [];
+  let pending: RtveChamberAuthor | undefined;
+
+  const addWork = (line: string, author: RtveChamberAuthor): boolean => {
+    if (rtveChamberProse(line) || !looksLikeWorkLine(line) || looksLikeMovementLine(line) ||
+      parseRtveCreditLine(line, true).length ||
+      /^(?:allegro|adagio|andante|andantino|presto|largo|lento|vivace|moderato|scherzo|finale)\b/i.test(line)) return false;
+    if (author !== previousAuthor && (author.composerName || author.anonymous)) programme.push(author.heading);
+    previousAuthor = author;
+    programme.push(line);
+    works.push({ title: line, ...(author.composerName ? { composerName: author.composerName } : {}) });
+    return true;
+  };
+
+  for (const paragraph of paragraphs) {
+    const [first, ...rest] = paragraph.lines;
+    const author = rtveChamberAuthor(first!);
+    if (author) {
+      if (rest[0] && rtveChamberProse(rest[0].text)) break;
+      pending = undefined;
+      if (!rest.length) { pending = author; continue; }
+      // A second composer/anonymous header in one paragraph resets the
+      // attribution, as does each new paragraph. Any extra unlabelled lines
+      // in this block belong to that work, not new independent works.
+      let current = author;
+      let readTitle = false;
+      for (const line of rest) {
+        const next = rtveChamberAuthor(line);
+        if (next) {
+          current = next;
+          readTitle = false;
+        } else if (!readTitle) {
+          addWork(line.text, current);
+          readTitle = true;
+        }
+      }
+      if (!readTitle) pending = current;
+      continue;
+    }
+    if (works.length && (paragraph.lines.some((line) => rtveChamberProse(line.text)) ||
+      parseRtveCreditLine(first!.text, true).length)) break;
+    if (pending && /\bpadding-left\s*:/i.test(paragraph.attrs)) {
+      // An indented block immediately after a bare composer heading lists
+      // their works. The same indentation after a named work is a movement
+      // list and is deliberately never attached as independent works.
+      for (const line of paragraph.lines) addWork(line.text, pending);
+    }
+    pending = undefined;
+  }
+  const normalizedWorks = normalizeWorkList(works);
+  return {
+    ...(programme.length ? { programText: [...(subtitle ? [subtitle] : []), ...programme].join('\n') } : {}),
+    composers: composersFromWorks(normalizedWorks),
+    works: normalizedWorks,
+  };
+}
+
+type RtveChamberAuthor = { heading: string; composerName?: string; anonymous?: true };
+
+function rtveChamberAuthor({ text: line, italic }: { text: string; italic: boolean }): RtveChamberAuthor | undefined {
+  if (/^(?:canto an[oó]nimo|an[oó]nimo(?:,\s*.+)?)$/i.test(line)) return { heading: line, anonymous: true };
+  const name = stripTrailingBiographicalYears(line);
+  if (name === line || isUnreliableComposerName(name)) return undefined;
+  // Birth-year-only headings must be italicized; without that structural
+  // evidence a title with a composition year is not a composer heading.
+  if (!italic && !/\(\s*\d{4}\s*[-–—]/u.test(line)) return undefined;
+  // The source also gives birth years for living composers with three or
+  // more given/surname parts. A complete person-shaped heading is evidence
+  // here, unlike the same fragment in unconstrained prose or a work title.
+  const words = name.split(/\s+/);
+  if (looksLikeComposerLine(line) || (words.length >= 2 && words.length <= 5 &&
+      !/^(?:el|la|los|las|le|les|the|un|una|allegro|adagio|andante)\b/i.test(name) &&
+      words.every((word, index) => /^\p{Lu}[\p{L}.’'-]*$/u.test(word) ||
+        (index > 0 && /^(?:de|del|da|di|van|von)$/i.test(word))))) {
+    return { heading: line, composerName: name };
+  }
+  // An unrecognized one-word attribution (e.g. a band) may name a work,
+  // but does not establish a personal composer identity. The credit remains
+  // verbatim in description, not in the composer-attribution input.
+  if (/^\p{Lu}[\p{Ll}’'-]+$/u.test(name) && !/^(?:allegro|adagio|andante|presto|largo|lento|vivace|finale)$/i.test(name)) return { heading: line };
+  return undefined;
+}
+
+function rtveChamberProse(line: string): boolean {
+  return line.length > 180 || line.split(/\s+/).length > 24 ||
+    /^(?:una de las obras|este concierto|esta propuesta|en este programa|(?:naci[oó]|nacid[oa])\b)/i.test(line);
 }
 
 const RTVE_ROLE =

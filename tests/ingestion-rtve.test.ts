@@ -3,6 +3,11 @@ import path from 'node:path';
 import os from 'node:os';
 import { describe, expect, it } from 'vitest';
 import { orquestaCoroRtveAdapter as adapter } from '../src/ingestion/sources/orquesta-coro-rtve.ts';
+import { enrichNormalizedEvent } from '../src/ingestion/enrich-normalized.ts';
+import { normalizeRawEvent } from '../src/ingestion/normalize.ts';
+import { mergeObserved } from '../src/ingestion/observed.ts';
+import { composerAiHasUsableEvidence } from '../src/ingestion/classification/ai-metadata.ts';
+import { canonicalizeComposerList } from '../src/ingestion/composer-name.ts';
 import { canonicalizePerformerList } from '../src/ingestion/classification/performer-role.ts';
 import { parseRtveDetail, rtveBlocks, rtveConcertUrl } from '../src/ingestion/detail/orquesta-coro-rtve.ts';
 import { getSourceDefinition } from '../src/ingestion/registry.ts';
@@ -100,6 +105,71 @@ describe('RTVE / Monumental ficha', () => {
     expect(patch).not.toHaveProperty('composers');
     expect(patch).not.toHaveProperty('eligibility');
     expect(patch).not.toHaveProperty('eventStatus');
+  });
+
+  it('reads the Radio Clásica chamber heading and complete works without mistaking movements or biographies for composers', async () => {
+    const event = await sample();
+    event.observed.categoryText = 'Conciertos de Radio Clásica';
+    const base = await fixture('detail-symphonic');
+    const content = rtveBlocks(base, 'section', 'box-content')[0]!;
+    const patch = parseRtveDetail(event, base.replace(content, `
+      <p>Quinteto Price-Beach<br />EXILIOS INTERNOS FEMENINOS EN AMÉRICA</p>
+      <p>Florence Beatrice Price (1887 -1953)<br />Quinteto con piano en La menor</p>
+      <p>Allegro non troppo<br />Andante con moto<br />Juba. Allegro<br />Allegro – Coda</p>
+      <p>Amy Beach (1867-1944)<br />Quinteto con piano Fa # menor Op.67</p>
+      <p>Adagio Allegro moderato<br />Adagio espressivo</p>
+      <p>Entre el Siglo XIX y XX las concepciones sobre los roles de género en Europa y en América no contemplaban la música como una profesión adecuada para las mujeres, sino, en palabras de Fanny Mendelssohn, como un ornamento.</p>
+      <p>Fanny Mendelssohn (1805-1847)<br />Una obra citada sólo en la biografía</p>
+      <p><strong>Marta Hernando</strong>, violín</p>`));
+    expect(patch.programText?.split('\n')).toEqual([
+      'EXILIOS INTERNOS FEMENINOS EN AMÉRICA',
+      'Florence Beatrice Price (1887 -1953)', 'Quinteto con piano en La menor',
+      'Amy Beach (1867-1944)', 'Quinteto con piano Fa # menor Op.67',
+    ]);
+    expect(patch.works).toEqual([
+      { title: 'Quinteto con piano en La menor', composerName: 'Florence Beatrice Price' },
+      { title: 'Quinteto con piano Fa # menor Op.67', composerName: 'Amy Beach' },
+    ]);
+    expect(patch.description).toContain('Allegro');
+    expect(patch.description).toContain('Fanny Mendelssohn');
+    const normalized = enrichNormalizedEvent(normalizeRawEvent({ ...event, observed: {
+      ...mergeObserved(event.observed, patch), occurrences: patch.occurrences!,
+    } })!);
+    expect(normalized.composers).toEqual([{ name: 'Florence Beatrice Price' }, { name: 'Amy Beach' }]);
+    expect(composerAiHasUsableEvidence(normalized)).toBe(false);
+    expect(normalized.title).toBe(event.observed.title);
+  });
+
+  it('keeps distinct songs under an explicit chamber composer, omits standalone movements and never infers an anonymous or group author', async () => {
+    const event = await sample();
+    event.observed.categoryText = 'Conciertos de Radio Clásica';
+    const base = await fixture('detail-symphonic');
+    const content = rtveBlocks(base, 'section', 'box-content')[0]!;
+    const patch = parseRtveDetail(event, base.replace(content, `
+      <p><strong>Aequus ensemble</strong><br />SICUT DOLOR MEUS</p>
+      <p><em>Monteverdi (1567-1643)</em></p>
+      <p style="padding-left: 40px;">Adoramus Te Christe.<br />Lamento della Ninfa</p>
+      <p><em>Dietrich Buxtehude (1637-1707)</em><br />Membra Jesu Nostri (selección)</p>
+      <p>Ad pedes</p><p style="padding-left: 40px;">Sonata<br />Ecce super montes</p>
+      <p>Canto anónimo<br />Ubi caritas<br /><em>Giovanni P. da Palestrina (1525-1594)</em><br />Stabat Mater / Encuentro con María</p>
+      <p><em>Kim André Arnesen (1980)</em><br />Even when he is silent</p>
+      <p><em>Coldplay (2008)</em><br />Viva la vida</p>`));
+    expect(patch.works).toEqual([
+      { title: 'Adoramus Te Christe.', composerName: 'Monteverdi' },
+      { title: 'Lamento della Ninfa', composerName: 'Monteverdi' },
+      { title: 'Membra Jesu Nostri (selección)', composerName: 'Dietrich Buxtehude' },
+      { title: 'Ubi caritas' },
+      { title: 'Stabat Mater / Encuentro con María', composerName: 'Giovanni P. da Palestrina' },
+      { title: 'Even when he is silent', composerName: 'Kim André Arnesen' },
+      { title: 'Viva la vida' },
+    ]);
+    const normalized = enrichNormalizedEvent(normalizeRawEvent({ ...event, observed: {
+      ...mergeObserved(event.observed, patch), occurrences: patch.occurrences!,
+    } })!);
+    expect(canonicalizeComposerList(normalized.composers).map((composer) => composer.name)).toEqual([
+      'Claudio Monteverdi', 'Dietrich Buxtehude', 'Giovanni Pierluigi da Palestrina', 'Kim André Arnesen',
+    ]);
+    expect(composerAiHasUsableEvidence(normalized)).toBe(false);
   });
 
   it('preserves differing times on the same day and does not expand a date range', async () => {
