@@ -1,8 +1,10 @@
-/** Project quotas supplied in AI Studio, with RPM/TPM/RPD safety margins. */
+/** Operational budgets with RPM/TPM/RPD safety margins; see per-model notes. */
 export const GEMINI_DEFAULT_LIMITS: Record<string, ModelLimits> = {
   'gemini-3.8-flash': { rpm: 4, tpm: 200_000, rpd: 18 },
   'gemini-3.7-flash': { rpm: 4, tpm: 200_000, rpd: 18 },
   'gemini-3.6-flash': { rpm: 4, tpm: 200_000, rpd: 18 },
+  // Provisional Helium cap, pending confirmation of the project's live Free quota.
+  'gemini-helium': { rpm: 4, tpm: 200_000, rpd: 18 },
   'gemini-4-hydrogen': { rpm: 4, tpm: 200_000, rpd: 18 },
   'gemini-3.5-flash': { rpm: 4, tpm: 200_000, rpd: 18 },
   'gemini-3-flash-preview': { rpm: 4, tpm: 200_000, rpd: 18 },
@@ -18,6 +20,7 @@ export const GEMINI_DEFAULT_LIMITS: Record<string, ModelLimits> = {
 export const GEMINI_DEFAULT_MODELS = [
   'gemini-3.8-flash',
   'gemini-3.6-flash',
+  'gemini-helium',
   'gemini-4-hydrogen',
   'gemini-3-flash-preview',
   'gemini-3.5-flash-lite',
@@ -56,7 +59,7 @@ export type GeminiModelProfile = {
  * https://ai.google.dev/gemini-api/docs/thinking
  * - 4 Hydrogen, 3.8 / 3.7 Flash and 2.5 Flash: low is the lowest documented level
  *   (minimal is not in the allowed set).
- * - 3.6 / 3.5 Flash, 3-flash-preview, 3.5-flash-lite: minimal.
+ * - Helium (verified 2026-12-22), 3.6 / 3.5 Flash, 3-flash-preview, 3.5-flash-lite: minimal.
  * - Gemma, 2.5 Flash-Lite and unknown IDs: omit thinking_level.
  * gemini-3.1-flash-lite is not in that table (only gemini-3.1-flash-lite-image
  * is). Keep sending `minimal`, which this project previously verified.
@@ -69,6 +72,7 @@ export function thinkingConfigForModel(model: string): GeminiThinkingConfig | un
     case 'gemini-3.7-flash':
     case 'gemini-2.5-flash':
       return { thinking_level: 'low' };
+    case 'gemini-helium':
     case 'gemini-3.6-flash':
     case 'gemini-3.5-flash':
     case 'gemini-3-flash-preview':
