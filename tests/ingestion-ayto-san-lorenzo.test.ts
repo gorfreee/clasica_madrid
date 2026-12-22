@@ -90,6 +90,19 @@ describe('Ayuntamiento de San Lorenzo de El Escorial', () => {
     await expect(paged(body, '{')).rejects.toThrow(/inválida/);
   });
 
+  it('recupera hermanos verificados en la primera página y no conserva identidades contradictorias', async () => {
+    const body = await fixture('listing.html');
+    const malformed = body.replace('occurrence=2026-09-27', 'occurrence=2026-02-30');
+    const partial = await adapter.extract(malformed, listing, ctx).catch(error => error);
+    expect(partial).toBeInstanceOf(IncompleteListingError);
+    expect(partial.events).toHaveLength(2);
+    expect(partial.events.find((event: {externalId?: string}) => event.externalId === '74909')?.observed.occurrences.map((occurrence: {date?: string}) => occurrence.date)).toEqual(['2026-09-26']);
+
+    const conflict = await adapter.extract(body.replace('Exposición: «Libertad captada» obras de Ana C. Scola</a>', 'Otro título</a>'), listing, ctx).catch(error => error);
+    expect(conflict).toBeInstanceOf(IncompleteListingError);
+    expect(conflict.events.map((event: {externalId?: string}) => event.externalId)).toEqual(['74793']);
+  });
+
   it('acepta sólo un vacío explícito y evita solicitar más páginas al rebasar la ventana', async () => {
     const body = await fixture('listing.html');
     const noEvents = body.replace(/<article\b[^>]*class="mec-event-article[\s\S]*?<\/article>/g, '');
@@ -286,7 +299,11 @@ describe('slugs oficiales y cobertura MEC (#396)', () => {
     vi.stubGlobal('fetch', vi.fn(async () => response));
     const error = await adapter.extract(await fixture('listing.html'), listing, ctx).catch(error => error);
     expect(error).toBeInstanceOf(IncompleteListingError);
-    expect(error.events).toHaveLength(2);
+    expect(error.events).toHaveLength(mode === 'tarjeta' ? 3 : 2);
+    if (mode === 'tarjeta') {
+      expect(error.events.some((event: {externalId?: string}) => event.externalId === '74940')).toBe(true);
+      expect(error.events.some((event: {externalId?: string}) => event.externalId === '74826')).toBe(false);
+    }
     expect(error.message).toMatch(/página posterior 2/);
   });
 

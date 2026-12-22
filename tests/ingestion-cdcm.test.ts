@@ -12,7 +12,7 @@ import { loadCatalogFromDir } from '../src/lib/repository/load.ts';
 import { emptyCatalog } from '../src/lib/domain/catalog.ts';
 import { matchEventIdentity } from '../src/ingestion/identity.ts';
 import { IncompleteListingError } from '../src/ingestion/types.ts';
-import type { AdapterContext } from '../src/ingestion/types.ts';
+import type { AdapterContext, RawEvent } from '../src/ingestion/types.ts';
 
 const root = path.join(import.meta.dirname, 'fixtures/ingestion/cdcm');
 const fixture = (name: string) => readFile(path.join(root, `${name}.html`), 'utf8');
@@ -51,9 +51,36 @@ describe('CDCM: programación y fichas actuales', () => {
     });
     it(`${id}: rechaza HTML vacío, portada, tarjetas truncadas y metadatos contradictorios`, async () => {
       const ctx = context(id); const url = ctx.source.urls[0]!; const body = await fixture(file);
+      const cardFailure = await extractCdcm(body.replace('event-card__title-link', 'missing-title-link'), url, ctx).catch(error => error);
+      expect(cardFailure).toBeInstanceOf(IncompleteListingError);
+      expect(cardFailure.events).toHaveLength(count - 1);
       for(const bad of ['', '<html>Access denied</html>', body.replace('CollectionPage', 'WebPage'), body.replace('event-card__title-link', 'missing-title-link'), body.replace('view_path', 'wrong_view_path'), body.replace('view-tdc-show-schedule__pager', 'bad-pager').replace('view-te-show-schedule__pager', 'bad-pager')]) await expect(extractCdcm(bad, url, ctx)).rejects.toThrow(/CDCM/);
     });
   }
+  it('recupera tarjetas verificadas por URL/título sin certificar cobertura ni duplicar un ciclo con un peer perdido', async () => {
+    const ctx = context(); const original = await fixture('canal-list');
+    const complete = await extractCdcm(original, CDCM_CANAL_LIST, ctx);
+    const brokenPeer = original.replace('2 de diciembre de 2026</', '2 de diciembre</');
+    const coverage = vi.fn();
+    const error = await extractCdcm(brokenPeer, CDCM_CANAL_LIST, { ...ctx, reportTemporalCoverage: coverage }).catch(error => error);
+    expect(error).toBeInstanceOf(IncompleteListingError);
+    expect(error.message).toMatch(/año verificable/);
+    expect(coverage).not.toHaveBeenCalled();
+    expect(error.events.map((event: RawEvent) => event.sourceUrl)).toEqual(complete.map(event => event.sourceUrl).filter(url => !url.endsWith('/grupo-enigma-0')));
+    const cycle = error.events.find((event: RawEvent) => event.sourceUrl.endsWith('/xvii-festival-ensembles'));
+    const [hydrated] = await hydrateEvents([cycle], getAdapter(ctx.source.adapterId), { ...ctx, get: offline });
+    expect(hydrated?.hydration).toMatchObject({ status: 'failed', reason: 'source-conflict' });
+
+    const duplicate = original.replace('/oteyza" class="event-card__title-link"', '/grupo-enigma-0" class="event-card__title-link"');
+    const duplicateError = await extractCdcm(duplicate, CDCM_CANAL_LIST, ctx).catch(error => error);
+    expect(duplicateError).toBeInstanceOf(IncompleteListingError);
+    expect(duplicateError.events.map((event: RawEvent) => event.sourceUrl)).toEqual(complete.map(event => event.sourceUrl).filter(url => !/\/(grupo-enigma-0|oteyza)$/.test(url)));
+
+    const missingCard = original.replace(/<article class="event-card" aria-label="Grupo Enigma">[\s\S]*?<\/article>/, '');
+    const missingError = await extractCdcm(missingCard, CDCM_CANAL_LIST, ctx).catch(error => error);
+    expect(missingError).toBeInstanceOf(IncompleteListingError);
+    expect(missingError.events.map((event: RawEvent) => event.sourceUrl)).toEqual(error.events.map((event: RawEvent) => event.sourceUrl));
+  });
   it('lee las horas locales visibles y no confunde las envolventes UTC con funciones a medianoche', async () => {
     for(const [slug, date, time, room] of [['duo-thibaut-garcia-antoine-moriniere', '2027-03-31', '20:00', 'Sala Roja Concha Velasco'], ['laura-sierra-piano', '2027-05-02', '17:00', 'Sala Negra'], ['grupo-enigma-0', '2026-12-02', '19:30', 'Sala Verde']]) {
       const p = parseCdcmDetail(await sample(slug!), await fixture(slug!)); expect(p.occurrences).toEqual([expect.objectContaining({ date, time })]); expect(p.venueText).toBe(room);
@@ -135,6 +162,10 @@ describe('CDCM: programación y fichas actuales', () => {
     const ajax = await readFile(path.join(root, 'music-ajax-page1.json'), 'utf8');
     let requested = ''; const result = await extractCdcm(first, CDCM_CANAL_LIST, { ...ctx, get: async url => { requested = url; return ajax; } });
     expect(new URL(requested).pathname).toBe('/views/ajax'); expect(new URL(requested).searchParams.get('page')).toBe('1'); expect(result).toHaveLength(12);
+    const badCard = ajax.replace('22 de junio de 2027', '22 de junio');
+    const partial = await extractCdcm(first, CDCM_CANAL_LIST, { ...ctx, get: async () => badCard }).catch(error => error);
+    expect(partial).toBeInstanceOf(IncompleteListingError);
+    expect(partial.events.map((event: RawEvent) => event.sourceUrl)).toEqual(result.map(event => event.sourceUrl).filter(url => !url.endsWith('/joven-camerata-orcam-1')));
     await expect(extractCdcm(first, CDCM_CANAL_LIST, { ...ctx, get: async () => ajax.replace('replaceWith', 'append') })).rejects.toThrow(/incompleto/);
     await expect(extractCdcm(first, CDCM_CANAL_LIST, { ...ctx, get: async () => fixture('canal-list') })).rejects.toThrow(/incompleto/);
   });
@@ -207,13 +238,25 @@ describe('CDCM: programación y fichas actuales', () => {
     const facts = ({ citations, lastVerifiedAt, ...event }: (typeof catalog.events)[number]) => event;
     expect(result.apply.proposed.events.map(facts)).toEqual(catalog.events.map(facts));
   });
-  it('reconcilia con el catálogo publicado sin crear duplicados ni cambiar slugs o borrar eventos', async () => {
+  it.each([false, true])('reconcilia con el catálogo sin duplicados ni cambios de slug (listado incompleto: %s)', async (partial) => {
     const catalog = await loadCatalogFromDir(path.join(import.meta.dirname, '../data')); const before = structuredClone(catalog);
     const dir = await mkdtemp(path.join(os.tmpdir(), 'cdcm-test-')); dirs.push(dir);
-    const r = await runIngest({ catalog, now, window, sourceIds: ['teatros-canal', 'teatro-auditorio-escorial'], dryRun: true, dataDir: dir, get: offline });
-    expect(r.summary.sourcesFailed).toEqual([]); expect(r.summary.detailHydrationFailed).toBe(0); expect(r.summary.detailHydrationSucceeded).toBe(15);
+    const r = await runIngest({ catalog, now, window, sourceIds: ['teatros-canal', 'teatro-auditorio-escorial'], dryRun: true, dataDir: dir, get: async url =>
+      partial && url === CDCM_CANAL_LIST ? (await offline(url)).replace('2 de diciembre de 2026</', '2 de diciembre</') : offline(url) });
+    if(partial) {
+      expect(r.summary.sourcesFailed).toEqual([expect.objectContaining({ sourceId: 'teatros-canal', message: expect.stringMatching(/año verificable/) })]);
+      expect(r.summary.health).toBe('review');
+      expect(r.summary.autoMergeEligible).toBe(false);
+      expect(r.summary.sourceResults['teatros-canal']).toMatchObject({ extraction: { status: 'incomplete' }, disappearanceEligible: false, usable: false });
+      expect(r.summary.detailHydrationFailed).toBe(1);
+    } else {
+      expect(r.summary.sourcesFailed).toEqual([]);
+      expect(r.summary.detailHydrationFailed).toBe(0);
+      expect(r.summary.detailHydrationSucceeded).toBe(15);
+      expect(r.summary.sourceResults['teatros-canal']).toMatchObject({ temporalCoverage: { status: 'unknown' }, disappearanceEligible: false, usable: true });
+    }
     expect(r.summary.newEvents).toBe(0); expect(r.summary.possiblyMissing).toBe(0); expect(r.apply.written).toEqual([]);
-    for(const id of ['teatros-canal', 'teatro-auditorio-escorial']) expect(r.summary.sourceResults[id]).toMatchObject({ temporalCoverage: { status: 'unknown' }, disappearanceEligible: false, usable: true });
+    expect(r.summary.sourceResults['teatro-auditorio-escorial']).toMatchObject({ temporalCoverage: { status: 'unknown' }, disappearanceEligible: false, usable: true });
     for(const e of before.events) { const after = r.apply.proposed.events.find(x => x.id === e.id)!; expect(after).toBeDefined(); expect(after.slug).toBe(e.slug); }
     expect(catalog).toEqual(before);
   });

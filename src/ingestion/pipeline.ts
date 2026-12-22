@@ -162,7 +162,7 @@ export async function runIngest(options: IngestOptions): Promise<IngestRun> {
             message: `cobertura de hydration incompleta: ${coverage.succeeded}/${coverage.required} fichas necesarias; desapariciones no evaluables`,
           }
         : undefined;
-      return { source, extracted, hydrated, listingIncomplete, listingFailure, temporalCoverage, coverage, failure: failure ?? listingFailure, adapterDiscards };
+      return { source, extracted, hydrated, listingIncomplete, listingFailure, temporalCoverage, coverage, failure: listingFailure ?? failure, adapterDiscards };
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       flushBrowserFetchAttempts(source.id, obs);
@@ -667,11 +667,30 @@ export async function extractSource(
   if (reportDiscard) ctx.reportDiscard = reportDiscard;
   if (reportTemporalCoverage) ctx.reportTemporalCoverage = reportTemporalCoverage;
   const events: RawEvent[] = [];
+  const failures: string[] = [];
+  let recoveredListing = false;
   for (const url of urls) {
-    const body = adapter.fetchListing
-      ? await adapter.fetchListing(url, ctx)
-      : await get(url);
-    events.push(...(await adapter.extract(body, url, ctx)));
+    try {
+      const body = adapter.fetchListing
+        ? await adapter.fetchListing(url, ctx)
+        : await get(url);
+      events.push(...(await adapter.extract(body, url, ctx)));
+      recoveredListing = true;
+    } catch (error) {
+      // Only adapters that explicitly advertise independent listings may
+      // continue past a broken section. Other listing contracts are atomic.
+      if (!adapter.independentListingUrls) throw error;
+      if (error instanceof IncompleteListingError) {
+        events.push(...error.events);
+        recoveredListing = true;
+      }
+      failures.push(`${url}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+  if (failures.length) {
+    const message = failures.join('; ');
+    if (recoveredListing) throw new IncompleteListingError(message, events);
+    throw new Error(message);
   }
   return events;
 }

@@ -4,6 +4,7 @@ import type { SourceAdapter } from '../types.ts';
 
 export const fundacionCanalAdapter: SourceAdapter = {
   id: 'fundacion-canal',
+  independentListingUrls: true,
   resolveFetchUrls(source) {
     if (source.urls.length < 3) throw new Error('fundacion-canal: faltan las URLs de los ciclos musicales');
     return [...source.urls];

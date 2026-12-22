@@ -64,6 +64,8 @@ export type RawEvent = {
   /** Escorial TEC evidence; only that adapter interprets its all-day envelope. */
   /** Peer ficha identities/dates observed in the CDCM listing; avoids cycle/child duplication. */
   cdcmListingEvents?: Array<{ url: string; title: string; dates: string[] }>;
+  /** Missing CDCM peers cannot prove that a linked cycle session lacks a standalone ficha. */
+  cdcmListingIncomplete?: boolean;
   escorialCalendar?: { allDay: boolean; start: string; end: string };
   /**
    * Diagnostic only: which official listing surface produced this observation.
@@ -236,6 +238,8 @@ export type SourceAdapter = {
   requiresScheduleHydration?(event: RawEvent): boolean;
   /** URLs to fetch for this source given the current clock and ingest window. */
   resolveFetchUrls(source: SourceDefinition, now: Date, window: IngestWindow): string[];
+  /** Distinct listings can be parsed independently; a failed section does not invalidate its siblings. */
+  independentListingUrls?: boolean;
   /**
    * Optional source-specific listing transport. Adapters use this when the
    * listing itself needs a retry/pacing policy, or when a syntactic seed URL
