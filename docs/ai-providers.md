@@ -70,6 +70,12 @@ Z.AI mantiene `providerMaxConcurrent=1` porque el código `1302` representa pres
 
 Los `*_MODELS` / `*_MODEL_RPM` / `*_MODEL_TPM` / `*_MODEL_RPD` y controles de presión son configuración no sensible. En producción el workflow puede leerlos de `vars.*` como **override opcional**. Si una variable está vacía o ausente se aplican los defaults de código. En local viven en `.local/ai.env`.
 
+### Gemini Helium (2026-12-22)
+
+Google lanzó `gemini-helium` en disponibilidad general el 18-12-2026, con entrada y salida (incluido thinking) gratuitas en el tier Free de la Gemini Developer API. Admite structured outputs en Interactions API. Se añade después de 3.8/3.6 Flash y antes de Hydrogen, que sigue publicado como modelo distinto, gratuito y sin fecha de retirada anunciada. No se presupone que una cuota adicional esté garantizada.
+
+El presupuesto local inicial de Helium es provisional: 4 RPM, 200.000 TPM y 18 RPD, siguiendo el margen conservador de las routes Flash/Hydrogen. Confirmar los límites efectivos del proyecto en [AI Studio](https://aistudio.google.com/rate-limit) antes de aumentar esos valores. La key debe seguir perteneciendo a un proyecto Free sin facturación; se reutiliza `GEMINI_API_KEY`, sin herramientas de grounding ni cambios en el transport. Si `GEMINI_MODELS` está configurado explícitamente, añadir `gemini-helium` a esa lista para activarlo. Antes de publicar, probar `npm run ai:smoke -- --route gemini:gemini-helium --all-purposes` y contrastar la calidad con qualification.
+
 ### Groq: límites del plan Free desde el 14-12-2026
 
 El pool aplica 10 solicitudes por minuto y 100 por día a cada uno de los tres modelos de Groq. El límite local de 8.000 tokens por minuto es provisional hasta comprobar la consola de la organización el 14-12-2026. `GROQ_MODEL_RPM`, `GROQ_MODEL_RPD` y `GROQ_MODEL_TPM` pueden reducir esos techos por modelo. Tras el cambio, verificar los límites efectivos, incluidos los de tokens, y ejecutar el smoke de las tres routes con el plan Free. [Límites y cabeceras de Groq](https://console.groq.com/docs/rate-limits).
@@ -94,7 +100,8 @@ Las tareas del pool piden JSON corto. Cada route declara sus capacidades en `ope
 | Route | Structured output | Reasoning / thinking | Tokens | Nota |
 |---|---|---|---|---|
 | Gemini Flash / Gemma configurados | schema del purpose en Interactions API | según el perfil de cada modelo | `max_output_tokens` | |
-| `gemini:gemini-4-hydrogen` | schema del purpose en Interactions API | `thinking_level: low` | `max_output_tokens` | Respaldo tras 3.8 Flash y 3.6 Flash. |
+| `gemini:gemini-helium` | schema del purpose en Interactions API | `thinking_level: minimal` | `max_output_tokens` | Tras 3.8 y 3.6 Flash, antes de Hydrogen. |
+| `gemini:gemini-4-hydrogen` | schema del purpose en Interactions API | `thinking_level: low` | `max_output_tokens` | Respaldo tras Helium. |
 | Groq GPT-OSS 20B/120B | `json_schema`, `strict: true` | `reasoning_effort: low`, output reasoning oculto | `max_tokens` | Constrained decoding documentado. |
 | `groq:qwen/qwen3.8-27b` | `json_schema`, `strict: false` | `reasoning_effort: none` | `max_tokens` | Best-effort conservador. |
 | Mistral `ministral-14b-2512`, `8b`, `3b` | `json_schema`, `strict: true` | no se envía | `max_tokens` | `service_tier=standard_only`. |
@@ -366,6 +373,7 @@ Las keys ausentes dejan fuera su provider sin romper la ingestión. Gemini sigue
 - Cloudflare `@cf/google/gemma-4-26b-a4b-it`: <https://developers.cloudflare.com/ai/models/@cf/google/gemma-4-26b-a4b-it/>
 - Cloudflare `@cf/openai/gpt-oss-20b`: <https://developers.cloudflare.com/workers-ai/models/gpt-oss-20b/>
 - Cloudflare Qwen 3.8 27B — <https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/>
+- Gemini Helium: [modelo y capacidades](https://aistudio.google.com/docs/models/gemini-helium), [precios](https://aistudio.google.com/docs/pricing#gemini-helium), [release notes](https://aistudio.google.com/docs/changelog#12-18-2026), [límites](https://aistudio.google.com/docs/rate-limits) y [deprecaciones](https://aistudio.google.com/docs/deprecations), verificados el 22-12-2026.
 - Gemini 4 Hydrogen — <https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen>
 - Gemini thinking (`thinking_level`): <https://ai.google.dev/gemini-api/docs/thinking>
 - Vercel AI Gateway: <https://vercel.com/docs/ai-gateway>

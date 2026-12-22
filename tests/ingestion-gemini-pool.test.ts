@@ -596,6 +596,7 @@ describe('recoverable unusable output and thinking', () => {
   it.each(['eligibility', 'taxonomy'] as const)('envía thinking admitido por ID para %s', async (purpose) => {
     const cases = [
       ['gemini-3.8-flash', 'low'],
+      ['gemini-helium', 'minimal'],
       ['gemini-4-hydrogen', 'low'],
       ['gemini-3.7-flash', 'low'],
       ['gemini-3.6-flash', 'minimal'],
@@ -633,7 +634,11 @@ describe('recoverable unusable output and thinking', () => {
     expect(thinkingConfigForModel('')).toBeUndefined();
   });
 
-  it.each(['gemini-3.8-flash', 'gemini-4-hydrogen'])('el payload de %s usa el schema y el presupuesto del purpose', (model) => {
+  it.each([
+    ['gemini-3.8-flash', 'low'],
+    ['gemini-helium', 'minimal'],
+    ['gemini-4-hydrogen', 'low'],
+  ] as const)('el payload de %s usa el schema y el presupuesto del purpose', (model, thinkingLevel) => {
     const observed = { title: 'Concierto de Bach', performers: [], composers: [], works: [] };
     const cases = [
       ['eligibility', AI_ELIGIBILITY_JSON_SCHEMA],
@@ -650,12 +655,12 @@ describe('recoverable unusable output and thinking', () => {
       expect(body.generation_config).toEqual({
         max_output_tokens: AI_MAX_OUTPUT_TOKENS_BY_PURPOSE[purpose],
         tool_choice: 'none',
-        thinking_level: 'low',
+        thinking_level: thinkingLevel,
       });
       expect(body.generation_config.max_output_tokens).toBe(request.generation.maxOutputTokens);
     }
     expect(geminiModelProfile(model)).toEqual({
-      structuredOutput: 'schema', thinking: { thinking_level: 'low' },
+      structuredOutput: 'schema', thinking: { thinking_level: thinkingLevel },
     });
     expect(geminiModelProfile('gemma-4-26b-a4b-it')).toEqual({ structuredOutput: 'schema' });
   });
