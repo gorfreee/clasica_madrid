@@ -8,6 +8,7 @@ import type { Citation, Composer, Event, Occurrence, Performer, Venue, Work } fr
 import { canonicalizePerformerList } from './classification/performer-role.ts';
 import { isPublishableInclude, type ClassificationResult } from './classification/types.ts';
 import { occurrenceIdFor, uniqueId } from './ids.ts';
+import { auditorioIdentityRepresentationsEquivalent } from './identity.ts';
 import { materialEventDiffs } from './material-diff.ts';
 import type { NormalizedEvent } from './normalize.ts';
 import {
@@ -21,7 +22,7 @@ import {
 } from './composer-name.ts';
 import { canonicalizeEventTitle, canonicalizePerformerName } from './event-title.ts';
 import { publicationOccurrences } from './to-candidate.ts';
-import { normalizeUrl, urlsEquivalent } from './urls.ts';
+import { normalizeUrl, urlPathIdentity, urlsEquivalent } from './urls.ts';
 import { mergeObservedCalendars, resolveOccurrencePrecision, type IngestWindow } from './dates.ts';
 
 export type EventProposal = {
@@ -529,6 +530,8 @@ function withOccurrenceStatus(occurrence: Occurrence, cancelled: boolean): Occur
  * Union citations without mixing identity across sources.
  * Only the same source + equivalent URL collapses to one citation. Distinct
  * URLs from one source and references from other sources retain their provenance.
+ * A re-verification of an Auditorio ficha by its path slug must not replace
+ * an already observed persistent FullCalendar UUID of that same ficha.
  */
 export function mergeCitationLists(existing: Citation[], incoming: Citation[]): Citation[] {
   const result = [...existing];
@@ -541,13 +544,18 @@ export function mergeCitationLists(existing: Citation[], incoming: Citation[]): 
       continue;
     }
     const current = result[index]!;
+    const incomingId = citation.externalId;
+    const derivedAuditorioSlug = incomingId && auditorioIdentityRepresentationsEquivalent(
+      current.externalId, current.url, incomingId, citation.url, current.sourceId,
+    ) && incomingId === urlPathIdentity(citation.url) && !/^[0-9a-f]{32}$/i.test(incomingId);
+    // Two persistent-looking IDs are not a downgrade, even if one matches
+    // the path. Do not prevent an already-reconciled correction.
+    const externalId = derivedAuditorioSlug ? current.externalId : incomingId ?? current.externalId;
     result[index] = {
       sourceId: current.sourceId,
       url: current.url,
       checkedAt: citation.checkedAt || current.checkedAt,
-      ...(citation.externalId || current.externalId
-        ? { externalId: citation.externalId ?? current.externalId }
-        : {}),
+      ...(externalId ? { externalId } : {}),
     };
   }
   return result;
