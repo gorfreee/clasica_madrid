@@ -110,6 +110,7 @@ describe('Gemini config', () => {
     expect(GEMINI_DEFAULT_MODELS).toEqual([
       'gemini-3.8-flash',
       'gemini-3.6-flash',
+      'gemini-helium',
       'gemini-4-hydrogen',
       'gemini-3-flash-preview',
       'gemini-3.5-flash-lite',
@@ -133,6 +134,7 @@ describe('Gemini config', () => {
     expect(GEMINI_DEFAULT_LIMITS['gemini-3.8-flash']).toEqual(flash);
     expect(GEMINI_DEFAULT_LIMITS['gemini-3.7-flash']).toEqual(flash);
     expect(GEMINI_DEFAULT_LIMITS['gemini-3.6-flash']).toEqual(flash);
+    expect(GEMINI_DEFAULT_LIMITS['gemini-helium']).toEqual(flash);
     expect(GEMINI_DEFAULT_LIMITS['gemini-4-hydrogen']).toEqual(flash);
     expect(GEMINI_DEFAULT_LIMITS['gemini-3.5-flash']).toEqual(flash);
     expect(GEMINI_DEFAULT_LIMITS['gemini-3-flash-preview']).toEqual(flash);
