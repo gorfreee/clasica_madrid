@@ -17,7 +17,7 @@ const LISTING = `${ORIGIN}/eventos/`;
 const AJAX = `${ORIGIN}/wp-admin/admin-ajax.php`;
 const MAX_PAGES = 80;
 
-type Page = { events: RawEvent[]; endDate: string; offset: string; hasMore: boolean };
+type Page = { endDate: string; offset: string; hasMore: boolean };
 
 export const aytoSanLorenzoAdapter: SourceAdapter = {
   id: ID,
@@ -33,16 +33,17 @@ export const aytoSanLorenzoAdapter: SourceAdapter = {
     const config = listConfig(body);
     const view = divById(body, `mec_skin_${config.id}`);
     let page: Page = {
-      events: readArticles(listHtml(view, config.id), ctx.source.id),
       endDate: config.endDate,
       offset: config.offset,
       hasMore: /class="[^"]*\bmec-load-more-button\b/.test(view),
     };
-    if (page.events.length === 0 && !explicitEmptyList(view, config.id)) {
+    const first = readArticles(listHtml(view, config.id), ctx.source.id);
+    if (first.count === 0 && !explicitEmptyList(view, config.id)) {
       throw new Error(`${ID}: listado vacío sin estado explícito`);
     }
-    let combined = new Map<string, RawEvent>();
-    for (const event of page.events) addEvent(combined, event);
+    const combined = new Map<string, RawEvent>();
+    const firstErrors = [...first.errors, ...addPage(combined, first.events)];
+    if (firstErrors.length) throw new IncompleteListingError(`${ID}: ${firstErrors.join('; ')}`, [...combined.values()]);
     for (let number = 1; number <= MAX_PAGES; number += 1) {
       if (!page.hasMore || page.endDate > ctx.window.to) return [...combined.values()];
       if (number === MAX_PAGES) break;
@@ -53,18 +54,16 @@ export const aytoSanLorenzoAdapter: SourceAdapter = {
           if (/<article\b/i.test(next.html)) throw new Error(`${ID}: recuento de página incoherente`);
           return [...combined.values()];
         }
-        const events = readArticles(next.html, ctx.source.id);
-        if (events.length !== next.count) throw new Error(`${ID}: recuento de página incoherente`);
+        const parsed = readArticles(next.html, ctx.source.id);
+        if (parsed.count !== next.count) throw new Error(`${ID}: recuento de página incoherente`);
         if (next.endDate < page.endDate || (next.endDate === page.endDate && next.offset === page.offset)) {
           throw new Error(`${ID}: paginación sin progreso`);
         }
-        // Validate the whole page before committing it to recovered progress.
-        const nextCombined = new Map([...combined].map(([key, event]) => [key, {
-          ...event, observed: { ...event.observed, occurrences: [...event.observed.occurrences] },
-        }]));
-        for (const event of events) addEvent(nextCombined, event);
-        combined = nextCombined;
-        page = { events, endDate: next.endDate, offset: next.offset, hasMore: next.hasMore };
+        // The envelope and progress must be valid before salvaging any cards.
+        // On a bad card, keep verified siblings, but never certify later pages.
+        const errors = [...parsed.errors, ...addPage(combined, parsed.events)];
+        if (errors.length) throw new Error(errors.join('; '));
+        page = { endDate: next.endDate, offset: next.offset, hasMore: next.hasMore };
       } catch (error) {
         throw new IncompleteListingError(
           `${ID}: página posterior ${number + 1}: ${error instanceof Error ? error.message : String(error)}`,
@@ -122,13 +121,18 @@ function explicitEmptyList(view: string, id: string): boolean {
     && /^¡?No hay eventos!$/i.test(stripTags(empty));
 }
 
-function readArticles(html: string, sourceId: string): RawEvent[] {
-  const articles = [...html.matchAll(/<article\b[^>]*class="[^"]*\bmec-event-article\b[^"]*"[^>]*>[\s\S]*?<\/article>/gi)];
+function readArticles(html: string, sourceId: string) {
+  const articles = [...html.matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/gi)];
   if (!/<div\b[^>]*class="[^"]*\bmec-event-list-minimal\b/.test(html)) {
     throw new Error(`${ID}: estructura de lista inesperada`);
   }
   if ((html.match(/<article\b/g) ?? []).length !== articles.length) throw new Error(`${ID}: artículo incompleto`);
-  return articles.map((article) => {
+  const events: RawEvent[] = [], errors: string[] = [];
+  for (const [i, article] of articles.entries()) {
+    if (!/^<article\b[^>]*class="[^"]*\bmec-event-article\b[^"]*"/i.test(article[0])) {
+      errors.push(`${ID}: tarjeta ${i + 1} con estructura inesperada`);
+      continue;
+    }
     const heading = /<h4\b[^>]*class="[^"]*\bmec-event-title\b[^>]*>\s*<a\b([^>]*)>([\s\S]*?)<\/a>/i.exec(article[0]);
     const attributes = heading?.[1] ?? '';
     const id = /\bdata-event-id="(\d+)"/.exec(attributes)?.[1];
@@ -140,17 +144,21 @@ function readArticles(html: string, sourceId: string): RawEvent[] {
     const visibleTime = /^([01]?\d|2[0-3]):([0-5]\d)(?:\s*-\s*(?:[01]?\d|2[0-3]):[0-5]\d)?$/.exec(timeText);
     const clock = visibleTime ? `${visibleTime[1]!.padStart(2, '0')}:${visibleTime[2]}` : undefined;
     const link = href && eventLink(href, clock);
-    if (!id || !title || !link) throw new Error(`${ID}: tarjeta sin identidad, fecha o título`);
+    if (!id || !title || !link) {
+      errors.push(`${ID}: tarjeta ${i + 1} sin identidad, fecha o título`);
+      continue;
+    }
     const venueText = stripTags(/<(span|div)\b[^>]*class="[^"]*\bmec-event-loc-place\b[^>]*>([\s\S]*?)<\/\1>/i.exec(article[0])?.[2] ?? '');
-    return {
+    events.push({
       sourceId, sourceUrl: link.url, externalId: id,
       listingDateText: link.occurrence.date,
       observed: {
         title, ...(venueText ? { venueText } : {}),
         occurrences: [link.occurrence], ...emptyObservedLists(),
       },
-    };
-  });
+    });
+  }
+  return { events, errors, count: articles.length };
 }
 
 function eventLink(href: string, visibleTime?: string): { url: string; occurrence: RawOccurrence } | undefined {
@@ -188,6 +196,34 @@ function eventUrl(href: string): string | undefined {
         url.port || url.username || url.password) return undefined;
     return `${ORIGIN}/agenda-eventos/${encodeURIComponent(decoded)}/`;
   } catch { return undefined; }
+}
+
+/** Merge one validated page by identity. If repeated ID facts conflict,
+ * withhold that identity's whole page contribution; preserve earlier pages
+ * and unrelated cards. Never commit a partial mutation to an earlier event. */
+function addPage(combined: Map<string, RawEvent>, events: RawEvent[]): string[] {
+  const groups = new Map<string, RawEvent[]>();
+  for (const event of events) {
+    const id = event.externalId!;
+    const group = groups.get(id) ?? [];
+    group.push(event);
+    groups.set(id, group);
+  }
+  const errors: string[] = [];
+  for (const [id, group] of groups) {
+    const verified = combined.get(id);
+    const proposed = new Map<string, RawEvent>();
+    if (verified) proposed.set(id, {
+      ...verified, observed: { ...verified.observed, occurrences: [...verified.observed.occurrences] },
+    });
+    try {
+      for (const event of group) addEvent(proposed, event);
+      combined.set(id, proposed.get(id)!);
+    } catch (error) {
+      errors.push(`${ID}: ID ${id}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+  return errors;
 }
 
 function addEvent(events: Map<string, RawEvent>, event: RawEvent): void {

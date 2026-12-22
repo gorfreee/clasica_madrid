@@ -9,7 +9,7 @@ import { runIngest } from '../src/ingestion/pipeline.ts';
 import { mergeCandidateBatch } from '../src/ingestion/batch.ts';
 import { matchVenue } from '../src/ingestion/venues.ts';
 import { emptyCatalog, type Catalog } from '../src/lib/domain/catalog.ts';
-import type { AdapterContext } from '../src/ingestion/types.ts';
+import { IncompleteListingError, type AdapterContext } from '../src/ingestion/types.ts';
 import { TEST_NOW, TEST_WINDOW } from './helpers.ts';
 
 const source = getSourceDefinition(adapter.id);
@@ -129,6 +129,21 @@ describe('Fundación Canal official cycles', () => {
     );
   });
 
+  it('retains the original URL pairings when one chamber card has a bad date, withholding duplicate IDs', async () => {
+    const html = await fixture('camara-listing');
+    const original = await adapter.extract(html, camaraUrl, ctx);
+    const cases: Array<[string, string[]]> = [
+      [html.replace('27/09/2026', '31/02/2026'), ['Schubert desde otra mirada']],
+      [html.replace('bailes-contrastes-y-folclore\\/', 'schubert-desde-otra-mirada\\/'), ['Schubert desde otra mirada', 'Bailes, contrastes y folclore']],
+    ];
+    for (const [broken, removed] of cases) {
+      let failure: unknown;
+      try { await adapter.extract(broken, camaraUrl, ctx); } catch (error) { failure = error; }
+      expect(failure).toBeInstanceOf(IncompleteListingError);
+      expect((failure as IncompleteListingError).events).toEqual(original.filter(event => !removed.includes(event.observed.title)));
+    }
+  });
+
   it('accepts official concert URLs and numeric dates from the live templates', () => {
     expect(
       canalConcertUrl(
@@ -213,6 +228,34 @@ describe('Fundación Canal venue and pipeline safety', () => {
     expect(familiaOnly.summary.sourcesFailed).toEqual([]);
     expect(familiaOnly.summary.candidates).toBe(0);
     expect(familiaOnly.rawEvents).toHaveLength(2);
+  });
+
+  it('keeps independently verified cycles when another section fails, blocks disappearance and auto-merge', async () => {
+    const first = await run();
+    const published = mergeCandidateBatch(emptyCatalog(), first.candidates).catalog;
+    const camara = await fixture('camara-listing');
+    const familia = await fixture('familia-proximas');
+    const otros = await fixture('otros-proximas');
+    const pages = {
+      [camaraUrl]: camara.replace('"itemListElement":[', '"itemListElement":[],"dropped":['),
+      [familiaUrl]: familia, [otrosUrl]: otros,
+    };
+    const mismatch = await run(published, TEST_WINDOW, pages);
+    expect(mismatch.rawEvents.map(event => event.sourceUrl)).toEqual([
+      ...(await adapter.extract(familia, familiaUrl, ctx)), ...(await adapter.extract(otros, otrosUrl, ctx)),
+    ].map(event => event.sourceUrl));
+    expect(mismatch.summary.sourceResults?.[source.id]).toMatchObject({ extraction: { status: 'incomplete', message: expect.stringMatching(/acordeón/) }, disappearanceEligible: false, usable: false });
+    expect(mismatch.summary.sourcesFailed).toHaveLength(1);
+    expect(mismatch.possiblyMissing).toEqual([]);
+    expect(mismatch.summary.autoMergeEligible).toBe(false);
+
+    // Transport failure in the middle must preserve the prior and later sections.
+    const unavailable = await run(published, TEST_WINDOW, { [camaraUrl]: camara, [otrosUrl]: otros });
+    expect(unavailable.rawEvents).toHaveLength(7);
+    expect(unavailable.summary.sourceResults?.[source.id]).toMatchObject({ extraction: { status: 'incomplete' }, disappearanceEligible: false });
+    expect(unavailable.summary.autoMergeEligible).toBe(false);
+    expect(unavailable.summary.newEvents).toBe(0);
+    expect(unavailable.possiblyMissing).toEqual([]);
   });
 
   it('matches the already published Schubert concert by official URL without duplicating it', async () => {

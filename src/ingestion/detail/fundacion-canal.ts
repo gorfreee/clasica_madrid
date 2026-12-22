@@ -10,7 +10,7 @@ import {
   type ObservedPerson,
   type ObservedWork,
 } from '../observed.ts';
-import type { RawEvent, RawOccurrence } from '../types.ts';
+import { IncompleteListingError, type RawEvent, type RawOccurrence } from '../types.ts';
 
 const HOST = 'www.fundacioncanal.com';
 const CYCLES = {
@@ -69,28 +69,21 @@ function extractCamara(body: string, url: string, sourceId: string): RawEvent[] 
   if (!/<h2\b[^>]*>\s*PR[ÓO]XIMO CONCIERTO\s*<\/h2>/i.test(page)) {
     throw new Error('fundacion-canal: falta la sección de próximo concierto');
   }
-  const itemUrls = itemListUrls(body).map((href) => canalConcertUrl(href, url, 'camara'));
-  if (itemUrls.some((href) => !href)) {
-    throw new Error('fundacion-canal: JSON-LD con URL de concierto no reconocible');
-  }
+  const itemUrls = itemListUrls(body).map((href) => href && canalConcertUrl(href, url, 'camara'));
   const cards = accordionCards(page);
   if (!cards.length && !itemUrls.length) return [];
+  // The accordion contains no concert URL of its own. With different
+  // cardinalities, not even a prefix can safely be paired by position.
+  // The other independently verified cycles will still be processed.
   if (cards.length !== itemUrls.length) {
-    throw new Error('fundacion-canal: el acordeón y el JSON-LD no describen los mismos conciertos');
+    throw new IncompleteListingError('fundacion-canal: el acordeón y el JSON-LD no describen los mismos conciertos', []);
   }
   const seriesText = headingText(page, 'h1') || CYCLES.camara.seriesFallback;
   const cycleIntro = stripTags(
     /<div\b[^>]*class=["'][^"']*\btexto_intro\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(page)?.[1] ?? '',
   ) || undefined;
   const sidebar = parseCamaraSidebar(page);
-  const events = new Map<string, RawEvent>();
-  for (let i = 0; i < cards.length; i += 1) {
-    const sourceUrl = itemUrls[i]!;
-    const card = parseCamaraCard(cards[i]!, sourceUrl, sourceId, seriesText, cycleIntro, sidebar);
-    if (events.has(sourceUrl)) throw new Error('fundacion-canal: concierto duplicado en el listado de cámara');
-    events.set(sourceUrl, card);
-  }
-  return [...events.values()].sort((a, b) => a.sourceUrl.localeCompare(b.sourceUrl));
+  return recoverCards(itemUrls, (sourceUrl, i) => parseCamaraCard(cards[i]!, sourceUrl, sourceId, seriesText, cycleIntro, sidebar));
 }
 
 function extractArchive(body: string, url: string, sourceId: string, cycle: 'familia' | 'otros'): RawEvent[] {
@@ -98,9 +91,7 @@ function extractArchive(body: string, url: string, sourceId: string, cycle: 'fam
     canalDiv(body, /<div\b[^>]*class=["'][^"']*\bpagina_categoria\b[^"']*["'][^>]*>/i) ??
     canalDiv(body, /<section\b[^>]*id=["']seccion_(?:musica_familia|encuentro)["'][^>]*>/i);
   if (!page) throw new Error('fundacion-canal: falta el archivo de próximos conciertos');
-  if (/\brel=["']next["']|\/page\/\d+\/?/i.test(page)) {
-    throw new Error('fundacion-canal: paginación no soportada');
-  }
+  const paginated = /\brel=["']next["']|\/page\/\d+\/?/i.test(page);
   const cardMarker = /<div\b[^>]*class=["'][^"']*\bexposiciones_contenido\b[^"']*["'][^>]*>/i;
   const cards: string[] = [];
   for (const match of page.matchAll(new RegExp(cardMarker.source, 'gi'))) {
@@ -109,17 +100,39 @@ function extractArchive(body: string, url: string, sourceId: string, cycle: 'fam
     cards.push(card);
   }
   if (!cards.length) {
+    if (paginated) throw new Error('fundacion-canal: paginación no soportada');
     if (ARCHIVE_EMPTY.test(stripTags(page))) return [];
     throw new Error('fundacion-canal: archivo de próximos conciertos vacío sin aviso explícito');
   }
   const seriesText = headingText(page, 'h1') || CYCLES[cycle].seriesFallback;
-  const events = new Map<string, RawEvent>();
-  for (const card of cards) {
-    const parsed = parseArchiveCard(card, url, sourceId, cycle, seriesText);
-    if (events.has(parsed.sourceUrl)) throw new Error('fundacion-canal: concierto duplicado en el archivo');
-    events.set(parsed.sourceUrl, parsed);
+  const urls = cards.map(card => {
+    const titleLink = archiveTitleLink(card);
+    return titleLink ? canalConcertUrl(titleLink[1]!, url, cycle) : undefined;
+  });
+  return recoverCards(urls, (sourceUrl, i) => parseArchiveCard(cards[i]!, sourceUrl, sourceId, seriesText),
+    paginated ? ['paginación no soportada'] : []);
+}
+
+/** Keep only individually validated URL/title/date pairings; repeated URLs
+ * are withheld in full, rather than silently selecting one of two cards. */
+function recoverCards(
+  urls: Array<string | undefined>,
+  parse: (sourceUrl: string, index: number) => RawEvent,
+  errors: string[] = [],
+): RawEvent[] {
+  const events: RawEvent[] = [];
+  for (const [i, sourceUrl] of urls.entries()) {
+    try {
+      if (!sourceUrl) throw new Error('URL oficial de concierto no reconocible');
+      if (urls.indexOf(sourceUrl) !== urls.lastIndexOf(sourceUrl)) throw new Error('concierto duplicado en el listado');
+      events.push(parse(sourceUrl, i));
+    } catch (error) {
+      errors.push(`tarjeta ${i + 1}: ${error instanceof Error ? error.message : String(error)}`);
+    }
   }
-  return [...events.values()].sort((a, b) => a.sourceUrl.localeCompare(b.sourceUrl));
+  events.sort((a, b) => a.sourceUrl.localeCompare(b.sourceUrl));
+  if (errors.length) throw new IncompleteListingError(`fundacion-canal: ${errors.join('; ')}`, events);
+  return events;
 }
 
 function parseCamaraCard(
@@ -158,18 +171,17 @@ function parseCamaraCard(
   };
 }
 
+function archiveTitleLink(card: string): RegExpExecArray | null {
+  return /<h2\b[^>]*class=["'][^"']*\bcategoria_titulo\b[^"']*["'][^>]*>\s*<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/i.exec(card);
+}
+
 function parseArchiveCard(
   card: string,
-  base: string,
+  sourceUrl: string,
   sourceId: string,
-  cycle: 'familia' | 'otros',
   seriesText: string,
 ): RawEvent {
-  const titleLink = /<h2\b[^>]*class=["'][^"']*\bcategoria_titulo\b[^"']*["'][^>]*>\s*<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/i.exec(
-    card,
-  );
-  const sourceUrl = titleLink && canalConcertUrl(titleLink[1]!, base, cycle);
-  const title = stripTags(titleLink?.[2] ?? '');
+  const title = stripTags(archiveTitleLink(card)?.[2] ?? '');
   const horario = stripTags(/<div\b[^>]*class=["'][^"']*\bhorario\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(card)?.[1] ?? '');
   const occurrence = parseCanalDateTime(horario);
   const venueText =
@@ -304,8 +316,8 @@ function accordionCards(page: string): string[] {
   return cards;
 }
 
-function itemListUrls(html: string): string[] {
-  const urls: string[] = [];
+function itemListUrls(html: string): Array<string | undefined> {
+  const urls: Array<string | undefined> = [];
   let foundList = false;
   for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
     let data: unknown;
@@ -320,7 +332,7 @@ function itemListUrls(html: string): string[] {
   return urls;
 }
 
-function collectItemListUrls(value: unknown, urls: string[]): boolean {
+function collectItemListUrls(value: unknown, urls: Array<string | undefined>): boolean {
   if (Array.isArray(value)) {
     return value.reduce((found, item) => collectItemListUrls(item, urls) || found, false);
   }
@@ -333,10 +345,14 @@ function collectItemListUrls(value: unknown, urls: string[]): boolean {
   const type = String(list['@type'] ?? '');
   if (type === 'ItemList' && Array.isArray(list.itemListElement)) {
     found = true;
-    for (const item of list.itemListElement) {
-      if (!item || typeof item !== 'object') continue;
-      const href = (item as { url?: unknown }).url;
-      if (typeof href === 'string' && href) urls.push(decodeHtmlEntities(href));
+    for (const [i, item] of list.itemListElement.entries()) {
+      const entry = item && typeof item === 'object' ? item as { url?: unknown; position?: unknown } : undefined;
+      // Preserve holes rather than shifting the visible accordion against metadata.
+      if (entry?.position !== undefined && String(entry.position) !== String(i + 1)) {
+        throw new Error('fundacion-canal: orden JSON-LD contradictorio');
+      }
+      const href = entry?.url;
+      urls.push(typeof href === 'string' && href ? decodeHtmlEntities(href) : undefined);
     }
   }
   return found;

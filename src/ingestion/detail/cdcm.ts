@@ -90,42 +90,74 @@ function parseListingPage(body: string, url: string, site: Site) {
   try { settings = JSON.parse(script ?? ''); } catch { throw Error('CDCM: falta configuración Views'); }
   const views = Object.values(settings?.views?.ajaxViews ?? {}) as any[];
   const expectedView = site === 'teatroscanal' ? 'tdc_show_search' : 'te_show_search';
-  if(views.filter(v => v.view_name === expectedView && v.view_display_id === 'page_show_schedule_search' &&
-    v.view_path === requested.pathname).length !== 1) throw Error('CDCM: vista de programación no verificada');
+  const matchingViews = views.filter(v => v.view_name === expectedView && v.view_display_id === 'page_show_schedule_search' &&
+    v.view_path === requested.pathname);
+  if(matchingViews.length !== 1) throw Error('CDCM: vista de programación no verificada');
+  const view = matchingViews[0]!;
+  if(!/^[a-f0-9]{64}$/.test(view.view_dom_id)) throw Error('CDCM: identidad Views inválida');
   const docs = jsonScripts(body, 'CollectionPage');
   if(docs.length !== 1 || docs[0]!.mainEntity?.['@type'] !== 'ItemList' || !Array.isArray(docs[0]!.mainEntity.itemListElement)) throw Error('CDCM: listado sin ItemList');
   const schema = docs[0]!.mainEntity.itemListElement as any[];
   const cards = elements(body, 'event-card');
-  if(cards.length !== schema.length || (!cards.length && !/class="view-empty"/.test(body))) throw Error('CDCM: tarjetas y listado estructurado incompletos');
-  const events = parseCards(cards, site, schema);
-  const view = views.find(v => v.view_name === expectedView)!;
-  if(!/^[a-f0-9]{64}$/.test(view.view_dom_id)) throw Error('CDCM: identidad Views inválida');
-  return { events, view, next: nextPage(body, requested.href, site, 0) };
+  if(!cards.length && !/class="view-empty"/.test(body)) throw Error('CDCM: tarjetas y listado estructurado incompletos');
+  const parsed = parseCards(cards, site, schema);
+  if(cards.length !== schema.length) parsed.errors.unshift('CDCM: tarjetas y listado estructurado incompletos');
+  return { ...parsed, view };
 }
-function parseCards(cards: string[], site: Site, schema?: any[]): RawEvent[] {
-  const seen = new Set<string>();
-  return cards.map((card, i): RawEvent => {
-    const links = [...card.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*class="event-card__title-link"[^>]*>([\s\S]*?)<\/a>/g)];
-    const sourceUrl = links.length === 1 && publicUrl(links[0]![1], site);
-    const title = links.length === 1 && stripTags(links[0]![2]!);
-    const dateText = stripTags(elements(card, 'event-card__date')[0] ?? '');
-    const item = schema?.[i];
-    if(!sourceUrl || !title || !dateText || seen.has(sourceUrl) || (schema && (item?.position !== i + 1 ||
-      item.item?.['@type'] !== 'Event' || publicUrl(item.item.url, site, true) !== sourceUrl || stripTags(item.item.name ?? '') !== title))) throw Error('CDCM: tarjeta sin identidad, título o fecha coherentes');
-    seen.add(sourceUrl);
-    const dates = visibleDates(dateText, yearsRange(dateText));
-    const category = stripTags(elements(card, 'event-card__category')[0] ?? '');
-    if(!category || (site === 'teatroscanal' && category !== 'MÚSICA')) throw Error('CDCM: categoría del listado inesperada');
-    return {
-      sourceId: site === 'teatroscanal' ? 'teatros-canal' : 'teatro-auditorio-escorial', sourceUrl,
-      listingDateText: dateText, observed: {
-        title, categoryText: category,
-        occurrences: dates, ...emptyObservedLists()
-      }
-    };
-  });
 
+function parseCards(cards: string[], site: Site, schema?: any[]) {
+  // Retain original positions for the cumulative AJAX prefix and verify the
+  // ItemList order. If a card is missing, a unique structured URL and exact
+  // title can still corroborate other cards; an order mismatch is incomplete.
+  // Quarantine repeated URLs even when one card has another malformed field.
+  const links = cards.map(card => [...card.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*class="event-card__title-link"[^>]*>([\s\S]*?)<\/a>/g)]);
+  const repeated = (urls: Array<string | undefined>) => {
+    const seen = new Set<string>(), duplicates = new Set<string>();
+    for(const url of urls) if(url) {
+      if(seen.has(url)) duplicates.add(url);
+      seen.add(url);
+    }
+    return duplicates;
+  };
+  const duplicateCards = repeated(links.flatMap(list => list.map(link => publicUrl(link[1], site))));
+  const schemaUrls = schema?.map(item => publicUrl(item?.item?.url, site, true)) ?? [];
+  const duplicateSchema = repeated(schemaUrls);
+  const errors: string[] = [];
+  const slots = cards.map((card, i): RawEvent | undefined => {
+    try {
+      const ownLinks = links[i]!;
+      const sourceUrl = ownLinks.length === 1 && publicUrl(ownLinks[0]![1], site);
+      const title = ownLinks.length === 1 && stripTags(ownLinks[0]![2]!);
+      const dateText = stripTags(elements(card, 'event-card__date')[0] ?? '');
+      const schemaIndex = sourceUrl ? schemaUrls.indexOf(sourceUrl) : -1;
+      const item = schema?.[schemaIndex];
+      if(!sourceUrl || !title || !dateText || duplicateCards.has(sourceUrl) || duplicateSchema.has(sourceUrl) ||
+        (schema && (schemaIndex < 0 || item?.position !== schemaIndex + 1 ||
+        item?.item?.['@type'] !== 'Event' || stripTags(item.item.name ?? '') !== title))) {
+        throw Error('CDCM: tarjeta sin identidad, título o fecha coherentes');
+      }
+      if(schema && schemaIndex !== i) errors.push(`tarjeta ${i + 1}: orden ItemList incoherente`);
+      const dates = visibleDates(dateText, yearsRange(dateText));
+      const category = stripTags(elements(card, 'event-card__category')[0] ?? '');
+      if(!category || (site === 'teatroscanal' && category !== 'MÚSICA')) throw Error('CDCM: categoría del listado inesperada');
+      return {
+        sourceId: site === 'teatroscanal' ? 'teatros-canal' : 'teatro-auditorio-escorial', sourceUrl,
+        listingDateText: dateText, observed: {
+          title, categoryText: category,
+          occurrences: dates, ...emptyObservedLists()
+        }
+      };
+    } catch(error) {
+      errors.push(`tarjeta ${i + 1}: ${error instanceof Error ? error.message : String(error)}`);
+      return undefined;
+    }
+  });
+  return { slots, errors };
 }
+function verifiedCards(slots: Array<RawEvent | undefined>): RawEvent[] {
+  return slots.filter((event): event is RawEvent => event !== undefined);
+}
+
 function nextPage(body: string, url: string, site: Site, page: number): number | undefined {
   const requested = new URL(url);
   const pagerClass = site === 'teatroscanal' ? 'view-tdc-show-schedule__pager' : 'view-te-show-schedule__pager';
@@ -173,22 +205,29 @@ function ajaxView(body: string, view: Record<string, any>): string {
 export async function extractCdcm(body: string, url: string, ctx: AdapterContext): Promise<RawEvent[]> {
   const site = siteFor(ctx.source.id);
   const first = parseListingPage(body, url, site);
-  let events = first.events;
-  let page = first.next;
-  let fetched = 1;
-  while(page !== undefined) {
-    try {
+  let events = verifiedCards(first.slots);
+  const incomplete = (reason: string) => new IncompleteListingError(
+    `CDCM: listado incompleto (${reason})`, withListingPeers(events, true),
+  );
+  if(first.errors.length) throw incomplete(first.errors.join('; '));
+  try {
+    let page = nextPage(body, url, site, 0);
+    let fetched = 1;
+    while(page !== undefined) {
       if(fetched++ >= 20) throw Error('CDCM: límite de páginas');
       const html = ajaxView(await ctx.get(cdcmAjaxUrl(first.view, page)), first.view);
       const cards = elements(html, 'event-card');
       const cumulative = parseCards(cards, site);
-      if(cumulative.length <= events.length || events.some((event, i) =>
-        event.sourceUrl !== cumulative[i]?.sourceUrl || JSON.stringify(event.observed) !== JSON.stringify(cumulative[i]?.observed))) throw Error('CDCM: página AJAX repetida, truncada o contradictoria');
-      events = cumulative;
+      // A damaged or changed prefix cannot establish progress in a cumulative
+      // view. Otherwise recover valid siblings in the new part before stopping.
+      if(cumulative.slots.length <= events.length || events.some((event, i) =>
+        event.sourceUrl !== cumulative.slots[i]?.sourceUrl || JSON.stringify(event.observed) !== JSON.stringify(cumulative.slots[i]?.observed))) throw Error('CDCM: página AJAX repetida, truncada o contradictoria');
+      events = verifiedCards(cumulative.slots);
+      if(cumulative.errors.length) throw Error(cumulative.errors.join('; '));
       page = nextPage(html, url, site, page);
-    } catch(error) {
-      throw new IncompleteListingError(`CDCM: listado incompleto (${error instanceof Error ? error.message : String(error)})`, withListingPeers(events));
     }
+  } catch(error) {
+    throw incomplete(error instanceof Error ? error.message : String(error));
   }
   // Empty rendered pager proves no navigable continuation, not a publication horizon.
   // No disappearance is ever inferred from this migrated, undated-horizon listing.
@@ -196,9 +235,9 @@ export async function extractCdcm(body: string, url: string, ctx: AdapterContext
   return withListingPeers(events);
 }
 
-function withListingPeers(events: RawEvent[]): RawEvent[] {
+function withListingPeers(events: RawEvent[], incomplete = false): RawEvent[] {
   const peers=events.map(event=>({url:event.sourceUrl,title:event.observed.title,dates:event.observed.occurrences.flatMap(o=>o.date?[o.date]:[])}));
-  return events.map(event=>({...event,cdcmListingEvents:peers}));
+  return events.map(event=>({...event,cdcmListingEvents:peers,...(incomplete ? {cdcmListingIncomplete:true} : {})}));
 }
 
 function detailFacts(event: RawEvent, body: string) {
@@ -249,10 +288,19 @@ function cycleConcerts(event: RawEvent, own: string, range: { from: string; to: 
   const linked = new Set<string>();
   for(const paragraph of info.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
     const url = /href="([^"]+)"/.exec(paragraph[1]!)?.[1];
-    const peer=url && event.cdcmListingEvents?.find(item=>item.url===publicUrl(url,'teatroscanal'));
-    if(peer) {
-      const concert = parseCanalProgrammeConcerts(`<div class="tab-content" id="tabs1-info"><p>${paragraph[1]}</p></div>`, range);
-      for(const c of concert) if(peer.dates.includes(c.date) && normalizeText(peer.title)===normalizeText(c.name)) linked.add(c.date);
+    const linkedUrl = url && publicUrl(url, 'teatroscanal');
+    if(!linkedUrl) continue;
+    const peer=event.cdcmListingEvents?.find(item=>item.url===linkedUrl);
+    const concert = parseCanalProgrammeConcerts(`<div class="tab-content" id="tabs1-info"><p>${paragraph[1]}</p></div>`, range);
+    for(const c of concert) {
+      if(peer?.dates.includes(c.date) && normalizeText(peer.title)===normalizeText(c.name)) linked.add(c.date);
+      else if(event.cdcmListingIncomplete && all.length > 1) {
+        // The missing peer may be a broken card, not an absent standalone ficha.
+        // Do not publish a second identity for that concert as part of the cycle.
+        throw sourceConflict('CDCM: identidad de ciclo no verificable con listado incompleto', 'identity', [
+          { surface: 'detail', value: linkedUrl }, { surface: 'listing', value: 'ficha relacionada no corroborada' },
+        ]);
+      }
     }
   }
   return { all, remaining: all.filter(c => !linked.has(c.date)) };
