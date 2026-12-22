@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_rcsmm_la_isla_de_delos_20270129",
+  "slug": "la-isla-de-delos-barroco-frances",
+  "title": "La isla de Delos. Escenas mitológicas del barroco francés",
+  "status": "scheduled",
+  "venueId": "ven_museo_prado_auditorio",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_rcsmm_la_isla_de_delos_20270129_01",
+      "date": "2027-01-29",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Barroca José de Nebra del RCSMM",
+      "role": "orchestra"
+    },
+    {
+      "name": "Silvia Márquez Chulilla",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Élisabeth Jacquet de la Guerre"
+    },
+    {
+      "name": "Marc-Antoine Charpentier"
+    },
+    {
+      "name": "Louis-Nicolas Clérambault"
+    },
+    {
+      "name": "Jacques Cochereau"
+    },
+    {
+      "name": "Étienne Moulinié"
+    }
+  ],
+  "works": [
+    {
+      "title": "Simphonie de rossignol (L’isle de Delos, EJG 38)",
+      "composerName": "Élisabeth Jacquet de la Guerre"
+    },
+    {
+      "title": "Céphale et Procris, EJG 24 (selección)",
+      "composerName": "Élisabeth Jacquet de la Guerre"
+    },
+    {
+      "title": "Les plaisirs de Versailles, H 480 (selección)",
+      "composerName": "Marc-Antoine Charpentier"
+    },
+    {
+      "title": "Symphonia VII «La Magnifique» (selección)",
+      "composerName": "Louis-Nicolas Clérambault"
+    },
+    {
+      "title": "Judith, EJG 30",
+      "composerName": "Élisabeth Jacquet de la Guerre"
+    },
+    {
+      "title": "Ayant bu du vin clairet, H 447",
+      "composerName": "Marc-Antoine Charpentier"
+    },
+    {
+      "title": "Si tu veux que je boive Amy",
+      "composerName": "Jacques Cochereau"
+    },
+    {
+      "title": "Amis, enivrons-nous",
+      "composerName": "Étienne Moulinié"
+    },
+    {
+      "title": "Suite de 2.º tono: Flûtes",
+      "composerName": "Louis-Nicolas Clérambault"
+    },
+    {
+      "title": "Symphonia V: Chaconne",
+      "composerName": "Louis-Nicolas Clérambault"
+    },
+    {
+      "title": "Semelé, EJG 37",
+      "composerName": "Élisabeth Jacquet de la Guerre"
+    }
+  ],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "early-music",
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_rcsmm",
+      "url": "https://rcsmm.eu/concierto-orquesta-barroca-rcsmm-jose-nebra",
+      "checkedAt": "2026-12-22"
+    },
+    {
+      "sourceId": "src_rcsmm",
+      "url": "https://rcsmm.eu/sites/default/files/upload-files/PRADO_CONC-digi_29%20ENERO_OP1.pdf",
+      "checkedAt": "2026-12-22"
+    }
+  ],
+  "primarySourceId": "src_rcsmm",
+  "lastVerifiedAt": "2026-12-22"
+}

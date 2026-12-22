@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_caixaforum_org_amparo_lacruz_y_daniel_ligorio_el_legado_de_casals_madrid",
+  "slug": "amparo-lacruz-daniel-ligorio-legado-de-casals",
+  "title": "Amparo Lacruz y Daniel Ligorio. El legado de Casals",
+  "status": "scheduled",
+  "venueId": "ven_caixaforum_madrid",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_caixaforum_org_amparo_lacruz_y_daniel_ligorio_el_legado_de_casals_madrid_01",
+      "date": "2027-03-16",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Amparo Lacruz",
+      "role": "soloist"
+    },
+    {
+      "name": "Daniel Ligorio",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Joaquim Cassadó"
+    },
+    {
+      "name": "Gaspar Cassadó"
+    },
+    {
+      "name": "Pau Casals"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata",
+      "composerName": "Joaquim Cassadó"
+    },
+    {
+      "title": "Requiebros",
+      "composerName": "Gaspar Cassadó"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_caixaforum_org",
+      "url": "https://caixaforum.org/es/madrid/p/amparo-lacruz-y-daniel-ligorio.-el-legado-de-casals-madrid",
+      "checkedAt": "2026-12-22"
+    }
+  ],
+  "primarySourceId": "src_caixaforum_org",
+  "lastVerifiedAt": "2026-12-22"
+}

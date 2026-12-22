@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_escuela_reina_sofia_90165",
+  "slug": "yifan-wu-piano",
+  "title": "La Generación Ascendente: Yifan Wu, piano",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_nacional_sala_camara",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_escuela_reina_sofia_90165_01",
+      "date": "2027-02-18",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Yifan Wu",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Domenico Scarlatti"
+    },
+    {
+      "name": "Frederic Mompou"
+    },
+    {
+      "name": "Robert Schumann"
+    },
+    {
+      "name": "Franz Liszt"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata K 9, L 413 (transcripción de Carl Tausig)",
+      "composerName": "Domenico Scarlatti"
+    },
+    {
+      "title": "Paisajes (n.os 1 y 2)",
+      "composerName": "Frederic Mompou"
+    },
+    {
+      "title": "Kreisleriana, op. 16",
+      "composerName": "Robert Schumann"
+    },
+    {
+      "title": "Harmonies du soir, S 139 n.º 11",
+      "composerName": "Franz Liszt"
+    },
+    {
+      "title": "Sonata para piano n.º 1 en fa sostenido menor, op. 11",
+      "composerName": "Robert Schumann"
+    }
+  ],
+  "eras": [
+    "baroque",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "recital"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_escuela_superior_musica_reina_sofia",
+      "url": "https://www.escuelasuperiordemusicareinasofia.es/evento/yifan-wu-piano",
+      "checkedAt": "2026-12-22",
+      "externalId": "90165"
+    }
+  ],
+  "primarySourceId": "src_escuela_superior_musica_reina_sofia",
+  "lastVerifiedAt": "2026-12-22"
+}
