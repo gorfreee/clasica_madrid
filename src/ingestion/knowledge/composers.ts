@@ -127,7 +127,7 @@ export const COMPOSERS: ComposerKnowledge[] = [
   },
   {
     canonicalName: 'Giovanni Pierluigi da Palestrina',
-    aliases: ['Giovanni Pierluigi da Palestrina', 'G.P. da Palestrina', 'G. P. da Palestrina', 'Palestrina'],
+    aliases: ['Giovanni Pierluigi da Palestrina', 'Giovanni P. da Palestrina', 'G.P. da Palestrina', 'G. P. da Palestrina', 'Palestrina'],
     eras: ['renaissance'],
   },
   {
