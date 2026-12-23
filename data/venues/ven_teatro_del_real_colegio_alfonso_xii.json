@@ -6,5 +6,7 @@
   "municipality": "San Lorenzo de El Escorial",
   "area": "nearby",
   "address": "Avenida de Juan de Borbón y Battenberg, 2, 28200 San Lorenzo de El Escorial",
-  "lastVerifiedAt": "2026-12-23"
+  "lastVerifiedAt": "2026-12-23",
+  "parentVenueId": "ven_real_monasterio_san_lorenzo_escorial",
+  "spaceName": "Teatro del Real Colegio Alfonso XII"
 }

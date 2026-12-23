@@ -17,7 +17,8 @@
   ],
   "performers": [
     {
-      "name": "Atlántida Chamber Orchestra"
+      "name": "Atlántida Chamber Orchestra",
+      "role": "orchestra"
     },
     {
       "name": "Manuel Tévar",
@@ -39,7 +40,8 @@
     "baroque"
   ],
   "formats": [
-    "chamber"
+    "chamber",
+    "symphonic"
   ],
   "kind": "established",
   "access": "paid",

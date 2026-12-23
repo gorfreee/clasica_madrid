@@ -5,8 +5,10 @@
   "title": "OCNE. Festival Schubert: Concierto de Cámara 02",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_camara",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_ocne"
+  ],
+  "seriesId": "ser_ocne_festival_schubert_2027",
   "occurrences": [
     {
       "id": "occ_auditorio_nacional_ocne_festival_schubert_concierto_de_camara_02_01",

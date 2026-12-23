@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "src_entradas_com_ticketing",
+  "slug": "entradas-com",
+  "name": "Entradas.com",
+  "kind": "aggregator",
+  "url": "https://www.entradas.com/"
+}

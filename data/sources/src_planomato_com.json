@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "src_planomato_com",
+  "slug": "planomato",
+  "name": "Planomato",
+  "kind": "aggregator",
+  "url": "https://www.planomato.com/"
+}

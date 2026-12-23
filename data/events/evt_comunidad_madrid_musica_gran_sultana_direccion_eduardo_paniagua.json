@@ -17,6 +17,10 @@
   ],
   "performers": [
     {
+      "name": "Eduardo Paniagua Cuarteto Música Antigua",
+      "role": "ensemble"
+    },
+    {
       "name": "César Carazo"
     },
     {
@@ -26,7 +30,8 @@
       "name": "Jaime Muñoz"
     },
     {
-      "name": "Eduardo Paniagua"
+      "name": "Eduardo Paniagua",
+      "role": "conductor"
     }
   ],
   "composers": [
@@ -109,7 +114,8 @@
     "baroque"
   ],
   "formats": [
-    "early-music"
+    "early-music",
+    "chamber"
   ],
   "kind": "established",
   "access": "paid",

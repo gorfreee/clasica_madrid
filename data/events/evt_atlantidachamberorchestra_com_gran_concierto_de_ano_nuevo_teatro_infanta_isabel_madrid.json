@@ -23,7 +23,8 @@
   ],
   "performers": [
     {
-      "name": "Atlántida Chamber Orchestra"
+      "name": "Atlántida Chamber Orchestra",
+      "role": "orchestra"
     },
     {
       "name": "Manuel Tévar",
@@ -54,6 +55,12 @@
     },
     {
       "name": "Georges Bizet"
+    },
+    {
+      "name": "Johann Strauss I"
+    },
+    {
+      "name": "Francisco Alonso"
     }
   ],
   "works": [
@@ -94,10 +101,12 @@
       "composerName": "Georges Bizet"
     },
     {
-      "title": "Marcha Radetzky"
+      "title": "Marcha Radetzky",
+      "composerName": "Johann Strauss I"
     },
     {
-      "title": "Los nardos"
+      "title": "Los nardos",
+      "composerName": "Francisco Alonso"
     }
   ],
   "eras": [
@@ -105,7 +114,8 @@
     "twentieth"
   ],
   "formats": [
-    "chamber"
+    "chamber",
+    "symphonic"
   ],
   "kind": "established",
   "access": "paid",

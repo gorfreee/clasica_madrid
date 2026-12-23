@@ -27,7 +27,9 @@
       "composerName": "Reveriano Soutullo y Juan Vert"
     }
   ],
-  "eras": [],
+  "eras": [
+    "twentieth"
+  ],
   "formats": [
     "zarzuela"
   ],
@@ -37,6 +39,11 @@
     {
       "sourceId": "src_teatroadolfomarsillach_sacatuentrada_es",
       "url": "https://teatroadolfomarsillach.sacatuentrada.es/es/busqueda?pagina=3",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_teatroadolfomarsillach_sacatuentrada_es",
+      "url": "https://teatroadolfomarsillach.sacatuentrada.es/es/productos/descripcion/la-leyenda-del-beso",
       "checkedAt": "2026-12-23"
     }
   ],

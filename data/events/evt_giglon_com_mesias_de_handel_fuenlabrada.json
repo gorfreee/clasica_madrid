@@ -17,10 +17,12 @@
   ],
   "performers": [
     {
-      "name": "Coral Santiago Apóstol"
+      "name": "Coral Santiago Apóstol",
+      "role": "choir"
     },
     {
-      "name": "Orquesta Iacobea"
+      "name": "Orquesta Iacobea",
+      "role": "orchestra"
     },
     {
       "name": "Mariano García",

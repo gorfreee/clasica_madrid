@@ -5,8 +5,10 @@
   "title": "Candlelight: Clásicos de Navidad",
   "status": "scheduled",
   "venueId": "ven_exe_victoria_palace",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_fever"
+  ],
+  "seriesId": "ser_candlelight_madrid",
   "occurrences": [
     {
       "id": "occ_feverup_com_416713_01",
@@ -23,7 +25,8 @@
   ],
   "performers": [
     {
-      "name": "Cuarteto ArtNova"
+      "name": "Cuarteto ArtNova",
+      "role": "ensemble"
     }
   ],
   "composers": [
@@ -86,11 +89,12 @@
   "access": "paid",
   "citations": [
     {
-      "sourceId": "src_feverup_com",
+      "sourceId": "src_fever",
       "url": "https://feverup.com/m/416713",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "externalId": "416713"
     }
   ],
-  "primarySourceId": "src_feverup_com",
+  "primarySourceId": "src_fever",
   "lastVerifiedAt": "2026-12-23"
 }

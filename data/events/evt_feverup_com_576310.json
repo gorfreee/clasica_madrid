@@ -5,8 +5,10 @@
   "title": "Candlelight: Las Cuatro Estaciones de Vivaldi",
   "status": "scheduled",
   "venueId": "ven_convento_de_san_bernardo",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_fever"
+  ],
+  "seriesId": "ser_candlelight_madrid",
   "occurrences": [
     {
       "id": "occ_feverup_com_576310_01",
@@ -23,7 +25,8 @@
   ],
   "performers": [
     {
-      "name": "Cuarteto Matrice"
+      "name": "Cuarteto Matrice",
+      "role": "ensemble"
     }
   ],
   "composers": [
@@ -63,11 +66,12 @@
   "access": "paid",
   "citations": [
     {
-      "sourceId": "src_feverup_com",
+      "sourceId": "src_fever",
       "url": "https://feverup.com/m/576310",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "externalId": "576310"
     }
   ],
-  "primarySourceId": "src_feverup_com",
+  "primarySourceId": "src_fever",
   "lastVerifiedAt": "2026-12-23"
 }

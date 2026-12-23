@@ -17,6 +17,10 @@
   ],
   "performers": [
     {
+      "name": "B3 Trío",
+      "role": "ensemble"
+    },
+    {
       "name": "Joan Borrás"
     },
     {
@@ -42,12 +46,10 @@
     }
   ],
   "eras": [
-    "classical",
-    "romantic"
+    "classical"
   ],
   "formats": [
-    "chamber",
-    "recital"
+    "chamber"
   ],
   "kind": "alternative",
   "access": "paid",
@@ -55,6 +57,11 @@
     {
       "sourceId": "src_ateneo_madrid",
       "url": "https://ateneodemadrid.com/evento/ciclo-de-conciertos-manuel-de-falla-dialogos-eternos-con-beethoven-los-trios-con-clarinete",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_giglon_com",
+      "url": "https://www.giglon.com/todos?idEvent=dialogos-eternos-con-beethoven-los-trios-con-clarinete",
       "checkedAt": "2026-12-23"
     }
   ],

@@ -17,18 +17,61 @@
   ],
   "performers": [
     {
-      "name": "Cor de Teatre"
+      "name": "Cor de Teatre",
+      "role": "choir"
     },
     {
-      "name": "Jordi Purtí",
+      "name": "David Costa",
       "role": "conductor"
     }
   ],
-  "composers": [],
-  "works": [],
-  "eras": [],
+  "composers": [
+    {
+      "name": "Giuseppe Verdi"
+    },
+    {
+      "name": "Gioachino Rossini"
+    },
+    {
+      "name": "Vincenzo Bellini"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Georges Bizet"
+    },
+    {
+      "name": "Richard Wagner"
+    },
+    {
+      "name": "Camille Saint-Saëns"
+    },
+    {
+      "name": "Jacques Offenbach"
+    }
+  ],
+  "works": [
+    {
+      "title": "La traviata: brindis",
+      "composerName": "Giuseppe Verdi"
+    },
+    {
+      "title": "Il barbiere di Siviglia: selección",
+      "composerName": "Gioachino Rossini"
+    },
+    {
+      "title": "Nabucco: coro de los esclavos",
+      "composerName": "Giuseppe Verdi"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic"
+  ],
   "formats": [
-    "opera"
+    "opera",
+    "choral"
   ],
   "kind": "established",
   "access": "paid",
@@ -36,6 +79,11 @@
     {
       "sourceId": "src_teatro_ayto_torrejon_es",
       "url": "https://teatro.ayto-torrejon.es/eventos/teatro/operetta",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_cordeteatre_com",
+      "url": "https://www.cordeteatre.com/es/operetta_cas/",
       "checkedAt": "2026-12-23"
     }
   ],

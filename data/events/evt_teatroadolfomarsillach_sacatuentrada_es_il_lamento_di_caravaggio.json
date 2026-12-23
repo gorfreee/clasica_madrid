@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_teatroadolfomarsillach_sacatuentrada_es_il_lamento_di_caravaggio",
+  "slug": "il-lamento-di-caravaggio",
+  "title": "Il lamento di Caravaggio",
+  "status": "scheduled",
+  "venueId": "ven_teatro_auditorio_municipal_adolfo_marsillach",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_teatroadolfomarsillach_sacatuentrada_es_il_lamento_di_caravaggio_01",
+      "date": "2027-02-13",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Tiento Nuovo",
+      "role": "ensemble"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "early-music",
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_teatroadolfomarsillach_sacatuentrada_es",
+      "url": "https://teatroadolfomarsillach.sacatuentrada.es/es/productos/descripcion/il-lamento-di-caravaggio",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_teatroadolfomarsillach_sacatuentrada_es",
+  "lastVerifiedAt": "2026-12-23"
+}

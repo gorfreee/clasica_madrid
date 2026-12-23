@@ -5,8 +5,10 @@
   "title": "Candlelight: Mozart, Bach y otros",
   "status": "scheduled",
   "venueId": "ven_convento_de_san_bernardo",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_fever"
+  ],
+  "seriesId": "ser_candlelight_madrid",
   "occurrences": [
     {
       "id": "occ_feverup_com_574116_01",
@@ -17,7 +19,8 @@
   ],
   "performers": [
     {
-      "name": "Cuarteto Salzillo"
+      "name": "Cuarteto Salzillo",
+      "role": "ensemble"
     }
   ],
   "composers": [
@@ -125,11 +128,12 @@
   "access": "paid",
   "citations": [
     {
-      "sourceId": "src_feverup_com",
+      "sourceId": "src_fever",
       "url": "https://feverup.com/m/574116",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "externalId": "574116"
     }
   ],
-  "primarySourceId": "src_feverup_com",
+  "primarySourceId": "src_fever",
   "lastVerifiedAt": "2026-12-23"
 }

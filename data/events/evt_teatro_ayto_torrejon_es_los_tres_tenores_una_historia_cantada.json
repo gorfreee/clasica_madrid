@@ -17,27 +17,28 @@
   ],
   "performers": [
     {
-      "name": "Línea Cultural"
-    },
-    {
       "name": "Víctor Díaz",
-      "role": "conductor"
+      "role": "soloist"
     },
     {
-      "name": "Francisco Ortiz"
+      "name": "Francisco Ortiz",
+      "role": "soloist"
     },
     {
-      "name": "Alaín Damas"
+      "name": "Alaín Damas",
+      "role": "soloist"
     },
     {
-      "name": "Takashi Koizumi"
+      "name": "Takashi Koizumi",
+      "role": "soloist"
     }
   ],
   "composers": [],
   "works": [],
   "eras": [],
   "formats": [
-    "recital"
+    "recital",
+    "opera"
   ],
   "kind": "established",
   "access": "paid",

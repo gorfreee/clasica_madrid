@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_fabianpanisello_com_rilke_una_travesia_musical",
+  "slug": "rilke-una-travesia-musical",
+  "title": "Rilke — Una travesía musical",
+  "status": "scheduled",
+  "venueId": "ven_museo_prado",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_fabianpanisello_com_rilke_una_travesia_musical_01",
+      "date": "2027-02-12",
+      "time": null,
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Annya Pinto",
+      "role": "soloist"
+    },
+    {
+      "name": "Javier Povedano",
+      "role": "soloist"
+    },
+    {
+      "name": "PluralEnsemble",
+      "role": "ensemble"
+    },
+    {
+      "name": "Fabián Panisello",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Alma Mahler-Werfel"
+    },
+    {
+      "name": "Josep Cercós"
+    },
+    {
+      "name": "Josep Soler"
+    },
+    {
+      "name": "Isaac Albéniz"
+    },
+    {
+      "name": "Daniel Cristóbal"
+    },
+    {
+      "name": "Harold Blumenfeld"
+    },
+    {
+      "name": "Adela Rodríguez Yus"
+    },
+    {
+      "name": "José María Sánchez-Verdú"
+    },
+    {
+      "name": "Dora Pejačević"
+    },
+    {
+      "name": "Samuel Barber"
+    },
+    {
+      "name": "Ernst Krenek"
+    }
+  ],
+  "works": [
+    {
+      "title": "Bei dir ist es traut (5 Lieder)",
+      "composerName": "Alma Mahler-Werfel"
+    },
+    {
+      "title": "An die Musik (5 Lieder)",
+      "composerName": "Josep Cercós"
+    },
+    {
+      "title": "Murillo (selección)",
+      "composerName": "Josep Soler"
+    },
+    {
+      "title": "Córdoba, de Cantos de España, op. 232 n.º 4 (transcripción de Miquel Llobet)",
+      "composerName": "Isaac Albéniz"
+    },
+    {
+      "title": "Bailarina española / Spanische Tänzerin",
+      "composerName": "Daniel Cristóbal"
+    },
+    {
+      "title": "Archaïscher Torso Apollos",
+      "composerName": "Harold Blumenfeld"
+    },
+    {
+      "title": "Himmelfahrt Mariae (Ascensión de María)",
+      "composerName": "Adela Rodríguez Yus"
+    },
+    {
+      "title": "Innere Stimme. Resonanzräume zu Rilkes Duineser Elegien",
+      "composerName": "José María Sánchez-Verdú"
+    },
+    {
+      "title": "Ich war ein Kind und träume viel, de Mädchengestalten, op. 42",
+      "composerName": "Dora Pejačević"
+    },
+    {
+      "title": "Le clocher chante, de Mélodies passagères, op. 27 n.º 4",
+      "composerName": "Samuel Barber"
+    },
+    {
+      "title": "Ô Lacrymosa, op. 48: I. O Tränenvolle",
+      "composerName": "Ernst Krenek"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth",
+    "contemporary"
+  ],
+  "formats": [
+    "chamber",
+    "lied"
+  ],
+  "kind": "established",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_fabianpanisello_com",
+      "url": "https://fabianpanisello.com/12-de-febrero-de-2027-concierto-en-el-museo-del-prado-de-madrid-madrid/",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_fabianpanisello_com",
+      "url": "https://fabianpanisello.com/febrero-2627/",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_fabianpanisello_com",
+  "lastVerifiedAt": "2026-12-23"
+}

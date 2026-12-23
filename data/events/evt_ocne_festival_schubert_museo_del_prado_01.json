@@ -5,8 +5,10 @@
   "title": "Festival Schubert: Quinteto de cuerda D 956",
   "status": "scheduled",
   "venueId": "ven_museo_prado",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_ocne"
+  ],
+  "seriesId": "ser_ocne_festival_schubert_2027",
   "occurrences": [
     {
       "id": "occ_ocne_festival_schubert_museo_del_prado_01_01",

@@ -5,8 +5,10 @@
   "title": "Candlelight: Tributo a Ludovico Einaudi",
   "status": "scheduled",
   "venueId": "ven_teatro_del_real_colegio_alfonso_xii",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_fever"
+  ],
+  "seriesId": "ser_candlelight_madrid",
   "occurrences": [
     {
       "id": "occ_feverup_com_696750_01",
@@ -66,16 +68,19 @@
   "eras": [
     "contemporary"
   ],
-  "formats": [],
+  "formats": [
+    "recital"
+  ],
   "kind": "alternative",
   "access": "paid",
   "citations": [
     {
-      "sourceId": "src_feverup_com",
+      "sourceId": "src_fever",
       "url": "https://feverup.com/m/696750",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-23",
+      "externalId": "696750"
     }
   ],
-  "primarySourceId": "src_feverup_com",
+  "primarySourceId": "src_fever",
   "lastVerifiedAt": "2026-12-23"
 }

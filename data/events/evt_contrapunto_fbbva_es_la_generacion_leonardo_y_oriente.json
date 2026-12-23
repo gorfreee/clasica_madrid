@@ -5,8 +5,10 @@
   "title": "La generación Leonardo y Oriente",
   "status": "scheduled",
   "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_fundacion_bbva"
+  ],
+  "seriesId": "ser_fundacion_bbva_temporada_2026_2027",
   "occurrences": [
     {
       "id": "occ_contrapunto_fbbva_es_la_generacion_leonardo_y_oriente_01",
@@ -83,14 +85,19 @@
     "chamber"
   ],
   "kind": "alternative",
-  "access": "unknown",
+  "access": "free",
   "citations": [
     {
       "sourceId": "src_contrapunto_fbbva_es",
       "url": "https://www.contrapunto-fbbva.es/eventos/la-generacion-leonardo-y-oriente",
       "checkedAt": "2026-11-13"
+    },
+    {
+      "sourceId": "src_todalamusica_es",
+      "url": "https://www.todalamusica.es/la-fundacion-bbva-presenta-su-temporada-musical-2026-2027-con-24-conciertos/",
+      "checkedAt": "2026-12-23"
     }
   ],
   "primarySourceId": "src_contrapunto_fbbva_es",
-  "lastVerifiedAt": "2026-11-13"
+  "lastVerifiedAt": "2026-12-23"
 }

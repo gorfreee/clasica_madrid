@@ -23,14 +23,16 @@
   ],
   "performers": [
     {
-      "name": "Banda de Música de Getafe"
+      "name": "Banda de Música de Getafe",
+      "role": "orchestra"
     },
     {
       "name": "José Luis Bueno Cardeñosa",
       "role": "conductor"
     },
     {
-      "name": "Marta Leiva Egido"
+      "name": "Marta Leiva Egido",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -63,6 +65,11 @@
     {
       "sourceId": "src_bandamusicagetafe_es",
       "url": "https://bandamusicagetafe.es/programacionc",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_bandamusicagetafe_es",
+      "url": "https://bandamusicagetafe.es/wp-content/uploads/2026/11/PROGRAMA-MANO-ANNO-NUEVO-PILARES-26-27.pdf",
       "checkedAt": "2026-12-23"
     }
   ],
