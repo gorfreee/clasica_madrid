@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_mostoles_es_1504108_programaci_c3_93n_20navidad_20m_c3_93stoles_202026_2027_pdf",
+  "slug": "concierto-de-ano-nuevo-banda-la-estrella",
+  "title": "Concierto de Año Nuevo — Banda La Estrella",
+  "status": "scheduled",
+  "venueId": "ven_teatro_del_bosque",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_mostoles_es_1504108_programaci_c3_93n_20navidad_20m_c3_93stoles_202026_2027_pdf_01",
+      "date": "2027-01-03",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Banda La Estrella"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_mostoles_es",
+      "url": "https://www.mostoles.es/es/noticias/mostoles-encendera-navidad-sabado-espectaculo-luces-actuaci.ficheros/1504108-PROGRAMACI%C3%93N%20NAVIDAD%20M%C3%93STOLES%202026-2027.pdf",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_mostoles_es",
+  "lastVerifiedAt": "2026-12-23"
+}

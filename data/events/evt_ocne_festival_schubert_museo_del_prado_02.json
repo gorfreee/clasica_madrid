@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_ocne_festival_schubert_museo_del_prado_02",
+  "slug": "festival-schubert-octeto-d-803",
+  "title": "Festival Schubert: Octeto D 803",
+  "status": "scheduled",
+  "venueId": "ven_museo_prado",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_ocne_festival_schubert_museo_del_prado_02_01",
+      "date": "2027-02-11",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Jone de la Fuente"
+    },
+    {
+      "name": "Victoria Kramer"
+    },
+    {
+      "name": "Joaquín Arias"
+    },
+    {
+      "name": "Joaquín Fernández"
+    },
+    {
+      "name": "Laura Asensio"
+    },
+    {
+      "name": "Enrique Pérez"
+    },
+    {
+      "name": "Vicente Palomares"
+    },
+    {
+      "name": "Javier Bonet"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Franz Schubert"
+    }
+  ],
+  "works": [
+    {
+      "title": "Octeto en fa mayor, D 803",
+      "composerName": "Franz Schubert"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_ocne",
+      "url": "https://ocne.inaem.gob.es/programacion/festival-schubert-museo-del-prado-02",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_ocne",
+  "lastVerifiedAt": "2026-12-23"
+}

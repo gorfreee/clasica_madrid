@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_ocne_festival_schubert_museo_del_prado_01",
+  "slug": "festival-schubert-quinteto-de-cuerda-d-956",
+  "title": "Festival Schubert: Quinteto de cuerda D 956",
+  "status": "scheduled",
+  "venueId": "ven_museo_prado",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_ocne_festival_schubert_museo_del_prado_01_01",
+      "date": "2027-02-04",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Laura Balboa"
+    },
+    {
+      "name": "Laura Esther Riverol"
+    },
+    {
+      "name": "Lorena Otero"
+    },
+    {
+      "name": "Josep Trescolí"
+    },
+    {
+      "name": "Gabriel Sevilla"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Franz Schubert"
+    }
+  ],
+  "works": [
+    {
+      "title": "Quinteto de cuerda en do mayor, D 956",
+      "composerName": "Franz Schubert"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_ocne",
+      "url": "https://ocne.inaem.gob.es/programacion/festival-schubert-museo-del-prado-01",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_ocne",
+  "lastVerifiedAt": "2026-12-23"
+}

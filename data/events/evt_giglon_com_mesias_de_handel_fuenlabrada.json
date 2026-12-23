@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_giglon_com_mesias_de_handel_fuenlabrada",
+  "slug": "mesias-de-handel-1-parte-y-villancicos",
+  "title": "Mesías de Händel (1ª parte) y villancicos",
+  "status": "scheduled",
+  "venueId": "ven_iglesia_de_san_esteban_protomartir",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_giglon_com_mesias_de_handel_fuenlabrada_01",
+      "date": "2027-01-03",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coral Santiago Apóstol"
+    },
+    {
+      "name": "Orquesta Iacobea"
+    },
+    {
+      "name": "Mariano García",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Georg Friedrich Händel"
+    }
+  ],
+  "works": [
+    {
+      "title": "El Mesías, primera parte",
+      "composerName": "Georg Friedrich Händel"
+    },
+    {
+      "title": "Selección de villancicos"
+    }
+  ],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "symphonic",
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_giglon_com",
+      "url": "https://www.giglon.com/todos?idEvent=mesias-de-handel-fuenlabrada",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_giglon_com",
+  "lastVerifiedAt": "2026-12-23"
+}

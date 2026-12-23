@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_feverup_com_576310",
+  "slug": "candlelight-las-cuatro-estaciones-de-vivaldi",
+  "title": "Candlelight: Las Cuatro Estaciones de Vivaldi",
+  "status": "scheduled",
+  "venueId": "ven_convento_de_san_bernardo",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_feverup_com_576310_01",
+      "date": "2027-01-22",
+      "time": "19:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_feverup_com_576310_02",
+      "date": "2027-04-16",
+      "time": null,
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Cuarteto Matrice"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Antonio Vivaldi"
+    }
+  ],
+  "works": [
+    {
+      "title": "La primavera, RV 269",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "El verano, RV 315",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "El otoño, RV 293",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "El invierno, RV 297",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "La Folia, RV 63",
+      "composerName": "Antonio Vivaldi"
+    }
+  ],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_feverup_com",
+      "url": "https://feverup.com/m/576310",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_feverup_com",
+  "lastVerifiedAt": "2026-12-23"
+}

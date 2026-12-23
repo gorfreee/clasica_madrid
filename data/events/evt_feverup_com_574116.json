@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_feverup_com_574116",
+  "slug": "candlelight-mozart-bach-y-otros",
+  "title": "Candlelight: Mozart, Bach y otros",
+  "status": "scheduled",
+  "venueId": "ven_convento_de_san_bernardo",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_feverup_com_574116_01",
+      "date": "2027-02-14",
+      "time": "21:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Cuarteto Salzillo"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Johann Sebastian Bach"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Ludwig van Beethoven"
+    },
+    {
+      "name": "Piotr Ilich Chaikovski"
+    },
+    {
+      "name": "Johannes Brahms"
+    },
+    {
+      "name": "Franz Liszt"
+    },
+    {
+      "name": "Claude Debussy"
+    },
+    {
+      "name": "Maurice Ravel"
+    },
+    {
+      "name": "Serguéi Rajmáninov"
+    },
+    {
+      "name": "Georges Bizet"
+    },
+    {
+      "name": "Giacomo Puccini"
+    },
+    {
+      "name": "Antonio Vivaldi"
+    }
+  ],
+  "works": [
+    {
+      "title": "Suite para violonchelo n.º 1: preludio",
+      "composerName": "Johann Sebastian Bach"
+    },
+    {
+      "title": "Eine kleine Nachtmusik: I",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Sinfonía n.º 5: I",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "El lago de los cisnes: final del acto IV",
+      "composerName": "Piotr Ilich Chaikovski"
+    },
+    {
+      "title": "Danza húngara n.º 5",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Liebestraum n.º 3",
+      "composerName": "Franz Liszt"
+    },
+    {
+      "title": "Clair de lune",
+      "composerName": "Claude Debussy"
+    },
+    {
+      "title": "Cuarteto de cuerda en fa: II",
+      "composerName": "Maurice Ravel"
+    },
+    {
+      "title": "Vocalise",
+      "composerName": "Serguéi Rajmáninov"
+    },
+    {
+      "title": "Carmen: Habanera",
+      "composerName": "Georges Bizet"
+    },
+    {
+      "title": "Nessun dorma",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "La primavera, RV 269",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "El verano, RV 315",
+      "composerName": "Antonio Vivaldi"
+    }
+  ],
+  "eras": [
+    "baroque",
+    "classical",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_feverup_com",
+      "url": "https://feverup.com/m/574116",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_feverup_com",
+  "lastVerifiedAt": "2026-12-23"
+}

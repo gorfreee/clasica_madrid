@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_comunidad_madrid_musica_gran_sultana_direccion_eduardo_paniagua",
+  "slug": "la-gran-sultana",
+  "title": "La gran sultana",
+  "status": "scheduled",
+  "venueId": "ven_real_coliseo_carlos_iii",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_comunidad_madrid_musica_gran_sultana_direccion_eduardo_paniagua_01",
+      "date": "2027-01-23",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "César Carazo"
+    },
+    {
+      "name": "Jon Wasserman"
+    },
+    {
+      "name": "Jaime Muñoz"
+    },
+    {
+      "name": "Eduardo Paniagua"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Luis de Milán"
+    },
+    {
+      "name": "Juan Ponce"
+    },
+    {
+      "name": "Diego Pisador"
+    },
+    {
+      "name": "Mateo Romero"
+    },
+    {
+      "name": "Gaspar Sanz"
+    },
+    {
+      "name": "José Marín"
+    },
+    {
+      "name": "Juan Arañés"
+    },
+    {
+      "name": "Robert Dowland"
+    }
+  ],
+  "works": [
+    {
+      "title": "Falai miñ amor",
+      "composerName": "Luis de Milán"
+    },
+    {
+      "title": "Allá se me ponga el sol",
+      "composerName": "Juan Ponce"
+    },
+    {
+      "title": "Ya viene el cativo"
+    },
+    {
+      "title": "Fuego y lágrimas de amor"
+    },
+    {
+      "title": "La mañana de San Juan",
+      "composerName": "Diego Pisador"
+    },
+    {
+      "title": "Romerico florido",
+      "composerName": "Mateo Romero"
+    },
+    {
+      "title": "Mariona",
+      "composerName": "Gaspar Sanz"
+    },
+    {
+      "title": "La rosa enflorece"
+    },
+    {
+      "title": "Romance del marqués de Mantua"
+    },
+    {
+      "title": "Si quieres marica",
+      "composerName": "José Marín"
+    },
+    {
+      "title": "El primor"
+    },
+    {
+      "title": "Un sarao",
+      "composerName": "Juan Arañés"
+    },
+    {
+      "title": "Vuestros ojos",
+      "composerName": "Robert Dowland"
+    }
+  ],
+  "eras": [
+    "renaissance",
+    "baroque"
+  ],
+  "formats": [
+    "early-music"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_comunidad_madrid",
+      "url": "https://www.comunidad.madrid/actividades/2026/musica-gran-sultana-direccion-eduardo-paniagua",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_comunidad_madrid",
+  "lastVerifiedAt": "2026-12-23"
+}

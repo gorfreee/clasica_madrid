@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_contrapunto_fbbva_es_boulez_hosokawa_y_la_generacion_leonardo",
+  "slug": "boulez-hosokawa-y-la-generacion-leonardo",
+  "title": "Boulez, Hosokawa y la generación Leonardo",
+  "status": "scheduled",
+  "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_contrapunto_fbbva_es_boulez_hosokawa_y_la_generacion_leonardo_01",
+      "date": "2027-04-09",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "PluralEnsemble"
+    },
+    {
+      "name": "Manuel Blanco"
+    },
+    {
+      "name": "Fabián Panisello",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Pierre Boulez"
+    },
+    {
+      "name": "Ariadna Alsina"
+    },
+    {
+      "name": "Fabián Panisello"
+    },
+    {
+      "name": "Luis Codera Puzo"
+    },
+    {
+      "name": "Toshio Hosokawa"
+    },
+    {
+      "name": "Mauricio Sotelo"
+    },
+    {
+      "name": "Fernando Buide"
+    }
+  ],
+  "works": [
+    {
+      "title": "Dérive 1",
+      "composerName": "Pierre Boulez"
+    },
+    {
+      "title": "Au fil du Nu-Sense seguici d’ombra",
+      "composerName": "Ariadna Alsina"
+    },
+    {
+      "title": "Written in Blue",
+      "composerName": "Fabián Panisello"
+    },
+    {
+      "title": "Multiplicidad y relación",
+      "composerName": "Luis Codera Puzo"
+    },
+    {
+      "title": "Im Nebel",
+      "composerName": "Toshio Hosokawa"
+    },
+    {
+      "title": "Urprall… I",
+      "composerName": "Mauricio Sotelo"
+    },
+    {
+      "title": "Pasos",
+      "composerName": "Fernando Buide"
+    }
+  ],
+  "eras": [
+    "twentieth",
+    "contemporary"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/eventos/boulez-hosokawa-y-la-generacion-leonardo",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_contrapunto_fbbva_es",
+  "lastVerifiedAt": "2026-12-23"
+}

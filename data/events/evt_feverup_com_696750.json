@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_feverup_com_696750",
+  "slug": "candlelight-tributo-a-ludovico-einaudi",
+  "title": "Candlelight: Tributo a Ludovico Einaudi",
+  "status": "scheduled",
+  "venueId": "ven_teatro_del_real_colegio_alfonso_xii",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_feverup_com_696750_01",
+      "date": "2027-02-14",
+      "time": "21:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [],
+  "composers": [
+    {
+      "name": "Ludovico Einaudi"
+    }
+  ],
+  "works": [
+    {
+      "title": "I Giorni",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "Le Onde",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "Primavera",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "Elegy for the Arctic",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "In Un’Altra Vita",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "Nuvole Bianche",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "Una Mattina",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "Divenire",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "Fly",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "Experience",
+      "composerName": "Ludovico Einaudi"
+    }
+  ],
+  "eras": [
+    "contemporary"
+  ],
+  "formats": [],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_feverup_com",
+      "url": "https://feverup.com/m/696750",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_feverup_com",
+  "lastVerifiedAt": "2026-12-23"
+}
