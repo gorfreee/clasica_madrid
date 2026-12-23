@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_navidadmadrid_com_coro_de_voces_graves_de_madrid_lux_et_musica",
+  "slug": "lux-et-musica-coro-de-voces-graves-de-madrid",
+  "title": "Lux et Musica — Coro de Voces Graves de Madrid",
+  "status": "scheduled",
+  "venueId": "ven_iglesia_san_jeronimo_el_real",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_navidadmadrid_com_coro_de_voces_graves_de_madrid_lux_et_musica_01",
+      "date": "2026-12-23",
+      "time": "20:30",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_navidadmadrid_com_coro_de_voces_graves_de_madrid_lux_et_musica_02",
+      "date": "2026-12-23",
+      "time": "21:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro de Voces Graves de Madrid",
+      "role": "choir"
+    },
+    {
+      "name": "Juan Pablo de Juan",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_navidadmadrid_com",
+      "url": "https://www.navidadmadrid.com/evento/coro-de-voces-graves-de-madrid-lux-et-musica",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Noticias/Madrid-celebra-la-Navidad-con-musica-y-artes-escenicas-por-toda-la-ciudad/?vgnextchannel=a12149fa40ec9410VgnVCM100000171f5a0aRCRD&vgnextoid=a3309ca9e5482a10VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_navidadmadrid_com",
+  "lastVerifiedAt": "2026-12-23"
+}

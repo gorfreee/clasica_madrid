@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_ayuntamiento_madrid_coro_de_colmenar_viejo_20261226",
+  "slug": "concierto-de-navidad-coro-de-colmenar-viejo-parroquia-santa-maria-madre-de-la-iglesia",
+  "title": "Concierto de Navidad — Coro de Colmenar Viejo",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_santa_maria_madre_de_la_iglesia",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": "ser_musica_en_nuestras_iglesias_carabanchel_2026_2027",
+  "occurrences": [
+    {
+      "id": "occ_ayuntamiento_madrid_coro_de_colmenar_viejo_20261226_01",
+      "date": "2026-12-26",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro de Colmenar Viejo",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/UnidadWeb/UGBBDD/Actividades/Distritos/Carabanchel/actividades/ficheros/Cartelmusicaeniglesias.pdf",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Cultura-y-ocio/Actividades-y-eventos/Musica-en-Nuestras-Iglesias-Carabanchel/?vgnextchannel=15d3efff228fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=45ebde0946882a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-23"
+}

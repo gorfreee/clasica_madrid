@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_ayuntamiento_madrid_coro_colmenar_viejo_mercado_santa_eugenia_20261223",
+  "slug": "concierto-de-navidad-coro-colmenar-viejo-mercado-santa-eugenia",
+  "title": "Concierto de Navidad — Coro de Colmenar Viejo",
+  "status": "scheduled",
+  "venueId": "ven_mercado_municipal_de_santa_eugenia",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_ayuntamiento_madrid_coro_colmenar_viejo_mercado_santa_eugenia_20261223_01",
+      "date": "2026-12-23",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro de Colmenar Viejo",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actividad-economica-y-hacienda/Direcciones-y-telefonos/Corales-de-navidad-2026/?vgnextchannel=60e7c5dee78fe410VgnVCM1000000b205a0aRCRD&vgnextfmt=default&vgnextoid=9b561f3243e02a10VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-23"
+}

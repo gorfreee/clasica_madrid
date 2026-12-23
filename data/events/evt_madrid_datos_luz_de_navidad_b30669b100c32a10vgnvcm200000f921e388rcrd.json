@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_luz_de_navidad_b30669b100c32a10vgnvcm200000f921e388rcrd",
+  "slug": "luz-de-navidad-duo-passione-hortaleza",
+  "title": "Luz de Navidad — Dúo Passione",
+  "status": "scheduled",
+  "venueId": "ven_centro_cultural_hortaleza",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_luz_de_navidad_b30669b100c32a10vgnvcm200000f921e388rcrd_01",
+      "date": "2026-12-26",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Dúo Passione",
+      "role": "ensemble"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Johann Sebastian Bach"
+    },
+    {
+      "name": "César Franck"
+    },
+    {
+      "name": "Franz Schubert"
+    }
+  ],
+  "works": [],
+  "eras": [
+    "baroque",
+    "romantic"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Hortaleza/Programacion-cultural-de-Hortaleza/Agenda-de-actividades-en-Hortaleza/Luz-de-Navidad/?vgnextchannel=4927100377971910VgnVCM1000001d4a900aRCRD&vgnextfmt=default&vgnextoid=b30669b100c32a10VgnVCM200000f921e388rcrd",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-23"
+}

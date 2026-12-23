@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_musica_coral_ensemble_colmenar_viejo_37fbfd8b035d1a10vgnvcm200000f921e388rcrd",
+  "slug": "concierto-de-navidad-ensemble-colmenar-viejo-los-angeles",
+  "title": "Concierto de Navidad — Ensemble Colmenar Viejo",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_de_nuestra_senora_de_los_angeles",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_musica_coral_ensemble_colmenar_viejo_37fbfd8b035d1a10vgnvcm200000f921e388rcrd_01",
+      "date": "2027-01-03",
+      "time": "17:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Ensemble Colmenar Viejo",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Cultura-y-ocio/Cartas-de-servicios/Musica-Coral-Ensemble-Colmenar-Viejo-2/?vgnextchannel=48e3efff228fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=37fbfd8b035d1a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-23"
+}

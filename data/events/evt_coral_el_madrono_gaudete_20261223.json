@@ -5,8 +5,10 @@
   "title": "Gaudete! Concierto de Navidad",
   "status": "scheduled",
   "venueId": "ven_parroquia_santa_maravillas_de_jesus",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": "ser_musica_en_nuestras_iglesias_carabanchel_2026_2027",
   "occurrences": [
     {
       "id": "occ_coral_el_madrono_gaudete_20261223_01",
@@ -46,8 +48,18 @@
       "sourceId": "src_coral_el_madrono_cartel",
       "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0wjy24vc1fGLWBU2EVoek4v9U35MSCahA8bi1LHW3zDttgLRnQBHojaMUrYnK2sYNl&id=100066411116840",
       "checkedAt": "2026-12-07"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/UnidadWeb/UGBBDD/Actividades/Distritos/Carabanchel/actividades/ficheros/Cartelmusicaeniglesias.pdf",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Cultura-ocio-y-deporte/Cultura-y-ocio/Actividades-y-eventos/Musica-en-Nuestras-Iglesias-Carabanchel/?vgnextchannel=15d3efff228fe410VgnVCM2000000c205a0aRCRD&vgnextfmt=default&vgnextoid=45ebde0946882a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-23"
     }
   ],
   "primarySourceId": "src_coral_el_madrono_cartel",
-  "lastVerifiedAt": "2026-12-07"
+  "lastVerifiedAt": "2026-12-23"
 }

@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_handeloratoriosociety_com_antonio_vivaldi_ii_las_cuatro_estaciones_y_musica_sacra_2027_02_19_iglesia_de_la_concepcio",
+  "slug": "antonio-vivaldi-ii-las-cuatro-estaciones-y-musica-sacra",
+  "title": "Antonio Vivaldi (II) — Las cuatro estaciones y música sacra",
+  "status": "scheduled",
+  "venueId": "ven_iglesia_de_la_concepcion_real_de_calatrava_iglesia_de_las_calatravas",
+  "organizerIds": [
+    "org_handel_oratorio_society"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_handeloratoriosociety_com_antonio_vivaldi_ii_las_cuatro_estaciones_y_musica_sacra_2027_02_19_iglesia_de_la_concepcio",
+      "date": "2027-02-19",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Abelardo Martín",
+      "role": "soloist"
+    },
+    {
+      "name": "Antonio Campillo",
+      "role": "soloist"
+    },
+    {
+      "name": "Inma Férez",
+      "role": "soloist"
+    },
+    {
+      "name": "Handel Oratorio Choir",
+      "role": "choir"
+    },
+    {
+      "name": "Orquesta Barroca Handel Oratorio Society",
+      "role": "orchestra"
+    },
+    {
+      "name": "Oscar Gershensohn",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Antonio Vivaldi"
+    }
+  ],
+  "works": [
+    {
+      "title": "La primavera, op. 8, RV 269",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "El verano, op. 8, RV 315",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "Concierto Il Gardellino, op. 10 n.º 3, RV 428",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "Credo, RV 591",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "Laetatus sum, RV 607",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "In exitu Israel, RV 604",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "O qui coeli, RV 631",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "Magnificat, RV 610b",
+      "composerName": "Antonio Vivaldi"
+    }
+  ],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "symphonic",
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_handeloratoriosociety_com",
+      "url": "https://handeloratoriosociety.squarespace.com/",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_handeloratoriosociety_com",
+  "lastVerifiedAt": "2026-12-23"
+}
