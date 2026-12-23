@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_teatro_ayto_torrejon_es_las_cuatro_estaciones_vivaldi",
+  "slug": "las-cuatro-estaciones-de-vivaldi-2",
+  "title": "Las Cuatro Estaciones de Vivaldi",
+  "status": "scheduled",
+  "venueId": "ven_teatro_municipal_jose_maria_rodero",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_teatro_ayto_torrejon_es_las_cuatro_estaciones_vivaldi_01",
+      "date": "2027-01-24",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Atlántida Chamber Orchestra",
+      "role": "orchestra"
+    },
+    {
+      "name": "Manuel Tévar",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Antonio Vivaldi"
+    }
+  ],
+  "works": [
+    {
+      "title": "Las cuatro estaciones",
+      "composerName": "Antonio Vivaldi"
+    }
+  ],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "chamber",
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_teatro_ayto_torrejon_es",
+      "url": "https://teatro.ayto-torrejon.es/eventos/teatro/las-cuatro-estaciones-vivaldi",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_teatro_ayto_torrejon_es",
+  "lastVerifiedAt": "2026-12-23"
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_feverup_com_636005",
+  "slug": "candlelight-clasicos-romanticos-de-san-valentin",
+  "title": "Candlelight: Clásicos románticos de San Valentín",
+  "status": "scheduled",
+  "venueId": "ven_convento_de_san_bernardo",
+  "organizerIds": [
+    "org_fever"
+  ],
+  "seriesId": "ser_candlelight_madrid",
+  "occurrences": [
+    {
+      "id": "occ_feverup_com_636005_01",
+      "date": "2027-02-14",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Cuarteto Matrice",
+      "role": "ensemble"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Giacomo Puccini"
+    },
+    {
+      "name": "Jules Massenet"
+    },
+    {
+      "name": "Alexander Borodin"
+    },
+    {
+      "name": "Claude Debussy"
+    },
+    {
+      "name": "Astor Piazzolla"
+    },
+    {
+      "name": "Pietro Mascagni"
+    },
+    {
+      "name": "Edward Elgar"
+    },
+    {
+      "name": "Piotr Ilich Chaikovski"
+    }
+  ],
+  "works": [
+    {
+      "title": "Moon River"
+    },
+    {
+      "title": "O mio babbino caro",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "Méditation de Thaïs",
+      "composerName": "Jules Massenet"
+    },
+    {
+      "title": "Cuarteto n.º 2: Notturno",
+      "composerName": "Alexander Borodin"
+    },
+    {
+      "title": "Clair de lune",
+      "composerName": "Claude Debussy"
+    },
+    {
+      "title": "Libertango",
+      "composerName": "Astor Piazzolla"
+    },
+    {
+      "title": "Love Theme from Romeo and Juliet"
+    },
+    {
+      "title": "Gabriel’s Oboe"
+    },
+    {
+      "title": "My Heart Will Go On"
+    },
+    {
+      "title": "Cavalleria rusticana: Intermezzo",
+      "composerName": "Pietro Mascagni"
+    },
+    {
+      "title": "Serenata op. 20: Larghetto",
+      "composerName": "Edward Elgar"
+    },
+    {
+      "title": "Romeo y Julieta: obertura fantasía",
+      "composerName": "Piotr Ilich Chaikovski"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_fever",
+      "url": "https://feverup.com/m/636005",
+      "checkedAt": "2026-12-23",
+      "externalId": "636005"
+    }
+  ],
+  "primarySourceId": "src_fever",
+  "lastVerifiedAt": "2026-12-23"
+}

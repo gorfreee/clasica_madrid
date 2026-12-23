@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_teatro_ayto_torrejon_es_los_tres_tenores_una_historia_cantada",
+  "slug": "los-tres-tenores-una-historia-cantada",
+  "title": "Los Tres Tenores, una historia cantada",
+  "status": "scheduled",
+  "venueId": "ven_teatro_municipal_jose_maria_rodero",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_teatro_ayto_torrejon_es_los_tres_tenores_una_historia_cantada_01",
+      "date": "2027-02-06",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Víctor Díaz",
+      "role": "soloist"
+    },
+    {
+      "name": "Francisco Ortiz",
+      "role": "soloist"
+    },
+    {
+      "name": "Alaín Damas",
+      "role": "soloist"
+    },
+    {
+      "name": "Takashi Koizumi",
+      "role": "soloist"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "recital",
+    "opera"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_teatro_ayto_torrejon_es",
+      "url": "https://teatro.ayto-torrejon.es/eventos/teatro/los-tres-tenores-una-historia-cantada",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_teatro_ayto_torrejon_es",
+  "lastVerifiedAt": "2026-12-23"
+}

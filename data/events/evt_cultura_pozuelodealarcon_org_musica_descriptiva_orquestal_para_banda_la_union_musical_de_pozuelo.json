@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_cultura_pozuelodealarcon_org_musica_descriptiva_orquestal_para_banda_la_union_musical_de_pozuelo",
+  "slug": "musica-descriptiva-orquestal-para-banda",
+  "title": "Música descriptiva orquestal para banda",
+  "status": "scheduled",
+  "venueId": "ven_teatro_mira",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_cultura_pozuelodealarcon_org_musica_descriptiva_orquestal_para_banda_la_union_musical_de_pozuelo_01",
+      "date": "2027-01-16",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Unión Musical de Pozuelo",
+      "role": "orchestra"
+    },
+    {
+      "name": "Carlos Herrero",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_cultura_pozuelodealarcon_org",
+      "url": "https://cultura.pozuelodealarcon.org/agenda/musica-descriptiva-orquestal-para-banda-la-union-musical-de-pozuelo",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_cultura_pozuelodealarcon_org",
+  "lastVerifiedAt": "2026-12-23"
+}

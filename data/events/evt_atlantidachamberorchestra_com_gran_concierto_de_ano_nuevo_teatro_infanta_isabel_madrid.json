@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_atlantidachamberorchestra_com_gran_concierto_de_ano_nuevo_teatro_infanta_isabel_madrid",
+  "slug": "gran-concierto-de-ano-nuevo",
+  "title": "Gran Concierto de Año Nuevo",
+  "status": "scheduled",
+  "venueId": "ven_teatro_infanta_isabel",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_atlantidachamberorchestra_com_gran_concierto_de_ano_nuevo_teatro_infanta_isabel_madrid_01",
+      "date": "2026-12-28",
+      "time": "20:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_atlantidachamberorchestra_com_gran_concierto_de_ano_nuevo_teatro_infanta_isabel_madrid_02",
+      "date": "2027-01-03",
+      "time": "12:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Atlántida Chamber Orchestra",
+      "role": "orchestra"
+    },
+    {
+      "name": "Manuel Tévar",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Piotr Ilich Chaikovski"
+    },
+    {
+      "name": "Dmitri Shostakóvich"
+    },
+    {
+      "name": "Pietro Mascagni"
+    },
+    {
+      "name": "Reveriano Soutullo y Juan Vert"
+    },
+    {
+      "name": "Ruperto Chapí"
+    },
+    {
+      "name": "Johann Strauss II"
+    },
+    {
+      "name": "Johann Strauss II y Josef Strauss"
+    },
+    {
+      "name": "Georges Bizet"
+    },
+    {
+      "name": "Johann Strauss I"
+    },
+    {
+      "name": "Francisco Alonso"
+    }
+  ],
+  "works": [
+    {
+      "title": "El lago de los cisnes: escena y vals",
+      "composerName": "Piotr Ilich Chaikovski"
+    },
+    {
+      "title": "Vals de la suite de jazz",
+      "composerName": "Dmitri Shostakóvich"
+    },
+    {
+      "title": "Cavalleria rusticana: Intermezzo",
+      "composerName": "Pietro Mascagni"
+    },
+    {
+      "title": "La leyenda del beso",
+      "composerName": "Reveriano Soutullo y Juan Vert"
+    },
+    {
+      "title": "El tambor de granaderos",
+      "composerName": "Ruperto Chapí"
+    },
+    {
+      "title": "Rosas del sur",
+      "composerName": "Johann Strauss II"
+    },
+    {
+      "title": "Pizzicato-Polka",
+      "composerName": "Johann Strauss II y Josef Strauss"
+    },
+    {
+      "title": "Vida de artista, op. 316",
+      "composerName": "Johann Strauss II"
+    },
+    {
+      "title": "Carmen: suite",
+      "composerName": "Georges Bizet"
+    },
+    {
+      "title": "Marcha Radetzky",
+      "composerName": "Johann Strauss I"
+    },
+    {
+      "title": "Los nardos",
+      "composerName": "Francisco Alonso"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "chamber",
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_atlantidachamberorchestra_com",
+      "url": "https://atlantidachamberorchestra.com/conciertos/gran-concierto-de-ano-nuevo-teatro-infanta-isabel-madrid",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_atlantidachamberorchestra_com",
+  "lastVerifiedAt": "2026-12-23"
+}

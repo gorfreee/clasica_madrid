@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_teatroadolfomarsillach_sacatuentrada_es_la_leyenda_del_beso_2027_04_17_teatro_auditorio_municipal_adolfo_marsillach",
+  "slug": "la-leyenda-del-beso",
+  "title": "La leyenda del beso",
+  "status": "scheduled",
+  "venueId": "ven_teatro_auditorio_municipal_adolfo_marsillach",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_teatroadolfomarsillach_sacatuentrada_es_la_leyenda_del_beso_2027_04_17_teatro_auditorio_municipal_adolfo_marsillach",
+      "date": "2027-04-17",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [],
+  "composers": [
+    {
+      "name": "Reveriano Soutullo y Juan Vert"
+    }
+  ],
+  "works": [
+    {
+      "title": "La leyenda del beso",
+      "composerName": "Reveriano Soutullo y Juan Vert"
+    }
+  ],
+  "eras": [
+    "twentieth"
+  ],
+  "formats": [
+    "zarzuela"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_teatroadolfomarsillach_sacatuentrada_es",
+      "url": "https://teatroadolfomarsillach.sacatuentrada.es/es/busqueda?pagina=3",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_teatroadolfomarsillach_sacatuentrada_es",
+      "url": "https://teatroadolfomarsillach.sacatuentrada.es/es/productos/descripcion/la-leyenda-del-beso",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_teatroadolfomarsillach_sacatuentrada_es",
+  "lastVerifiedAt": "2026-12-23"
+}

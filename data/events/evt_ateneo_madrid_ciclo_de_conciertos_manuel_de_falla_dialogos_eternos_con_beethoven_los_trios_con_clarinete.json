@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_ateneo_madrid_ciclo_de_conciertos_manuel_de_falla_dialogos_eternos_con_beethoven_los_trios_con_clarinete",
+  "slug": "dialogos-eternos-con-beethoven-los-trios-con-clarinete",
+  "title": "Diálogos eternos con Beethoven: los tríos con clarinete",
+  "status": "scheduled",
+  "venueId": "ven_ateneo_madrid_catedra_mayor",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_ateneo_madrid_ciclo_de_conciertos_manuel_de_falla_dialogos_eternos_con_beethoven_los_trios_con_clarinete_01",
+      "date": "2027-01-10",
+      "time": "12:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "B3 Trío",
+      "role": "ensemble"
+    },
+    {
+      "name": "Joan Borrás"
+    },
+    {
+      "name": "David Johnstone"
+    },
+    {
+      "name": "Rosa Blanco"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Ludwig van Beethoven"
+    }
+  ],
+  "works": [
+    {
+      "title": "Trío op. 11 «Gassenhauer»",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Trío op. 38",
+      "composerName": "Ludwig van Beethoven"
+    }
+  ],
+  "eras": [
+    "classical"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_ateneo_madrid",
+      "url": "https://ateneodemadrid.com/evento/ciclo-de-conciertos-manuel-de-falla-dialogos-eternos-con-beethoven-los-trios-con-clarinete",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_giglon_com",
+      "url": "https://www.giglon.com/todos?idEvent=dialogos-eternos-con-beethoven-los-trios-con-clarinete",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_ateneo_madrid",
+  "lastVerifiedAt": "2026-12-23"
+}

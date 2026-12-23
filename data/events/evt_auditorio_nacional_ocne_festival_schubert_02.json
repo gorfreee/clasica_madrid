@@ -5,8 +5,10 @@
   "title": "OCNE. Festival Schubert 02",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_sinfonica",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_ocne"
+  ],
+  "seriesId": "ser_ocne_festival_schubert_2027",
   "occurrences": [
     {
       "id": "occ_auditorio_nacional_ocne_festival_schubert_02_01",

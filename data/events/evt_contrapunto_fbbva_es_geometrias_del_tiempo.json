@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_contrapunto_fbbva_es_geometrias_del_tiempo",
+  "slug": "geometrias-del-tiempo",
+  "title": "Geometrías del tiempo",
+  "status": "scheduled",
+  "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
+  "organizerIds": [
+    "org_fundacion_bbva"
+  ],
+  "seriesId": "ser_fundacion_bbva_temporada_2026_2027",
+  "occurrences": [
+    {
+      "id": "occ_contrapunto_fbbva_es_geometrias_del_tiempo_01",
+      "date": "2027-04-02",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Drumming Grupo de Percussão",
+      "role": "ensemble"
+    },
+    {
+      "name": "André Dias"
+    },
+    {
+      "name": "João Miguel Braga Simões"
+    },
+    {
+      "name": "Pedro Góis"
+    },
+    {
+      "name": "Miquel Bernat",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/eventos/geometrias-del-tiempo/",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/ciclos/temporada-de-musica-2026-2027/",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_todalamusica_es",
+      "url": "https://www.todalamusica.es/la-fundacion-bbva-presenta-su-temporada-musical-2026-2027-con-24-conciertos/",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_contrapunto_fbbva_es",
+  "lastVerifiedAt": "2026-12-23"
+}

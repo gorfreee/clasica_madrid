@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_teatro_ayto_torrejon_es_operetta",
+  "slug": "operetta",
+  "title": "Operetta",
+  "status": "scheduled",
+  "venueId": "ven_teatro_municipal_jose_maria_rodero",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_teatro_ayto_torrejon_es_operetta_01",
+      "date": "2027-01-17",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Cor de Teatre",
+      "role": "choir"
+    },
+    {
+      "name": "David Costa",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Giuseppe Verdi"
+    },
+    {
+      "name": "Gioachino Rossini"
+    },
+    {
+      "name": "Vincenzo Bellini"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Georges Bizet"
+    },
+    {
+      "name": "Richard Wagner"
+    },
+    {
+      "name": "Camille Saint-Saëns"
+    },
+    {
+      "name": "Jacques Offenbach"
+    }
+  ],
+  "works": [
+    {
+      "title": "La traviata: brindis",
+      "composerName": "Giuseppe Verdi"
+    },
+    {
+      "title": "Il barbiere di Siviglia: selección",
+      "composerName": "Gioachino Rossini"
+    },
+    {
+      "title": "Nabucco: coro de los esclavos",
+      "composerName": "Giuseppe Verdi"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic"
+  ],
+  "formats": [
+    "opera",
+    "choral"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_teatro_ayto_torrejon_es",
+      "url": "https://teatro.ayto-torrejon.es/eventos/teatro/operetta",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_cordeteatre_com",
+      "url": "https://www.cordeteatre.com/es/operetta_cas/",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_teatro_ayto_torrejon_es",
+  "lastVerifiedAt": "2026-12-23"
+}

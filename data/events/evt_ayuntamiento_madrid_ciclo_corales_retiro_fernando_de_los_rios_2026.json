@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_ayuntamiento_madrid_ciclo_corales_retiro_fernando_de_los_rios_2026",
+  "slug": "ciclo-de-corales-retiro-fernando-de-los-rios-2026",
+  "title": "Ciclo de corales: Coro Fernando de los Ríos",
+  "status": "scheduled",
+  "venueId": "ven_parroquia_nuestra_senora_reina_del_cielo",
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": "ser_ciclo_corales_retiro_2026",
+  "occurrences": [
+    {
+      "id": "occ_ayuntamiento_madrid_ciclo_corales_retiro_fernando_de_los_rios_2026_01",
+      "date": "2026-12-23",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Coro Fernando de los Ríos",
+      "role": "choir"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/El-Ayuntamiento/Retiro/Programacion-cultural-de-Retiro/Agenda-de-actividades-en-Retiro/Ciclo-de-corales/?vgnextchannel=3f4cedf006a51910VgnVCM1000001d4a900aRCRD&vgnextfmt=default&vgnextoid=8728392f1fb22a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-23"
+}

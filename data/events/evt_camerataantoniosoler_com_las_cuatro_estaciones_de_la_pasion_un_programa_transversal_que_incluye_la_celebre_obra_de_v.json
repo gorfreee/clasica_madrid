@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_camerataantoniosoler_com_las_cuatro_estaciones_de_la_pasion_un_programa_transversal_que_incluye_la_celebre_obra_de_v",
+  "slug": "las-cuatro-estaciones-de-la-pasion",
+  "title": "Las Cuatro Estaciones de la Pasión",
+  "status": "scheduled",
+  "venueId": "ven_real_coliseo_carlos_iii",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_camerataantoniosoler_com_las_cuatro_estaciones_de_la_pasion_un_programa_transversal_que_incluye_la_celebre_obra_de_v",
+      "date": "2027-02-13",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Camerata Antonio Soler",
+      "role": "orchestra"
+    },
+    {
+      "name": "Alexandre da Costa",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Antonio Vivaldi"
+    }
+  ],
+  "works": [
+    {
+      "title": "Las cuatro estaciones",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "Piezas de la Semana Santa hispana"
+    }
+  ],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "symphonic",
+    "early-music"
+  ],
+  "kind": "established",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_camerataantoniosoler_com",
+      "url": "https://www.camerataantoniosoler.com/las-cuatro-estaciones-de-la-pasion-un-programa-transversal-que-incluye-la-celebre-obra-de-vivaldi-junto-con-piezas-muy-significativas-de-la-semana-santa-hispana",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_camerataantoniosoler_com",
+  "lastVerifiedAt": "2026-12-23"
+}

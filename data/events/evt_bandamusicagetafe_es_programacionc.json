@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_bandamusicagetafe_es_programacionc",
+  "slug": "conciertos-de-ano-nuevo-2027-diversion-la-musica-como-experiencia-compartida",
+  "title": "Conciertos de Año Nuevo 2027: Diversión, la música como experiencia compartida",
+  "status": "scheduled",
+  "venueId": "ven_teatro_federico_garcia_lorca_getafe",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_bandamusicagetafe_es_programacionc_01",
+      "date": "2027-01-09",
+      "time": "19:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_bandamusicagetafe_es_programacionc_02",
+      "date": "2027-01-10",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Banda de Música de Getafe",
+      "role": "orchestra"
+    },
+    {
+      "name": "José Luis Bueno Cardeñosa",
+      "role": "conductor"
+    },
+    {
+      "name": "Marta Leiva Egido",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Frank Ticheli"
+    },
+    {
+      "name": "George Gershwin"
+    }
+  ],
+  "works": [
+    {
+      "title": "Blue Shades",
+      "composerName": "Frank Ticheli"
+    },
+    {
+      "title": "Rhapsody in Blue",
+      "composerName": "George Gershwin"
+    }
+  ],
+  "eras": [
+    "twentieth"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_bandamusicagetafe_es",
+      "url": "https://bandamusicagetafe.es/programacionc",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_bandamusicagetafe_es",
+      "url": "https://bandamusicagetafe.es/wp-content/uploads/2026/11/PROGRAMA-MANO-ANNO-NUEVO-PILARES-26-27.pdf",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_bandamusicagetafe_es",
+  "lastVerifiedAt": "2026-12-23"
+}

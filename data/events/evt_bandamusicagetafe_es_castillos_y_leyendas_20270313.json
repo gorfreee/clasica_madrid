@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_bandamusicagetafe_es_castillos_y_leyendas_20270313",
+  "slug": "castillos-y-leyendas-banda-de-musica-de-getafe",
+  "title": "Concierto 1 Proyecto BMG 1+: Castillos y leyendas",
+  "status": "scheduled",
+  "venueId": "ven_conservatorio_profesional_de_musica_de_getafe",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_bandamusicagetafe_es_castillos_y_leyendas_20270313_01",
+      "date": "2027-03-13",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Banda de Música de Getafe",
+      "role": "orchestra"
+    },
+    {
+      "name": "Banda del Conservatorio",
+      "role": "orchestra"
+    },
+    {
+      "name": "Manuel Lorite Arauzo",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "James Barnes"
+    },
+    {
+      "name": "Emilio Cebrián"
+    },
+    {
+      "name": "Thomas Doss"
+    }
+  ],
+  "works": [
+    {
+      "title": "Alvamar Overture",
+      "composerName": "James Barnes"
+    },
+    {
+      "title": "Una noche en Granada",
+      "composerName": "Emilio Cebrián"
+    },
+    {
+      "title": "Of Castles and Legends",
+      "composerName": "Thomas Doss"
+    }
+  ],
+  "eras": [
+    "twentieth",
+    "contemporary"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_bandamusicagetafe_es",
+      "url": "https://bandamusicagetafe.es/programacionc/",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_bandamusicagetafe_es",
+  "lastVerifiedAt": "2026-12-23"
+}

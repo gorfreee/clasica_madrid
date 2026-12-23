@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_real_hermandad_refugio_concierto_ano_nuevo_capilla_sixtina_2027",
+  "slug": "concierto-de-ano-nuevo-capilla-sixtina-madrid",
+  "title": "Concierto de Año Nuevo en la Capilla Sixtina de Madrid",
+  "status": "scheduled",
+  "venueId": "ven_iglesia_san_antonio_alemanes",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_real_hermandad_refugio_concierto_ano_nuevo_capilla_sixtina_2027_01",
+      "date": "2027-01-04",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Capilla Musical de San Antonio de los Alemanes",
+      "role": "ensemble"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_real_hermandad_refugio",
+      "url": "https://realhermandaddelrefugio.org/calendario-de-eventos/concierto-ano-nuevo-en-la-capilla-sixtina-de-madrid/",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_real_hermandad_refugio",
+  "lastVerifiedAt": "2026-12-23"
+}

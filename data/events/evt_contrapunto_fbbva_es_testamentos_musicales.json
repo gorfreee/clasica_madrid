@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_contrapunto_fbbva_es_testamentos_musicales",
+  "slug": "testamentos-musicales",
+  "title": "Testamentos musicales",
+  "status": "scheduled",
+  "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
+  "organizerIds": [
+    "org_fundacion_bbva"
+  ],
+  "seriesId": "ser_fundacion_bbva_temporada_2026_2027",
+  "occurrences": [
+    {
+      "id": "occ_contrapunto_fbbva_es_testamentos_musicales_01",
+      "date": "2027-04-16",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Noelia Rodiles",
+      "role": "soloist"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/eventos/testamentos-musicales/",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/ciclos/temporada-de-musica-2026-2027/",
+      "checkedAt": "2026-12-23"
+    },
+    {
+      "sourceId": "src_todalamusica_es",
+      "url": "https://www.todalamusica.es/la-fundacion-bbva-presenta-su-temporada-musical-2026-2027-con-24-conciertos/",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_contrapunto_fbbva_es",
+  "lastVerifiedAt": "2026-12-23"
+}

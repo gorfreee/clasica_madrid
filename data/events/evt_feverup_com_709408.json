@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_feverup_com_709408",
+  "slug": "candlelight-tributo-a-ludovico-einaudi-2",
+  "title": "Candlelight: Tributo a Ludovico Einaudi",
+  "status": "scheduled",
+  "venueId": "ven_convento_de_san_bernardo",
+  "organizerIds": [
+    "org_fever"
+  ],
+  "seriesId": "ser_candlelight_madrid",
+  "occurrences": [
+    {
+      "id": "occ_feverup_com_709408_01",
+      "date": "2027-01-08",
+      "time": "21:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "José Antonio Candel",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Ludovico Einaudi"
+    }
+  ],
+  "works": [
+    {
+      "title": "I Giorni",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "Le Onde",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "Primavera",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "Elegy for the Arctic",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "In Un’Altra Vita",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "Nuvole Bianche",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "Una Mattina",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "Divenire",
+      "composerName": "Ludovico Einaudi"
+    },
+    {
+      "title": "Fly",
+      "composerName": "Ludovico Einaudi"
+    }
+  ],
+  "eras": [
+    "contemporary"
+  ],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_fever",
+      "url": "https://feverup.com/m/709408",
+      "checkedAt": "2026-12-23",
+      "externalId": "709408"
+    }
+  ],
+  "primarySourceId": "src_fever",
+  "lastVerifiedAt": "2026-12-23"
+}

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_comunidad_madrid_musica_lorca_90_canciones_espanolas_antiguas",
+  "slug": "lorca-90-canciones-espanolas-antiguas",
+  "title": "Lorca 90: Canciones españolas antiguas",
+  "status": "scheduled",
+  "venueId": "ven_real_coliseo_carlos_iii",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_comunidad_madrid_musica_lorca_90_canciones_espanolas_antiguas_01",
+      "date": "2027-01-15",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Camerata Antonio Soler",
+      "role": "orchestra"
+    },
+    {
+      "name": "Gustavo Sánchez",
+      "role": "conductor"
+    },
+    {
+      "name": "Alba Carmona",
+      "role": "soloist"
+    },
+    {
+      "name": "David Santacecilia"
+    },
+    {
+      "name": "Roi Pérez"
+    },
+    {
+      "name": "Manuel Urios"
+    },
+    {
+      "name": "Kevin Merchán"
+    },
+    {
+      "name": "Cristina Santos"
+    },
+    {
+      "name": "Javier López Escalona"
+    },
+    {
+      "name": "Ramón Mascarós"
+    },
+    {
+      "name": "Roberto Castillo"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Manuel de Falla"
+    },
+    {
+      "name": "Federico García Lorca"
+    },
+    {
+      "name": "Joaquín Turina"
+    }
+  ],
+  "works": [
+    {
+      "title": "Aragonesa (Cuatro piezas españolas)",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "Anda jaleo",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Los cuatro muleros",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Las tres hojas",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Sevillanas del siglo XVIII",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "La oración del torero",
+      "composerName": "Joaquín Turina"
+    },
+    {
+      "title": "Las morillas de Jaén",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "El café de Chinitas",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Nana de Sevilla",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Andaluza (Cuatro piezas españolas)",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "Los pelegrinitos",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Romance de Don Boyso",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Zorongo",
+      "composerName": "Federico García Lorca"
+    }
+  ],
+  "eras": [
+    "twentieth"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_comunidad_madrid",
+      "url": "https://www.comunidad.madrid/actividades/2026/musica-lorca-90-canciones-espanolas-antiguas",
+      "checkedAt": "2026-12-23"
+    }
+  ],
+  "primarySourceId": "src_comunidad_madrid",
+  "lastVerifiedAt": "2026-12-23"
+}

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_feverup_com_416713",
+  "slug": "candlelight-clasicos-de-navidad",
+  "title": "Candlelight: Clásicos de Navidad",
+  "status": "scheduled",
+  "venueId": "ven_exe_victoria_palace",
+  "organizerIds": [
+    "org_fever"
+  ],
+  "seriesId": "ser_candlelight_madrid",
+  "occurrences": [
+    {
+      "id": "occ_feverup_com_416713_01",
+      "date": "2026-12-26",
+      "time": "19:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_feverup_com_416713_02",
+      "date": "2026-12-26",
+      "time": "21:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Cuarteto ArtNova",
+      "role": "ensemble"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Antonio Vivaldi"
+    },
+    {
+      "name": "Arcangelo Corelli"
+    },
+    {
+      "name": "Piotr Ilich Chaikovski"
+    }
+  ],
+  "works": [
+    {
+      "title": "Angels We Have Heard on High"
+    },
+    {
+      "title": "O Holy Night"
+    },
+    {
+      "title": "Joy to the World"
+    },
+    {
+      "title": "Little Drummer Boy"
+    },
+    {
+      "title": "Los peces en el río"
+    },
+    {
+      "title": "Campana sobre campana"
+    },
+    {
+      "title": "El invierno, RV 297",
+      "composerName": "Antonio Vivaldi"
+    },
+    {
+      "title": "Adeste Fideles"
+    },
+    {
+      "title": "Noche de Paz"
+    },
+    {
+      "title": "Concerto grosso op. 6 n.º 8: III",
+      "composerName": "Arcangelo Corelli"
+    },
+    {
+      "title": "Vals de las flores",
+      "composerName": "Piotr Ilich Chaikovski"
+    }
+  ],
+  "eras": [
+    "baroque",
+    "romantic"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_fever",
+      "url": "https://feverup.com/m/416713",
+      "checkedAt": "2026-12-23",
+      "externalId": "416713"
+    }
+  ],
+  "primarySourceId": "src_fever",
+  "lastVerifiedAt": "2026-12-23"
+}
