@@ -17,14 +17,22 @@
   ],
   "performers": [
     {
-      "name": "Orquesta Camerata Musicalis"
+      "name": "Orquesta Camerata Musicalis",
+      "role": "orchestra"
     },
     {
       "name": "Edgar Martín Jiménez",
       "role": "conductor"
     }
   ],
-  "composers": [],
+  "composers": [
+    {
+      "name": "Giuseppe Verdi"
+    },
+    {
+      "name": "Ottorino Respighi"
+    }
+  ],
   "works": [],
   "eras": [
     "romantic",
@@ -39,10 +47,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/orquesta-camerata-musicalis-mucho-mas-que-un-concierto-verdi-y-respighi",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-24",
       "externalId": "orquesta-camerata-musicalis-mucho-mas-que-un-concierto-verdi-y-respighi"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-24"
 }

@@ -15,8 +15,16 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Pedro Mateo",
+      "role": "soloist"
+    }
+  ],
   "composers": [
+    {
+      "name": "Regino Sainz de la Maza"
+    },
     {
       "name": "Frederic Mompou"
     },
@@ -30,10 +38,10 @@
       "name": "Manuel de Falla"
     },
     {
-      "name": "Claude Debussy"
+      "name": "Ernesto Halffter"
     },
     {
-      "name": "Ernesto Halffter"
+      "name": "Antonio José Martínez Palacios"
     }
   ],
   "works": [
@@ -94,10 +102,10 @@
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/23875",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "23875"
     }
   ],
   "primarySourceId": "src_cndm",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }

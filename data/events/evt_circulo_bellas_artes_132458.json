@@ -15,9 +15,70 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
-  "works": [],
+  "performers": [
+    {
+      "name": "Florian Boesch",
+      "role": "soloist"
+    },
+    {
+      "name": "Malcolm Martineau",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Johannes Brahms"
+    },
+    {
+      "name": "Robert Schumann"
+    }
+  ],
+  "works": [
+    {
+      "title": "Vier ernste Gesänge, op. 121",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Sonntag, op. 47 n.º 3",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Blinde Kuh, op. 58 n.º 1",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Sehnsucht, op. 14 n.º 8",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Dein blaues Auge, op. 59 n.º 8",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Kein Haus, keine Heimat, op. 94 n.º 5",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Die Trauernde, op. 7 n.º 5",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Schwermut, op. 58 n.º 5",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Es steht ein Lind in jenem Tal, WoO 33 n.º 41",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Der Arme Peter, op. 53",
+      "composerName": "Robert Schumann"
+    },
+    {
+      "title": "Liederkreis, op. 24",
+      "composerName": "Robert Schumann"
+    }
+  ],
   "eras": [
     "romantic"
   ],
@@ -30,10 +91,10 @@
     {
       "sourceId": "src_circulo_bellas_artes",
       "url": "https://www.circulobellasartes.com/eventos/florian-boesch-baritono-y-malcolm-martineau-piano",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "132458"
     }
   ],
   "primarySourceId": "src_circulo_bellas_artes",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }

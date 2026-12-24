@@ -15,13 +15,23 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "La Federica. Compañía musical infantil",
+      "role": "ensemble"
+    }
+  ],
   "composers": [
     {
       "name": "Gioachino Rossini"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "El barbero de Sevilla",
+      "composerName": "Gioachino Rossini"
+    }
+  ],
   "eras": [
     "romantic"
   ],
@@ -34,16 +44,16 @@
     {
       "sourceId": "src_teatro_real",
       "url": "https://www.teatroreal.es/es/espectaculo/barbero-sevilla-0",
-      "checkedAt": "2026-11-12",
+      "checkedAt": "2026-12-24",
       "externalId": "barbero-sevilla-0"
     },
     {
       "sourceId": "src_teatro_real",
       "url": "https://www.teatroreal.es/es/espectaculo/barbero-sevilla-retiro",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "barbero-sevilla-retiro"
     }
   ],
   "primarySourceId": "src_teatro_real",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }

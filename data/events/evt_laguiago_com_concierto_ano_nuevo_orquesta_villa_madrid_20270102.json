@@ -23,11 +23,27 @@
     {
       "name": "Mercedes Padilla",
       "role": "conductor"
+    },
+    {
+      "name": "Patricia Santos",
+      "role": "soloist"
     }
   ],
-  "composers": [],
+  "composers": [
+    {
+      "name": "Georges Bizet"
+    },
+    {
+      "name": "Francisco Asenjo Barbieri"
+    },
+    {
+      "name": "Johann Strauss II"
+    }
+  ],
   "works": [],
-  "eras": [],
+  "eras": [
+    "romantic"
+  ],
   "formats": [
     "symphonic"
   ],
@@ -37,9 +53,14 @@
     {
       "sourceId": "src_laguiago_com",
       "url": "https://www.laguiago.com/madrid/navidad-majadahonda-2026-encendido-pista-hielo-cabalgata/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "sourceId": "src_giglon_com",
+      "url": "https://www.giglon.com/todos?idEvent=concierto-de-ano-nuevo--orquesta-villa-de-madrid-majadahonda",
+      "checkedAt": "2026-12-24"
     }
   ],
   "primarySourceId": "src_laguiago_com",
-  "lastVerifiedAt": "2026-11-23"
+  "lastVerifiedAt": "2026-12-24"
 }

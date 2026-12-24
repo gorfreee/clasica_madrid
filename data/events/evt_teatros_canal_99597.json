@@ -15,7 +15,12 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Laura Sierra",
+      "role": "soloist"
+    }
+  ],
   "composers": [
     {
       "name": "Johann Sebastian Bach"
@@ -34,6 +39,10 @@
     }
   ],
   "works": [
+    {
+      "title": "Preludio y fuga en do sostenido mayor, BWV 848",
+      "composerName": "Johann Sebastian Bach"
+    },
     {
       "title": "Sonata en Fa mayor, KV 533/494",
       "composerName": "Wolfgang Amadeus Mozart"
@@ -65,15 +74,15 @@
     {
       "sourceId": "src_teatros_canal",
       "url": "https://www.teatroscanal.com/espectaculo/la-nota-silenciosa-laura-sierra-piano",
-      "checkedAt": "2026-10-11",
+      "checkedAt": "2026-12-24",
       "externalId": "99597"
     },
     {
       "sourceId": "src_teatros_canal",
       "url": "https://www.cdcm.madrid/teatroscanal/espectaculo/laura-sierra-piano",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2026-12-24"
     }
   ],
   "primarySourceId": "src_teatros_canal",
-  "lastVerifiedAt": "2026-11-13"
+  "lastVerifiedAt": "2026-12-24"
 }

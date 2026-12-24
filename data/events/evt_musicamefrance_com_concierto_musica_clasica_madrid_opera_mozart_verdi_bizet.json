@@ -62,6 +62,12 @@
     },
     {
       "name": "Georges Bizet"
+    },
+    {
+      "name": "Fritz Kreisler"
+    },
+    {
+      "name": "Franz Waxman"
     }
   ],
   "works": [
@@ -74,7 +80,7 @@
       "composerName": "Giacomo Puccini"
     },
     {
-      "title": "La vida breve – Danza española",
+      "title": "La vida breve – Danza española (versión de Fritz Kreisler)",
       "composerName": "Manuel de Falla"
     },
     {
@@ -94,7 +100,7 @@
       "composerName": "Giacomo Puccini"
     },
     {
-      "title": "Fantasía sobre Carmen",
+      "title": "Fantasía sobre Carmen (versión de Franz Waxman)",
       "composerName": "Georges Bizet"
     }
   ],

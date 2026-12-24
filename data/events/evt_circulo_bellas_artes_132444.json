@@ -5,7 +5,7 @@
   "slugAliases": [
     "patricia-nolz-mezzosoprano-y-lukas-sternath-piano"
   ],
-  "title": "Patricia Nolz, mezzosoprano y Malcolm Martineau, piano",
+  "title": "Patricia Nolz, mezzosoprano y Joseph Middleton, piano",
   "status": "scheduled",
   "venueId": "ven_circulo_bellas_artes_teatro_fernando_de_rojas",
   "organizerIds": [],
@@ -20,16 +20,104 @@
   ],
   "performers": [
     {
-      "name": "Patricia Nolz"
+      "name": "Patricia Nolz",
+      "role": "soloist"
     },
     {
-      "name": "Malcolm Martineau"
+      "name": "Joseph Middleton",
+      "role": "soloist"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Gustav Mahler"
+    },
+    {
+      "name": "Alma Mahler-Werfel"
+    },
+    {
+      "name": "Johannes Brahms"
+    },
+    {
+      "name": "Alexander von Zemlinsky"
+    },
+    {
+      "name": "Robert Schumann"
+    }
+  ],
+  "works": [
+    {
+      "title": "Wer hat dies Liedlein erdacht, op. 23",
+      "composerName": "Gustav Mahler"
+    },
+    {
+      "title": "Laue Sommernacht",
+      "composerName": "Alma Mahler-Werfel"
+    },
+    {
+      "title": "Frühlingsmorgen",
+      "composerName": "Gustav Mahler"
+    },
+    {
+      "title": "Blicke mir nicht in die Lieder",
+      "composerName": "Gustav Mahler"
+    },
+    {
+      "title": "In meines Vaters Garten",
+      "composerName": "Alma Mahler-Werfel"
+    },
+    {
+      "title": "Von waldbekränzter Höhe, op. 57 n.º 1",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "An ein Veilchen, op. 49 n.º 2",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Wehe, so willst du mich wieder, op. 32 n.º 5",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "O kühler Wald, op. 72 n.º 3",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Es steht ein Lind",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Vor der Stadt",
+      "composerName": "Alexander von Zemlinsky"
+    },
+    {
+      "title": "Liebe und Frühling",
+      "composerName": "Alexander von Zemlinsky"
+    },
+    {
+      "title": "Bei dir ist es traut",
+      "composerName": "Alma Mahler-Werfel"
+    },
+    {
+      "title": "Klopfet, so wird euch aufgetan, op. 5",
+      "composerName": "Alexander von Zemlinsky"
+    },
+    {
+      "title": "Entbietung, op. 7 n.º 2",
+      "composerName": "Alexander von Zemlinsky"
+    },
+    {
+      "title": "Ich wandle unter Blumen",
+      "composerName": "Alma Mahler-Werfel"
+    },
+    {
+      "title": "Liederkreis, op. 39",
+      "composerName": "Robert Schumann"
+    }
+  ],
   "eras": [
-    "romantic"
+    "romantic",
+    "twentieth"
   ],
   "formats": [
     "chamber",
@@ -42,10 +130,10 @@
     {
       "sourceId": "src_circulo_bellas_artes",
       "url": "https://www.circulobellasartes.com/eventos/patricia-nolz-mezzosoprano-y-malcolm-martineau-piano",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-24",
       "externalId": "132444"
     }
   ],
   "primarySourceId": "src_circulo_bellas_artes",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-24"
 }

@@ -38,7 +38,13 @@
       "name": "Piotr Ilich Chaikovski"
     },
     {
+      "name": "Johann Strauss II"
+    },
+    {
       "name": "Giacomo Puccini"
+    },
+    {
+      "name": "Agustín Lara"
     },
     {
       "name": "Gioachino Rossini"
@@ -59,9 +65,19 @@
     {
       "sourceId": "src_giglon_com",
       "url": "https://www.giglon.com/todos?idEvent=gran-concierto-de-fin-de-ano-alcobendas",
-      "checkedAt": "2026-09-28"
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "sourceId": "src_teatro_alcobendas_org",
+      "url": "https://teatro.alcobendas.org/es/espectaculo/gran-concierto-de-fin-de-ano",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "sourceId": "src_teatro_alcobendas_org",
+      "url": "https://www.alcobendas.org/es/actividad/gran-concierto-de-fin-de-ano",
+      "checkedAt": "2026-12-24"
     }
   ],
-  "primarySourceId": "src_giglon_com",
-  "lastVerifiedAt": "2026-09-28"
+  "primarySourceId": "src_teatro_alcobendas_org",
+  "lastVerifiedAt": "2026-12-24"
 }

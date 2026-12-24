@@ -17,14 +17,22 @@
   ],
   "performers": [
     {
-      "name": "Orquesta Camerata Musicalis"
+      "name": "Orquesta Camerata Musicalis",
+      "role": "orchestra"
     },
     {
       "name": "Edgar Martín Jiménez",
       "role": "conductor"
     }
   ],
-  "composers": [],
+  "composers": [
+    {
+      "name": "Felix Mendelssohn"
+    },
+    {
+      "name": "Johann Sebastian Bach"
+    }
+  ],
   "works": [],
   "eras": [
     "baroque",
@@ -39,10 +47,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/mercados-en-crescendo-orquesta-camerata-musicalis-de-mendelssohn-a-bach-redescubriendo-a-un-genio",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-24",
       "externalId": "mercados-en-crescendo-orquesta-camerata-musicalis-de-mendelssohn-a-bach-redescubriendo-a-un-genio"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-24"
 }

@@ -21,9 +21,19 @@
       "role": "ensemble"
     }
   ],
-  "composers": [],
+  "composers": [
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Johann Strauss II"
+    }
+  ],
   "works": [],
-  "eras": [],
+  "eras": [
+    "classical",
+    "romantic"
+  ],
   "formats": [
     "chamber"
   ],
@@ -33,10 +43,10 @@
     {
       "sourceId": "src_ayto_san_lorenzo",
       "url": "https://www.aytosanlorenzo.es/agenda-eventos/concierto-de-ano-nuevo-valses-polkas-y-musica-sacra-de-mozart-a-strauss",
-      "checkedAt": "2026-11-21",
+      "checkedAt": "2026-12-24",
       "externalId": "75464"
     }
   ],
   "primarySourceId": "src_ayto_san_lorenzo",
-  "lastVerifiedAt": "2026-11-21"
+  "lastVerifiedAt": "2026-12-24"
 }

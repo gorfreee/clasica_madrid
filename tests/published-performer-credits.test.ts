@@ -46,13 +46,13 @@ describe('créditos publicados saneados', () => {
     expect(event.performers).toEqual([{ name: 'Piotr Anderszewski' }]);
   });
 
-  it('Patricia Nolz conserva a Malcolm Martineau de la ficha oficial vigente', async () => {
+  it('Patricia Nolz conserva el slug publicado y el pianista de la ficha oficial vigente', async () => {
     const event = await loadEvent('evt_circulo_bellas_artes_132444');
-    expect(event.title).toBe('Patricia Nolz, mezzosoprano y Malcolm Martineau, piano');
+    expect(event.title).toBe('Patricia Nolz, mezzosoprano y Joseph Middleton, piano');
     expect(event.slug).toBe('patricia-nolz-mezzosoprano-y-malcolm-martineau-piano');
     expect(event.slugAliases).toEqual(['patricia-nolz-mezzosoprano-y-lukas-sternath-piano']);
-    expect(event.performers).toEqual([{ name: 'Patricia Nolz' }, { name: 'Malcolm Martineau' }]);
-    expect(event.performers.some((item) => /sternath/i.test(item.name))).toBe(false);
+    expect(event.performers.map((item) => item.name)).toEqual(['Patricia Nolz', 'Joseph Middleton']);
+    expect(event.performers.some((item) => /sternath|martineau/i.test(item.name))).toBe(false);
   });
 
   it('no publica el concierto de cine de la Brass Band Elena Romero', async () => {

@@ -15,7 +15,12 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Josu de Solaun",
+      "role": "soloist"
+    }
+  ],
   "composers": [
     {
       "name": "Óscar Esplá"
@@ -50,6 +55,34 @@
     {
       "title": "El soliloquio del farero (2026)",
       "composerName": "Josu de Solaun"
+    },
+    {
+      "title": "Nana para un niño sin sueño",
+      "composerName": "Carlos Palacio"
+    },
+    {
+      "title": "Pinos (nocturno)",
+      "composerName": "Carlos Palacio"
+    },
+    {
+      "title": "Canto del labrador",
+      "composerName": "Carlos Palacio"
+    },
+    {
+      "title": "Ya llega otoño",
+      "composerName": "Carlos Palacio"
+    },
+    {
+      "title": "Granada (elegía a un poeta)",
+      "composerName": "Carlos Palacio"
+    },
+    {
+      "title": "Meditación ante una tumba (a Miguel Hernández)",
+      "composerName": "Carlos Palacio"
+    },
+    {
+      "title": "Llanuras",
+      "composerName": "Carlos Palacio"
     }
   ],
   "eras": [
@@ -65,10 +98,10 @@
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/23874",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "23874"
     }
   ],
   "primarySourceId": "src_cndm",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }

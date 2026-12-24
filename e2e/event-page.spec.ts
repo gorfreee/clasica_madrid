@@ -210,6 +210,12 @@ test.describe('jerarquía de la ficha de evento', () => {
 
     await page.goto(WITH_SPACE);
     await expect(page.locator('.event-facts').locator('dt', { hasText: /^Sala$/ })).toBeVisible();
+
+    const emptyMusic = catalog.events.find(
+      (event) => event.composers.length === 0 && event.performers.length === 0 && event.works.length === 0,
+    );
+    expect(emptyMusic, 'el smoke necesita una ficha sin intérpretes, compositores ni obras').toBeDefined();
+    await page.goto(`/eventos/${emptyMusic!.slug}/`);
     await expect(page.getByRole('heading', { name: 'Compositores', level: 2 })).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Intérpretes', level: 2 })).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Programa', level: 2 })).toHaveCount(0);

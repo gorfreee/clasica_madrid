@@ -15,11 +15,52 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
-  "works": [],
+  "performers": [
+    {
+      "name": "Frank Peter Zimmermann",
+      "role": "soloist"
+    },
+    {
+      "name": "Dmytro Choni",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Franz Schubert"
+    },
+    {
+      "name": "Anton Webern"
+    },
+    {
+      "name": "Arnold Schoenberg"
+    }
+  ],
+  "works": [
+    {
+      "title": "Dúo para violín y piano en la mayor, D. 574",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "4 Piezas para violín y piano, op. 7",
+      "composerName": "Anton Webern"
+    },
+    {
+      "title": "Rondo en si menor para violín y piano, op. 70, D. 895",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Fantasía para violín y piano, op. 47",
+      "composerName": "Arnold Schoenberg"
+    },
+    {
+      "title": "Fantasía para violín y piano en do mayor, D. 934",
+      "composerName": "Franz Schubert"
+    }
+  ],
   "eras": [
-    "romantic"
+    "romantic",
+    "twentieth"
   ],
   "formats": [
     "chamber"
@@ -30,10 +71,10 @@
     {
       "sourceId": "src_circulo_bellas_artes",
       "url": "https://www.circulobellasartes.com/eventos/frank-peter-zimmermann-violin-y-dmytro-choni-piano",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "132460"
     }
   ],
   "primarySourceId": "src_circulo_bellas_artes",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }
