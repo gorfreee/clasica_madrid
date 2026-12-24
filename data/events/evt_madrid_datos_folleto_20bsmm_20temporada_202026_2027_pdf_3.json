@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_folleto_20bsmm_20temporada_202026_2027_pdf_3",
+  "slug": "el-poder-de-la-danza",
+  "title": "El poder de la danza",
+  "status": "scheduled",
+  "venueId": "ven_teatro_monumental",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_folleto_20bsmm_20temporada_202026_2027_pdf_3_01",
+      "date": "2027-04-13",
+      "time": null,
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Banda Sinfónica Municipal de Madrid",
+      "role": "orchestra"
+    },
+    {
+      "name": "Sergio Casas",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Joaquín Turina"
+    },
+    {
+      "name": "Philip Sparke"
+    },
+    {
+      "name": "Leonard Bernstein"
+    }
+  ],
+  "works": [
+    {
+      "title": "Danzas Fantásticas",
+      "composerName": "Joaquín Turina"
+    },
+    {
+      "title": "Dance Movements",
+      "composerName": "Philip Sparke"
+    },
+    {
+      "title": "Symphonic Dances from West Side Story",
+      "composerName": "Leonard Bernstein"
+    }
+  ],
+  "eras": [
+    "twentieth"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/UnidadesDescentralizadas/CoordinacionCultural/BSMM/Banda_Sinfonica/ficheros/Folleto%20BSMM%20Temporada%202026_2027.pdf",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Actualidad/Noticias/La-Banda-Sinfonica-Municipal-reune-en-su-nueva-temporada-tradicion-creacion-contemporanea-y-grandes-obras-del-repertorio-sinfonico/?vgnextchannel=a12149fa40ec9410VgnVCM100000171f5a0aRCRD&vgnextfmt=default&vgnextoid=8f5e59c9081f0a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-24"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-24"
+}

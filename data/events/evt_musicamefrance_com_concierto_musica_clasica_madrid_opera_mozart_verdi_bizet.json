@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_musicamefrance_com_concierto_musica_clasica_madrid_opera_mozart_verdi_bizet",
+  "slug": "concierto-en-madrid-mozart-verdi-bizet-waxman-puccini-rossini-massenet-de-falla-kreisler",
+  "title": "Concierto en Madrid : Mozart, Verdi, Bizet, Waxman, Puccini, Rossini, Massenet, De Falla, Kreisler",
+  "status": "scheduled",
+  "venueId": "ven_ateneo_madrid",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_musicamefrance_com_concierto_musica_clasica_madrid_opera_mozart_verdi_bizet_01",
+      "date": "2027-02-07",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Ensemble Musicâme France",
+      "role": "ensemble"
+    },
+    {
+      "name": "Ensemble Alma Música Madrid",
+      "role": "ensemble"
+    },
+    {
+      "name": "Issam Garfi",
+      "role": "soloist"
+    },
+    {
+      "name": "Quentin Vogel"
+    },
+    {
+      "name": "Vanja Skoković"
+    },
+    {
+      "name": "Vincent Nogués"
+    },
+    {
+      "name": "Ana Camacho"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Gioachino Rossini"
+    },
+    {
+      "name": "Giacomo Puccini"
+    },
+    {
+      "name": "Manuel de Falla"
+    },
+    {
+      "name": "Jules Massenet"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Giuseppe Verdi"
+    },
+    {
+      "name": "Georges Bizet"
+    }
+  ],
+  "works": [
+    {
+      "title": "El barbero de Sevilla – Obertura",
+      "composerName": "Gioachino Rossini"
+    },
+    {
+      "title": "Fantasía sobre La Bohème",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "La vida breve – Danza española",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "Meditación de Thaïs",
+      "composerName": "Jules Massenet"
+    },
+    {
+      "title": "Fantasía sobre La flauta mágica",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Fantasía sobre La Traviata",
+      "composerName": "Giuseppe Verdi"
+    },
+    {
+      "title": "Turandot – Nessun dorma",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "Fantasía sobre Carmen",
+      "composerName": "Georges Bizet"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_musicamefrance_com",
+      "url": "https://musicamefrance.com/concert/concierto-musica-clasica-madrid-opera-mozart-verdi-bizet",
+      "checkedAt": "2026-12-24"
+    }
+  ],
+  "primarySourceId": "src_musicamefrance_com",
+  "lastVerifiedAt": "2026-12-24"
+}

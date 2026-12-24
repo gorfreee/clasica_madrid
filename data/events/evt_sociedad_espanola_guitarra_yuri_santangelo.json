@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_sociedad_espanola_guitarra_yuri_santangelo",
+  "slug": "recital-de-guitarra-yuri-santangelo",
+  "title": "Recital de guitarra — Yuri Santangelo",
+  "status": "scheduled",
+  "venueId": "ven_ateneo_madrid",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_sociedad_espanola_guitarra_yuri_santangelo_01",
+      "date": "2027-03-16",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Yuri Santangelo",
+      "role": "soloist"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_sociedad_espanola_guitarra",
+      "url": "https://www.xn--sociedadespaoladelaguitarra-0uc.com/index.php/actividades/137-yuri-santangelo-16-de-marzo-de-2027",
+      "checkedAt": "2026-12-24"
+    }
+  ],
+  "primarySourceId": "src_sociedad_espanola_guitarra",
+  "lastVerifiedAt": "2026-12-24"
+}
