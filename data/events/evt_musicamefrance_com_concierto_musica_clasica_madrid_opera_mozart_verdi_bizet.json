@@ -17,7 +17,12 @@
   ],
   "performers": [
     {
-      "name": "Ensemble Alma Música Madrid"
+      "name": "Ensemble Musicâme France",
+      "role": "ensemble"
+    },
+    {
+      "name": "Ensemble Alma Música Madrid",
+      "role": "ensemble"
     },
     {
       "name": "Issam Garfi",
@@ -38,49 +43,31 @@
   ],
   "composers": [
     {
-      "name": "G. Rossini"
+      "name": "Gioachino Rossini"
     },
     {
       "name": "Giacomo Puccini"
     },
     {
-      "name": "De Falla"
+      "name": "Manuel de Falla"
     },
     {
-      "name": "Fritz Kreisler"
-    },
-    {
-      "name": "J. Massenet"
+      "name": "Jules Massenet"
     },
     {
       "name": "Wolfgang Amadeus Mozart"
     },
     {
-      "name": "Sulzenbacher"
-    },
-    {
       "name": "Giuseppe Verdi"
     },
     {
-      "name": "G. Bizet"
-    },
-    {
-      "name": "Waxman"
-    },
-    {
-      "name": "De Falla / Kreisler"
-    },
-    {
-      "name": "Mozart / Sulzenbacher"
-    },
-    {
-      "name": "G. Bizet / Waxman"
+      "name": "Georges Bizet"
     }
   ],
   "works": [
     {
       "title": "El barbero de Sevilla – Obertura",
-      "composerName": "G. Rossini"
+      "composerName": "Gioachino Rossini"
     },
     {
       "title": "Fantasía sobre La Bohème",
@@ -88,15 +75,15 @@
     },
     {
       "title": "La vida breve – Danza española",
-      "composerName": "De Falla / Kreisler"
+      "composerName": "Manuel de Falla"
     },
     {
       "title": "Meditación de Thaïs",
-      "composerName": "J. Massenet"
+      "composerName": "Jules Massenet"
     },
     {
       "title": "Fantasía sobre La flauta mágica",
-      "composerName": "Mozart / Sulzenbacher"
+      "composerName": "Wolfgang Amadeus Mozart"
     },
     {
       "title": "Fantasía sobre La Traviata",
@@ -108,7 +95,7 @@
     },
     {
       "title": "Fantasía sobre Carmen",
-      "composerName": "G. Bizet / Waxman"
+      "composerName": "Georges Bizet"
     }
   ],
   "eras": [

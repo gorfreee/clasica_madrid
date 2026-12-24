@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_casamerica_es_el_canto_del_caballero",
+  "slug": "el-canto-del-caballero",
+  "title": "El Canto del Caballero. Música en torno a la figura de Carlos de Habsburgo",
+  "status": "scheduled",
+  "venueId": "ven_casa_de_america_auditorio_gabriela_mistral",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_casamerica_es_el_canto_del_caballero_01",
+      "date": "2027-03-18",
+      "time": "18:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "La Folía",
+      "role": "ensemble"
+    },
+    {
+      "name": "Pedro Bonet",
+      "role": "conductor"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "early-music",
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_casamerica_es",
+      "url": "https://www.casamerica.es/musica/el-canto-del-caballero-musica-en-torno-la-figura-de-carlos-de-habsburgo",
+      "checkedAt": "2026-12-24"
+    }
+  ],
+  "primarySourceId": "src_casamerica_es",
+  "lastVerifiedAt": "2026-12-24"
+}
