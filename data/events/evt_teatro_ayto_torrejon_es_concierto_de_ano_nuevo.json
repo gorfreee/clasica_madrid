@@ -17,10 +17,12 @@
   ],
   "performers": [
     {
-      "name": "Orquesta Sinfónica Municipal de Torrejón de Ardoz"
+      "name": "Orquesta Sinfónica Municipal de Torrejón de Ardoz",
+      "role": "orchestra"
     },
     {
-      "name": "Julio Maroto (director)"
+      "name": "Julio Maroto",
+      "role": "conductor"
     }
   ],
   "composers": [],
@@ -35,9 +37,9 @@
     {
       "sourceId": "src_teatro_ayto_torrejon_es",
       "url": "https://teatro.ayto-torrejon.es/eventos/teatro/concierto-de-ano-nuevo",
-      "checkedAt": "2026-09-28"
+      "checkedAt": "2026-12-24"
     }
   ],
   "primarySourceId": "src_teatro_ayto_torrejon_es",
-  "lastVerifiedAt": "2026-09-28"
+  "lastVerifiedAt": "2026-12-24"
 }

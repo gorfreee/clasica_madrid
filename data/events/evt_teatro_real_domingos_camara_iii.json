@@ -21,12 +21,43 @@
       "role": "ensemble"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Étienne Perruchon"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Zoltán Kodály"
+    },
+    {
+      "name": "Giuseppe Verdi"
+    }
+  ],
+  "works": [
+    {
+      "title": "Cinq danses dogoriennes",
+      "composerName": "Étienne Perruchon"
+    },
+    {
+      "title": "Quinteto para clarinete y cuerda en la mayor, KV 581",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Cuarteto de cuerda n.º 2 en re mayor, op. 10",
+      "composerName": "Zoltán Kodály"
+    },
+    {
+      "title": "Cuarteto de cuerda en mi menor",
+      "composerName": "Giuseppe Verdi"
+    }
+  ],
   "eras": [
     "classical",
     "romantic",
-    "twentieth"
+    "twentieth",
+    "contemporary"
   ],
   "formats": [
     "chamber"
@@ -37,10 +68,10 @@
     {
       "sourceId": "src_teatro_real",
       "url": "https://www.teatroreal.es/es/espectaculo/domingos-camara-ii",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "domingos-camara-ii"
     }
   ],
   "primarySourceId": "src_teatro_real",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }

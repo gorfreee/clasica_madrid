@@ -17,23 +17,124 @@
   ],
   "performers": [
     {
-      "name": "Ruth Terán"
+      "name": "Ruth Terán",
+      "role": "soloist"
     },
     {
-      "name": "Miguel Borrallo"
+      "name": "Miguel Borrallo",
+      "role": "soloist"
     },
     {
-      "name": "Manuel Mas"
+      "name": "Manuel Mas",
+      "role": "soloist"
     },
     {
-      "name": "Sergio Kuhlmann"
-    },
-    {
-      "name": "«Il Bacio» de L. Arditi"
+      "name": "Sergio Kuhlmann",
+      "role": "soloist"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Gaetano Donizetti"
+    },
+    {
+      "name": "Antonín Dvořák"
+    },
+    {
+      "name": "Charles Gounod"
+    },
+    {
+      "name": "Ernesto De Curtis"
+    },
+    {
+      "name": "Luigi Arditi"
+    },
+    {
+      "name": "Giuseppe Verdi"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Giacomo Puccini"
+    },
+    {
+      "name": "Francesco Sartori"
+    },
+    {
+      "name": "Franz Lehár"
+    }
+  ],
+  "works": [
+    {
+      "title": "Una furtiva lágrima, de L’elisir d’amore",
+      "composerName": "Gaetano Donizetti"
+    },
+    {
+      "title": "Canción de la Luna, de Rusalka",
+      "composerName": "Antonín Dvořák"
+    },
+    {
+      "title": "Avant de quitter ces lieux, de Faust",
+      "composerName": "Charles Gounod"
+    },
+    {
+      "title": "Una parola… o Adina!, de L’elisir d’amore",
+      "composerName": "Gaetano Donizetti"
+    },
+    {
+      "title": "Non ti scordar di me",
+      "composerName": "Ernesto De Curtis"
+    },
+    {
+      "title": "Il Bacio",
+      "composerName": "Luigi Arditi"
+    },
+    {
+      "title": "O Carlo, ascolta, de Don Carlo",
+      "composerName": "Giuseppe Verdi"
+    },
+    {
+      "title": "Dio che nell’alma infondere, de Don Carlo",
+      "composerName": "Giuseppe Verdi"
+    },
+    {
+      "title": "Obertura de Le nozze di Figaro",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Nessun dorma, de Turandot",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "O mio babbino caro, de Gianni Schicchi",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "Cortigiani, vil razza dannata, de Rigoletto",
+      "composerName": "Giuseppe Verdi"
+    },
+    {
+      "title": "Sì, vendetta, tremenda vendetta, de Rigoletto",
+      "composerName": "Giuseppe Verdi"
+    },
+    {
+      "title": "Con te partirò",
+      "composerName": "Francesco Sartori"
+    },
+    {
+      "title": "Meine Lippen, de Giuditta",
+      "composerName": "Franz Lehár"
+    },
+    {
+      "title": "Di Provenza il mar, il suol, de La traviata",
+      "composerName": "Giuseppe Verdi"
+    },
+    {
+      "title": "O soave fanciulla, de La bohème",
+      "composerName": "Giacomo Puccini"
+    }
+  ],
   "eras": [
     "classical",
     "romantic"
@@ -48,10 +149,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/excelentia-gala-de-reyes-2",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "excelentia-gala-de-reyes-2"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }

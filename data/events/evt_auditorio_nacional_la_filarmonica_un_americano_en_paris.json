@@ -15,21 +15,53 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Orpheus Chamber Orchestra of New York",
+      "role": "orchestra"
+    },
+    {
+      "name": "Branford Marsalis",
+      "role": "soloist"
+    }
+  ],
   "composers": [
     {
       "name": "Ludwig van Beethoven"
+    },
+    {
+      "name": "Jeff Beal"
+    },
+    {
+      "name": "Duke Ellington"
+    },
+    {
+      "name": "George Gershwin"
     }
   ],
   "works": [
     {
       "title": "Claro de luna",
       "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Concierto para saxofón",
+      "composerName": "Jeff Beal"
+    },
+    {
+      "title": "Suite para orquesta",
+      "composerName": "Duke Ellington"
+    },
+    {
+      "title": "Un americano en París",
+      "composerName": "George Gershwin"
     }
   ],
   "eras": [
     "classical",
-    "romantic"
+    "romantic",
+    "twentieth",
+    "contemporary"
   ],
   "formats": [
     "symphonic"
@@ -40,10 +72,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/la-filarmonica-un-americano-en-paris",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "la-filarmonica-un-americano-en-paris"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }

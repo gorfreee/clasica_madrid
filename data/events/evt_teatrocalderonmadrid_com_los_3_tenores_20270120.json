@@ -13,6 +13,12 @@
       "date": "2027-01-20",
       "time": "19:00",
       "status": "scheduled"
+    },
+    {
+      "id": "occ_teatrocalderonmadrid_com_los_3_tenores_20270120_02",
+      "date": "2027-04-13",
+      "time": "19:00",
+      "status": "scheduled"
     }
   ],
   "performers": [
@@ -45,9 +51,9 @@
     {
       "sourceId": "src_teatrocalderonmadrid_com",
       "url": "https://teatrocalderonmadrid.com/es/los-3-tenores",
-      "checkedAt": "2026-10-17"
+      "checkedAt": "2026-12-24"
     }
   ],
   "primarySourceId": "src_teatrocalderonmadrid_com",
-  "lastVerifiedAt": "2026-10-17"
+  "lastVerifiedAt": "2026-12-24"
 }

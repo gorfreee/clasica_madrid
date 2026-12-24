@@ -33,7 +33,11 @@
       "role": "conductor"
     }
   ],
-  "composers": [],
+  "composers": [
+    {
+      "name": "Johann Strauss II"
+    }
+  ],
   "works": [],
   "eras": [],
   "formats": [
@@ -47,9 +51,9 @@
     {
       "sourceId": "src_teatroreal_aranjuez_es",
       "url": "https://teatroreal.aranjuez.es/gala-fin-de-ano-2026/",
-      "checkedAt": "2026-12-07"
+      "checkedAt": "2026-12-24"
     }
   ],
   "primarySourceId": "src_teatroreal_aranjuez_es",
-  "lastVerifiedAt": "2026-12-07"
+  "lastVerifiedAt": "2026-12-24"
 }
