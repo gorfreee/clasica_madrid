@@ -15,10 +15,29 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Orquesta y Ballet Filarmonía",
+      "role": "orchestra"
+    },
+    {
+      "name": "Pascual Osa",
+      "role": "conductor"
+    },
+    {
+      "name": "José Manuel Buzón",
+      "role": "other"
+    }
+  ],
   "composers": [
     {
       "name": "Maurice Ravel"
+    },
+    {
+      "name": "Manuel de Falla"
+    },
+    {
+      "name": "Federico Moreno Torroba"
     }
   ],
   "works": [
@@ -39,10 +58,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/filarmonia-de-madrid-danza-espanola",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "filarmonia-de-madrid-danza-espanola"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }

@@ -24,7 +24,11 @@
       "role": "conductor"
     }
   ],
-  "composers": [],
+  "composers": [
+    {
+      "name": "Johann Strauss II"
+    }
+  ],
   "works": [],
   "eras": [
     "romantic"
@@ -40,9 +44,9 @@
     {
       "sourceId": "src_atgtickets_es",
       "url": "https://atgtickets.es/espectaculo/concierto-de-ano-nuevo",
-      "checkedAt": "2026-10-14"
+      "checkedAt": "2026-12-24"
     }
   ],
   "primarySourceId": "src_atgtickets_es",
-  "lastVerifiedAt": "2026-10-14"
+  "lastVerifiedAt": "2026-12-24"
 }
