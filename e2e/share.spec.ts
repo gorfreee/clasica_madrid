@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { attributedShareUrl, canonicalShareUrl, whatsappShareHref } from '../src/lib/presentation/share.ts';
 
 const SINGLE_EVENT = '/eventos/cuarteto-cosmos/';
-const SEVERAL_DATES_EVENT = '/eventos/el-cascanueces/';
+const SEVERAL_DATES_EVENT = '/eventos/simon-boccanegra/';
 const PAST_EVENT = '/eventos/recital-de-piano/';
 const LONG_TITLE_EVENT =
   '/eventos/xxviii-festival-internacional-de-musica-contemporanea-de-madrid-coma-26-orquesta-sinfonica-de-la-universidad-complutense/';
@@ -247,7 +247,7 @@ test.describe('compartir en fichas', () => {
 
     await page.goto(SEVERAL_DATES_EVENT);
     const { text } = await sharePayloadFromDom(page);
-    expect(text).toBe('El Cascanueces · Real Teatro de Retiro — varias fechas');
+    expect(text).toBe('Simon Boccanegra · Teatro Real — varias fechas');
 
     await page.getByRole('button', { name: 'Compartir', exact: true }).click();
     await expect(page.locator('[data-share-menu]')).toBeVisible();
