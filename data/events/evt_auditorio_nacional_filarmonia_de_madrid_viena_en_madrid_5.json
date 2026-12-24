@@ -17,7 +17,8 @@
   ],
   "performers": [
     {
-      "name": "Orquesta Filarmonía"
+      "name": "Orquesta Filarmonía",
+      "role": "orchestra"
     },
     {
       "name": "Compañía JAC Ballet"
@@ -39,6 +40,9 @@
     },
     {
       "name": "Franz Lehár"
+    },
+    {
+      "name": "Johann Strauss II"
     }
   ],
   "works": [
@@ -47,42 +51,52 @@
       "composerName": "Franz von Suppé"
     },
     {
-      "title": "Freikugeln Op. 362, Balas mágicas, Polca (J. Strauss)"
+      "title": "Freikugeln Op. 362, Balas mágicas, Polca (J. Strauss)",
+      "composerName": "Johann Strauss II"
     },
     {
-      "title": "Aus den Bergen op.292 , De las montañas, Vals (J. Strauss)"
+      "title": "Aus den Bergen op.292 , De las montañas, Vals (J. Strauss)",
+      "composerName": "Johann Strauss II"
     },
     {
-      "title": "Episode-Polka, Op. 296 (J. Strauss)"
+      "title": "Episode-Polka, Op. 296 (J. Strauss)",
+      "composerName": "Johann Strauss II"
     },
     {
-      "title": "Spanischer Marsch, Op. 433, Marcha Española (J. Strauss)"
+      "title": "Spanischer Marsch, Op. 433, Marcha Española (J. Strauss)",
+      "composerName": "Johann Strauss II"
     },
     {
-      "title": "Pizzicato-Polka, Op. 449 (J. Strauss)"
+      "title": "Pizzicato-Polka, Op. 449 (J. Strauss)",
+      "composerName": "Johann Strauss II"
     },
     {
       "title": "La Belle Hélène",
       "composerName": "Jacques Offenbach"
     },
     {
-      "title": "Kaiser-Walzer, Op. 437 (J. Strauss)"
+      "title": "Kaiser-Walzer, Op. 437 (J. Strauss)",
+      "composerName": "Johann Strauss II"
     },
     {
-      "title": "Ein herz-ein sinn, Op. 323: Polka Mazurka, Un corazón, un mismo sentir (J. Strauss)"
+      "title": "Ein herz-ein sinn, Op. 323: Polka Mazurka, Un corazón, un mismo sentir (J. Strauss)",
+      "composerName": "Johann Strauss II"
     },
     {
-      "title": "Accelerationen Waltz, Op. 234 (J. Strauss)"
+      "title": "Accelerationen Waltz, Op. 234 (J. Strauss)",
+      "composerName": "Johann Strauss II"
     },
     {
-      "title": "Louischen, Polka francaise, Op. 339 (J. Strauss)"
+      "title": "Louischen, Polka francaise, Op. 339 (J. Strauss)",
+      "composerName": "Johann Strauss II"
     },
     {
       "title": "Nechledil March",
       "composerName": "Franz Lehár"
     },
     {
-      "title": "An der schönen blauen Donau (Op. 314), El Bello Danubio Azul (J. Strauss)"
+      "title": "An der schönen blauen Donau (Op. 314), El Bello Danubio Azul (J. Strauss)",
+      "composerName": "Johann Strauss II"
     }
   ],
   "eras": [
@@ -98,10 +112,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/filarmonia-de-madrid-viena-en-madrid-5",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "filarmonia-de-madrid-viena-en-madrid-5"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }

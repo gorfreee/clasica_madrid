@@ -15,7 +15,20 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "José Miguel Pérez-Sierra",
+      "role": "conductor"
+    },
+    {
+      "name": "Ruth Iniesta",
+      "role": "soloist"
+    },
+    {
+      "name": "Orquesta de la Comunidad de Madrid",
+      "role": "orchestra"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [
@@ -31,10 +44,10 @@
     {
       "sourceId": "src_teatro_zarzuela",
       "url": "https://teatrodelazarzuela.inaem.gob.es/es/temporada/conciertos-2026-2027/con-alma-de-zarzuela-2026",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-24",
       "externalId": "/es/temporada/conciertos-2026-2027/con-alma-de-zarzuela-2026"
     }
   ],
   "primarySourceId": "src_teatro_zarzuela",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-24"
 }

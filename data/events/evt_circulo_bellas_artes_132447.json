@@ -15,9 +15,31 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
-  "works": [],
+  "performers": [
+    {
+      "name": "Cuarteto Danel",
+      "role": "ensemble"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Dmitri Shostakóvich"
+    }
+  ],
+  "works": [
+    {
+      "title": "Cuarteto n.º 13 en si bemol menor, op. 138",
+      "composerName": "Dmitri Shostakóvich"
+    },
+    {
+      "title": "Cuarteto n.º 14 en fa sostenido mayor, op. 142",
+      "composerName": "Dmitri Shostakóvich"
+    },
+    {
+      "title": "Cuarteto n.º 15 en mi bemol menor, op. 144",
+      "composerName": "Dmitri Shostakóvich"
+    }
+  ],
   "eras": [
     "twentieth"
   ],
@@ -31,10 +53,10 @@
     {
       "sourceId": "src_circulo_bellas_artes",
       "url": "https://www.circulobellasartes.com/eventos/cuarteto-danel-2026-27",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "132447"
     }
   ],
   "primarySourceId": "src_circulo_bellas_artes",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }

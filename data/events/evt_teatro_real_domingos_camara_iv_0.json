@@ -15,7 +15,12 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Solistas de la Orquesta Titular del Teatro Real",
+      "role": "ensemble"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [
@@ -32,16 +37,16 @@
     {
       "sourceId": "src_teatro_real",
       "url": "https://www.teatroreal.es/es/espectaculo/domingos-camara-iv-0",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "domingos-camara-iv-0"
     },
     {
       "sourceId": "src_teatro_real",
       "url": "https://www.teatroreal.es/es/espectaculo/domingos-camara-iv",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-24",
       "externalId": "domingos-camara-iv"
     }
   ],
   "primarySourceId": "src_teatro_real",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-24"
 }

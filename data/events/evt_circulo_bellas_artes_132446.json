@@ -15,12 +15,45 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
-  "works": [],
+  "performers": [
+    {
+      "name": "Cuarteto Cosmos",
+      "role": "ensemble"
+    },
+    {
+      "name": "Vicent Alberola",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Manuel Rodríguez Valenzuela"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Johannes Brahms"
+    }
+  ],
+  "works": [
+    {
+      "title": "Cuarteto de cuerda n.º 2 “Patres II” (2024)",
+      "composerName": "Manuel Rodríguez Valenzuela"
+    },
+    {
+      "title": "Quinteto para clarinete y cuerdas en la mayor, KV 581",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Quinteto para clarinete y cuerdas en si menor, op. 115",
+      "composerName": "Johannes Brahms"
+    }
+  ],
   "eras": [
     "classical",
-    "romantic"
+    "romantic",
+    "contemporary"
   ],
   "formats": [
     "chamber"
@@ -31,10 +64,10 @@
     {
       "sourceId": "src_circulo_bellas_artes",
       "url": "https://www.circulobellasartes.com/eventos/cuarteto-cosmos-y-vicent-alberola-clarinete",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "132446"
     }
   ],
   "primarySourceId": "src_circulo_bellas_artes",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }

@@ -17,6 +17,10 @@
   ],
   "performers": [
     {
+      "name": "Orquesta Sinfónica Ciudad de Getafe",
+      "role": "orchestra"
+    },
+    {
       "name": "Carlos Díez Martín",
       "role": "conductor"
     }
@@ -51,10 +55,10 @@
     {
       "sourceId": "src_orquesta_ciudad_getafe",
       "url": "https://orquestaciudaddegetafe.com/js_events/de-viena-a-getafe-%c2%b7-concierto-de-ano-nuevo",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-24",
       "externalId": "de-viena-a-getafe-%c2%b7-concierto-de-ano-nuevo"
     }
   ],
   "primarySourceId": "src_orquesta_ciudad_getafe",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-24"
 }

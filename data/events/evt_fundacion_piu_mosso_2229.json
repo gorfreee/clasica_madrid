@@ -15,7 +15,16 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Martín Llade",
+      "role": "other"
+    },
+    {
+      "name": "Darío Meta",
+      "role": "soloist"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [
@@ -30,10 +39,10 @@
     {
       "sourceId": "src_fundacionpiumosso_com",
       "url": "https://www.fundacionpiumosso.com/evento/martin-llade-y-dario-meta-los-romanticos-y-la-poesia",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "2229"
     }
   ],
   "primarySourceId": "src_fundacionpiumosso_com",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }

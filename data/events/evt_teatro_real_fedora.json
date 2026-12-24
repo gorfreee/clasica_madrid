@@ -28,7 +28,7 @@
     },
     {
       "name": "José Luis Basso",
-      "role": "conductor"
+      "role": "other"
     },
     {
       "name": "Coro y Orquesta Titulares del Teatro Real",
@@ -70,7 +70,12 @@
       "name": "Umberto Giordano"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Fedora",
+      "composerName": "Umberto Giordano"
+    }
+  ],
   "eras": [
     "romantic"
   ],
@@ -85,10 +90,10 @@
     {
       "sourceId": "src_teatro_real",
       "url": "https://www.teatroreal.es/es/espectaculo/fedora",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "fedora"
     }
   ],
   "primarySourceId": "src_teatro_real",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }

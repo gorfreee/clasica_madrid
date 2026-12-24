@@ -17,6 +17,10 @@
   ],
   "performers": [
     {
+      "name": "Serenitatem",
+      "role": "ensemble"
+    },
+    {
       "name": "Carmen Gurriarán"
     },
     {
@@ -40,6 +44,12 @@
   ],
   "composers": [
     {
+      "name": "Luis Bedmar"
+    },
+    {
+      "name": "Felipe Pedrell"
+    },
+    {
       "name": "Johannes Brahms"
     },
     {
@@ -48,7 +58,8 @@
   ],
   "works": [],
   "eras": [
-    "romantic"
+    "romantic",
+    "contemporary"
   ],
   "formats": [
     "chamber",
@@ -61,10 +72,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/ocne-satelite-09-nanita-nana",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "ocne-satelite-09-nanita-nana"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }

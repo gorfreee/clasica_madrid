@@ -21,7 +21,8 @@
       "role": "conductor"
     },
     {
-      "name": "Javier Sanz"
+      "name": "Javier Sanz",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -29,7 +30,20 @@
       "name": "Wolfgang Amadeus Mozart"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Obertura de Le nozze di Figaro",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Concierto para fagot en si bemol mayor, KV 191",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Sinfonía n.º 40 en sol menor, KV 550",
+      "composerName": "Wolfgang Amadeus Mozart"
+    }
+  ],
   "eras": [
     "classical"
   ],
@@ -43,10 +57,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/jovenes-musicos-ii",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-24",
       "externalId": "/eventos/jovenes-musicos-ii/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-24"
 }
