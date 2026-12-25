@@ -15,11 +15,17 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Exalumnos del Conservatorio Arturo Soria",
+      "role": "ensemble"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [],
   "formats": [
+    "chamber",
     "recital"
   ],
   "kind": "alternative",

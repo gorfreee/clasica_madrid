@@ -16,8 +16,25 @@
     }
   ],
   "performers": [],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Miguel Ángel Villalba García"
+    }
+  ],
+  "works": [
+    {
+      "title": "Trilogía andaluza: Paseando por Sevilla",
+      "composerName": "Miguel Ángel Villalba García"
+    },
+    {
+      "title": "Trilogía andaluza: Málaga",
+      "composerName": "Miguel Ángel Villalba García"
+    },
+    {
+      "title": "Trilogía andaluza: Granada",
+      "composerName": "Miguel Ángel Villalba García"
+    }
+  ],
   "eras": [],
   "formats": [
     "recital"

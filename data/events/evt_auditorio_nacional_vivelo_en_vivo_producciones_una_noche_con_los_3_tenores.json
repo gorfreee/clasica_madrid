@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_auditorio_nacional_vivelo_en_vivo_producciones_una_noche_con_los_3_tenores",
+  "slug": "una-noche-con-los-3-tenores-auditorio-nacional",
+  "title": "Una noche con los 3 tenores",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_nacional_sala_sinfonica",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_auditorio_nacional_vivelo_en_vivo_producciones_una_noche_con_los_3_tenores_01",
+      "date": "2027-01-09",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Sinfónica del Bel Canto",
+      "role": "orchestra"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Paul Anka"
+    },
+    {
+      "name": "Claude François"
+    },
+    {
+      "name": "Jacques Revaux"
+    },
+    {
+      "name": "Giacomo Puccini"
+    },
+    {
+      "name": "Eduardo di Capua"
+    },
+    {
+      "name": "Giuseppe Verdi"
+    },
+    {
+      "name": "Louiguy"
+    },
+    {
+      "name": "Luigi Denza"
+    },
+    {
+      "name": "Agustín Lara"
+    },
+    {
+      "name": "Henry Mancini"
+    },
+    {
+      "name": "Nacio Herb Brown"
+    },
+    {
+      "name": "Andrew Lloyd Webber"
+    },
+    {
+      "name": "José María Lacalle"
+    },
+    {
+      "name": "Lucio Dalla"
+    },
+    {
+      "name": "Leonard Bernstein"
+    },
+    {
+      "name": "Gerónimo Giménez"
+    },
+    {
+      "name": "Gaetano Donizetti"
+    },
+    {
+      "name": "Ruggero Leoncavallo"
+    },
+    {
+      "name": "Ernesto de Curtis"
+    },
+    {
+      "name": "Salvatore Cardillo"
+    },
+    {
+      "name": "Jules Massenet"
+    }
+  ],
+  "works": [
+    {
+      "title": "My Way",
+      "composerName": "Paul Anka, Claude François, Jacques Revaux"
+    },
+    {
+      "title": "Nessun dorma, de Turandot",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "’O sole mio",
+      "composerName": "Eduardo di Capua"
+    },
+    {
+      "title": "La donna è mobile, de Rigoletto",
+      "composerName": "Giuseppe Verdi"
+    },
+    {
+      "title": "La vie en rose",
+      "composerName": "Louiguy"
+    },
+    {
+      "title": "Funiculì, funiculà",
+      "composerName": "Luigi Denza"
+    },
+    {
+      "title": "Cielito lindo"
+    },
+    {
+      "title": "Granada",
+      "composerName": "Agustín Lara"
+    },
+    {
+      "title": "Moon River",
+      "composerName": "Henry Mancini"
+    },
+    {
+      "title": "Singin’ in the Rain",
+      "composerName": "Nacio Herb Brown"
+    },
+    {
+      "title": "Memory",
+      "composerName": "Andrew Lloyd Webber"
+    },
+    {
+      "title": "Amapola",
+      "composerName": "José María Lacalle"
+    },
+    {
+      "title": "Caruso",
+      "composerName": "Lucio Dalla"
+    },
+    {
+      "title": "Libiamo ne’ lieti calici, de La traviata",
+      "composerName": "Giuseppe Verdi"
+    },
+    {
+      "title": "Tonight, de West Side Story",
+      "composerName": "Leonard Bernstein"
+    },
+    {
+      "title": "Maria, de West Side Story",
+      "composerName": "Leonard Bernstein"
+    },
+    {
+      "title": "La boda de Luis Alonso (selección)",
+      "composerName": "Gerónimo Giménez"
+    },
+    {
+      "title": "Una furtiva lagrima, de L’elisir d’amore",
+      "composerName": "Gaetano Donizetti"
+    },
+    {
+      "title": "Vesti la giubba, de Pagliacci",
+      "composerName": "Ruggero Leoncavallo"
+    },
+    {
+      "title": "Torna a Surriento",
+      "composerName": "Ernesto de Curtis"
+    },
+    {
+      "title": "Core ’ngrato",
+      "composerName": "Salvatore Cardillo"
+    },
+    {
+      "title": "E lucevan le stelle, de Tosca",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "Recondita armonia, de Tosca",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "Pourquoi me réveiller, de Werther",
+      "composerName": "Jules Massenet"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "opera",
+    "zarzuela",
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_auditorio_nacional",
+      "url": "https://auditorionacional.inaem.gob.es/es/programacion/vivelo-en-vivo-producciones-una-noche-con-los-3-tenores",
+      "checkedAt": "2026-12-25",
+      "externalId": "vivelo-en-vivo-producciones-una-noche-con-los-3-tenores"
+    }
+  ],
+  "primarySourceId": "src_auditorio_nacional",
+  "lastVerifiedAt": "2026-12-25"
+}

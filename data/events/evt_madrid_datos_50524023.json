@@ -15,10 +15,29 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
-  "works": [],
-  "eras": [],
+  "performers": [
+    {
+      "name": "Coro Singerhood",
+      "role": "choir"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Georg Friedrich Händel"
+    }
+  ],
+  "works": [
+    {
+      "title": "Villancicos populares españoles y universales (selección)"
+    },
+    {
+      "title": "El Mesías (selección de coros)",
+      "composerName": "Georg Friedrich Händel"
+    }
+  ],
+  "eras": [
+    "baroque"
+  ],
   "formats": [
     "choral"
   ],

@@ -17,31 +17,92 @@
   ],
   "performers": [
     {
-      "name": "Gemma Baviera"
+      "name": "Gemma Baviera",
+      "role": "soloist"
     },
     {
-      "name": "Iván Ruibal"
+      "name": "Iván Ruibal",
+      "role": "soloist"
     },
     {
-      "name": "Iván Kachkin"
+      "name": "Iván Kachkin",
+      "role": "soloist"
     },
     {
-      "name": "Julia María Figueres Heinz"
+      "name": "Julia María Figueres Heinz",
+      "role": "soloist"
     },
     {
-      "name": "Aníbal Gómez"
+      "name": "Aníbal Gómez",
+      "role": "soloist"
     },
     {
-      "name": "Andrej Savic"
+      "name": "Andrej Savic",
+      "role": "soloist"
     },
     {
-      "name": "Nina Pentchev Dimitrova"
+      "name": "Nina Pentchev Dimitrova",
+      "role": "soloist"
     }
   ],
-  "composers": [],
-  "works": [],
-  "eras": [],
-  "formats": [],
+  "composers": [
+    {
+      "name": "Eugène Ysaÿe"
+    },
+    {
+      "name": "Frédéric Chopin"
+    },
+    {
+      "name": "Serguéi Rajmáninov"
+    },
+    {
+      "name": "Robert Schumann"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Franz Schubert"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata para violín n.º 3 en re menor «Ballade», op. 27",
+      "composerName": "Eugène Ysaÿe"
+    },
+    {
+      "title": "Balada n.º 1 en sol menor, op. 23",
+      "composerName": "Frédéric Chopin"
+    },
+    {
+      "title": "Étude-tableau en mi bemol menor, op. 39 n.º 5",
+      "composerName": "Serguéi Rajmáninov"
+    },
+    {
+      "title": "Sonata para piano n.º 3 en fa menor, op. 14 (movimientos III y IV)",
+      "composerName": "Robert Schumann"
+    },
+    {
+      "title": "Sonata para piano n.º 17 en si bemol mayor, K. 570",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Variaciones brillantes en si bemol mayor, op. 12",
+      "composerName": "Frédéric Chopin"
+    },
+    {
+      "title": "Sonata para piano en la menor, D. 784, op. 143",
+      "composerName": "Franz Schubert"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "recital"
+  ],
   "kind": "alternative",
   "access": "free",
   "citations": [

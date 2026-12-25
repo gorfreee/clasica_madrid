@@ -15,10 +15,41 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
-  "works": [],
-  "eras": [],
+  "performers": [
+    {
+      "name": "José Luis Espejo",
+      "role": "soloist"
+    },
+    {
+      "name": "Diego Blanes",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Gabriel Fauré"
+    },
+    {
+      "name": "Johannes Brahms"
+    },
+    {
+      "name": "Francis Poulenc"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata para clarinete y piano (sin número anunciado)",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Sonata para clarinete y piano",
+      "composerName": "Francis Poulenc"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
   "formats": [
     "chamber",
     "recital"

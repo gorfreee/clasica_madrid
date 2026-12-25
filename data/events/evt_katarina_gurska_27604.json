@@ -11,49 +11,104 @@
     {
       "id": "occ_katarina_gurska_27604_01",
       "date": "2027-01-26",
-      "time": "08:00",
+      "time": null,
       "status": "scheduled"
     }
   ],
   "performers": [
     {
-      "name": "Jesús López"
+      "name": "Jesús López",
+      "role": "soloist"
     },
     {
-      "name": "Julio Gómez"
+      "name": "Julio Gómez",
+      "role": "soloist"
     },
     {
-      "name": "Sofía Micaela Quero"
+      "name": "Sofía Micaela Quero",
+      "role": "soloist"
     },
     {
-      "name": "Víctor Cano"
+      "name": "Víctor Cano",
+      "role": "soloist"
     },
     {
-      "name": "Javier Seijo"
+      "name": "Javier Seijo",
+      "role": "soloist"
     },
     {
-      "name": "Marina Añino"
+      "name": "Marina Añino",
+      "role": "soloist"
     },
     {
-      "name": "Antía Lamas"
+      "name": "Antía Lamas",
+      "role": "soloist"
     },
     {
-      "name": "Manuel de Elías"
+      "name": "Manuel de Elías",
+      "role": "soloist"
     },
     {
-      "name": "Mariana Atria"
+      "name": "Mariana Atria",
+      "role": "soloist"
     },
     {
-      "name": "Kevin Siles"
+      "name": "Kevin Siles",
+      "role": "soloist"
     },
     {
-      "name": "Nina Dimitrova"
+      "name": "Nina Dimitrova",
+      "role": "soloist"
     }
   ],
-  "composers": [],
-  "works": [],
-  "eras": [],
-  "formats": [],
+  "composers": [
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Alan Rawsthorne"
+    },
+    {
+      "name": "Aram Jachaturián"
+    },
+    {
+      "name": "Francis Poulenc"
+    },
+    {
+      "name": "Serguéi Rajmáninov"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata para piano n.º 10 en do mayor, K. 330",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Elegy for Guitar",
+      "composerName": "Alan Rawsthorne"
+    },
+    {
+      "title": "Trío para clarinete, violín y piano",
+      "composerName": "Aram Jachaturián"
+    },
+    {
+      "title": "L’invitation au château, FP 138",
+      "composerName": "Francis Poulenc"
+    },
+    {
+      "title": "Trío elegíaco n.º 1 en sol menor",
+      "composerName": "Serguéi Rajmáninov"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "chamber",
+    "recital"
+  ],
   "kind": "alternative",
   "access": "free",
   "citations": [

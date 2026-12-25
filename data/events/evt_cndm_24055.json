@@ -114,7 +114,7 @@
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/24055",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-25",
       "externalId": "24055"
     },
     {
@@ -125,5 +125,5 @@
     }
   ],
   "primarySourceId": "src_cndm",
-  "lastVerifiedAt": "2026-12-22"
+  "lastVerifiedAt": "2026-12-25"
 }

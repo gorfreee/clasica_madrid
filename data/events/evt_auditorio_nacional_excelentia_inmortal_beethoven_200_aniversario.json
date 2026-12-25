@@ -10,17 +10,19 @@
   "occurrences": [
     {
       "id": "occ_auditorio_nacional_excelentia_inmortal_beethoven_200_aniversario_01",
-      "date": "2027-03-12",
+      "date": "2027-04-24",
       "time": "19:30",
       "status": "scheduled"
     }
   ],
   "performers": [
     {
-      "name": "Orquesta Clásica Santa Cecilia"
+      "name": "Orquesta Clásica Santa Cecilia",
+      "role": "orchestra"
     },
     {
-      "name": "Vlad Khandani"
+      "name": "Vlad Khandani",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -46,15 +48,20 @@
     "symphonic"
   ],
   "kind": "established",
-  "access": "unknown",
+  "access": "paid",
   "citations": [
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/excelentia-inmortal-beethoven-200-aniversario",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-25",
       "externalId": "excelentia-inmortal-beethoven-200-aniversario"
+    },
+    {
+      "sourceId": "src_excelentia_musica",
+      "url": "https://excelentiamusica.com/12032027-inmortal-beethoven-200-aniversario/",
+      "checkedAt": "2026-12-25"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-25"
 }
