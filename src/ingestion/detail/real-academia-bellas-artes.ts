@@ -4,6 +4,7 @@ import {
   isUnreliableComposerName,
   looksLikeCatalogOnlyLine,
   looksLikeEnsembleName,
+  looksLikeInstrumentOnly,
   looksLikeMovementLine,
   looksLikeNonWorkCredit,
   looksLikeAdministrativeMetadata,
@@ -247,9 +248,10 @@ function parseProgram(html: string): {
   composers: { name: string }[];
   works: { title: string; composerName?: string }[];
 } {
-  const programHeading = /<h4\b[^>]*>\s*Programa\s*<\/h4>/i.exec(html);
+  const programHeading = [...html.matchAll(/<h4\b[^>]*>([\s\S]*?)<\/h4>/gi)]
+    .find((heading) => /^Programa$/i.test(stripTags(heading[1]!)));
   const before = programHeading ? html.slice(0, programHeading.index) : html;
-  const after = programHeading ? html.slice(programHeading.index + programHeading[0].length) : '';
+  const after = programHeading ? html.slice(programHeading.index! + programHeading[0].length) : '';
   const performers = parsePerformers(before);
   const programHtml = after || programmeTail(html);
   const composers: { name: string }[] = [];
@@ -270,6 +272,14 @@ function parseProgram(html: string): {
         composerName = undefined;
         unattributedRepertoire = true;
         awaitingWork = true;
+        continue;
+      }
+      const performer = programmePerformer(segment);
+      if (performer) {
+        performers.push(performer);
+        composerName = undefined;
+        unattributedRepertoire = false;
+        awaitingWork = false;
         continue;
       }
       const heading = composerHeadingFromSegment(segment);
@@ -333,8 +343,20 @@ function composerHeadingFromSegment(html: string): string | undefined {
   if (looksLikeNonWorkCredit(cleaned)) return undefined;
   if (!hasComposerYears(cleaned) && !hasComposerYears(text)) return undefined;
   const name = stripEditorialAsterisks(collapseComposerHeading(cleaned));
-  if (!name || isUnreliableComposerName(name) || !looksLikeCompleteComposerName(name)) return undefined;
+  if (!name || isUnreliableComposerName(name) || !looksLikeCompletePersonalName(name)) return undefined;
   return name;
+}
+
+/** An explicitly billed player can start a new programme subsection,
+ * e.g. <strong>Full Name</strong>, <em>piano</em>. The italicized instrument
+ * is a credit, not a work by the preceding composer. */
+function programmePerformer(html: string): { name: string; roleText: string } | undefined {
+  const credit = /^\s*<strong\b[^>]*>([\s\S]*?)<\/strong>\s*,\s*<em\b[^>]*>([\s\S]*?)<\/em>\s*$/i.exec(html);
+  if (!credit?.[1] || !credit[2]) return undefined;
+  const name = stripTags(credit[1]);
+  const roleText = stripTags(credit[2]);
+  if (!looksLikeCompletePersonalName(name) || !looksLikeInstrumentOnly(roleText)) return undefined;
+  return { name, roleText };
 }
 
 function stripEditorialAsterisks(text: string): string {
@@ -349,7 +371,7 @@ function collapseComposerHeading(line: string): string {
   return line.replace(new RegExp(COMPOSER_YEARS.source, 'gu'), '').replace(/[.,;:]+$/u, '').trim();
 }
 
-function looksLikeCompleteComposerName(name: string): boolean {
+function looksLikeCompletePersonalName(name: string): boolean {
   const words = name.split(/\s+/).filter(Boolean);
   const content = words.filter((word) => !NAME_PARTICLE.test(word));
   if (content.length < 2 || content.length > 8) return false;
@@ -440,7 +462,7 @@ function usableWorkTitle(title: string): string[] {
   const cleaned = cleanProgrammeTitle(title);
   if (!cleaned || cleaned.length < 3 || /^\(/.test(cleaned)) return [];
   if (composerHeadingFromSegment(cleaned)) return [];
-  if (looksLikeCatalogOnlyLine(cleaned) || looksLikeMovementLine(cleaned)) return [];
+  if (looksLikeCatalogOnlyLine(cleaned) || looksLikeMovementLine(cleaned) || looksLikeInstrumentOnly(cleaned)) return [];
   if (isBibliographicCitation(cleaned) || !looksLikeWorkLine(cleaned)) return [];
   return [cleaned];
 }

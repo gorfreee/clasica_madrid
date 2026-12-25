@@ -409,6 +409,24 @@ describe('CNDM detail hydration', () => {
     ]);
   });
 
+  it('mantiene los títulos fechados de formas musicales extranjeras y su compositor', () => {
+    const event = rawEvent('23853', 'BROOKLYN RIDER', '2027-02-01', '19:30', 'Museo Reina Sofía (A400) | Madrid');
+    const html = `<head><link rel="canonical" href="https://cndm.inaem.gob.es/node/23853"></head>
+<div class="event-banner"><div class="event-banner__title"><a href="/node/23853">BROOKLYN RIDER</a></div>
+<div class="event-banner__dates">19:30<br>Febrero/27<br><strong>Lun1</strong></div></div>
+<div class="event-place"><h3>Museo Reina Sofía (A400) | Madrid</h3></div>
+<div class="event-program"><h3>Programa</h3><p><strong>Philip Glass</strong> <strong>(1937)</strong><br>
+<em>Cuarteto de cuerda n.º 5</em> (1991)<br><em>Quartet Satz</em><strong> </strong>(2017)<br>
+<em>Cuarteto de cuerda n.º 4 ‘Buczak’</em> (1989)</p></div>`;
+    const patch = parseCndmDetail(event, html);
+    expect(patch.composers).toEqual([{ name: 'Philip Glass (1937)' }]);
+    expect(patch.works).toEqual([
+      { title: 'Cuarteto de cuerda n.º 5 (1991)', composerName: 'Philip Glass (1937)' },
+      { title: 'Quartet Satz (2017)', composerName: 'Philip Glass (1937)' },
+      { title: 'Cuarteto de cuerda n.º 4 ‘Buczak’ (1989)', composerName: 'Philip Glass (1937)' },
+    ]);
+  });
+
   it('no publica una leyenda *+ Estreno absoluto como obra del compositor anterior', () => {
     const event = rawEvent('23852', 'MARIO CARRO', '2026-11-20', '19:30', 'Auditorio Nacional (Cámara) | Madrid');
     const html = `<head><link rel="canonical" href="https://cndm.inaem.gob.es/node/23852"></head>

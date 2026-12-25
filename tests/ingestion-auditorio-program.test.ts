@@ -87,6 +87,52 @@ function parse(lines: string[]) {
 }
 
 describe('transiciones de contexto y continuaciones del Auditorio', () => {
+  it('las llamadas + y ++ de ORCAM no se incorporan a títulos ni crean obras', () => {
+    const facts = parse([
+      'Gabriela Ortiz', 'La reina roja ++',
+      'Arturo Márquez', 'Concierto de otoño para trompeta +',
+      'Silvestre Revueltas', 'La noche de los mayas',
+      '++ Estreno en España.', '+ Primera vez ORCAM.',
+      'Manuel Angulo (1930-2026)', 'Sonoro 3+3',
+    ]);
+    expect(facts.works).toEqual([
+      { title: 'La reina roja', composerName: 'Gabriela Ortiz' },
+      { title: 'Concierto de otoño para trompeta', composerName: 'Arturo Márquez' },
+      { title: 'La noche de los mayas', composerName: 'Silvestre Revueltas' },
+      { title: 'Sonoro 3+3', composerName: 'Manuel Angulo (1930-2026)' },
+    ]);
+    expect(facts.programText).not.toMatch(/Primera vez|Estreno en España/);
+  });
+
+  it('no publica un fragmento de título ajeno ni lo concatena con una obra que no es su antecedente', () => {
+    const facts = parse(['Paganini: Carnival de Venice', 'según San Mateo, BWV 244']);
+    expect(facts.works).toEqual([{ title: 'Carnival de Venice', composerName: 'Paganini' }]);
+    expect(facts.programText).toContain('según San Mateo, BWV 244');
+    expect(parse(['J.S. Bach', 'Pasión', 'según San Mateo, BWV 244']).works).toEqual([
+      { title: 'Pasión según San Mateo, BWV 244', composerName: 'J.S. Bach' },
+    ]);
+  });
+
+  it('distingue arias con indicaciones de voz de los cantantes acreditados', () => {
+    const facts = parse([
+      'Ruth Terán, soprano',
+      '«Il Bacio» de L. Arditi (Soprano)',
+      '«Non ti scordar di me» de E. De Curtis (Tenor)',
+      '«Nessun Dorma» de «Turandot» de G. Puccini (Tenor)',
+      'Miguel Borrallo (tenor)',
+    ]);
+    expect(facts.performers).toEqual([
+      { name: 'Ruth Terán', roleText: 'soprano' },
+      { name: 'Miguel Borrallo', roleText: 'tenor' },
+    ]);
+    expect(facts.works).toEqual([
+      { title: '«Il Bacio»', composerName: 'L. Arditi' },
+      { title: '«Non ti scordar di me»', composerName: 'E. De Curtis' },
+      { title: '«Nessun Dorma» de «Turandot»', composerName: 'G. Puccini' },
+    ]);
+    expect(facts.programText).toContain('«Il Bacio» de L. Arditi (Soprano)');
+  });
+
   it('cierra el autor anterior antes de una continuación aunque el nuevo autor no esté en knowledge', () => {
     expect(parse(['Johann Sebastian Bach', 'Preludio,', 'Marina Vespertilio (1991)', 'Sonata para piano', 'Cantata']).works).toEqual([
       { title: 'Preludio,', composerName: 'Johann Sebastian Bach' },

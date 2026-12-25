@@ -260,6 +260,7 @@ function parseSingleAuditorioPerson(
   if (!cleaned) return undefined;
   if (looksLikeAuditorioAdministrativeNotice(cleaned) || looksLikeProgramHeader(cleaned)) return undefined;
   if (looksLikeRoleOnlyLine(cleaned) || isNonPersonComposerAttribution(cleaned)) return undefined;
+  if (roleQualifiedQuotedTitle(cleaned)) return undefined;
   if (
     looksLikeMovementLine(cleaned) ||
     looksLikeProductionNote(cleaned) ||
@@ -671,6 +672,7 @@ export function looksLikeAuditorioRepertoireLine(text: string): boolean {
   ) {
     return false;
   }
+  if (roleQualifiedQuotedTitle(cleaned)) return true;
   if (isNamedCastEnsemble(cleaned)) return false;
   if (looksLikeMovementLine(cleaned)) return true;
   if (looksLikeUnequivocalWorkLine(cleaned) || looksLikeCatalogWorkLine(cleaned)) return true;
@@ -679,6 +681,30 @@ export function looksLikeAuditorioRepertoireLine(text: string): boolean {
   if (parseComposerYearWork(cleaned) || parseExplicitTitleAuthorWork(cleaned)) return true;
   if (WORK_GENRE.test(cleaned)) return true;
   return false;
+}
+
+/**
+ * A quoted aria followed by `de AUTHOR (Soprano)` is repertoire with a
+ * voice indication, not the name of a singer. This structural cue works
+ * even if the author's abbreviated name is absent from knowledge.
+ */
+function roleQualifiedQuotedTitle(text: string): string | undefined {
+  const match = /^((?:«[^»]+»|“[^”]+”|"[^"]+").*?\s+(?:de|by)\s+.+?)\s+\(([^()]+)\)$/iu.exec(text);
+  return match?.[1] && match[2] && looksLikeRoleOnlyLine(match[2]) ? match[1] : undefined;
+}
+
+export function parseRoleQualifiedQuotedWork(text: string): { title: string; composerName: string } | undefined {
+  const qualified = roleQualifiedQuotedTitle(cleanLine(text));
+  if (!qualified) return undefined;
+  const known = parseExplicitTitleAuthorWork(qualified);
+  if (known) return known;
+  // Initials + surname following the last quoted title are an explicit
+  // author credit. Otherwise keep the source line as programText only.
+  const credit = /^(.+[»”"])[,]?\s+(?:de|by)\s+(.+)$/iu.exec(qualified);
+  if (!credit?.[1] || !credit[2]) return undefined;
+  const initialedWithParticle = /^(?:\p{Lu}\.\s*){1,3}(?:[dD]e|[dD]el|[dD]i|[vV]an|[vV]on)\s+\p{Lu}[\p{L}’'-]+$/u;
+  if (!looksLikeInitialsComposerName(credit[2]) && !initialedWithParticle.test(credit[2])) return undefined;
+  return { title: credit[1], composerName: credit[2] };
 }
 
 /**

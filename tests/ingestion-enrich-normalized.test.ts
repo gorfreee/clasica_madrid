@@ -207,6 +207,16 @@ describe('enriquecimiento determinista de compositores conocidos', () => {
     ).toEqual([{ name: 'Johann Sebastian Bach' }]);
   });
 
+  it('no atribuye un concierto conmemorativo a una persona inventada al reconstruir partículas del nombre', () => {
+    expect(enrichNormalizedEvent(event({
+      title: 'Orquesta Juvenil Europea de Madrid. Concierto del Día de Europa',
+      programText: 'Concierto del Día de Europa',
+    })).composers).toEqual([]);
+    expect(enrichNormalizedEvent(event({
+      programText: 'Sonata para piano de Ana de los Ríos',
+    })).composers).toEqual([{ name: 'Ana de los Ríos' }]);
+  });
+
   it('no infiere compositores de menciones contextuales ya protegidas', () => {
     for (const programText of [
       'Un homenaje a Rameau en clave contemporánea',
