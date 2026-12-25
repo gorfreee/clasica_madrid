@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_reservaspatrimonio_es_336",
+  "slug": "retablo-sonoro-patrimonio-musical-arquitectonico-y-artistico-del-madrid-barroco",
+  "title": "Retablo sonoro. Patrimonio musical, arquitectónico y artístico del Madrid barroco",
+  "status": "scheduled",
+  "venueId": "ven_centrocentro_auditorio",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_reservaspatrimonio_es_336_01",
+      "date": "2027-01-16",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Marta Espinós"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Francisco Correa de Arauxo"
+    },
+    {
+      "name": "Pablo Bruna"
+    },
+    {
+      "name": "Diego Xaraba"
+    },
+    {
+      "name": "Sebastián Aguilera de Heredia"
+    },
+    {
+      "name": "Joan Cabanilles"
+    },
+    {
+      "name": "Domenico Scarlatti"
+    },
+    {
+      "name": "Antonio Soler"
+    }
+  ],
+  "works": [],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "recital",
+    "early-music"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_reservaspatrimonio_es",
+      "url": "https://reservaspatrimonio.es/336-concierto-audiovisual-a-piano-retablo-sonoro-patrimonio-musical-arquitectonico-y-artistico-del-madrid-barroco",
+      "checkedAt": "2026-12-26",
+      "externalId": "336"
+    }
+  ],
+  "primarySourceId": "src_reservaspatrimonio_es",
+  "lastVerifiedAt": "2026-12-26"
+}

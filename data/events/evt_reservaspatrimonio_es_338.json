@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_reservaspatrimonio_es_338",
+  "slug": "capillas-fiestas-teatros-y-viajes-cartografia-musical-madrilena-entre-1550-y-1754",
+  "title": "Capillas, fiestas, teatros y viajes. Cartografía musical madrileña entre 1550 y 1754",
+  "status": "scheduled",
+  "venueId": "ven_centrocentro_auditorio",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_reservaspatrimonio_es_338_01",
+      "date": "2027-01-16",
+      "time": "19:00",
+      "status": "scheduled"
+    },
+    {
+      "id": "occ_reservaspatrimonio_es_338_02",
+      "date": "2027-01-17",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Eugenia Boix"
+    },
+    {
+      "name": "Marta Infante"
+    },
+    {
+      "name": "La Tempestad",
+      "role": "orchestra"
+    },
+    {
+      "name": "Silvia Márquez"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Antonio de Cabezón"
+    },
+    {
+      "name": "Luys de Narváez"
+    },
+    {
+      "name": "Juan Hidalgo"
+    },
+    {
+      "name": "Sebastián Durón"
+    },
+    {
+      "name": "Antonio Literes"
+    },
+    {
+      "name": "José Lidón"
+    }
+  ],
+  "works": [
+    {
+      "title": "Ad te clamamus (dúo de la Salve de 1782)",
+      "composerName": "José Lidón"
+    },
+    {
+      "title": "Il trionfo (recitados y arias)",
+      "composerName": "José Lidón"
+    }
+  ],
+  "eras": [
+    "renaissance",
+    "baroque",
+    "classical"
+  ],
+  "formats": [
+    "symphonic",
+    "organ"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_reservaspatrimonio_es",
+      "url": "https://reservaspatrimonio.es/338-concierto-con-formacion-de-instrumentos-de-epoca-capillas-fiestas-teatros-y-viajes-cartografia-musical-madrilena-entre-1550-y-1754",
+      "checkedAt": "2026-12-26",
+      "externalId": "338"
+    }
+  ],
+  "primarySourceId": "src_reservaspatrimonio_es",
+  "lastVerifiedAt": "2026-12-26"
+}

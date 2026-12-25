@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_culturalcala_a5_alma_2027_baja_pdf",
+  "slug": "concierto-de-organo-liudmila-matsyura",
+  "title": "Concierto de órgano — Liudmila Matsyura",
+  "status": "scheduled",
+  "venueId": "ven_convento_de_san_bernardo",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_culturalcala_a5_alma_2027_baja_pdf_01",
+      "date": "2027-01-16",
+      "time": "13:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Liudmila Matsyura"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Antonio Correa Braga"
+    },
+    {
+      "name": "Antonio de Cabezón"
+    },
+    {
+      "name": "John Redford"
+    },
+    {
+      "name": "Thomas Tallis"
+    },
+    {
+      "name": "Jan P. Sweelinck"
+    },
+    {
+      "name": "Josquin des Prés"
+    },
+    {
+      "name": "Pierre Attaingnant"
+    },
+    {
+      "name": "William Byrd"
+    },
+    {
+      "name": "John Stanley"
+    },
+    {
+      "name": "Bernardo Storace"
+    }
+  ],
+  "works": [
+    {
+      "title": "Batalla de 6.º tono",
+      "composerName": "Antonio Correa Braga"
+    },
+    {
+      "title": "Diferencias sobre la Gallarda Milanesa",
+      "composerName": "Antonio de Cabezón"
+    },
+    {
+      "title": "Himno Exsultet caelum laudibus",
+      "composerName": "John Redford"
+    },
+    {
+      "title": "En un tiempo",
+      "composerName": "Thomas Tallis"
+    },
+    {
+      "title": "Diferencias sobre la Pavana Italiana",
+      "composerName": "Antonio de Cabezón"
+    },
+    {
+      "title": "Danza del Gran Duque",
+      "composerName": "Jan P. Sweelinck"
+    },
+    {
+      "title": "Agnus Dei",
+      "composerName": "Josquin des Prés"
+    },
+    {
+      "title": "Branle y Saltarello Real",
+      "composerName": "Pierre Attaingnant"
+    },
+    {
+      "title": "Españoleta"
+    },
+    {
+      "title": "La flauta y el tambor",
+      "composerName": "William Byrd"
+    },
+    {
+      "title": "Voluntary VII, op. 5",
+      "composerName": "John Stanley"
+    },
+    {
+      "title": "Danza de batalla",
+      "composerName": "Bernardo Storace"
+    },
+    {
+      "title": "Las Folías"
+    }
+  ],
+  "eras": [
+    "renaissance",
+    "baroque"
+  ],
+  "formats": [
+    "organ",
+    "early-music"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_culturalcala",
+      "url": "https://culturalcala.es/wp-content/uploads/2026/12/A5-ALMA-2027-baja.pdf",
+      "checkedAt": "2026-12-26"
+    }
+  ],
+  "primarySourceId": "src_culturalcala",
+  "lastVerifiedAt": "2026-12-26"
+}

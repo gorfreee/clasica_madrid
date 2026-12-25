@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_reservaspatrimonio_es_337",
+  "slug": "al-son-de-cervantes",
+  "title": "Al son de Cervantes",
+  "status": "scheduled",
+  "venueId": "ven_centrocentro_auditorio",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_reservaspatrimonio_es_337_01",
+      "date": "2027-01-16",
+      "time": "17:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Ana Hernández-Sanchiz"
+    },
+    {
+      "name": "El Gran Rufus"
+    },
+    {
+      "name": "La Tempestad"
+    },
+    {
+      "name": "Silvia Márquez"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Jean-Baptiste Lully"
+    },
+    {
+      "name": "Georg Philipp Telemann"
+    }
+  ],
+  "works": [
+    {
+      "title": "Burlesque de Quixotte",
+      "composerName": "Georg Philipp Telemann"
+    }
+  ],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "early-music"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_reservaspatrimonio_es",
+      "url": "https://reservaspatrimonio.es/337-espectaculo-familiar-para-todos-los-publicos-al-son-de-cervantes",
+      "checkedAt": "2026-12-26",
+      "externalId": "337"
+    }
+  ],
+  "primarySourceId": "src_reservaspatrimonio_es",
+  "lastVerifiedAt": "2026-12-26"
+}

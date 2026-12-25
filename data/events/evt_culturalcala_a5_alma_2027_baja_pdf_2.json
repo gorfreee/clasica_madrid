@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_culturalcala_a5_alma_2027_baja_pdf_2",
+  "slug": "dolci-miei-sospiri",
+  "title": "Dolci miei sospiri",
+  "status": "scheduled",
+  "venueId": "ven_capilla_de_san_ildefonso",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_culturalcala_a5_alma_2027_baja_pdf_2_01",
+      "date": "2027-01-23",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Audi Filia"
+    },
+    {
+      "name": "Ángel Cervera Manzanares"
+    },
+    {
+      "name": "Rafael del Campo Merino"
+    },
+    {
+      "name": "Alberto Campanero Nieto"
+    },
+    {
+      "name": "Pilar López López"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Claudio Monteverdi"
+    },
+    {
+      "name": "Boismortier"
+    },
+    {
+      "name": "Johann Sebastian Bach"
+    },
+    {
+      "name": "Bigaglia"
+    },
+    {
+      "name": "Georg Friedrich Händel"
+    }
+  ],
+  "works": [
+    {
+      "title": "I bei legami",
+      "composerName": "Claudio Monteverdi"
+    },
+    {
+      "title": "Dolci miei sospiri",
+      "composerName": "Claudio Monteverdi"
+    },
+    {
+      "title": "Damigella tutta bella",
+      "composerName": "Claudio Monteverdi"
+    },
+    {
+      "title": "Sonata I en do mayor",
+      "composerName": "Boismortier"
+    },
+    {
+      "title": "Höchster, was ich habe",
+      "composerName": "Johann Sebastian Bach"
+    },
+    {
+      "title": "Sonata en la menor",
+      "composerName": "Bigaglia"
+    },
+    {
+      "title": "Süße Stille",
+      "composerName": "Georg Friedrich Händel"
+    },
+    {
+      "title": "Follia di Spagna"
+    },
+    {
+      "title": "Clori mia, Clori bella"
+    }
+  ],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "early-music"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_culturalcala",
+      "url": "https://culturalcala.es/wp-content/uploads/2026/12/A5-ALMA-2027-baja.pdf",
+      "checkedAt": "2026-12-26"
+    }
+  ],
+  "primarySourceId": "src_culturalcala",
+  "lastVerifiedAt": "2026-12-26"
+}

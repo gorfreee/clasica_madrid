@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_bandamusicagetafe_es_programa_temporada_pilares_bmg_26_27_1_pdf",
+  "slug": "talento-el-valor-de-las-personas-que-forman-la-bmg",
+  "title": "Talento: el valor de las personas que forman la BMG",
+  "status": "scheduled",
+  "venueId": "ven_teatro_federico_garcia_lorca_getafe",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_bandamusicagetafe_es_programa_temporada_pilares_bmg_26_27_1_pdf_01",
+      "date": "2027-04-24",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Banda de Música de Getafe"
+    },
+    {
+      "name": "José Luis Bueno Cardeñosa",
+      "role": "conductor"
+    },
+    {
+      "name": "Patricia Morato Villar",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Claude Debussy"
+    },
+    {
+      "name": "Derek Bourgeois"
+    },
+    {
+      "name": "Pere Vicalet"
+    }
+  ],
+  "works": [
+    {
+      "title": "La cathédrale engloutie",
+      "composerName": "Claude Debussy"
+    },
+    {
+      "title": "Concerto for flute and wind orchestra",
+      "composerName": "Derek Bourgeois"
+    },
+    {
+      "title": "L’arbre blanc",
+      "composerName": "Pere Vicalet"
+    }
+  ],
+  "eras": [
+    "twentieth",
+    "contemporary"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_bandamusicagetafe_es",
+      "url": "https://bandamusicagetafe.es/wp-content/uploads/2026/09/PROGRAMA-TEMPORADA-PILARES-BMG-26-27-1.pdf",
+      "checkedAt": "2026-12-26"
+    }
+  ],
+  "primarySourceId": "src_bandamusicagetafe_es",
+  "lastVerifiedAt": "2026-12-26"
+}
