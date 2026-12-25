@@ -34,8 +34,9 @@ normal de 50; no dependen de red.
 ## Seguridad y límites
 
 - Fechas/horas civiles Europe/Madrid; sin expandir intervalos a funciones diarias.
-  Se conserva únicamente el inicio explícito. Los eventos de día completo no
-  aportan hora. El final permanece en `listingDateText`.
+  Se conserva únicamente el inicio fiable. Los eventos de día completo no
+  aportan hora. El final permanece en `listingDateText`; véase también la
+  excepción del intervalo genérico de Escenario Joven al final.
 - Las categorías educativas y las sedes de Segovia se conservan como hechos,
   sin decidir elegibilidad en el adapter. Las sedes no reconocidas siguen
   bloqueadas por el pipeline común; no se crean lugares automáticamente.
@@ -43,7 +44,8 @@ normal de 50; no dependen de red.
   de obras atribuidas. Los compositores proceden de encabezados con fechas
   biográficas dentro de ese programa; las fechas biográficas no son funciones.
   No se estructuran obras mediante atribuciones implícitas que puedan arrastrar
-  un compositor a otra obra.
+  un compositor a otra obra (véase la extracción con atribución explícita
+  descrita en la regresión de enero).
 - `Auditorio Galileo` corresponde a `ven_md_fac_1921`, Centro Cultural Galileo,
   misma dirección publicada Calle Galileo 39. Se añade sólo ese alias de sede.
 - La ficha KG 27377 corresponde al evento ya publicado
@@ -83,3 +85,23 @@ node --import tsx src/cli/ingest.ts source katarina-gurska --dry-run --report in
 Los tests comprueban extracción, identidad, calendarios, programa, paginación,
 vacíos, URLs, conflictos, paso por el pipeline, idempotencia, conservación del
 slug municipal y ausencia de escrituras/desapariciones ante fallos.
+
+## Regresión de enero de 2027 (captura 25/12/2026)
+
+`listing-january.json` conserva los seis eventos, la ventana 25/12/2026–31/07/2027
+y los totales del REST oficial; se recortan los mismos campos que en la captura
+anterior. Los conciertos de los días 12, 19 y 26 enlazan el programa con la
+etiqueta «DESCARGAR PROGRAMA», como h3 o p, y dividen algunas obras entre varios
+saltos de línea. Conservamos el texto íntegro del programa, pero extraemos
+obras sólo bajo atribución explícita con fechas biográficas: no movimientos,
+créditos de intérpretes ni continuaciones sin evidencia suficiente.
+
+La ficha [del 26/01](https://katarinagurska.com/evento/escenario-joven-26-enero-2027/)
+y la API publican 08:00–17:00. El [cartel oficial enlazado desde la misma ficha](https://katarinagurska.com/wp-content/uploads/2026/12/esc-jov15-12-13.png)
+expone 26/1/27 a las **19H** en Auditorio Galileo. Se corrige esa hora en el
+catálogo y se evita propagar el intervalo 08:00–17:00 como hora de concierto
+para Escenario Joven en ese auditorio cuando es el mismo día. No se asigna
+19:00 automáticamente a otros conciertos ni se cambia el tratamiento de
+otros intervalos, sedes, actividades o días completos. El cartel atribuye
+la sonata de Mozart a Jesús Querol y la descripción web a Jesús López; no se
+resuelve esa discrepancia de intérprete por inferencia.

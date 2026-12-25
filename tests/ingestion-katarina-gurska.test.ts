@@ -81,7 +81,14 @@ describe('Katarina Gurska — calendario oficial TEC', () => {
         accessText: 'Gratis', categoryText: 'Escenario Joven; Galileo',
         organizerText: 'Escuela Superior de Música Katarina Gurska',
         occurrences: [{ raw: '2026-11-17 19:00:00', date: '2026-11-17', time: '19:00' }],
-        works: [],
+        works: [
+          { title: 'Poème, Op. 25', composerName: 'ERNEST CHAUSSON' },
+          { title: 'Adagio y Fuga de la Sonata n.º 1 en sol menor, BWV 1001', composerName: 'JOHANN SEBASTIAN BACH' },
+          { title: 'Capricho n.º 13, Op. 1', composerName: 'NICCOLÒ PAGANINI' },
+          { title: 'Suite Iberia', composerName: 'ISAAC ALBÉNIZ' },
+          { title: 'Sonata para flauta en la menor, Wq. 132, H. 562 (1747)', composerName: 'CARL PHILIPP EMANUEL BACH' },
+          { title: 'Fragmentos fracturados (2014)', composerName: 'ALBERTO POSADAS' },
+        ],
       },
     });
     expect(joven.observed.programText).toContain('Fragmentos fracturados (2014)');
@@ -103,9 +110,59 @@ describe('Katarina Gurska — calendario oficial TEC', () => {
     expect(matines.venueAddress).toContain('Real Sitio de San Ildefonso');
     expect(matines.observed.programText).toContain('Domenico Scarlatti');
     expect(matines.observed.programText).not.toContain('Karel Komárek');
+    expect(matines.observed.works).toContainEqual({
+      title: 'Sonata in A Major, K. 212 (L. 135) – Allegro molto', composerName: 'Domenico Scarlatti',
+    });
     expect(events.find(e => e.externalId === '27437')!.observed.accessText).toBe('A consultar');
     expect(events.find(e => e.externalId === '27422')!.observed.accessText).toBe('85€');
     expect(events.every(e => !('eligibility' in e.observed) && !('kind' in e.observed))).toBe(true);
+  });
+
+  it('recupera obras atribuidas en el programa de enero, sin convertir movimientos ni créditos en obras', async () => {
+    const january = { from: '2026-12-25', to: '2027-07-31' };
+    const events = await adapter.extract(await fixture('listing-january.json'),
+      katarinaGurskaApiUrl(january), { ...context(), window: january });
+    const first = events.find(e => e.externalId === '27594')!.observed;
+    expect(first.composers).toHaveLength(6);
+    expect(first.works).toHaveLength(7);
+    expect(first.works).toContainEqual({
+      title: 'Sonata para violín n.º 3 en re menor, «Ballade», Op. 27', composerName: 'EUGÈNE YSAŸE',
+    });
+    expect(first.works).toContainEqual({
+      title: 'Variaciones brillantes, Op. 12 en si bemol mayor', composerName: 'FRÉDÉRIC CHOPIN',
+    });
+    expect(first.performers).toHaveLength(7);
+    const second = events.find(e => e.externalId === '27602')!.observed;
+    expect(second.works).toEqual([
+      { title: 'Sonata para piano y flauta, Op. 125', composerName: 'NIKOLAI KAPUSTIN' },
+      { title: 'Fantasía sobre temas de Der Freischütz de Carl Maria von Weber', composerName: 'PAUL TAFFANEL' },
+      { title: 'Introducción y variaciones sobre Trockne Blumen D. 802, Op. posth. 160', composerName: 'FRANZ SCHUBERT' },
+      { title: 'Concierto para violonchelo en mi menor, Op. 85', composerName: 'EDWARD ELGAR' },
+      { title: 'Concierto para violonchelo y orquesta en re menor, Op. 129', composerName: 'ÉDOUARD LALO' },
+      { title: 'Sonata para violonchelo y piano n.º 2 en fa mayor, Op. 99', composerName: 'JOHANNES BRAHMS' },
+    ]);
+    const third = events.find(e => e.externalId === '27604')!.observed;
+    expect(third.works).toHaveLength(5);
+    expect(third.works).toContainEqual({ title: 'Elegy for Guitar', composerName: 'ALAN RAWSTHORNE' });
+    expect(third.occurrences).toEqual([{ raw: '2027-01-26 08:00:00', date: '2027-01-26' }]);
+    expect(events.find(e => e.externalId === '27473')!.observed.occurrences[0]!.time).toBe('15:00');
+  });
+
+  it('no atribuye información anterior al marcador ni hereda compositor de otros párrafos o tras créditos', async () => {
+    const item = { ...await sample(), description: [
+      '<p>Marta García (1999–2020)<br>Biografía de la intérprete</p>',
+      '<h3>DESCARGAR PROGRAMA</h3>',
+      '<p>FRÉDÉRIC CHOPIN (1810–1849)<br>Balada n.º 1, Op. 23<br>Nocturno, Op. 9 n.º 2<br>Marta García, piano<br>Entrada libre</p>',
+      '<p>Información del concierto</p>',
+      '<p>Sonata, piano</p>',
+    ].join('') };
+    const [event] = await adapter.extract(document([item]), listingUrl, context());
+    expect(event!.observed.composers).toEqual([{ name: 'FRÉDÉRIC CHOPIN' }]);
+    expect(event!.observed.works).toEqual([
+      { title: 'Balada n.º 1, Op. 23', composerName: 'FRÉDÉRIC CHOPIN' },
+      { title: 'Nocturno, Op. 9 n.º 2', composerName: 'FRÉDÉRIC CHOPIN' },
+    ]);
+    expect(event!.observed.performers).toEqual([{ name: 'Marta García', roleText: 'piano' }]);
   });
 
   it('conserva inicio de actividades de varios días sin inventar funciones diarias ni hora de medianoche', async () => {
@@ -116,6 +173,11 @@ describe('Katarina Gurska — calendario oficial TEC', () => {
       .toBe('2026-11-16 00:00:00 / 2026-11-22 23:59:59');
     expect(events.find(e => e.externalId === '27379')!.observed.occurrences)
       .toEqual([{ raw: '2026-11-24 19:00:00', date: '2026-11-24', time: '19:00' }]);
+    // The default-looking interval is treated as unknown only for the affected
+    // cycle and venue, not for a legitimate daytime event.
+    const daytime = { ...await sample(), title: 'Taller de música', start_date: '2026-11-17 08:00:00', end_date: '2026-11-17 17:00:00' };
+    const [duringDay] = await adapter.extract(document([daytime]), listingUrl, context());
+    expect(duringDay!.observed.occurrences[0]!.time).toBe('08:00');
     // 00:00 is a genuine time for a timed event, unlike all-day TEC envelopes.
     const midnight = { ...await sample(), start_date: '2026-11-17 00:00:00', end_date: '2026-11-17 01:00:00' };
     const [atMidnight] = await adapter.extract(document([midnight]), listingUrl, context());
@@ -223,6 +285,18 @@ describe('Katarina Gurska — integración del pipeline', () => {
     expect(second.summary.unchangedEvents).toBe(2);
     expect(second.summary.possiblyMissing).toBe(0);
     expect(second.summary.written).toEqual([]);
+  });
+
+  it('preserva una hora publicada corroborada frente al intervalo genérico de Escenario Joven', async () => {
+    const item = JSON.parse(await fixture('listing-january.json')).events.find((e: { id: number }) => e.id === 27604);
+    const first = await run(document([{ ...item, start_date: '2027-01-26 19:00:00', end_date: '2027-01-26 20:00:00' }]));
+    const published = mergeCandidateBatch(catalog(), first.candidates).catalog;
+    expect(published.events[0]!.occurrences[0]!.time).toBe('19:00');
+    const second = await run(document([item]), published);
+    expect(second.summary.newEvents).toBe(0);
+    expect(second.summary.updatedEvents).toBe(0);
+    expect(second.summary.unchangedEvents).toBe(1);
+    expect(second.candidates).toEqual([]);
   });
 
   it('corrobora el evento municipal publicado sin crear otro concierto ni renombrar su slug', async () => {

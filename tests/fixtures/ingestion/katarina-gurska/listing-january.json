@@ -1,0 +1,181 @@
+{
+  "total": 6,
+  "total_pages": 1,
+  "rest_url": "https://katarinagurska.com/wp-json/tribe/events/v1/events/?page=1&per_page=50&start_date=2026-12-25 00:00:00&end_date=2027-07-31 23:59:59&status=publish",
+  "events": [
+    {
+      "id": 27594,
+      "status": "publish",
+      "url": "https://katarinagurska.com/evento/escenario-joven-12-enero-2027/",
+      "title": "ESCENARIO JOVEN | 12-enero-2027",
+      "description": "<h3><span style=\"color: #0000ff;\"><a style=\"color: #0000ff;\" href=\"https://katarinagurska.com/wp-content/uploads/2026/12/esc-jov15-12-12.png\">DESCARGAR PROGRAMA</a></span></h3>\n<p><strong><span style=\"color: #ff6600;\">EUGÈNE YSAŸE (1858–1931)<br />\n</span></strong>Sonata para violín n.º 3 en re menor,<br />\n«Ballade», Op. 27<br />\n<strong>Gemma Baviera, violín<br />\n</strong><br />\n<span style=\"color: #ff6600;\"><strong>FRÉDÉRIC CHOPIN (1810–1849)</strong></span><br />\nBalada n.º 1 en sol menor, Op. 23<br />\n<strong>Iván Ruibal, piano<br />\n</strong><br />\n<span style=\"color: #ff6600;\"><strong>SERGUÉI RACHMÁNINOV (1873–1943)</strong></span><br />\nÉtude-tableau en mi bemol menor, Op. 39 n.º 5<br />\n<strong>Iván Kachkin, piano<br />\n</strong><br />\n<span style=\"color: #ff6600;\"><strong>ROBERT SCHUMANN (1810–1856)</strong></span><br />\nSonata para piano n.º 3 en fa menor,<br />\nOp. 14 («Concierto sin orquesta»)<br />\n<em>III. Andantino de Clara Wieck (Quasi variazioni).</em><br />\n<em>IV. Prestissimo</em><br />\n<strong>Julia María Figueres Heinz, piano<br />\n</strong><br />\n<span style=\"color: #ff6600;\"><strong>WOLFGANG AMADEUS MOZART (1756–1791)</strong></span><br />\nSonata para piano n.º 17 en si bemol mayor, K. 570<br />\n<em>I. Allegro.</em><br />\n<em>II. Adagio.</em><br />\n<em>III. Allegretto</em><br />\n<strong>Aníbal Gómez, piano</strong></p>\n<p><span style=\"color: #ff6600;\"><strong>FRÉDÉRIC CHOPIN (1810–1849)</strong></span><br />\nVariaciones brillantes,<br />\nOp. 12 en si bemol mayor<br />\n<strong>Andrej Savic, piano<br />\n</strong><br />\n<span style=\"color: #ff6600;\"><strong>FRANZ SCHUBERT (1797–1828)</strong></span><br />\nSonata para piano en la menor, D. 784, Op. 143<br />\n<em>I. Allegro giusto.</em><br />\n<em>II. Andante.</em><br />\n<em>III. Allegro vivace</em><br />\n<strong>Nina Pentchev Dimitrova, piano</strong></p>",
+      "start_date": "2027-01-12 19:00:00",
+      "end_date": "2027-01-12 20:00:00",
+      "all_day": false,
+      "timezone": "Europe/Madrid",
+      "cost": "Gratis",
+      "categories": [
+        {
+          "name": "Escenario Joven"
+        },
+        {
+          "name": "Galileo"
+        }
+      ],
+      "venue": {
+        "venue": "Auditorio Galileo",
+        "address": "Calle Galileo, 39",
+        "city": "Madrid",
+        "province": "Madrid"
+      },
+      "organizer": [
+        {
+          "organizer": "Escuela Superior de Música Katarina Gurska"
+        }
+      ]
+    },
+    {
+      "id": 27473,
+      "status": "publish",
+      "url": "https://katarinagurska.com/evento/masterclass-repertorio-orquestal-de-percusion/",
+      "title": "Masterclass Repertorio Orquestal de Percusión",
+      "description": "<p><a href=\"https://katarinagurska.com/novedad-educativa/masterclass-repertorio-orquestal-de-percusion/\">Mas info</a></p>",
+      "start_date": "2027-01-19 15:00:00",
+      "end_date": "2027-01-19 18:00:00",
+      "all_day": false,
+      "timezone": "Europe/Madrid",
+      "cost": "A consultar",
+      "categories": [
+        {
+          "name": "Masterclass"
+        }
+      ],
+      "venue": {
+        "venue": "KGLAB",
+        "address": "Calle Alonso Castrillo, 13",
+        "city": "Madrid",
+        "province": "Madrid"
+      },
+      "organizer": [
+        {
+          "organizer": "Escuela Superior de Música Katarina Gurska"
+        }
+      ]
+    },
+    {
+      "id": 27602,
+      "status": "publish",
+      "url": "https://katarinagurska.com/evento/escenario-joven-19-enero-2027/",
+      "title": "ESCENARIO JOVEN | 19-enero-2027",
+      "description": "<h3><a href=\"https://katarinagurska.com/wp-content/uploads/2026/12/esc-jov15-12-11.png\"><span style=\"color: #0000ff;\"><strong>DESCARGAR PROGRAMA</strong></span></a></h3>\n<p><span style=\"color: #ff6600;\"><strong>NIKOLAI KAPUSTIN (1937–2020)</strong></span><br />\nSonata para piano y flauta, Op. 125<br />\n<em>I. Allegretto</em><br />\n<strong>Carla Provencio Parra, flauta</strong><br />\n<strong>Belén González Castaño, piano<br />\n</strong><br />\n<strong><span style=\"color: #ff6600;\">PAUL TAFFANEL (1844–1908)</span></strong><br />\nFantasía sobre temas de<br />\nDer Freischütz de Carl Maria von Weber<br />\n<strong><span style=\"color: #ff6600;\">FRANZ SCHUBERT (1797–1828)</span></strong><br />\nIntroducción y variaciones sobre<br />\nTrockne Blumen<br />\nD. 802, Op. posth. 160<br />\n<strong>Santiago Peláez Escrivá de Balaguer, flauta</strong><br />\n<strong>Belén González Castaño, piano</strong></p>\n<p><span style=\"color: #ff6600;\"><strong>EDWARD ELGAR (1857–1934)</strong></span><br />\nConcierto para violonchelo<br />\nen mi menor, Op. 85<br />\n<em>III. Adagio.</em><br />\n<em>IV. Allegro–Moderato– Allegro ma non troppo</em><br />\n–Poco più lento – Adagio.<br />\n<strong>Laura Soriano Rubio, violonchelo</strong><br />\n<strong>Belén González Castaño, piano<br />\n</strong><br />\n<span style=\"color: #ff6600;\"><strong>ÉDOUARD LALO (1823–1892)</strong></span><br />\nConcierto para violonchelo y orquesta en re menor, Op. 129<br />\nI. Prélude: Lento – Allegro maestoso<br />\n<span style=\"color: #ff6600;\"><strong>JOHANNES BRAHMS (1833–1897)</strong></span><br />\nSonata para violonchelo y piano n.º 2 en fa mayor, Op. 99<br />\n<em>I. Allegro vivace</em><br />\n<em>II. Adagio affettuoso</em><br />\n<strong>Kevin Siles, violonchelo</strong><br />\n<strong>Belén González Castaño, piano</strong></p>",
+      "start_date": "2027-01-19 19:00:00",
+      "end_date": "2027-01-19 20:00:00",
+      "all_day": false,
+      "timezone": "Europe/Madrid",
+      "cost": "Gratis",
+      "categories": [
+        {
+          "name": "Escenario Joven"
+        },
+        {
+          "name": "Galileo"
+        }
+      ],
+      "venue": {
+        "venue": "Auditorio Galileo",
+        "address": "Calle Galileo, 39",
+        "city": "Madrid",
+        "province": "Madrid"
+      },
+      "organizer": [
+        {
+          "organizer": "Escuela Superior de Música Katarina Gurska"
+        }
+      ]
+    },
+    {
+      "id": 27604,
+      "status": "publish",
+      "url": "https://katarinagurska.com/evento/escenario-joven-26-enero-2027/",
+      "title": "ESCENARIO JOVEN | 26-enero-2027",
+      "description": "<p><a href=\"https://katarinagurska.com/wp-content/uploads/2026/12/esc-jov15-12-13.png\"><span style=\"color: #0000ff;\">DESCARGAR PROGRAMA</span></a></p>\n<p><span style=\"color: #ff6600;\"><strong>WOLFGANG AMADEUS MOZART (1756–1791)</strong></span><br />\nSonata para piano n.º 10 en do mayor, K. 330<br />\n<strong>Jesús López, piano<br />\n</strong><br />\n<span style=\"color: #ff6600;\"><strong>ALAN RAWSTHORNE (1905–1971)</strong></span><br />\nElegy for Guitar<br />\n<strong>Julio Gómez, guitarra<br />\n</strong><br />\n<span style=\"color: #ff6600;\"><strong>ARAM KHACHATURIAN (1903–1978)</strong></span><br />\nTrío para clarinete, violín y piano<br />\n<em>I. Andante con dolore, molto espressione</em><br />\n<em>II. Allegro</em><br />\n<em>III. Moderato</em><br />\n<strong>Sofía Micaela Quero, violín</strong><br />\n<strong>Víctor Cano, clarinete</strong><br />\n<strong>Javier Seijo, piano<br />\n</strong><br />\n<span style=\"color: #ff6600;\"><strong>FRANCIS POULENC (1899–1963)</strong></span><br />\nL&#8217;invitation au château, FP 138<br />\n<strong>Marina Añino, violín</strong><br />\n<strong>Antía Lamas, clarinete</strong><br />\n<strong>Manuel de Elías, piano<br />\n</strong><br />\n<span style=\"color: #ff6600;\"><strong>SERGUÉI RACHMÁNINOV (1873–1943)</strong></span><br />\nTrío elegíaco n.º 1 en sol menor, para piano, violín y violonchelo (1892)<br />\n<strong>Mariana Atria, violín</strong><br />\n<strong>Kevin Siles, violonchelo</strong><br />\n<strong>Nina Dimitrova, piano</strong></p>",
+      "start_date": "2027-01-26 08:00:00",
+      "end_date": "2027-01-26 17:00:00",
+      "all_day": false,
+      "timezone": "Europe/Madrid",
+      "cost": "Gratis",
+      "categories": [
+        {
+          "name": "Galileo"
+        }
+      ],
+      "venue": {
+        "venue": "Auditorio Galileo",
+        "address": "Calle Galileo, 39",
+        "city": "Madrid",
+        "province": "Madrid"
+      },
+      "organizer": [
+        {
+          "organizer": "Escuela Superior de Música Katarina Gurska"
+        }
+      ]
+    },
+    {
+      "id": 27302,
+      "status": "publish",
+      "url": "https://katarinagurska.com/evento/masterclass-violin-con-andrey-baranov/",
+      "title": "Masterclass Violín con Andrey Baranov",
+      "description": "<p>Más información e inscripciones <a href=\"https://katarinagurska.com/novedad-educativa/masterclass-violin-con-andrey-baranov-octubre-2026/\">AQUÍ</a></p>\n<p>&nbsp;</p>\n<p>&nbsp;</p>",
+      "start_date": "2027-01-28 00:00:00",
+      "end_date": "2027-01-29 23:59:59",
+      "all_day": true,
+      "timezone": "Europe/Madrid",
+      "cost": "A consultar",
+      "categories": [
+        {
+          "name": "Masterclass"
+        }
+      ],
+      "venue": {
+        "venue": "CSKG",
+        "address": "Santa Engracia, 181",
+        "city": "Madrid",
+        "province": "Madrid"
+      },
+      "organizer": [
+        {
+          "organizer": "Escuela Superior de Música Katarina Gurska"
+        }
+      ]
+    },
+    {
+      "id": 27586,
+      "status": "publish",
+      "url": "https://katarinagurska.com/evento/masterclass-de-piano-con-el-maestro-pavel-gililov/",
+      "title": "Masterclass de Piano con el Maestro PAVEL GILILOV",
+      "description": "<h4>El Centro Superior Katarina Gurska tiene el placer de acoger nuevamente al reconocido pianista y pedagogo Pavel Gililov, figura de referencia en el panorama internacional por su profunda musicalidad y destacada labor docente.</h4>\n<h3><a href=\"https://katarinagurska.com/novedad-educativa/masterclass-piano-con-el-maestro-pavel-gililov/\">Pincha aquí para más información</a></h3>",
+      "start_date": "2027-04-01 00:00:00",
+      "end_date": "2027-04-04 23:59:59",
+      "all_day": true,
+      "timezone": "Europe/Madrid",
+      "cost": "A consultar",
+      "categories": [
+        {
+          "name": "Masterclass"
+        }
+      ],
+      "venue": {
+        "venue": "Auditorio CSKG",
+        "address": "c/ Santa Engracia 181",
+        "city": "Madrid",
+        "province": "Madrid"
+      },
+      "organizer": [
+        {
+          "organizer": "Escuela Superior de Música Katarina Gurska"
+        }
+      ]
+    }
+  ]
+}
