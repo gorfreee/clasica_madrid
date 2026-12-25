@@ -31,6 +31,9 @@
     {
       "name": "Sergio Kuhlmann",
       "role": "soloist"
+    },
+    {
+      "name": "«Il Bacio» de L. Arditi"
     }
   ],
   "composers": [
@@ -149,10 +152,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/excelentia-gala-de-reyes-2",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-25",
       "externalId": "excelentia-gala-de-reyes-2"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-24"
+  "lastVerifiedAt": "2026-12-25"
 }

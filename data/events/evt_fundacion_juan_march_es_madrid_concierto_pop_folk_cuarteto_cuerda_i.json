@@ -31,6 +31,15 @@
     },
     {
       "name": "Thomas Schmitz"
+    },
+    {
+      "name": "Juan Lucas"
+    },
+    {
+      "name": "Ana Laura Iglesias"
+    },
+    {
+      "name": "Alicia Navidad"
     }
   ],
   "composers": [
@@ -159,10 +168,10 @@
     {
       "sourceId": "src_fundacion_juan_march",
       "url": "https://www.march.es/es/madrid/concierto/pop-folk-cuarteto-cuerda-i",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-25",
       "externalId": "/es/madrid/concierto/pop-folk-cuarteto-cuerda-i"
     }
   ],
   "primarySourceId": "src_fundacion_juan_march",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-25"
 }

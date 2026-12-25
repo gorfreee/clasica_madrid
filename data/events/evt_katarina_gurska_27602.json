@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_katarina_gurska_27602",
+  "slug": "escenario-joven-19-enero-2027",
+  "title": "Escenario Joven | 19-enero-2027",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_1921",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_katarina_gurska_27602_01",
+      "date": "2027-01-19",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Carla Provencio Parra"
+    },
+    {
+      "name": "Belén González Castaño"
+    },
+    {
+      "name": "Santiago Peláez Escrivá de Balaguer"
+    },
+    {
+      "name": "Laura Soriano Rubio"
+    },
+    {
+      "name": "Kevin Siles"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "chamber",
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_katarinagurska_com",
+      "url": "https://katarinagurska.com/evento/escenario-joven-19-enero-2027",
+      "checkedAt": "2026-12-25",
+      "externalId": "27602"
+    }
+  ],
+  "primarySourceId": "src_katarinagurska_com",
+  "lastVerifiedAt": "2026-12-25"
+}

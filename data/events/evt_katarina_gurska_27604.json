@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_katarina_gurska_27604",
+  "slug": "escenario-joven-26-enero-2027",
+  "title": "Escenario Joven | 26-enero-2027",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_1921",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_katarina_gurska_27604_01",
+      "date": "2027-01-26",
+      "time": "08:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Jesús López"
+    },
+    {
+      "name": "Julio Gómez"
+    },
+    {
+      "name": "Sofía Micaela Quero"
+    },
+    {
+      "name": "Víctor Cano"
+    },
+    {
+      "name": "Javier Seijo"
+    },
+    {
+      "name": "Marina Añino"
+    },
+    {
+      "name": "Antía Lamas"
+    },
+    {
+      "name": "Manuel de Elías"
+    },
+    {
+      "name": "Mariana Atria"
+    },
+    {
+      "name": "Kevin Siles"
+    },
+    {
+      "name": "Nina Dimitrova"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_katarinagurska_com",
+      "url": "https://katarinagurska.com/evento/escenario-joven-26-enero-2027",
+      "checkedAt": "2026-12-25",
+      "externalId": "27604"
+    }
+  ],
+  "primarySourceId": "src_katarinagurska_com",
+  "lastVerifiedAt": "2026-12-25"
+}

@@ -29,7 +29,11 @@
       "role": "conductor"
     }
   ],
-  "composers": [],
+  "composers": [
+    {
+      "name": "Día de Europa"
+    }
+  ],
   "works": [],
   "eras": [],
   "formats": [
@@ -42,10 +46,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/orquesta-juvenil-europea-de-madrid-concierto-del-dia-de-europa-1",
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-25",
       "externalId": "orquesta-juvenil-europea-de-madrid-concierto-del-dia-de-europa-1"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-22"
+  "lastVerifiedAt": "2026-12-25"
 }
