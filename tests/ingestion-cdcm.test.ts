@@ -25,6 +25,23 @@ async function sample(slug: string, id = 'teatros-canal') {
   const ctx = context(id); const events = await extractCdcm(await fixture(id === 'teatros-canal' ? 'canal-list' : 'escorial-list'), ctx.source.urls[0]!, ctx);
   return events.find(e => e.sourceUrl.endsWith(`/${slug}`))!;
 }
+function mapSchema(body: string, type: string, transform: (doc: any) => void): string {
+  return body.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, start, json, end) => {
+    const doc = JSON.parse(json);
+    if(doc['@type'] !== type) return all;
+    transform(doc);
+    return start + JSON.stringify(doc) + end;
+  });
+}
+function flatItemList(body: string): string {
+  return mapSchema(body, 'CollectionPage', doc => {
+    doc.mainEntity.itemListElement = doc.mainEntity.itemListElement.map(({item, ...entry}: any) => ({...entry, name:item.name, url:item.url}));
+  });
+}
+function markFinalized(body: string, date: string): string {
+  const target = `<p class="event-card__date">${date}</p>`;
+  return body.replace(target, target + '<p class="btn btn-sm disabled buy-tickets">Finalizado</p>');
+}
 async function offline(url: string) {
   if(url === CDCM_CANAL_LIST) return fixture('canal-list');
   if(url === CDCM_ESCORIAL_LIST) return fixture('escorial-list');
@@ -57,14 +74,74 @@ describe('CDCM: programación y fichas actuales', () => {
       for(const bad of ['', '<html>Access denied</html>', body.replace('CollectionPage', 'WebPage'), body.replace('event-card__title-link', 'missing-title-link'), body.replace('view_path', 'wrong_view_path'), body.replace('view-tdc-show-schedule__pager', 'bad-pager').replace('view-te-show-schedule__pager', 'bad-pager')]) await expect(extractCdcm(bad, url, ctx)).rejects.toThrow(/CDCM/);
     });
   }
+  it('acepta los ListItem planos del portal actual y valida la sala hija contra su sede y el calendario visible', async () => {
+    const ctx = context();
+    const listing = flatItemList(await fixture('canal-list'));
+    const events = await extractCdcm(listing, CDCM_CANAL_LIST, ctx);
+    expect(events).toHaveLength(12);
+    const event = events.find(e => e.sourceUrl.endsWith('/duo-thibaut-garcia-antoine-moriniere'))!;
+    const detail = mapSchema(await fixture('duo-thibaut-garcia-antoine-moriniere'), 'Event', doc => {
+      doc.location = { '@type': 'Place', name: 'Sala Roja Concha Velasco',
+        address: { '@type': 'PostalAddress', streetAddress: 'C. de Cea Bermúdez, 1, Chamberí, 28003 Madrid' },
+        containedInPlace: { ...doc.location, '@type': 'PerformingArtsTheater' } };
+    });
+    const [hydrated] = await hydrateEvents([event], getAdapter(ctx.source.adapterId), { ...ctx, get: async () => detail });
+    expect(hydrated?.hydration?.status).toBe('succeeded');
+    expect(hydrated?.observed.venueText).toBe('Sala Roja Concha Velasco');
+    expect(() => parseCdcmDetail(event, detail.replace('"name":"Sala Roja Concha Velasco"', '"name":"Sala Verde"'))).toThrow(/sala.*contradictorias/);
+    expect(() => parseCdcmDetail(event, detail.replace('"name":"Teatros del Canal"', '"name":"Otro recinto"'))).toThrow(/sede/);
+    const corrupted = mapSchema(listing, 'CollectionPage', doc => {
+      doc.mainEntity.itemListElement[0].name = 'Otro espectáculo';
+    });
+    const error = await extractCdcm(corrupted, CDCM_CANAL_LIST, ctx).catch(error => error);
+    expect(error).toBeInstanceOf(IncompleteListingError);
+    expect(error.events).toHaveLength(11);
+  });
+
+  it('no inventa el año de una tarjeta activa; exige corroboración por Event, calendario visible e identidad', async () => {
+    const ctx = context();
+    const listing = (await fixture('canal-list')).replace('31 de marzo de 2027</', '31 de marzo</');
+    const events = await extractCdcm(listing, CDCM_CANAL_LIST, ctx);
+    const event = events.find(e => e.sourceUrl.endsWith('/duo-thibaut-garcia-antoine-moriniere'))!;
+    expect(event.observed.occurrences).toEqual([]);
+    const detail = (await fixture('duo-thibaut-garcia-antoine-moriniere')).replace('31 de marzo de 2027</', '31 de marzo</');
+    const [result] = await hydrateEvents([event], getAdapter(ctx.source.adapterId), { ...ctx, get: async () => detail });
+    expect(result?.hydration?.status).toBe('succeeded');
+    expect(result?.observed.occurrences).toEqual([expect.objectContaining({ date: '2027-03-31', time: '20:00' })]);
+    const wrongDay = { ...event, listingDateText: '30 de marzo' };
+    expect(() => parseCdcmDetail(wrongDay, detail)).toThrow(/fechas?/);
+    const noEvent = detail.replace('"@type":"Event"', '"@type":"BreadcrumbList"');
+    expect(() => parseCdcmDetail(event, noEvent)).toThrow(/identidad/);
+  });
+
+  it('no hidrata la programación finalizada, incluso sin año; conserva peers y rechaza Finalizado en una fecha futura', async () => {
+    const ctx = { ...context(), now: new Date('2026-12-25T18:00:00Z'), reportDiscard: vi.fn(), reportTemporalCoverage: vi.fn() };
+    const original = await fixture('canal-list');
+    const archived = markFinalized(original.replace('2 de diciembre de 2026</', '2 de diciembre</'), '2 de diciembre');
+    const events = await extractCdcm(archived, CDCM_CANAL_LIST, ctx);
+    expect(events).toHaveLength(11);
+    expect(ctx.reportDiscard).toHaveBeenCalledWith(expect.objectContaining({ reason:'archived', title:'Grupo Enigma' }));
+    expect(ctx.reportTemporalCoverage).toHaveBeenCalledWith(expect.objectContaining({ status:'unknown' }));
+    const cycle = events.find(e => e.sourceUrl.endsWith('/xvii-festival-ensembles'))!;
+    expect(cycle.cdcmListingEvents?.find(e => e.title === 'Grupo Enigma')?.dates).toEqual([]);
+    const detail = await fixture('xvii-festival-ensembles');
+    expect(() => parseCdcmDetail(cycle, detail)).toThrow(/identidad de ciclo/);
+    ctx.reportTemporalCoverage.mockClear();
+    const contradictory = markFinalized(original, '31 de marzo de 2027');
+    const failure = await extractCdcm(contradictory, CDCM_CANAL_LIST, ctx).catch(error => error);
+    expect(failure).toBeInstanceOf(IncompleteListingError);
+    expect(failure.message).toMatch(/finalizada con fecha no pasada/);
+    expect(ctx.reportTemporalCoverage).not.toHaveBeenCalled();
+    expect(failure.events).toHaveLength(11);
+  });
   it('recupera tarjetas verificadas por URL/título sin certificar cobertura ni duplicar un ciclo con un peer perdido', async () => {
     const ctx = context(); const original = await fixture('canal-list');
     const complete = await extractCdcm(original, CDCM_CANAL_LIST, ctx);
-    const brokenPeer = original.replace('2 de diciembre de 2026</', '2 de diciembre</');
+    const brokenPeer = original.replace('2 de diciembre de 2026</', '32 de diciembre de 2026</');
     const coverage = vi.fn();
     const error = await extractCdcm(brokenPeer, CDCM_CANAL_LIST, { ...ctx, reportTemporalCoverage: coverage }).catch(error => error);
     expect(error).toBeInstanceOf(IncompleteListingError);
-    expect(error.message).toMatch(/año verificable/);
+    expect(error.message).toMatch(/fechas explícitas/);
     expect(coverage).not.toHaveBeenCalled();
     expect(error.events.map((event: RawEvent) => event.sourceUrl)).toEqual(complete.map(event => event.sourceUrl).filter(url => !url.endsWith('/grupo-enigma-0')));
     const cycle = error.events.find((event: RawEvent) => event.sourceUrl.endsWith('/xvii-festival-ensembles'));
@@ -162,10 +239,26 @@ describe('CDCM: programación y fichas actuales', () => {
     const ajax = await readFile(path.join(root, 'music-ajax-page1.json'), 'utf8');
     let requested = ''; const result = await extractCdcm(first, CDCM_CANAL_LIST, { ...ctx, get: async url => { requested = url; return ajax; } });
     expect(new URL(requested).pathname).toBe('/views/ajax'); expect(new URL(requested).searchParams.get('page')).toBe('1'); expect(result).toHaveLength(12);
-    const badCard = ajax.replace('22 de junio de 2027', '22 de junio');
+    const badFirst = first.replace('2 de diciembre de 2026</', '32 de diciembre de 2026</');
+    const badFirstAjax = ajax.replace('2 de diciembre de 2026</', '32 de diciembre de 2026</');
+    const coverage = vi.fn();
+    const partialFirst = await extractCdcm(badFirst, CDCM_CANAL_LIST, { ...ctx, reportTemporalCoverage: coverage, get: async () => badFirstAjax }).catch(error => error);
+    expect(partialFirst).toBeInstanceOf(IncompleteListingError);
+    expect(partialFirst.events.map((event: RawEvent) => event.sourceUrl)).toEqual(result.map(event => event.sourceUrl).filter(url => !url.endsWith('/grupo-enigma-0')));
+    expect(coverage).not.toHaveBeenCalled();
+    const badCard = ajax.replace('22 de junio de 2027', '32 de junio de 2027');
     const partial = await extractCdcm(first, CDCM_CANAL_LIST, { ...ctx, get: async () => badCard }).catch(error => error);
     expect(partial).toBeInstanceOf(IncompleteListingError);
     expect(partial.events.map((event: RawEvent) => event.sourceUrl)).toEqual(result.map(event => event.sourceUrl).filter(url => !url.endsWith('/joven-camerata-orcam-1')));
+    const archivedDate = '2 de diciembre de 2026';
+    const archived = markFinalized(first, archivedDate);
+    const archivedAjax = JSON.stringify(JSON.parse(ajax).map((cmd: any) => typeof cmd.data === 'string'
+      ? { ...cmd, data: markFinalized(cmd.data, archivedDate) } : cmd));
+    const discard = vi.fn();
+    const archiveCtx = { ...ctx, now: new Date('2026-12-25T18:00:00Z'), reportDiscard: discard };
+    const active = await extractCdcm(flatItemList(archived), CDCM_CANAL_LIST, { ...archiveCtx, get: async () => archivedAjax });
+    expect(active.map(event => event.sourceUrl)).toEqual(result.map(event => event.sourceUrl).filter(url => !url.endsWith('/grupo-enigma-0')));
+    expect(discard).toHaveBeenCalledTimes(1);
     await expect(extractCdcm(first, CDCM_CANAL_LIST, { ...ctx, get: async () => ajax.replace('replaceWith', 'append') })).rejects.toThrow(/incompleto/);
     await expect(extractCdcm(first, CDCM_CANAL_LIST, { ...ctx, get: async () => fixture('canal-list') })).rejects.toThrow(/incompleto/);
   });
@@ -238,13 +331,14 @@ describe('CDCM: programación y fichas actuales', () => {
     const facts = ({ citations, lastVerifiedAt, ...event }: (typeof catalog.events)[number]) => event;
     expect(result.apply.proposed.events.map(facts)).toEqual(catalog.events.map(facts));
   });
-  it.each([false, true])('reconcilia con el catálogo sin duplicados ni cambios de slug (listado incompleto: %s)', async (partial) => {
+  it.each(['complete', 'partial', 'yearless'] as const)('reconcilia con el catálogo sin duplicados ni cambios de slug (%s)', async (variant) => {
     const catalog = await loadCatalogFromDir(path.join(import.meta.dirname, '../data')); const before = structuredClone(catalog);
     const dir = await mkdtemp(path.join(os.tmpdir(), 'cdcm-test-')); dirs.push(dir);
     const r = await runIngest({ catalog, now, window, sourceIds: ['teatros-canal', 'teatro-auditorio-escorial'], dryRun: true, dataDir: dir, get: async url =>
-      partial && url === CDCM_CANAL_LIST ? (await offline(url)).replace('2 de diciembre de 2026</', '2 de diciembre</') : offline(url) });
-    if(partial) {
-      expect(r.summary.sourcesFailed).toEqual([expect.objectContaining({ sourceId: 'teatros-canal', message: expect.stringMatching(/año verificable/) })]);
+      url === CDCM_CANAL_LIST && variant === 'partial' ? (await offline(url)).replace('2 de diciembre de 2026</', '32 de diciembre de 2026</')
+        : url === CDCM_CANAL_LIST && variant === 'yearless' ? (await offline(url)).replace('2 de mayo de 2027</', '2 de mayo</') : offline(url) });
+    if(variant === 'partial') {
+      expect(r.summary.sourcesFailed).toEqual([expect.objectContaining({ sourceId: 'teatros-canal', message: expect.stringMatching(/fechas explícitas/) })]);
       expect(r.summary.health).toBe('review');
       expect(r.summary.autoMergeEligible).toBe(false);
       expect(r.summary.sourceResults['teatros-canal']).toMatchObject({ extraction: { status: 'incomplete' }, disappearanceEligible: false, usable: false });

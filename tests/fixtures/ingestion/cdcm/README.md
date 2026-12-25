@@ -58,3 +58,31 @@ La validación definitiva y el SHA probado quedan enlazados en su descripción.
    código `5cde0534fbf37e4ebfd96b0b0cccd216078a08c2`: mismo dry-run real y prueba
    adicional del endpoint Views GET con la programación general. Ambos pasos
    correctos. Incluye `report.json`, `run.json`, `events.jsonl` y la respuesta AJAX.
+
+## Regresión de producción del 25/12/2026
+
+El [run 51822072500](https://github.com/gorfreee/clasica_madrid/actions/runs/51822072500)
+rechazó las 12 tarjetas iniciales de Canal y falló parcialmente en Escorial.
+Las capturas públicas realizadas el 25/12/2026 confirmaron:
+
+- Canal: el ItemList anuncia `ListItem.position/name/url` sin `item.Event`;
+  las fichas activas ahora declaran `location: Place` para la sala, cuya
+  `containedInPlace: PerformingArtsTheater` identifica Teatros del Canal.
+- Ambos listados mezclan fichas futuras con programación finalizada, incluso
+  bonos y festivales sin calendario de funciones. Las tarjetas finalizadas
+  tienen el control `<p class="btn btn-sm disabled buy-tickets">…Finalizado</p>`
+  y varias fichas históricas ya no tienen Event JSON-LD.
+- El GET Views anunciado sigue devolviendo el prefijo acumulativo:
+  12 → 22 tarjetas de Canal y 12 → 21 de Escorial en sendas páginas.
+  Con el parser corregido, las diez fichas no finalizadas de Canal se
+  hidrataron correctamente contra las capturas reales; las otras doce y
+  las veintiuna de Escorial quedaron identificadas como finalizadas, sin
+  atribuir un año a las fechas abreviadas. Esto no acredita cobertura futura
+  de Escorial ni permite evaluar desapariciones.
+
+Los tests mutan las capturas anteriores para reproducir los nuevos contratos
+estructurales de forma reducida, sin fijar una cantidad de eventos en producción.
+Se conservan los casos de contradicción y se comprueba la recuperación de una
+tarjeta activa sin año sólo con calendario estructurado de su ficha, la
+paginación con un error de calendario localizado, el descarte de tarjetas
+finalizadas y el contraste de sala visible/estructurada.
