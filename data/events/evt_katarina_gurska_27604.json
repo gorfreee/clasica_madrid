@@ -11,7 +11,7 @@
     {
       "id": "occ_katarina_gurska_27604_01",
       "date": "2027-01-26",
-      "time": null,
+      "time": "19:00",
       "status": "scheduled"
     }
   ],
@@ -117,6 +117,11 @@
       "url": "https://katarinagurska.com/evento/escenario-joven-26-enero-2027",
       "checkedAt": "2026-12-25",
       "externalId": "27604"
+    },
+    {
+      "sourceId": "src_katarinagurska_com",
+      "url": "https://katarinagurska.com/wp-content/uploads/2026/12/esc-jov15-12-13.png",
+      "checkedAt": "2026-12-25"
     }
   ],
   "primarySourceId": "src_katarinagurska_com",
