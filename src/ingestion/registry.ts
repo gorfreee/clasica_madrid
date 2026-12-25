@@ -33,6 +33,7 @@ import { teatroAuditorioEscorialAdapter } from './sources/teatro-auditorio-escor
 import { culturalcalaAdapter } from './sources/culturalcala.ts';
 import { orquestaCiudadGetafeAdapter } from './sources/orquesta-ciudad-getafe.ts';
 import { fundacionCulturalLasRozasAdapter } from './sources/fundacion-cultural-las-rozas.ts';
+import { contrapuntoFbbvaAdapter } from './sources/contrapunto-fbbva.ts';
 import type { PipelineSource, SourceAdapter, SourceDefinition } from './types.ts';
 
 const ADAPTERS: Record<string, SourceAdapter> = {
@@ -69,6 +70,7 @@ const ADAPTERS: Record<string, SourceAdapter> = {
   [orquestaCiudadGetafeAdapter.id]: orquestaCiudadGetafeAdapter,
   [fundacionCulturalLasRozasAdapter.id]: fundacionCulturalLasRozasAdapter,
   [katarinaGurskaAdapter.id]: katarinaGurskaAdapter,
+  [contrapuntoFbbvaAdapter.id]: contrapuntoFbbvaAdapter,
 };
 
 const srcAuditorio: Source = {
@@ -594,6 +596,21 @@ export const SOURCE_REGISTRY: SourceDefinition[] = [
       name: 'Katarina Gurska',
       kind: 'official',
       url: 'https://katarinagurska.com/',
+    },
+  },
+  {
+    id: 'contrapunto-fbbva',
+    name: 'Fundación BBVA — Contrapunto',
+    urls: ['https://www.contrapunto-fbbva.es/'],
+    adapterId: contrapuntoFbbvaAdapter.id,
+    catalogSourceId: 'src_contrapunto_fbbva_es',
+    seedSource: {
+      schemaVersion: 1,
+      id: 'src_contrapunto_fbbva_es',
+      slug: 'fundacion-bbva-contrapunto',
+      name: 'Fundación BBVA — Contrapunto',
+      kind: 'official',
+      url: 'https://www.contrapunto-fbbva.es/',
     },
   },
 ];
