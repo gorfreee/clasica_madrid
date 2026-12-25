@@ -18,7 +18,7 @@ const MOVEMENT = /^(?:x{0,3}(?:ix|iv|v?i{0,3})|[1-9]\d*)\.\s*\S+/i;
 const CATALOG_ONLY =
   /^(?:(?:op(?:us)?|bwv|hwv|hob\.?|k(?:v)?\.?|woo|m\.?)\s*\.?\s*\d+[a-z]?)(?:\s*\([^)]*\d{3,4}[^)]*\))?\s*$/i;
 const WORK_GENRE =
-  /\b(?:concierto|concerto|sinfon[ií]a|symphony|sonata|suite|quinteto|cuarteto|cuartet|tr[ií]o|obertura|ouverture|r[eé]quiem|misa|missa|invitatorio|toccata|fuga|fugue|preludio|pr[eé]lude|nocturne|mazurka|scherzo|impromptu|variaciones|variations|cantata|oratorio|fantas[ií]a|romance|divertimento|polonesa|polonaise|cancionero)\b/i;
+  /\b(?:concierto|concerto|sinfon[ií]a|symphony|sonata|suite|quinteto|cuarteto|cuartet|tr[ií]o|obertura|ouverture|r[eé]quiem|misa|missa|invitatorio|toccata|fuga|fugue|preludio|pr[eé]lude|nocturne|mazurka|scherzo|impromptu|variaciones|variations|cantata|oratorio|fantas[ií]a|romance|divertimento|polonesa|polonaise|cancionero|quartet\s+satz|quartettsatz|klavierst[uü]cke?)\b/i;
 const MONTH =
   'enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre';
 const SCHEDULE_NOTICE = new RegExp(
@@ -271,13 +271,14 @@ export function isNonPersonComposerAttribution(name: string): boolean {
 }
 
 /**
- * CNDM/Auditorio footnote markers: `*`, `**`, `*+`, `**+`, `ø+`, `ø+1`.
+ * CNDM/Auditorio footnote markers: `*`, `**`, `*+`, `**+`, `ø+`, `ø+1`
+ * and the ORCAM calls ` +` / ` ++` (not a plus embedded in a title).
  * Shared by trailing title-calls and standalone legend lines so `*+ Estreno…`
  * cannot slip through as a work.
  */
 const EDITORIAL_NOTE_MARKERS = String.raw`\*+\+?|ø\+`;
 const EDITORIAL_NOTE_CALL = new RegExp(
-  String.raw`\s+(?:${EDITORIAL_NOTE_MARKERS})\d*(?=\s*(?:\([^)]*\)\s*)*$)`,
+  String.raw`\s+(?:${EDITORIAL_NOTE_MARKERS}|\++)\d*(?=\s*(?:\([^)]*\)\s*)*$)`,
   'u',
 );
 const EDITORIAL_NOTE_LEGEND = new RegExp(String.raw`^(?:${EDITORIAL_NOTE_MARKERS})\d*`, 'u');
@@ -289,7 +290,9 @@ export function stripEditorialNoteMarkers(text: string): string {
 
 /** A line that is itself a footnote legend (`* Estreno`, `*+ Encargo…`, `ø+ Recuperación…`). */
 export function isEditorialNoteLegend(text: string): boolean {
-  return EDITORIAL_NOTE_LEGEND.test(text.trim());
+  const trimmed = text.trim();
+  return EDITORIAL_NOTE_LEGEND.test(trimmed) ||
+    /^\++\s*(?:estreno|primera vez|encargo|recuperaci[oó]n)\b/iu.test(trimmed);
 }
 
 /** Bare instrument/role labels. Never a person, ensemble or composer. */

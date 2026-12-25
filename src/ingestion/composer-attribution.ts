@@ -122,7 +122,7 @@ const PERFORMER_LINE =
 const WORK_ANNOTATION =
   /\s*\((?:(?:obra de )?estreno|versi[oó]n|adaptaci[oó]n)[^)]*\)\s*$/iu;
 const BARE_WORK_LABEL =
-  /^(?:(?:el|la|los|las|un|una)\s+)?(?:concierto|concerto|recital|audici[oó]n|sesi[oó]n|gala|ciclo|programa|sinfon[ií]a|symphony|sonata|suite|quinteto|cuarteto|tr[ií]o|obertura|ouverture|r[eé]quiem|misa|invitatorio|toccata|fuga|preludio|nocturne|mazurka|scherzo|impromptu|variaciones|cantata|oratorio|fantas[ií]a)$/i;
+  /^(?:(?:el|la|los|las|un|una)\s+)?(?:concierto|concerto|recital|audici[oó]n|sesi[oó]n|gala|ciclo|programa|sinfon[ií]a|symphony|sonata|suite|quinteto|cuarteto|tr[ií]o|obertura|ouverture|r[eé]quiem|misa|invitatorio|toccata|fuga|preludio|nocturne|mazurka|scherzo|impromptu|variaciones|cantata|oratorio|fantas[ií]a)(?:\s+(?:de(?:l|\s+(?:la|los|las))?|by))?$/i;
 
 /**
  * Names that sit in a current-programme attribution frame.
@@ -359,6 +359,8 @@ function parseUnknownWorkDeAuthor(line: string): { title: string; composerName: 
     const composerName = completed.author;
     if (!title || !composerName) continue;
     if (CREDIT_LABEL_TITLE.test(title) || looksLikeEditorialMaterial(title)) continue;
+    // Completing a particle-name can leave "Concierto del". That is
+    // still a bare format label, not a work attributed to Día de Europa.
     if (BARE_WORK_LABEL.test(title)) continue;
     if (looksLikeEnsembleName(composerName)) continue;
     if (clearlyNonComposerContext(composerName, line)) continue;

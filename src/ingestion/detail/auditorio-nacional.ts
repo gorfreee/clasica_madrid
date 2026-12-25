@@ -21,6 +21,7 @@ import {
   parseComposerColonWork,
   parseComposerYearWork,
   parseKnownComposerPrefixWork,
+  parseRoleQualifiedQuotedWork,
   parseWorkThenPersonCredit,
   segmentAuditorioBlocks,
   titleBeginsWithExplicitComposer,
@@ -210,11 +211,12 @@ function parseComposerDashWork(text: string): ObservedWork {
 
 function worksFromProgramLines(lines: string[]): { works: ObservedWork[]; extraComposers: ObservedComposer[] } {
   const usable = lines
+    // Recognize legends on the source line before stripping title calls.
+    .filter((line) => !isEditorialNoteLegend(line))
     .map((line) => stripEditorialNoteMarkers(line))
     .filter(
       (line) =>
         line &&
-        !isEditorialNoteLegend(line) &&
         !isEditionMetadataLine(line) &&
         !looksLikeAuditorioAdministrativeNotice(line),
     );
@@ -321,6 +323,15 @@ function groupWorksByComposer(lines: string[]): { works: ObservedWork[]; extraCo
       openWithoutComposer = true;
       continue;
     }
+    // A stranded qualifier (e.g. "según San Mateo, BWV 244" at the
+    // end of a Vivaldi/Paganini programme) is not an anonymous work.
+    // Rejoin it only when the immediately linked title supplies its subject.
+    if (isDetachedWorkQualifier(line)) {
+      if (linkedWork && /\b(?:pasi[oó]n|evangelio)\s*$/iu.test(linkedWork.title)) {
+        linkedWork.title = `${linkedWork.title} ${line}`;
+      }
+      continue;
+    }
     if (looksLikeCatalogOnlyLine(line)) {
       if (linkedWork) appendWorkFragment(linkedWork, line);
       continue;
@@ -345,6 +356,7 @@ function groupWorksByComposer(lines: string[]): { works: ObservedWork[]; extraCo
     }
 
     const attributed =
+      parseRoleQualifiedQuotedWork(line) ??
       parseWorkThenPersonCredit(line)?.work ??
       parseComposerYearWork(line) ??
       parseComposerColonWork(line) ??
@@ -453,6 +465,10 @@ function appendContinuationIfLinked(last: ObservedWork, line: string): boolean {
   return appendWorkFragment(last, line);
 }
 
+function isDetachedWorkQualifier(line: string): boolean {
+  return /^seg[uú]n\s+\S/iu.test(line) && looksLikeCatalogWorkLine(line);
+}
+
 function isEditionMetadataLine(line: string): boolean {
   return /^\(?\s*edici[oó]n(?:\s+n\.?)?\s*\d+\s*(?:[.ºª°])?\s*\)?$/iu.test(
     line.trim(),
@@ -554,7 +570,7 @@ function pairComposerWorks(lines: string[]): ObservedWork[] {
     const title = lines[index + 1];
     if (!composerName || !title) return [];
     if (!canPairAsAuditorioComposer(composerName) || !looksLikeWorkLine(title) ||
-        isUnspecifiedRepertoireSupplement(title)) return [];
+        isUnspecifiedRepertoireSupplement(title) || isDetachedWorkQualifier(title)) return [];
     works.push({ title, composerName });
   }
   return works;
@@ -585,8 +601,9 @@ function uniqueComposersByIdentity(items: ObservedComposer[]): ObservedComposer[
 
 function collapseProgram(lines: string[]): string | undefined {
   const text = lines
+    .filter((line) => !isEditorialNoteLegend(line))
     .map((line) => stripEditorialNoteMarkers(line))
-    .filter((line) => line && !isEditorialNoteLegend(line))
+    .filter(Boolean)
     .join('\n');
   return text || undefined;
 }

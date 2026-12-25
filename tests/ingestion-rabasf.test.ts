@@ -259,6 +259,22 @@ describe('Real Academia ficha hydration', () => {
     ]);
   });
 
+  it('interprets billed pianists as new programme sections, never as the previous composer’s works', async () => {
+    const html = withProgramme(await fixture('detail-paraisos'), [
+      '<p><strong>Zihao Zou</strong>, <em>piano</em></p>',
+      '<p><strong>Frédéric Chopin</strong> (1810-1849)<br><em>Estudio, Op. 25 nº 2</em></p>',
+      '<p><strong>Elune Iricibar</strong>, <em>piano</em></p>',
+      '<p><strong>Antón García Abril</strong> (1933-2021)<br><em>Sonatina</em></p>',
+    ].join('')).replace('>Programa</h4>', '>Programa&nbsp;</h4>');
+    const patch = parseRabasfDetail(await sample(), html);
+    expect(patch.performers).toContainEqual({ name: 'Zihao Zou', roleText: 'piano' });
+    expect(patch.performers).toContainEqual({ name: 'Elune Iricibar', roleText: 'piano' });
+    expect(patch.works).toEqual([
+      { title: 'Estudio, Op. 25 nº 2', composerName: 'Frédéric Chopin' },
+      { title: 'Sonatina', composerName: 'Antón García Abril' },
+    ]);
+  });
+
   it('preserves a two-day concert and an italic listing title', async () => {
     const guitar = parseRabasfDetail(await sample('festival-internacional-de-guitarra-de-madrid-1-2'), await fixture('detail-guitar'));
     expect(guitar.occurrences).toEqual([
