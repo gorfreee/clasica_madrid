@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50521758",
+  "slug": "trilogia-andaluza-2",
+  "title": "Trilogía andaluza",
+  "status": "scheduled",
+  "venueId": "ven_centro_cultural_lope_de_vega",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50521758_01",
+      "date": "2027-01-21",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [],
+  "composers": [
+    {
+      "name": "Miguel Ángel Villalba García"
+    }
+  ],
+  "works": [
+    {
+      "title": "Trilogía andaluza: Paseando por Sevilla",
+      "composerName": "Miguel Ángel Villalba García"
+    },
+    {
+      "title": "Trilogía andaluza: Málaga",
+      "composerName": "Miguel Ángel Villalba García"
+    },
+    {
+      "title": "Trilogía andaluza: Granada",
+      "composerName": "Miguel Ángel Villalba García"
+    }
+  ],
+  "eras": [],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=c30c0a0e85892a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2026-12-25",
+      "externalId": "50521758"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-25"
+}

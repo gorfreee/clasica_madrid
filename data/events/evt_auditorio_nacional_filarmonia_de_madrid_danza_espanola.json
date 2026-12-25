@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_auditorio_nacional_filarmonia_de_madrid_danza_espanola",
+  "slug": "filarmonia-de-madrid-danza-espanola",
+  "title": "Filarmonía de Madrid. Danza Española",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_nacional_sala_sinfonica",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_auditorio_nacional_filarmonia_de_madrid_danza_espanola_01",
+      "date": "2027-02-21",
+      "time": "19:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Orquesta Filarmonía",
+      "role": "orchestra"
+    },
+    {
+      "name": "Pascual Osa",
+      "role": "conductor"
+    },
+    {
+      "name": "Ballet Filarmonía",
+      "role": "other"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Maurice Ravel"
+    },
+    {
+      "name": "Manuel de Falla"
+    },
+    {
+      "name": "Federico Moreno Torroba"
+    }
+  ],
+  "works": [
+    {
+      "title": "Bolero",
+      "composerName": "Maurice Ravel"
+    }
+  ],
+  "eras": [
+    "twentieth"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_auditorio_nacional",
+      "url": "https://auditorionacional.inaem.gob.es/es/programacion/filarmonia-de-madrid-danza-espanola",
+      "checkedAt": "2026-12-25",
+      "externalId": "filarmonia-de-madrid-danza-espanola"
+    },
+    {
+      "sourceId": "src_orquestafilarmonia_com",
+      "url": "https://www.orquestafilarmonia.com/concierto/danza-espanola-bolero-ravel/",
+      "checkedAt": "2026-12-25"
+    }
+  ],
+  "primarySourceId": "src_auditorio_nacional",
+  "lastVerifiedAt": "2026-12-25"
+}

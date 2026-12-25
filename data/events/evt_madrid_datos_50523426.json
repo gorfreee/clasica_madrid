@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50523426",
+  "slug": "valses-vieneses-de-ano-nuevo-alfonso-xii",
+  "title": "Valses vieneses de Año Nuevo",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_72862",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50523426_01",
+      "date": "2027-01-08",
+      "time": "18:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Blanca García",
+      "role": "soloist"
+    },
+    {
+      "name": "Aida Gómez",
+      "role": "soloist"
+    },
+    {
+      "name": "Ana Domínguez",
+      "role": "soloist"
+    },
+    {
+      "name": "Ángel del Palacio",
+      "role": "soloist"
+    }
+  ],
+  "composers": [],
+  "works": [
+    {
+      "title": "Valses de la familia Strauss (selección)"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=30bce8842cd92a10VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-25",
+      "externalId": "50523426"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-25"
+}

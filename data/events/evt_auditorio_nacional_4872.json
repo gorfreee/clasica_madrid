@@ -96,7 +96,7 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/orcam-tiempo-de-camara-2",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-25",
       "externalId": "orcam-tiempo-de-camara-2"
     },
     {
@@ -107,5 +107,5 @@
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-25"
 }

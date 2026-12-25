@@ -31,9 +31,10 @@
     {
       "sourceId": "src_real_hermandad_refugio",
       "url": "https://realhermandaddelrefugio.org/calendario-de-eventos/concierto-ano-nuevo-en-la-capilla-sixtina-de-madrid/",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-25",
+      "externalId": "10652"
     }
   ],
   "primarySourceId": "src_real_hermandad_refugio",
-  "lastVerifiedAt": "2026-12-23"
+  "lastVerifiedAt": "2026-12-25"
 }

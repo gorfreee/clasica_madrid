@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50522557",
+  "slug": "concierto-una-voz-para-contar-historias",
+  "title": "Concierto: Una voz para contar historias",
+  "status": "scheduled",
+  "venueId": "ven_centro_cultural_nicolas_salmeron",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50522557_01",
+      "date": "2027-01-16",
+      "time": "18:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "José Luis Espejo",
+      "role": "soloist"
+    },
+    {
+      "name": "Diego Blanes",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Gabriel Fauré"
+    },
+    {
+      "name": "Johannes Brahms"
+    },
+    {
+      "name": "Francis Poulenc"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata para clarinete y piano (sin número anunciado)",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Sonata para clarinete y piano",
+      "composerName": "Francis Poulenc"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "chamber",
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=d23d812b92992a10VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2026-12-25",
+      "externalId": "50522557"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2026-12-25"
+}

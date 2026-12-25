@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_katarina_gurska_27594",
+  "slug": "escenario-joven-12-enero-2027",
+  "title": "Escenario Joven | 12-enero-2027",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_1921",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_katarina_gurska_27594_01",
+      "date": "2027-01-12",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Gemma Baviera",
+      "role": "soloist"
+    },
+    {
+      "name": "Iván Ruibal",
+      "role": "soloist"
+    },
+    {
+      "name": "Iván Kachkin",
+      "role": "soloist"
+    },
+    {
+      "name": "Julia María Figueres Heinz",
+      "role": "soloist"
+    },
+    {
+      "name": "Aníbal Gómez",
+      "role": "soloist"
+    },
+    {
+      "name": "Andrej Savic",
+      "role": "soloist"
+    },
+    {
+      "name": "Nina Pentchev Dimitrova",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Eugène Ysaÿe"
+    },
+    {
+      "name": "Frédéric Chopin"
+    },
+    {
+      "name": "Serguéi Rajmáninov"
+    },
+    {
+      "name": "Robert Schumann"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Franz Schubert"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata para violín n.º 3 en re menor «Ballade», op. 27",
+      "composerName": "Eugène Ysaÿe"
+    },
+    {
+      "title": "Balada n.º 1 en sol menor, op. 23",
+      "composerName": "Frédéric Chopin"
+    },
+    {
+      "title": "Étude-tableau en mi bemol menor, op. 39 n.º 5",
+      "composerName": "Serguéi Rajmáninov"
+    },
+    {
+      "title": "Sonata para piano n.º 3 en fa menor, op. 14 (movimientos III y IV)",
+      "composerName": "Robert Schumann"
+    },
+    {
+      "title": "Sonata para piano n.º 17 en si bemol mayor, K. 570",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Variaciones brillantes en si bemol mayor, op. 12",
+      "composerName": "Frédéric Chopin"
+    },
+    {
+      "title": "Sonata para piano en la menor, D. 784, op. 143",
+      "composerName": "Franz Schubert"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_katarinagurska_com",
+      "url": "https://katarinagurska.com/evento/escenario-joven-12-enero-2027",
+      "checkedAt": "2026-12-25",
+      "externalId": "27594"
+    }
+  ],
+  "primarySourceId": "src_katarinagurska_com",
+  "lastVerifiedAt": "2026-12-25"
+}
