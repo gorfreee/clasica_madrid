@@ -8,8 +8,8 @@ import { urlEventIdentity, urlIdentifiesSingleEvent } from './urls.ts';
  * event keeps a stable tail: a distinctive path segment when the path already
  * names the concert, or an unambiguous ficha/CMS id from the query when the
  * path is only a reusable section. A listing/generic URL must not become that
- * tail (`agenda`, `eventos`, homepage): different concerts sharing the page
- * would collide. Those observations use title + first date (+ venue text when
+ * tail (`agenda`, `eventos`, homepage, PDF programme): different concerts
+ * sharing the page would collide. Those observations use title + first date (+ venue text when
  * present) so the id stays deterministic and descriptive.
  *
  * Published ids are never rewritten; this only applies to unmatched creates.

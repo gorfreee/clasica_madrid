@@ -17,6 +17,7 @@ import { makeEvent, makeVenue, TEST_NOW } from './helpers.ts';
 
 const LISTING_URL = 'https://coro.example/agenda';
 const DETAIL_URL = 'https://coro.example/conciertos/dido-y-eneas';
+const PDF_URL = 'https://coro.example/wp-content/uploads/2026/12/programa-2027.pdf';
 
 async function writeCatalog(dir: string, catalog: Catalog): Promise<void> {
   for (const collection of ENTITY_COLLECTIONS) {
@@ -103,6 +104,7 @@ describe('identidad frente a URLs genéricas de listing', () => {
     'https://ko-fi.com/s/3370de7ce8',
     'https://www.cultura.gob.es/mtraje/eu/actividades/artes/musica/musae.html',
     'https://www.fundaciongsd.org/2026/02/18/actuaciones-del-coro-fundacion-gsd-2026',
+    PDF_URL,
   ])('persiste y reconcilia cuatro conciertos de la colección %s sin perder archivos', async (url) => {
     expect(sourceUrlKind(url)).toBe('listing');
     expect(sourceUrlKind(`${url}?utm_source=scout`)).toBe('listing');
@@ -116,6 +118,7 @@ describe('identidad frente a URLs genéricas de listing', () => {
     const persisted = await loadCatalogFromDir(dir);
     expect(persisted.events).toHaveLength(4);
     expect(new Set(persisted.events.map((event) => event.id)).size).toBe(4);
+    expect(persisted.events.every((event) => event.id.includes(event.occurrences[0]!.date.replaceAll('-', '_')))).toBe(true);
     expect(persisted.events.map((event) => event.occurrences[0]!.date).sort()).toEqual([
       '2026-10-08', '2026-10-15', '2026-10-22', '2026-10-29',
     ]);
@@ -123,6 +126,24 @@ describe('identidad frente a URLs genéricas de listing', () => {
     expect(replay.run.summary.newEvents).toBe(0);
     expect(replay.run.summary.unchangedEvents).toBe(4);
     expect((await loadCatalogFromDir(dir)).events).toEqual(persisted.events);
+  });
+
+  it('discovery de un PDF conserva los IDs y slugs publicados antes del cambio de identidad', async () => {
+    const first = listingObservation({ title: 'Dido y Eneas', date: '2026-10-23', url: PDF_URL });
+    const second = listingObservation({ title: 'Acis y Galatea', date: '2026-11-23', url: PDF_URL });
+    const { run } = await runDiscovery(batchOf(first), emptyCatalog());
+    const published = run.apply.proposed;
+    const legacy = {
+      ...published.events[0]!,
+      id: 'evt_coro_example_programa_2027_pdf',
+      slug: 'dido-y-eneas-concierto-publicado',
+      occurrences: [{ ...published.events[0]!.occurrences[0]!, id: 'occ_coro_example_programa_2027_pdf_01' }],
+    };
+    published.events[0] = legacy;
+    const replay = await runDiscovery(batchOf(second, first), published);
+    expect(replay.run.summary).toMatchObject({ newEvents: 1, updatedEvents: 0, unchangedEvents: 1, ambiguous: 0 });
+    expect(replay.run.apply.proposed.events.find(event => event.id === legacy.id)).toEqual(legacy);
+    expect(replay.run.apply.proposed.events.find(event => event.id !== legacy.id)?.id).toContain('acis_y_galatea_2026_11_23');
   });
 
   it.each([false, true])('una ficha no registrada conserva dos conciertos independientes (ejecuciones separadas: %s)', async (separateRuns) => {
@@ -485,7 +506,7 @@ describe('identidad frente a URLs genéricas de listing', () => {
     expect(
       fallbackEventIdentity({
         externalId: 'kept-id',
-        sourceUrl: LISTING_URL,
+        sourceUrl: PDF_URL,
         title: 'Dido y Eneas',
         occurrences: [{ date: '2026-10-24' }],
       }),
