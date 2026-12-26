@@ -80,7 +80,8 @@ export function urlEventIdentity(url: string): string {
  * `listing`: homepage or a reusable collection page (`/agenda`, `/eventos`,
  * `/programacion`, `/actividades/conciertos-de-tarde`, `eventos-*` without a
  * CMS id, …) that can host different events over time or several events at
- * once. A multi-word path segment is not an event id by itself. These URLs
+ * once, or a PDF programme. A multi-word path segment or a document filename
+ * is not an event id by itself. These URLs
  * remain valid evidence/citations; they must not be used as the sole identity
  * key.
  */
@@ -249,6 +250,9 @@ function calendarSuiteEventIdentity(url: URL): string | undefined {
 export const sourceUrlKind = memoizeUrl((url: string): SourceUrlKind => {
   try {
     const parsed = new URL(normalizeUrl(url));
+    // Programme PDFs can substantiate several concerts. Their filename, date
+    // directories and document query IDs identify the document, not a concert.
+    if (/\.pdf$/i.test(decodePathSegment(parsed.pathname))) return 'listing';
     const page = new URL(parsed);
     page.search = '';
     if (REVIEWED_MULTI_EVENT_PAGES.has(page.href)) return 'listing';
@@ -352,14 +356,16 @@ function pathIdentityIsGeneric(folded: string): boolean {
   return GENERIC_SCRIPT_SEGMENTS.has(folded) || isCollectionPathSegment(folded);
 }
 
-function foldPathSegment(segment: string): string {
-  let decoded = segment;
+function decodePathSegment(segment: string): string {
   try {
-    decoded = decodeURIComponent(segment);
+    return decodeURIComponent(segment);
   } catch {
-    decoded = segment;
+    return segment;
   }
-  return decoded
+}
+
+function foldPathSegment(segment: string): string {
+  return decodePathSegment(segment)
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .toLowerCase()

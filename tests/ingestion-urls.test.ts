@@ -80,6 +80,14 @@ describe('sourceUrlKind', () => {
     );
   });
 
+  it.each([
+    'https://example.org/wp-content/uploads/2026/12/programa-2027.pdf',
+    'https://example.org/documentos/PROGRAMACI%C3%93N.PDF?download=1&id=12345#page=3',
+    'https://example.org/calendario/programa%2Epdf',
+  ])('trata un documento PDF como evidencia reutilizable, no como ficha: %s', (url) => {
+    expect(urlIdentifiesSingleEvent(url)).toBe(false);
+  });
+
   it('no toma cualquier segmento de tres palabras como identificador de evento', () => {
     expect(sourceUrlKind('https://example.org/musica-en-madrid')).toBe('event-detail');
     expect(
