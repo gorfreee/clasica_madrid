@@ -5,8 +5,10 @@
   "title": "Talento: el valor de las personas que forman la BMG",
   "status": "scheduled",
   "venueId": "ven_teatro_federico_garcia_lorca_getafe",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_banda_de_musica_de_getafe"
+  ],
+  "seriesId": "ser_pilares_bmg_2026_2027",
   "occurrences": [
     {
       "id": "occ_bandamusicagetafe_es_programa_temporada_pilares_bmg_26_27_1_pdf_01",
@@ -17,7 +19,8 @@
   ],
   "performers": [
     {
-      "name": "Banda de Música de Getafe"
+      "name": "Banda de Música de Getafe",
+      "role": "orchestra"
     },
     {
       "name": "José Luis Bueno Cardeñosa",

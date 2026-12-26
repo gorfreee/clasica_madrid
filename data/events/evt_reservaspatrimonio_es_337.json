@@ -5,8 +5,10 @@
   "title": "Al son de Cervantes",
   "status": "scheduled",
   "venueId": "ven_centrocentro_auditorio",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": "ser_madrid_teatro_de_grandeza_2027",
   "occurrences": [
     {
       "id": "occ_reservaspatrimonio_es_337_01",
@@ -23,10 +25,12 @@
       "name": "El Gran Rufus"
     },
     {
-      "name": "La Tempestad"
+      "name": "La Tempestad",
+      "role": "ensemble"
     },
     {
-      "name": "Silvia Márquez"
+      "name": "Silvia Márquez",
+      "role": "conductor"
     }
   ],
   "composers": [

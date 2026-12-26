@@ -17,22 +17,28 @@
   ],
   "performers": [
     {
-      "name": "Nieves Fernández de Sevilla"
+      "name": "Nieves Fernández de Sevilla",
+      "role": "other"
     },
     {
-      "name": "Lorenzo Moncloa"
+      "name": "Lorenzo Moncloa",
+      "role": "soloist"
     },
     {
-      "name": "Hevila Cardeña"
+      "name": "Hevila Cardeña",
+      "role": "soloist"
     },
     {
-      "name": "Andrés Lara"
+      "name": "Andrés Lara",
+      "role": "soloist"
     },
     {
-      "name": "Antonio Torres"
+      "name": "Antonio Torres",
+      "role": "soloist"
     },
     {
-      "name": "Maestro Belda"
+      "name": "Maestro Belda",
+      "role": "soloist"
     }
   ],
   "composers": [],

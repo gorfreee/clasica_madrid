@@ -5,8 +5,10 @@
   "title": "Concierto de órgano — Liudmila Matsyura",
   "status": "scheduled",
   "venueId": "ven_convento_de_san_bernardo",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_concejalia_cultura_alcala_de_henares"
+  ],
+  "seriesId": "ser_alma_catalina_de_aragon_2027",
   "occurrences": [
     {
       "id": "occ_culturalcala_a5_alma_2027_baja_pdf_01",
@@ -17,7 +19,8 @@
   ],
   "performers": [
     {
-      "name": "Liudmila Matsyura"
+      "name": "Liudmila Matsyura",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -34,7 +37,7 @@
       "name": "Thomas Tallis"
     },
     {
-      "name": "Jan P. Sweelinck"
+      "name": "Jan Pieterszoon Sweelinck"
     },
     {
       "name": "Josquin des Prés"
@@ -75,7 +78,7 @@
     },
     {
       "title": "Danza del Gran Duque",
-      "composerName": "Jan P. Sweelinck"
+      "composerName": "Jan Pieterszoon Sweelinck"
     },
     {
       "title": "Agnus Dei",
@@ -110,6 +113,7 @@
   ],
   "formats": [
     "organ",
+    "recital",
     "early-music"
   ],
   "kind": "alternative",

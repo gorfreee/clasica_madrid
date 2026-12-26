@@ -5,8 +5,10 @@
   "title": "Concierto 1 Proyecto BMG 1+: Castillos y leyendas",
   "status": "scheduled",
   "venueId": "ven_conservatorio_profesional_de_musica_de_getafe",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_banda_de_musica_de_getafe"
+  ],
+  "seriesId": "ser_pilares_bmg_2026_2027",
   "occurrences": [
     {
       "id": "occ_bandamusicagetafe_es_castillos_y_leyendas_20270313_01",
@@ -67,9 +69,9 @@
     {
       "sourceId": "src_bandamusicagetafe_es",
       "url": "https://bandamusicagetafe.es/programacionc/",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-26"
     }
   ],
   "primarySourceId": "src_bandamusicagetafe_es",
-  "lastVerifiedAt": "2026-12-23"
+  "lastVerifiedAt": "2026-12-26"
 }

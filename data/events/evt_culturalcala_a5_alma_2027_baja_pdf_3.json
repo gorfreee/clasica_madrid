@@ -5,8 +5,10 @@
   "title": "De Granada a Nápoles, música en los tiempos del Gran Capitán",
   "status": "scheduled",
   "venueId": "ven_capilla_de_san_ildefonso",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_concejalia_cultura_alcala_de_henares"
+  ],
+  "seriesId": "ser_alma_catalina_de_aragon_2027",
   "occurrences": [
     {
       "id": "occ_culturalcala_a5_alma_2027_baja_pdf_3_01",
@@ -17,7 +19,8 @@
   ],
   "performers": [
     {
-      "name": "Fa Super La Project"
+      "name": "Fa Super La Project",
+      "role": "ensemble"
     },
     {
       "name": "Ariel Hernández"
@@ -38,7 +41,8 @@
       "name": "Noelia Márnez"
     },
     {
-      "name": "Enrique Pastor"
+      "name": "Enrique Pastor",
+      "role": "conductor"
     }
   ],
   "composers": [
@@ -120,6 +124,7 @@
     "renaissance"
   ],
   "formats": [
+    "chamber",
     "early-music"
   ],
   "kind": "alternative",

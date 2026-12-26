@@ -5,8 +5,10 @@
   "title": "Retablo sonoro. Patrimonio musical, arquitectónico y artístico del Madrid barroco",
   "status": "scheduled",
   "venueId": "ven_centrocentro_auditorio",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": "ser_madrid_teatro_de_grandeza_2027",
   "occurrences": [
     {
       "id": "occ_reservaspatrimonio_es_336_01",
@@ -17,7 +19,8 @@
   ],
   "performers": [
     {
-      "name": "Marta Espinós"
+      "name": "Marta Espinós",
+      "role": "soloist"
     }
   ],
   "composers": [

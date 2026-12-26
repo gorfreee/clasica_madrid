@@ -5,8 +5,10 @@
   "title": "Dolci miei sospiri",
   "status": "scheduled",
   "venueId": "ven_capilla_de_san_ildefonso",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_concejalia_cultura_alcala_de_henares"
+  ],
+  "seriesId": "ser_alma_catalina_de_aragon_2027",
   "occurrences": [
     {
       "id": "occ_culturalcala_a5_alma_2027_baja_pdf_2_01",
@@ -17,7 +19,8 @@
   ],
   "performers": [
     {
-      "name": "Audi Filia"
+      "name": "Audi Filia",
+      "role": "ensemble"
     },
     {
       "name": "Ángel Cervera Manzanares"
@@ -37,16 +40,19 @@
       "name": "Claudio Monteverdi"
     },
     {
-      "name": "Boismortier"
+      "name": "Joseph Bodin de Boismortier"
     },
     {
       "name": "Johann Sebastian Bach"
     },
     {
-      "name": "Bigaglia"
+      "name": "Diogenio Bigaglia"
     },
     {
       "name": "Georg Friedrich Händel"
+    },
+    {
+      "name": "Alessandro Scarlatti"
     }
   ],
   "works": [
@@ -64,7 +70,7 @@
     },
     {
       "title": "Sonata I en do mayor",
-      "composerName": "Boismortier"
+      "composerName": "Joseph Bodin de Boismortier"
     },
     {
       "title": "Höchster, was ich habe",
@@ -72,7 +78,7 @@
     },
     {
       "title": "Sonata en la menor",
-      "composerName": "Bigaglia"
+      "composerName": "Diogenio Bigaglia"
     },
     {
       "title": "Süße Stille",
@@ -82,13 +88,15 @@
       "title": "Follia di Spagna"
     },
     {
-      "title": "Clori mia, Clori bella"
+      "title": "Clori mia, Clori bella",
+      "composerName": "Alessandro Scarlatti"
     }
   ],
   "eras": [
     "baroque"
   ],
   "formats": [
+    "chamber",
     "early-music"
   ],
   "kind": "alternative",

@@ -5,8 +5,10 @@
   "title": "Capillas, fiestas, teatros y viajes. Cartografía musical madrileña entre 1550 y 1754",
   "status": "scheduled",
   "venueId": "ven_centrocentro_auditorio",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": "ser_madrid_teatro_de_grandeza_2027",
   "occurrences": [
     {
       "id": "occ_reservaspatrimonio_es_338_01",
@@ -23,17 +25,20 @@
   ],
   "performers": [
     {
-      "name": "Eugenia Boix"
+      "name": "Eugenia Boix",
+      "role": "soloist"
     },
     {
-      "name": "Marta Infante"
+      "name": "Marta Infante",
+      "role": "soloist"
     },
     {
       "name": "La Tempestad",
       "role": "orchestra"
     },
     {
-      "name": "Silvia Márquez"
+      "name": "Silvia Márquez",
+      "role": "conductor"
     }
   ],
   "composers": [
@@ -72,8 +77,8 @@
     "classical"
   ],
   "formats": [
-    "symphonic",
-    "organ"
+    "chamber",
+    "early-music"
   ],
   "kind": "established",
   "access": "free",

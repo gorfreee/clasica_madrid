@@ -5,8 +5,10 @@
   "title": "Conciertos de Año Nuevo 2027: Diversión, la música como experiencia compartida",
   "status": "scheduled",
   "venueId": "ven_teatro_federico_garcia_lorca_getafe",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_banda_de_musica_de_getafe"
+  ],
+  "seriesId": "ser_pilares_bmg_2026_2027",
   "occurrences": [
     {
       "id": "occ_bandamusicagetafe_es_programacionc_01",
@@ -65,7 +67,7 @@
     {
       "sourceId": "src_bandamusicagetafe_es",
       "url": "https://bandamusicagetafe.es/programacionc",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-26"
     },
     {
       "sourceId": "src_bandamusicagetafe_es",
@@ -74,5 +76,5 @@
     }
   ],
   "primarySourceId": "src_bandamusicagetafe_es",
-  "lastVerifiedAt": "2026-12-23"
+  "lastVerifiedAt": "2026-12-26"
 }

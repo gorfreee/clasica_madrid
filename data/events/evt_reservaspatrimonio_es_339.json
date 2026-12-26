@@ -5,8 +5,10 @@
   "title": "Pasaporte barroco. De la corte madrileña a las capitales musicales de Europa",
   "status": "scheduled",
   "venueId": "ven_centrocentro_auditorio",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_ayuntamiento_madrid"
+  ],
+  "seriesId": "ser_madrid_teatro_de_grandeza_2027",
   "occurrences": [
     {
       "id": "occ_reservaspatrimonio_es_339_01",
@@ -17,13 +19,16 @@
   ],
   "performers": [
     {
-      "name": "Maximilian Khevenhüller-Metsch"
+      "name": "Maximilian Khevenhüller-Metsch",
+      "role": "soloist"
     },
     {
-      "name": "Kira San Miguel"
+      "name": "Kira San Miguel",
+      "role": "soloist"
     },
     {
-      "name": "Javier Carbone"
+      "name": "Javier Carbone",
+      "role": "soloist"
     }
   ],
   "composers": [

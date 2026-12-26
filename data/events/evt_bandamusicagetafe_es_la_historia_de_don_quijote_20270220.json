@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_bandamusicagetafe_es_la_historia_de_don_quijote_20270220",
+  "slug": "la-historia-de-don-quijote-como-nunca-te-la-han-contado",
+  "title": "La historia de Don Quijote como nunca te la han contado",
+  "status": "scheduled",
+  "venueId": "ven_teatro_federico_garcia_lorca_getafe",
+  "organizerIds": [
+    "org_banda_de_musica_de_getafe"
+  ],
+  "seriesId": "ser_pilares_bmg_2026_2027",
+  "occurrences": [
+    {
+      "id": "occ_bandamusicagetafe_es_la_historia_de_don_quijote_20270220_01",
+      "date": "2027-02-20",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Banda de Música de Getafe",
+      "role": "orchestra"
+    },
+    {
+      "name": "José Luis Bueno Cardeñosa",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Robert W. Smith"
+    }
+  ],
+  "works": [
+    {
+      "title": "Symphony No. 3 “Don Quixote”",
+      "composerName": "Robert W. Smith"
+    }
+  ],
+  "eras": [
+    "contemporary"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_bandamusicagetafe_es",
+      "url": "https://bandamusicagetafe.es/wp-content/uploads/2026/12/PROGRAMA-DE-MANO-FEBRERO-PILARES-26-27.pdf",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "sourceId": "src_bandamusicagetafe_es",
+      "url": "https://bandamusicagetafe.es/programacionc/",
+      "checkedAt": "2026-12-26"
+    }
+  ],
+  "primarySourceId": "src_bandamusicagetafe_es",
+  "lastVerifiedAt": "2026-12-26"
+}
