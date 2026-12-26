@@ -5,8 +5,10 @@
   "title": "Las Cortes de Catalina",
   "status": "scheduled",
   "venueId": "ven_corral_comedias_alcala",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_concejalia_cultura_alcala_de_henares"
+  ],
+  "seriesId": "ser_alma_catalina_de_aragon_2027",
   "occurrences": [
     {
       "id": "occ_culturalcala_57150_01",
@@ -19,9 +21,34 @@
     {
       "name": "Sapere Aude Antiqua",
       "role": "ensemble"
+    },
+    {
+      "name": "Guillermo Jiménez"
+    },
+    {
+      "name": "Ara de Miguel"
+    },
+    {
+      "name": "Álex Pernas"
     }
   ],
-  "composers": [],
+  "composers": [
+    {
+      "name": "Sebastián Durón"
+    },
+    {
+      "name": "Juan Hidalgo"
+    },
+    {
+      "name": "José Marín"
+    },
+    {
+      "name": "Enrique VIII"
+    },
+    {
+      "name": "Henry Purcell"
+    }
+  ],
   "works": [],
   "eras": [
     "renaissance",
@@ -38,10 +65,10 @@
     {
       "sourceId": "src_culturalcala",
       "url": "https://culturalcala.es/item_event/las-cortes-de-catalina",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-26",
       "externalId": "57150"
     }
   ],
   "primarySourceId": "src_culturalcala",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-26"
 }

@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_culturalcala_a5_alma_2027_baja_pdf_3",
+  "slug": "de-granada-a-napoles-musica-en-los-tiempos-del-gran-capitan",
+  "title": "De Granada a Nápoles, música en los tiempos del Gran Capitán",
+  "status": "scheduled",
+  "venueId": "ven_capilla_de_san_ildefonso",
+  "organizerIds": [
+    "org_concejalia_cultura_alcala_de_henares"
+  ],
+  "seriesId": "ser_alma_catalina_de_aragon_2027",
+  "occurrences": [
+    {
+      "id": "occ_culturalcala_a5_alma_2027_baja_pdf_3_01",
+      "date": "2027-01-24",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Fa Super La Project",
+      "role": "ensemble"
+    },
+    {
+      "name": "Ariel Hernández"
+    },
+    {
+      "name": "Paloma Friedhoff"
+    },
+    {
+      "name": "Carlos Sánchez"
+    },
+    {
+      "name": "Óscar Gallego"
+    },
+    {
+      "name": "Pablo F. Cantalapiedra"
+    },
+    {
+      "name": "Noelia Márnez"
+    },
+    {
+      "name": "Enrique Pastor",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Francisco de la Torre"
+    },
+    {
+      "name": "Millán"
+    },
+    {
+      "name": "Francesco Patavino"
+    },
+    {
+      "name": "Giovan Thomaso di Maio"
+    },
+    {
+      "name": "Adrian Willaert"
+    },
+    {
+      "name": "Juan de Urrede"
+    },
+    {
+      "name": "Juan del Encina"
+    }
+  ],
+  "works": [
+    {
+      "title": "Danza Alta",
+      "composerName": "Francisco de la Torre"
+    },
+    {
+      "title": "A los maitines era"
+    },
+    {
+      "title": "Durandarte",
+      "composerName": "Millán"
+    },
+    {
+      "title": "Un cavalier di Spagna",
+      "composerName": "Francesco Patavino"
+    },
+    {
+      "title": "Los caminos de Serkeci"
+    },
+    {
+      "title": "Non me mordas ya habibi"
+    },
+    {
+      "title": "Rodrigo Martínez"
+    },
+    {
+      "title": "Ayo visto lo Mappamundi"
+    },
+    {
+      "title": "Tutte le vecchie son maliciose",
+      "composerName": "Giovan Thomaso di Maio"
+    },
+    {
+      "title": "O trezze bionde",
+      "composerName": "Giovan Thomaso di Maio"
+    },
+    {
+      "title": "Vecchie letrose",
+      "composerName": "Adrian Willaert"
+    },
+    {
+      "title": "Nunca fue pena mayor",
+      "composerName": "Juan de Urrede"
+    },
+    {
+      "title": "La Spagna"
+    },
+    {
+      "title": "Triste España sin ventura",
+      "composerName": "Juan del Encina"
+    }
+  ],
+  "eras": [
+    "renaissance"
+  ],
+  "formats": [
+    "chamber",
+    "early-music"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_culturalcala",
+      "url": "https://culturalcala.es/wp-content/uploads/2026/12/A5-ALMA-2027-baja.pdf",
+      "checkedAt": "2026-12-26"
+    }
+  ],
+  "primarySourceId": "src_culturalcala",
+  "lastVerifiedAt": "2026-12-26"
+}

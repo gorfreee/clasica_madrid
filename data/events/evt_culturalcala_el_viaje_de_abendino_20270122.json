@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_culturalcala_el_viaje_de_abendino_20270122",
+  "slug": "el-viaje-de-abendino",
+  "title": "El viaje de Abendino",
+  "status": "scheduled",
+  "venueId": "ven_capilla_de_san_ildefonso",
+  "organizerIds": [
+    "org_concejalia_cultura_alcala_de_henares"
+  ],
+  "seriesId": "ser_alma_catalina_de_aragon_2027",
+  "occurrences": [
+    {
+      "id": "occ_culturalcala_el_viaje_de_abendino_20270122_01",
+      "date": "2027-01-22",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Al Tayr Ensemble",
+      "role": "ensemble"
+    },
+    {
+      "name": "Jon Wasserman"
+    },
+    {
+      "name": "Olga Rodon"
+    },
+    {
+      "name": "Alberto Espinosa"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Juan del Encina"
+    },
+    {
+      "name": "Luis de Milán"
+    },
+    {
+      "name": "Lorenzo da Firenze"
+    },
+    {
+      "name": "Guglielmo Ebreo da Pesaro"
+    }
+  ],
+  "works": [
+    {
+      "title": "Morena me llaman"
+    },
+    {
+      "title": "Una sañosa porfía",
+      "composerName": "Juan del Encina"
+    },
+    {
+      "title": "Rodrigo Martínez"
+    },
+    {
+      "title": "Avraham Avinu (el rey Nimrod)"
+    },
+    {
+      "title": "Ya rasha al fattan"
+    },
+    {
+      "title": "Fantasía 11 para vihuela",
+      "composerName": "Luis de Milán"
+    },
+    {
+      "title": "Non perch’i speri, donna",
+      "composerName": "Lorenzo da Firenze"
+    },
+    {
+      "title": "Variaciones sobre la cara cosa"
+    },
+    {
+      "title": "Durme durme"
+    },
+    {
+      "title": "La gelosia",
+      "composerName": "Guglielmo Ebreo da Pesaro"
+    },
+    {
+      "title": "Todos los bienes del mundo",
+      "composerName": "Juan del Encina"
+    },
+    {
+      "title": "Jovano Jokanke"
+    },
+    {
+      "title": "Kopanitsa"
+    },
+    {
+      "title": "Los caminos de Sirkedji"
+    }
+  ],
+  "eras": [
+    "early",
+    "renaissance"
+  ],
+  "formats": [
+    "chamber",
+    "early-music"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_culturalcala",
+      "url": "https://culturalcala.es/wp-content/uploads/2026/12/A5-ALMA-2027-baja.pdf",
+      "checkedAt": "2026-12-26"
+    }
+  ],
+  "primarySourceId": "src_culturalcala",
+  "lastVerifiedAt": "2026-12-26"
+}
