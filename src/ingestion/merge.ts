@@ -1,6 +1,7 @@
 import type { CalendarEvidence } from './calendar-evidence.ts';
 import { planCalendar, combineCalendarEvidence, calendarObservationConflict } from './calendar-evidence.ts';
 import { madridToday } from '../lib/domain/dates.ts';
+import type { Catalog } from '../lib/domain/catalog.ts';
 import { normalizeText } from '../lib/domain/normalize.ts';
 import { canonicalValuesEqual } from '../lib/validation/promote.ts';
 import type { Candidate } from '../lib/schemas/candidate.ts';
@@ -21,6 +22,7 @@ import {
   stripLeadingComposerCreditLabel,
 } from './composer-name.ts';
 import { canonicalizeEventTitle, canonicalizePerformerName } from './event-title.ts';
+import { combineObservedEntityReferences, resolveObservedEntityReferences, type ObservedEntityReferences } from './entity-references.ts';
 import { publicationOccurrences } from './to-candidate.ts';
 import { normalizeUrl, urlPathIdentity, urlsEquivalent } from './urls.ts';
 import { mergeObservedCalendars, resolveOccurrencePrecision, type IngestWindow } from './dates.ts';
@@ -30,6 +32,7 @@ export type EventProposal = {
   status?: Event['status'];
   venueId?: string;
   venue?: Venue;
+  entityReferences?: ObservedEntityReferences;
   occurrences: Array<{ date: string; time: string | null }>;
   performers: Event['performers'];
   composers: Event['composers'];
@@ -58,6 +61,7 @@ export function proposalFromObservation(
   options: {
     catalogSourceId: string;
     now: Date;
+    catalog?: Catalog;
     venueId?: string;
     venue?: Venue;
     classification?: ClassificationResult;
@@ -78,6 +82,7 @@ export function proposalFromObservation(
     title: canonicalizeEventTitle(event.title),
     status: observedStatus(event),
     venueId: options.venueId,
+    ...(options.catalog ? { entityReferences: resolveObservedEntityReferences(event, options.catalog) } : {}),
     occurrences: event.calendarEvidence
       ? event.occurrences.filter(o => o.date >= verified)
       : observedSchedule(event, options.now, options.window),
@@ -105,6 +110,7 @@ export function mergeProposals(base: EventProposal, incoming: EventProposal): Ev
     status: incoming.status ?? base.status,
     venueId: incoming.venueId ?? base.venueId,
     venue: incoming.venue ?? base.venue,
+    entityReferences: combineObservedEntityReferences(base.entityReferences, incoming.entityReferences),
     occurrences: mergeObservedCalendars(base, incoming),
     performers: preferNonEmpty(base.performers, incoming.performers),
     composers: preferNonEmpty(base.composers, incoming.composers),
@@ -141,6 +147,8 @@ export function mergeProposals(base: EventProposal, incoming: EventProposal): Ev
  * a cleaner observation can replace `Music Gioachino Rossini` with
  * `Gioachino Rossini` without dropping other published composers.
  * A poorer or conflicting observation never deletes published identities.
+ * Organizer references follow the same conservative superset policy; a series
+ * can fill an empty field only from one unambiguous resolved reference.
  * Typographic title equivalents are not a disagreement.
  */
 export function mergeExistingEvent(existing: Event, proposal: EventProposal, now: Date): MergedEvent {
@@ -175,6 +183,11 @@ export function mergeExistingEvent(existing: Event, proposal: EventProposal, now
     (item) => normalizeText(item.title),
     enrichWork,
   );
+  const organizers = mergePublishedList(
+    'organizerIds', existing.organizerIds, proposal.entityReferences?.organizerIds ?? [],
+    id => id, id => id,
+  );
+  const series = mergePublishedSeries(existing.seriesId, proposal.entityReferences?.seriesIds ?? []);
   const merged: Event = {
     schemaVersion: existing.schemaVersion,
     id: existing.id,
@@ -183,8 +196,8 @@ export function mergeExistingEvent(existing: Event, proposal: EventProposal, now
     title: title.value,
     status,
     venueId: proposal.venueId ?? existing.venueId,
-    organizerIds: existing.organizerIds,
-    seriesId: existing.seriesId,
+    organizerIds: organizers.value,
+    seriesId: series.value,
     occurrences,
     performers: performers.value,
     composers: composers.value,
@@ -208,6 +221,8 @@ export function mergeExistingEvent(existing: Event, proposal: EventProposal, now
       performers.diagnostic,
       composers.diagnostic,
       works.diagnostic,
+      organizers.diagnostic,
+      series.diagnostic,
     ].filter((item): item is string => Boolean(item)),
   };
 }
@@ -290,6 +305,20 @@ function mergePublishedKind(
   return {
     value: existing,
     diagnostic: `kind: se conserva «${existing}»; la observación proponía «${incoming}»`,
+  };
+}
+
+function mergePublishedSeries(
+  existing: Event['seriesId'],
+  incoming: string[],
+): { value: Event['seriesId']; diagnostic?: string } {
+  if (incoming.length === 0) return { value: existing };
+  if (incoming.length === 1 && (!existing || existing === incoming[0])) {
+    return { value: incoming[0]! };
+  }
+  return {
+    value: existing,
+    diagnostic: `seriesId: se conserva la información canónica; la observación proponía ${JSON.stringify(incoming)}`,
   };
 }
 

@@ -34,6 +34,7 @@ import {
 import type { NormalizedEvent } from './normalize.ts';
 import { resolveCatalogSource } from './registry.ts';
 import { mergeObservedCalendars, defaultIngestWindow, type IngestWindow } from './dates.ts';
+import { combineObservedEntityReferences } from './entity-references.ts';
 import { shouldPersistEventUpdate } from './material-diff.ts';
 import { compareRecyclableIdentity, compareSourceIdentity, sourceIdentityCanRecycle } from './source-identity-policy.ts';
 import { newEventPublicationSkip, toCandidate } from './to-candidate.ts';
@@ -283,6 +284,7 @@ function prepareItem(
   const proposal = proposalFromObservation(event, {
     catalogSourceId: resolveCatalogSource(observation.source, catalog).id,
     now,
+    catalog,
     window,
     venueId,
     venue: venueId === observedVenueId ? unpublishedMatchedVenue(venueMatch, catalog) : undefined,
@@ -408,6 +410,7 @@ function applySharedSourceObservation(
       venueId,
       venue: venueId === item.proposal.venueId ? item.proposal.venue : undefined,
       calendarEvidence: undefined, // A 1→N identity does not convey event-wide replacement authority.
+      entityReferences: undefined, // Nor does it establish credits for each separate published event.
       occurrences: cancelAll ? item.proposal.occurrences : assignment.occurrences,
     };
     const merged = mergeExistingEvent(existing, proposal, now);
@@ -519,6 +522,9 @@ function applyNewGroup(
   }
 
   const candidate = built.candidate;
+  const references = combineObservedEntityReferences(...group.map(item => item.proposal.entityReferences));
+  candidate.event.organizerIds = references.organizerIds;
+  candidate.event.seriesId = references.seriesIds.length === 1 ? references.seriesIds[0]! : null;
   candidate.event.citations = mergeCitationLists(
     candidate.event.citations,
     group.flatMap((item) => item.proposal.citations),
@@ -537,6 +543,7 @@ function applyNewGroup(
       candidateGenerated: true,
       scheduleChange: scheduleChangeOf(item.observation.event),
       batchDuplicate: grouped.batchDuplicateIndexes.has(item.observation.index),
+      ...(references.seriesIds.length > 1 ? { mergeDiagnostics: [`seriesId: ciclos incompatibles ${JSON.stringify(references.seriesIds)}`] } : {}),
     });
   }
 }
