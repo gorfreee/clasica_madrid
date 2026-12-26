@@ -107,6 +107,37 @@ describe('eligibility evidence grounding', () => {
     expect(evidenceSpanIsGrounded(withInstitution, 'Orquesta Nacional de España')).toBe(false);
     expect(evidenceSpanIsGrounded(withInstitution, 'Encuentro con el público')).toBe(true);
   });
+  it('grounda listas de créditos completos, no listas con autores inventados ni paráfrasis', () => {
+    const programme = facts({
+      title: 'El viaje de Abendino',
+      composers: [{ name: 'Juan de Enzina' }, { name: 'Luis Millán' }, { name: 'Lorenzo da Firenze' }],
+      works: [{ title: 'La gelosia', composerName: 'Guglielmo Ebreo da Pesaro' }],
+    });
+    expect(evidenceSpanIsGrounded(programme,
+      'Juan del Encina, Luis Millán, Lorenzo da Firenze; Guglielmo Ebreo da Pesaro')).toBe(true);
+    expect(evidenceSpanIsGrounded(programme, 'Juan de Enzina, Antonio Vivaldi')).toBe(false);
+    expect(evidenceSpanIsGrounded(programme, 'Juan de Enzina, música renacentista italiana')).toBe(false);
+    expect(classify(programme).eligibility.value).toBe('include');
+  });
+
+  it('permite a IA valorar una sinfonía numerada atribuida de banda, sin abrir la puerta a repertorio genérico o popular', () => {
+    const symphony = facts({
+      title: 'La historia de Don Quijote',
+      description: 'Concierto de difusión familiar con banda sinfónica y narración.',
+      performers: [{ name: 'Banda de Música de Getafe' }],
+      works: [{ title: 'Symphony No. 3 “Don Quixote”', composerName: 'Robert W. Smith' }],
+    });
+    const check = (observed: ObservedFacts) => evaluateEligibilityAi(observed, {
+      eligibility: 'include', evidence: [observed.works[0]!.title],
+    }, classify(observed).eligibility);
+    expect(classify(symphony).eligibility.value).toBe('uncertain');
+    expect(check(symphony)).toMatchObject({ accepted: true, eligibility: 'include' });
+    expect(check({ ...symphony, performers: [] }).accepted).toBe(false);
+    expect(check({ ...symphony, works: [{ title: 'Sinfonía', composerName: 'Robert W. Smith' }] }).accepted).toBe(false);
+    expect(check({ ...symphony, works: [{ title: 'Symphony No. 3' }] }).accepted).toBe(false);
+    expect(classify({ ...symphony, title: 'Tributo a ABBA' }).eligibility.value).not.toBe('include');
+  });
+
 });
 
 describe('evaluateEligibilityAi', () => {

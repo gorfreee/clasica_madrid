@@ -97,12 +97,12 @@ function collectFormatHits(facts: ObservedFacts): FormatHit[] {
       strength: zarzuelaStrength(facts),
     });
   }
-  if (isOrganFormat(facts, evidence)) {
+  if (isOrganFormat(facts)) {
     hits.push({
       format: 'organ',
       ruleId: 'organ-format',
       evidence: organEvidence(facts),
-      strength: organStrength(facts, evidence),
+      strength: explicitOrganFormat(facts) ? 'strong' : 'weak',
     });
   }
   if (isChoralFormat(facts, evidence)) {
@@ -137,12 +137,12 @@ function collectFormatHits(facts: ObservedFacts): FormatHit[] {
       strength: recitalStrength(facts, evidence),
     });
   }
-  if (isEarlyMusicFormat(evidence)) {
+  if (isEarlyMusicFormat(facts, evidence)) {
     hits.push({
       format: 'early-music',
       ruleId: 'early-music-format',
       evidence: facts.categoryText ?? facts.title,
-      strength: earlyMusicStrength(evidence),
+      strength: hasEventEarlyMusicEvidence(facts, evidence) ? 'strong' : 'weak',
     });
   }
   if (isLiedFormat(evidence)) {
@@ -186,23 +186,6 @@ function zarzuelaStrength(facts: ObservedFacts): 'strong' | 'weak' {
   return 'weak';
 }
 
-function organStrength(_facts: ObservedFacts, evidence: FormatEvidence): 'strong' | 'weak' {
-  const eventFields = eventFieldsOf(evidence);
-  if (
-    evidenceHasPhrase(eventFields, 'conciertos de organo') ||
-    evidenceHasPhrase(eventFields, 'concierto de organo') ||
-    evidenceHasPhrase(eventFields, 'recital de organo') ||
-    evidenceHasPhrase(eventFields, 'ciclo internacional de organo') ||
-    (evidenceHasWord(eventFields, 'organo') &&
-      (evidenceHasWord(eventFields, 'concierto') ||
-        evidenceHasWord(eventFields, 'recital') ||
-        evidenceHasWord(eventFields, 'ciclo')))
-  ) {
-    return 'strong';
-  }
-  return 'weak';
-}
-
 function chamberStrength(facts: ObservedFacts, evidence: FormatEvidence): 'strong' | 'weak' {
   const category = fieldFolded(facts.categoryText);
   if (isMusicalChamberCategory(category, evidence.identity)) return 'strong';
@@ -222,10 +205,6 @@ function chamberStrength(facts: ObservedFacts, evidence: FormatEvidence): 'stron
 function recitalStrength(_facts: ObservedFacts, evidence: FormatEvidence): 'strong' | 'weak' {
   if (evidenceHasWord([evidence.identity, evidence.program], 'recital')) return 'strong';
   return 'weak';
-}
-
-function earlyMusicStrength(evidence: FormatEvidence): 'strong' | 'weak' {
-  return hasEarlyMusicPhrase(eventFieldsOf(evidence)) ? 'strong' : 'weak';
 }
 
 /**
@@ -282,28 +261,27 @@ function isZarzuelaFormat(facts: ObservedFacts, evidence: FormatEvidence): boole
   return evidenceHasWord([evidence.identity, evidence.program], 'zarzuela');
 }
 
-function isOrganFormat(facts: ObservedFacts, evidence: FormatEvidence): boolean {
-  const eventFields = eventFieldsOf(evidence);
-  if (
-    evidenceHasPhrase(eventFields, 'conciertos de organo') ||
-    evidenceHasPhrase(eventFields, 'concierto de organo') ||
-    evidenceHasPhrase(eventFields, 'recital de organo') ||
-    evidenceHasPhrase(eventFields, 'ciclo internacional de organo')
-  ) {
-    return true;
+/**
+ * Organ must be advertised as the concert's focus, not simply occur among
+ * continuo/accompaniment credits. Match an explicit phrase within a field;
+ * "concierto" in the title and "órgano" in a multi-instrument role do not
+ * together imply an organ recital.
+ */
+function explicitOrganFormat(facts: ObservedFacts): boolean {
+  return [facts.title, facts.categoryText, facts.seriesText].some((value) =>
+    /\b(?:(?:conciertos?|recital(?:es)?|ciclo(?: internacional)?|festival(?: internacional)?) (?:de|en(?: el)?|al|para) organo|organ (?:recital|concert))\b/.test(fieldFolded(value)),
+  );
+}
+
+function isOrganFormat(facts: ObservedFacts): boolean {
+  if (explicitOrganFormat(facts)) return true;
+  if (facts.performers.length === 1) {
+    const role = fieldFolded(facts.performers[0]!.roleText);
+    return /\b(?:organo|organista|organ|organist)\b/.test(role);
   }
-  if (
-    evidenceHasWord(eventFields, 'organo') &&
-    (evidenceHasWord(eventFields, 'concierto') ||
-      evidenceHasWord(eventFields, 'recital') ||
-      evidenceHasWord(eventFields, 'ciclo'))
-  ) {
-    return true;
-  }
-  return facts.performers.some((item) => {
-    const role = fieldFolded(item.roleText);
-    return hasWord(role, 'organo') || hasWord(role, 'organista');
-  });
+  return facts.performers.length > 0 && facts.performers.every((person) =>
+    /^(?:organo|organista|organ|organist)$/.test(fieldFolded(person.roleText)),
+  );
 }
 
 function isChoralFormat(facts: ObservedFacts, evidence: FormatEvidence): boolean {
@@ -429,8 +407,17 @@ const EARLY_MUSIC_PHRASES = [
   'les musiciens du louvre',
 ] as const;
 
-function isEarlyMusicFormat(evidence: FormatEvidence): boolean {
-  return hasEarlyMusicPhrase(eventFieldsOf(evidence));
+function hasEventEarlyMusicEvidence(facts: ObservedFacts, evidence: FormatEvidence): boolean {
+  return hasEarlyMusicPhrase([
+    fieldFolded(facts.title), fieldFolded(facts.categoryText), ...evidence.performers, evidence.program,
+  ]);
+}
+
+function isEarlyMusicFormat(facts: ObservedFacts, evidence: FormatEvidence): boolean {
+  if (hasEventEarlyMusicEvidence(facts, evidence)) return true;
+  // A named dedicated concert cycle is a useful weak hint. Generic festival
+  // branding alone is not repertoire evidence for its individual activities.
+  return fieldFolded(facts.seriesText) === 'universo barroco';
 }
 
 function hasEarlyMusicPhrase(fields: string[]): boolean {
