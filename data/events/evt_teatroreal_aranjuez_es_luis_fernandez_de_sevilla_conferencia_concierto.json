@@ -6,7 +6,7 @@
   "status": "scheduled",
   "venueId": "ven_teatro_real_carlos_iii",
   "organizerIds": [],
-  "seriesId": null,
+  "seriesId": "ser_escena_verso_y_vida_generacion_del_27_aranjuez",
   "occurrences": [
     {
       "id": "occ_teatroreal_aranjuez_es_luis_fernandez_de_sevilla_conferencia_concierto_01",
@@ -38,7 +38,7 @@
     },
     {
       "name": "Maestro Belda",
-      "role": "soloist"
+      "role": "other"
     }
   ],
   "composers": [],
@@ -54,6 +54,11 @@
     {
       "sourceId": "src_teatroreal_aranjuez_es",
       "url": "https://teatroreal.aranjuez.es/luis-fernandez-de-sevilla-conferencia-concierto",
+      "checkedAt": "2026-12-26"
+    },
+    {
+      "sourceId": "src_aranjuez_es",
+      "url": "https://www.aranjuez.es/eventos/conferencia-concierto-luis-fernandez-de-sevilla/",
       "checkedAt": "2026-12-26"
     }
   ],

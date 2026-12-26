@@ -33,16 +33,20 @@
   ],
   "composers": [
     {
+      "name": "Pere Vicalet"
+    },
+    {
       "name": "Claude Debussy"
     },
     {
       "name": "Derek Bourgeois"
-    },
-    {
-      "name": "Pere Vicalet"
     }
   ],
   "works": [
+    {
+      "title": "L’arbre blanc",
+      "composerName": "Pere Vicalet"
+    },
     {
       "title": "La cathédrale engloutie",
       "composerName": "Claude Debussy"
@@ -50,10 +54,6 @@
     {
       "title": "Concerto for flute and wind orchestra",
       "composerName": "Derek Bourgeois"
-    },
-    {
-      "title": "L’arbre blanc",
-      "composerName": "Pere Vicalet"
     }
   ],
   "eras": [
