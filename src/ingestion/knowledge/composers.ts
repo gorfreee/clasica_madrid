@@ -41,7 +41,7 @@ export const COMPOSERS: ComposerKnowledge[] = [
   },
   {
     canonicalName: 'Luis de Milán',
-    aliases: ['Luis de Milán', 'Luys de Milán', 'Luys Milan', 'L. de Milán'],
+    aliases: ['Luis de Milán', 'Luys de Milán', 'Luys Milan', 'Luis Milán', 'Luis Millán', 'L. de Milán'],
     eras: ['renaissance'],
   },
   {
@@ -726,6 +726,16 @@ export const COMPOSERS: ComposerKnowledge[] = [
     eras: ['early'],
   },
   {
+    canonicalName: 'Lorenzo da Firenze',
+    aliases: ['Lorenzo da Firenze', 'Lorenzo Masini', 'Laurentius de Florentia'],
+    eras: ['early'],
+  },
+  {
+    canonicalName: 'Guglielmo Ebreo da Pesaro',
+    aliases: ['Guglielmo Ebreo da Pesaro', 'Guglielmo da Pesaro'],
+    eras: ['renaissance'],
+  },
+  {
     canonicalName: 'Guillaume Dufay',
     aliases: ['Guillaume Dufay', 'Guillaume Du Fay', 'Dufay'],
     eras: ['renaissance'],
@@ -832,7 +842,7 @@ export const COMPOSERS: ComposerKnowledge[] = [
   },
   {
     canonicalName: 'Juan del Encina',
-    aliases: ['Juan del Encina', 'J. del Encina', 'Juan del Enzina'],
+    aliases: ['Juan del Encina', 'J. del Encina', 'Juan del Enzina', 'Juan de Enzina'],
     eras: ['renaissance'],
   },
   {

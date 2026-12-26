@@ -8,7 +8,7 @@ import {
   hasSubstantialClassicalBlock,
 } from './eligibility.ts';
 import type { Eligibility } from './golden-case.ts';
-import { containsNormalizedSpan, fieldFolded, hasPhrase, hasWord } from './text.ts';
+import { containsNormalizedSpan, fieldFolded, foldName, hasPhrase, hasWord } from './text.ts';
 import type { Resolution } from './types.ts';
 
 /** Valid JSON, but the cited spans are not present in observed facts. */
@@ -155,7 +155,7 @@ export function evidenceSpanIsGrounded(facts: ObservedFacts, span: string): bool
     return true;
   }
   if (ellipsisFragmentsAreGrounded(facts, normalized)) return true;
-  return observedComposerAliasIsGrounded(facts, normalized);
+  return observedComposerAliasIsGrounded(facts, normalized) || observedComposerListIsGrounded(facts, normalized);
 }
 
 /**
@@ -175,6 +175,28 @@ function observedComposerAliasIsGrounded(facts: ObservedFacts, span: string): bo
   return observedNames.some((text) => {
     if (matchComposer(text)?.canonicalName === cited.canonicalName) return true;
     return findKnownComposersInText(text).some((item) => item.canonicalName === cited.canonicalName);
+  });
+}
+
+/**
+ * A model may render separate composer credits as one comma/semicolon list.
+ * Accept only complete names, every one already present in structured
+ * composer/work credits (or the same canonical identity). Never split free
+ * prose into independently matchable fragments.
+ */
+function observedComposerListIsGrounded(facts: ObservedFacts, span: string): boolean {
+  const names = span.split(/[,;]\s*/).map((part) => part.trim());
+  if (names.length < 2 || names.some((name) => !foldName(name))) return false;
+  const observed = [
+    ...facts.composers.map((person) => person.name),
+    ...facts.works.flatMap((work) => work.composerName ? [work.composerName] : []),
+  ];
+  return names.every((name) => {
+    const canonical = matchComposer(name)?.canonicalName;
+    return observed.some((credit) =>
+      foldName(credit) === foldName(name) ||
+      (canonical !== undefined && matchComposer(credit)?.canonicalName === canonical),
+    );
   });
 }
 

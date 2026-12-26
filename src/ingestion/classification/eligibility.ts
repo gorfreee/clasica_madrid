@@ -106,6 +106,19 @@ function collectExclusions(facts: ObservedFacts, haystack: string): Exclusion[] 
   const dance = danceIdentity(facts, category, title);
   if (dance) found.push(dance);
 
+  // Theatrical musicals are not classical concerts simply because a festival,
+  // producer or the score uses classical vocabulary (aria, chorus, etc.).
+  // Match an explicit genre label, not a generic "espectáculo musical".
+  const genreCategory = foldName(category);
+  if (/(?:[,:(–—-]\s*|\s+)el musical\)?$/.test(title) ||
+      /^(?:musical|musicales)$/.test(genreCategory) ||
+      (genreCategory === 'teatro musical' && !(
+        titleIdentifiesOperaEvent(title) || titleNamesZarzuela(title) ||
+        hasUnequivocalLyricProgramme(eventProgrammeText(facts)) || knownClassicalNames(facts).length > 0
+      ))) {
+    found.push(exclusion('musical-theatre-identity', [facts.categoryText ?? '', facts.title], true));
+  }
+
   const cinema = cinemaIdentity(facts, haystack);
   if (cinema) found.push(cinema);
 
@@ -904,9 +917,13 @@ export function hasObservedClassicalAcademicAnchor(facts: ObservedFacts): boolea
   return hasConservativeClassicalInterpretationAnchor(facts);
 }
 
+function isNumberedSymphony(title: string): boolean {
+  return /^(?:sinfonia|symphony)\s+(?:(?:n\.?[º°o]?|num(?:ero)?|number)\.?\s*|#\s*)?\d+\b/.test(fieldFolded(title));
+}
+
 function hasAttributedClassicalProgrammeAnchor(facts: ObservedFacts): boolean {
   const works = facts.works.filter((work) =>
-    work.composerName?.trim() && hasClassicalWorkSignal(fieldFolded(work.title)),
+    work.composerName?.trim() && (hasClassicalWorkSignal(fieldFolded(work.title)) || isNumberedSymphony(work.title)),
   );
   if (works.length === 0) return false;
   // Structured titles are repertoire too, even when programText is absent.
@@ -933,6 +950,24 @@ function hasAttributedClassicalProgrammeAnchor(facts: ObservedFacts): boolean {
     hasPhrase(context, 'repertorio barroco') ||
     hasPhrase(context, 'repertorio renacentista')
   )) return true;
+
+  // A numbered symphony in a real concert by a credited orchestra or
+  // concert band is a specific attributed programme, even when its author
+  // is outside knowledge or its title is in English. Still an AI-only anchor:
+  // a generic symphony title, ensemble alone or excluded repertoire is not.
+  const concertFields = [facts.title, facts.categoryText, facts.description]
+    .flatMap((field) => narrativeClauses(field ?? ''))
+    .filter((clause) => !isBiographicalClause(clause));
+  if (works.some((work) => isNumberedSymphony(work.title)) &&
+    concertFields.some((field) => hasConcertOrRecitalWord(fieldFolded(field))) &&
+    facts.performers.some((person) => {
+      const name = fieldFolded(person.name);
+      const role = fieldFolded(person.roleText);
+      const ensemble = /\b(?:orquesta|orchestra|orquestra|banda sinfonica|banda de musica|banda musical|wind orchestra|concert band|wind band)\b/;
+      const namedMembers = /\b(?:solistas?|miembros?|musicos?|director|direccion|concertino) (?:de|del)\b/;
+      return (ensemble.test(name) && !namedMembers.test(name)) ||
+        (ensemble.test(role) && !/\b(?:director|direccion|concertino|solista)\b/.test(role));
+    })) return true;
 
   const program = fieldFolded(facts.programText);
   return works.some((work) => hasWord(fieldFolded(work.title), 'misa')) &&

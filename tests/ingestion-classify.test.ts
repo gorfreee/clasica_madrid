@@ -20,6 +20,40 @@ function facts(overrides: Partial<ObservedFacts> & Pick<ObservedFacts, 'title'>)
 
 
 describe('eligibility — regresiones de Discovery', () => {
+  it('excluye un musical teatral dentro de un festival clásico sin excluir ópera o concierto narrado', () => {
+    const festival = facts({
+      title: 'Juana, el musical',
+      categoryText: 'Teatro musical',
+      seriesText: 'ALMA Catalina de Aragón — Alcalá Música Antigua',
+      description: 'Teatro musical con partitura original que alterna arias y números corales.',
+      performers: [{ name: 'Ópera Nova Producciones' }],
+    });
+    expect(classify(festival).eligibility.value).toBe('exclude');
+    expect(classify({
+      ...festival, title: 'Ópera: La traviata', composers: [{ name: 'Giuseppe Verdi' }],
+    }).eligibility.value).toBe('include');
+    expect(classify({
+      ...festival, title: 'Concierto narrado', categoryText: 'Concierto', composers: [{ name: 'Johann Sebastian Bach' }],
+    }).eligibility.value).toBe('include');
+  });
+
+  it('no convierte el órgano incidental ni el festival genérico en formato del concierto', () => {
+    const event = facts({
+      title: 'Concierto de cámara',
+      seriesText: 'Festival de Música Antigua',
+      performers: [
+        { name: 'Ana', roleText: 'soprano' },
+        { name: 'Silvia', roleText: 'clavicémbalo, órgano y dirección' },
+      ],
+    });
+    expect(resolveFormats(event).value).not.toContain('organ');
+    expect(resolveFormats(event).value).not.toContain('early-music');
+    expect(resolveFormats({ ...event, categoryText: 'Concierto de música antigua' }).value).toContain('early-music');
+    expect(resolveFormats({ ...event, categoryText: 'Recital de órgano' }).value).toContain('organ');
+    expect(resolveFormats({ ...event, performers: [{ name: 'Ana', roleText: 'órgano' }] }).value).toContain('organ');
+  });
+
+
   it('no convierte el nombre de un programa educativo en repertorio de Mozart', () => {
     const result = classify(
       facts({
