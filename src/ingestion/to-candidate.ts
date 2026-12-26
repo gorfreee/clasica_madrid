@@ -16,6 +16,7 @@ import { ID_PREFIX } from '../lib/schemas/taxonomies.ts';
 import { SOURCE_REGISTRY, resolveCatalogSource } from './registry.ts';
 import { canonicalizeComposerList, canonicalizeWorkList } from './composer-name.ts';
 import { canonicalizeEventTitle } from './event-title.ts';
+import { resolveObservedEntityReferences } from './entity-references.ts';
 
 export type CandidateBuild = {
   candidate?: Candidate;
@@ -74,6 +75,7 @@ export function toCandidate(
     status: 'scheduled',
   }));
 
+  const references = resolveObservedEntityReferences(event, catalog);
   const built: Event = {
     schemaVersion: 1,
     id: eventId,
@@ -81,8 +83,8 @@ export function toCandidate(
     title,
     status: 'scheduled',
     venueId: venueMatch.venue.id,
-    organizerIds: [],
-    seriesId: null,
+    organizerIds: references.organizerIds,
+    seriesId: references.seriesIds[0] ?? null,
     occurrences,
     performers: canonicalizePerformerList(event.performers),
     composers: canonicalizeComposerList(event.composers),
