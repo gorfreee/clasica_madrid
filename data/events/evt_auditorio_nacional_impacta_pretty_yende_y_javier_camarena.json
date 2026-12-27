@@ -23,7 +23,8 @@
       "name": "Javier Camarena"
     },
     {
-      "name": "Orquesta Sinfónica de las Islas Baleares"
+      "name": "Orquesta Festival Cap Rocat",
+      "role": "orchestra"
     },
     {
       "name": "Pablo Mielgo",
@@ -46,10 +47,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/impacta-pretty-yende-y-javier-camarena",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "impacta-pretty-yende-y-javier-camarena"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

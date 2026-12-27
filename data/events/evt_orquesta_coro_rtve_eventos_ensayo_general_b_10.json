@@ -38,15 +38,32 @@
   ],
   "composers": [
     {
+      "name": "Ernst von Dohnányi"
+    },
+    {
       "name": "Franz Schubert"
     },
     {
       "name": "Piotr Ilich Chaikovski"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Variations on a Nursery Song, op. 25",
+      "composerName": "Ernst von Dohnányi"
+    },
+    {
+      "title": "Misa n.º 2 en sol mayor, D 167",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Francesca da Rimini, op. 32",
+      "composerName": "Piotr Ilich Chaikovski"
+    }
+  ],
   "eras": [
-    "romantic"
+    "romantic",
+    "twentieth"
   ],
   "formats": [
     "symphonic"
@@ -57,10 +74,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/ensayo-general-b-10",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/ensayo-general-b-10/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

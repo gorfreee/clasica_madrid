@@ -47,7 +47,12 @@
       "name": "Ludwig van Beethoven"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Sinfonía n.º 9 en re menor, op. 125",
+      "composerName": "Ludwig van Beethoven"
+    }
+  ],
   "eras": [
     "classical",
     "romantic"
@@ -61,10 +66,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/concierto-sinfonico-b-20",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/concierto-sinfonico-b-20/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

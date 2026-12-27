@@ -40,20 +40,34 @@
       "composerName": "Robert Schumann"
     },
     {
+      "title": "Nazım, de Three ballads (1995-2005, arr. Signum)",
+      "composerName": "Fazıl Say"
+    },
+    {
+      "title": "Kumru, de Three ballads (1995-2005, arr. Signum)",
+      "composerName": "Fazıl Say"
+    },
+    {
+      "title": "Ida ballad, op. 81, n.º 2 (2019, arr. Signum)",
+      "composerName": "Fazıl Say"
+    },
+    {
       "title": "Claros. Temple of prophecies, para piano, op. 112 (2024)",
       "composerName": "Fazıl Say"
     },
     {
-      "title": "Rhapsody in blue (1924, arr. Signum)",
+      "title": "Three preludes (1926, arr. Signum)",
       "composerName": "George Gershwin"
     },
     {
-      "title": "Cuarteto para saxofones, op. 126 (2026)",
-      "composerName": "Fazıl Say"
+      "title": "Rhapsody in blue (1924, arr. Signum)",
+      "composerName": "George Gershwin"
     }
   ],
   "eras": [
-    "romantic"
+    "romantic",
+    "twentieth",
+    "contemporary"
   ],
   "formats": [
     "chamber",
@@ -65,16 +79,16 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/cndm-fazil-say",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-27",
       "externalId": "cndm-fazil-say"
     },
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/23817",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-27",
       "externalId": "23817"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-27"
 }

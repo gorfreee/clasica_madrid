@@ -23,15 +23,15 @@
     "recital"
   ],
   "kind": "alternative",
-  "access": "unknown",
+  "access": "free",
   "citations": [
     {
       "sourceId": "src_fundacionpiumosso_com",
       "url": "https://www.fundacionpiumosso.com/evento/festival-alicia-de-larrocha-en-casa-de-vacas-del-retiro-con-jovenes-talentos-de-la-musica",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-27",
       "externalId": "2283"
     }
   ],
   "primarySourceId": "src_fundacionpiumosso_com",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-27"
 }

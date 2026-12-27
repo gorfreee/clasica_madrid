@@ -40,6 +40,17 @@
     },
     {
       "name": "Roderick Williams"
+    },
+    {
+      "name": "Ana González"
+    },
+    {
+      "name": "Reinoud van Mechelen",
+      "role": "soloist"
+    },
+    {
+      "name": "Tomàs Král",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -49,7 +60,7 @@
   ],
   "works": [
     {
-      "title": "- Pasión según San Mateo, BWV 244",
+      "title": "Pasión según San Mateo, BWV 244",
       "composerName": "Johann Sebastian Bach"
     }
   ],
@@ -66,10 +77,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/impacta-pasion-segun-san-mateo-j-s-bach",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "impacta-pasion-segun-san-mateo-j-s-bach"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

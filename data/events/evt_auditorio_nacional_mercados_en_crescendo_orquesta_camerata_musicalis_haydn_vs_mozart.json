@@ -24,7 +24,14 @@
       "role": "conductor"
     }
   ],
-  "composers": [],
+  "composers": [
+    {
+      "name": "Franz Joseph Haydn"
+    },
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    }
+  ],
   "works": [],
   "eras": [
     "classical"
@@ -38,10 +45,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/mercados-en-crescendo-orquesta-camerata-musicalis-haydn-vs-mozart",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-27",
       "externalId": "mercados-en-crescendo-orquesta-camerata-musicalis-haydn-vs-mozart"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-27"
 }

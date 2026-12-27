@@ -27,6 +27,9 @@
     {
       "name": "Ballet Filarmonía",
       "role": "other"
+    },
+    {
+      "name": "José Manuel Buzón"
     }
   ],
   "composers": [
@@ -44,6 +47,9 @@
     {
       "title": "Bolero",
       "composerName": "Maurice Ravel"
+    },
+    {
+      "title": "Danza Española"
     }
   ],
   "eras": [
@@ -58,15 +64,15 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/filarmonia-de-madrid-danza-espanola",
-      "checkedAt": "2026-12-25",
+      "checkedAt": "2026-12-27",
       "externalId": "filarmonia-de-madrid-danza-espanola"
     },
     {
       "sourceId": "src_orquestafilarmonia_com",
       "url": "https://www.orquestafilarmonia.com/concierto/danza-espanola-bolero-ravel/",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-27"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-25"
+  "lastVerifiedAt": "2026-12-27"
 }

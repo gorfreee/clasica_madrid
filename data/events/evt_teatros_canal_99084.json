@@ -46,16 +46,10 @@
   "citations": [
     {
       "sourceId": "src_teatros_canal",
-      "url": "https://www.teatroscanal.com/espectaculo/thibaut-garcia-antoine-moriniere-variaciones-goldberg",
-      "checkedAt": "2026-12-24",
-      "externalId": "99084"
-    },
-    {
-      "sourceId": "src_teatros_canal",
       "url": "https://www.cdcm.madrid/teatroscanal/espectaculo/duo-thibaut-garcia-antoine-moriniere",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-27"
     }
   ],
   "primarySourceId": "src_teatros_canal",
-  "lastVerifiedAt": "2026-12-24"
+  "lastVerifiedAt": "2026-12-27"
 }

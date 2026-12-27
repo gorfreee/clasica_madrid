@@ -21,6 +21,10 @@
     {
       "name": "Madrid Sinfónica MSDA",
       "role": "orchestra"
+    },
+    {
+      "name": "Alberto G. López",
+      "role": "conductor"
     }
   ],
   "composers": [
@@ -57,20 +61,20 @@
     {
       "sourceId": "src_madridsinfonica_com",
       "url": "https://madridsinfonica.com/evento/concierto-de-navidad",
-      "checkedAt": "2026-10-29"
+      "checkedAt": "2026-12-27"
     },
     {
       "sourceId": "src_madridsinfonica_com",
       "url": "https://madridsinfonica.koobin.com/es/concierto-navidad-20261229-1930",
-      "checkedAt": "2026-10-29"
+      "checkedAt": "2026-12-27"
     },
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/aemboes-madrid-sinfonica-decimo-arte-concierto-de-navidad",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-27",
       "externalId": "aemboes-madrid-sinfonica-decimo-arte-concierto-de-navidad"
     }
   ],
   "primarySourceId": "src_madridsinfonica_com",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-27"
 }

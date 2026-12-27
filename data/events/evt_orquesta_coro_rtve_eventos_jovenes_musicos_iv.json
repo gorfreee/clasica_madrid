@@ -21,7 +21,8 @@
       "role": "conductor"
     },
     {
-      "name": "Álvaro Lozano"
+      "name": "Álvaro Lozano",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -32,7 +33,16 @@
       "name": "Ottorino Respighi"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Concierto para violonchelo y orquesta n.º 1 en mi bemol mayor, op. 107",
+      "composerName": "Dmitri Shostakóvich"
+    },
+    {
+      "title": "Feste romane, P 157",
+      "composerName": "Ottorino Respighi"
+    }
+  ],
   "eras": [
     "twentieth"
   ],
@@ -45,10 +55,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/jovenes-musicos-iv",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/jovenes-musicos-iv/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

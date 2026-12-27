@@ -47,7 +47,12 @@
       "name": "Mauricio Sotelo"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Cantes imaginarios",
+      "composerName": "Mauricio Sotelo"
+    }
+  ],
   "eras": [
     "contemporary"
   ],
@@ -60,24 +65,24 @@
     {
       "sourceId": "src_contrapunto_fbbva_es",
       "url": "https://www.contrapunto-fbbva.es/eventos/jondo/",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-27"
     },
     {
       "sourceId": "src_contrapunto_fbbva_es",
       "url": "https://www.contrapunto-fbbva.es/ciclos/temporada-de-musica-2026-2027/",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-27"
     },
     {
       "sourceId": "src_contrapunto_fbbva_es",
       "url": "https://www.contrapunto-fbbva.es/noticias/la-fundacion-bbva-presenta-su-temporada-de-musica-2026-2027-con-mas-de-veinte-propuestas-que-combinan-el-repertorio-historico-con-la-creacion-mas-contemporanea/",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-27"
     },
     {
       "sourceId": "src_todalamusica_es",
       "url": "https://www.todalamusica.es/la-fundacion-bbva-presenta-su-temporada-musical-2026-2027-con-24-conciertos/",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-27"
     }
   ],
   "primarySourceId": "src_contrapunto_fbbva_es",
-  "lastVerifiedAt": "2026-12-23"
+  "lastVerifiedAt": "2026-12-27"
 }

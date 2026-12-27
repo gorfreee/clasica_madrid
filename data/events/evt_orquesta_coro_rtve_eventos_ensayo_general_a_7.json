@@ -41,10 +41,22 @@
   ],
   "composers": [
     {
+      "name": "Édouard Lalo"
+    },
+    {
       "name": "Camille Saint-Saëns"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Sinfonía española para violín y orquesta, op. 21",
+      "composerName": "Édouard Lalo"
+    },
+    {
+      "title": "Réquiem, op. 54",
+      "composerName": "Camille Saint-Saëns"
+    }
+  ],
   "eras": [
     "romantic"
   ],
@@ -57,10 +69,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/ensayo-general-a-7",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/ensayo-general-a-7/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

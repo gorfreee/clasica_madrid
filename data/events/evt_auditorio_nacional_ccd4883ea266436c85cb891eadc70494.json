@@ -62,7 +62,11 @@
       "composerName": "Wolfgang Amadeus Mozart"
     },
     {
-      "title": "Misa de la Coronación en Domayor, K.317",
+      "title": "Kyrie en re menor, KV 341",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Misa de la Coronación en Do mayor, K. 317",
       "composerName": "Wolfgang Amadeus Mozart"
     },
     {
@@ -70,7 +74,7 @@
       "composerName": "Wolfgang Amadeus Mozart"
     },
     {
-      "title": "Sinfonía nº 104 en Re mayor,«Londres»",
+      "title": "Sinfonía núm. 104 en Re mayor, «Londres»",
       "composerName": "Franz Joseph Haydn"
     }
   ],
@@ -86,10 +90,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/ocne-sinfonico-15-4",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "ccd4883ea266436c85cb891eadc70494"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

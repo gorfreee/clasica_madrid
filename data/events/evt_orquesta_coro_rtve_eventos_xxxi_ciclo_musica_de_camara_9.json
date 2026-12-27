@@ -67,6 +67,10 @@
     },
     {
       "name": "Enrique Torres"
+    },
+    {
+      "name": "Juan Pablo de Pablo",
+      "role": "conductor"
     }
   ],
   "composers": [
@@ -93,10 +97,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/xxxi-ciclo-musica-de-camara-9",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/xxxi-ciclo-musica-de-camara-9/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

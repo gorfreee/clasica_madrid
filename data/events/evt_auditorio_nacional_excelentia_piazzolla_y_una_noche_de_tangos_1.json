@@ -25,17 +25,55 @@
       "name": "Astor Piazzolla"
     },
     {
+      "name": "Carlos Gardel"
+    },
+    {
+      "name": "Ángel Villoldo"
+    },
+    {
       "name": "Gerardo Matos Rodríguez"
     }
   ],
   "works": [
     {
+      "title": "Las cuatro estaciones porteñas",
+      "composerName": "Astor Piazzolla"
+    },
+    {
+      "title": "Milonga del ángel",
+      "composerName": "Astor Piazzolla"
+    },
+    {
+      "title": "El día que me quieras",
+      "composerName": "Carlos Gardel"
+    },
+    {
+      "title": "Vuelvo al sur",
+      "composerName": "Astor Piazzolla"
+    },
+    {
+      "title": "Oblivion",
+      "composerName": "Astor Piazzolla"
+    },
+    {
       "title": "Chant et fugue",
       "composerName": "Astor Piazzolla"
     },
     {
+      "title": "Por una cabeza",
+      "composerName": "Carlos Gardel"
+    },
+    {
+      "title": "El choclo",
+      "composerName": "Ángel Villoldo"
+    },
+    {
       "title": "La cumparsita",
       "composerName": "Gerardo Matos Rodríguez"
+    },
+    {
+      "title": "Libertango",
+      "composerName": "Astor Piazzolla"
     }
   ],
   "eras": [
@@ -50,10 +88,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/excelentia-piazzolla-y-una-noche-de-tangos-1",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "excelentia-piazzolla-y-una-noche-de-tangos-1"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

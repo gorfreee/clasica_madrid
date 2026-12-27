@@ -24,10 +24,14 @@
       "name": "Yolanda Auyanet"
     },
     {
-      "name": "Ismael Jodri"
+      "name": "Ismael Jordi"
     },
     {
       "name": "Simón Orfila"
+    },
+    {
+      "name": "Orquesta de la Comunidad de Madrid",
+      "role": "orchestra"
     }
   ],
   "composers": [],
@@ -42,10 +46,10 @@
     {
       "sourceId": "src_teatro_zarzuela",
       "url": "https://teatrodelazarzuela.inaem.gob.es/es/temporada/conciertos-2026-2027/homenaje-a-alfredo-kraus",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "/es/temporada/conciertos-2026-2027/homenaje-a-alfredo-kraus"
     }
   ],
   "primarySourceId": "src_teatro_zarzuela",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

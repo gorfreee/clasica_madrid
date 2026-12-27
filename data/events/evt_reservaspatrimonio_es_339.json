@@ -48,9 +48,6 @@
       "name": "François Couperin"
     },
     {
-      "name": "Jean-Philippe Rameau"
-    },
-    {
       "name": "Georg Friedrich Händel"
     }
   ],
@@ -68,10 +65,10 @@
     {
       "sourceId": "src_reservaspatrimonio_es",
       "url": "https://reservaspatrimonio.es/339-concierto-de-camara-pasaporte-barroco-de-la-corte-madrilena-a-las-capitales-musicales-de-europa",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-27",
       "externalId": "339"
     }
   ],
   "primarySourceId": "src_reservaspatrimonio_es",
-  "lastVerifiedAt": "2026-12-26"
+  "lastVerifiedAt": "2026-12-27"
 }

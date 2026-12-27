@@ -36,6 +36,14 @@
     },
     {
       "name": "Ricardo Llamas"
+    },
+    {
+      "name": "Pascual Osa",
+      "role": "conductor"
+    },
+    {
+      "name": "Daniel del Pino",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -69,10 +77,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/filarmonia-de-madrid-sinfonia-no9-coral-l-v-beethoven-1",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "filarmonia-de-madrid-sinfonia-no9-coral-l-v-beethoven-1"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

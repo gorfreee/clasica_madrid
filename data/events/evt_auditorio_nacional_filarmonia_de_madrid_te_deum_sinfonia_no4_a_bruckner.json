@@ -26,7 +26,24 @@
       "name": "Rafael Albiñana, Director del Coro"
     },
     {
-      "name": "Parte I"
+      "name": "Pascual Osa",
+      "role": "conductor"
+    },
+    {
+      "name": "Guiomar Cantó",
+      "role": "soloist"
+    },
+    {
+      "name": "Rosanna Cooper",
+      "role": "soloist"
+    },
+    {
+      "name": "Alain Damas",
+      "role": "soloist"
+    },
+    {
+      "name": "Enrique Sánchez",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -56,10 +73,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/filarmonia-de-madrid-te-deum-sinfonia-no4-a-bruckner",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "filarmonia-de-madrid-te-deum-sinfonia-no4-a-bruckner"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

@@ -21,6 +21,10 @@
     },
     {
       "name": "Radovan Vlatkovic"
+    },
+    {
+      "name": "Yi-Chen Lin",
+      "role": "conductor"
     }
   ],
   "composers": [
@@ -31,7 +35,20 @@
       "name": "Richard Strauss"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Obertura Egmont, op. 84",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Concierto para trompa n.º 1, op. 11",
+      "composerName": "Richard Strauss"
+    },
+    {
+      "title": "Sinfonía n.º 5 en do menor, op. 67",
+      "composerName": "Ludwig van Beethoven"
+    }
+  ],
   "eras": [
     "classical",
     "romantic"
@@ -45,10 +62,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/ensayo-general-b-8",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/ensayo-general-b-8/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

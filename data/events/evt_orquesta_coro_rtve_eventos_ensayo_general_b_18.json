@@ -29,7 +29,12 @@
       "name": "Gustav Mahler"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Sinfonía n.º 9",
+      "composerName": "Gustav Mahler"
+    }
+  ],
   "eras": [
     "romantic"
   ],
@@ -42,10 +47,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/ensayo-general-b-18",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/ensayo-general-b-18/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

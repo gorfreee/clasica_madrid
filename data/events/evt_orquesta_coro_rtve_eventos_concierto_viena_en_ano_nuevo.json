@@ -17,7 +17,7 @@
   ],
   "performers": [
     {
-      "name": "Orquesta Kursalon de Viena",
+      "name": "Vienna Salon Orchestra",
       "role": "orchestra"
     },
     {
@@ -122,10 +122,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/concierto-viena-en-ano-nuevo",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/concierto-viena-en-ano-nuevo/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

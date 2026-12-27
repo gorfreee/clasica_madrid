@@ -38,7 +38,28 @@
       "name": "Franz von Suppé"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "El Danubio azul",
+      "composerName": "Johann Strauss II"
+    },
+    {
+      "title": "Voces de primavera",
+      "composerName": "Johann Strauss II"
+    },
+    {
+      "title": "Truenos y relámpagos",
+      "composerName": "Johann Strauss II"
+    },
+    {
+      "title": "Obertura de El murciélago",
+      "composerName": "Johann Strauss II"
+    },
+    {
+      "title": "Marcha Radetzky",
+      "composerName": "Johann Strauss I"
+    }
+  ],
   "eras": [
     "romantic"
   ],
@@ -51,10 +72,10 @@
     {
       "sourceId": "src_culturalcala",
       "url": "https://culturalcala.es/item_event/una-celebracion-de-la-tradicion-vienesa",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "56635"
     }
   ],
   "primarySourceId": "src_culturalcala",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

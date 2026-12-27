@@ -24,7 +24,8 @@
       "role": "conductor"
     },
     {
-      "name": "Estrella Morente"
+      "name": "Estrella Morente",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -44,7 +45,43 @@
       "composerName": "Constancio Hernáez"
     },
     {
-      "title": "Canciones españolas antiguas",
+      "title": "Anda, jaleo",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Los cuatro muleros",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Las tres hojas",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Los mozos de Monléon",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Las morillas de Jaén",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Nana de Sevilla",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Los pelegrinitos",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Zorongo",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Romance de Don Boyso",
+      "composerName": "Federico García Lorca"
+    },
+    {
+      "title": "Los reyes de la baraja",
       "composerName": "Federico García Lorca"
     },
     {
@@ -52,7 +89,55 @@
       "composerName": "Manuel de Falla"
     },
     {
+      "title": "1. Introducción y escena",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "2. En la cueva – La noche",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "3. Canción del amor dolido",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "4. El aparecido (El espectro)",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "5. Danza del terror",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "6. El círculo mágico (Romance del pescador)",
+      "composerName": "Manuel de Falla"
+    },
+    {
       "title": "7. A media noche: los sortilegios",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "8. Danza ritual del fuego",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "9. Escena",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "10. Canción del fuego fatuo",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "11. Pantomima",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "12. Danza del juego de amor",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "13. Final – Las campanas del amanecer",
       "composerName": "Manuel de Falla"
     }
   ],
@@ -68,10 +153,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/atlantida-chamber-orchestra-estrella-morente-el-amor-brujo",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-27",
       "externalId": "atlantida-chamber-orchestra-estrella-morente-el-amor-brujo"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-27"
 }

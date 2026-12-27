@@ -31,6 +31,18 @@
     },
     {
       "name": "Víctor Perea García"
+    },
+    {
+      "name": "Elena Serrano"
+    },
+    {
+      "name": "Carolina Martínez"
+    },
+    {
+      "name": "Diego Neira"
+    },
+    {
+      "name": "Igor Peral"
     }
   ],
   "composers": [
@@ -99,10 +111,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/xxxi-ciclo-musica-de-camara-5",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/xxxi-ciclo-musica-de-camara-5/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

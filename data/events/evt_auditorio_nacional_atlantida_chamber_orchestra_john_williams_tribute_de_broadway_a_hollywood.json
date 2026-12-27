@@ -63,8 +63,7 @@
     }
   ],
   "eras": [
-    "twentieth",
-    "contemporary"
+    "twentieth"
   ],
   "formats": [
     "chamber"
@@ -75,10 +74,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/atlantida-chamber-orchestra-john-williams-tribute-de-broadway-a-hollywood",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-27",
       "externalId": "atlantida-chamber-orchestra-john-williams-tribute-de-broadway-a-hollywood"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-20"
+  "lastVerifiedAt": "2026-12-27"
 }
