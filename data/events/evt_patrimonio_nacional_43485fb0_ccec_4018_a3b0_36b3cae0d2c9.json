@@ -25,13 +25,103 @@
   ],
   "composers": [
     {
-      "name": "Nicolas Gombert"
+      "name": "Matthias Hermann Werrecore"
     },
     {
-      "name": "Josquin des Prez"
+      "name": "Antonio de Cabezón"
+    },
+    {
+      "name": "Enríquez de Valderrábano"
+    },
+    {
+      "name": "Francesco da Milano"
+    },
+    {
+      "name": "Pietro Paolo Borrono"
+    },
+    {
+      "name": "Alonso Mudarra"
+    },
+    {
+      "name": "Luis de Milán"
+    },
+    {
+      "name": "Antonio Valente"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "La Bataglia Taliana (Secunda Pars)",
+      "composerName": "Matthias Hermann Werrecore"
+    },
+    {
+      "title": "La Cara cossa del Berdolin"
+    },
+    {
+      "title": "Au joli bois (Johannes Lupi)",
+      "composerName": "Antonio de Cabezón"
+    },
+    {
+      "title": "Fabordones del primer tono llano",
+      "composerName": "Antonio de Cabezón"
+    },
+    {
+      "title": "Soneto lombardo",
+      "composerName": "Enríquez de Valderrábano"
+    },
+    {
+      "title": "Cuatro diferencias sobre la Pavana",
+      "composerName": "Enríquez de Valderrábano"
+    },
+    {
+      "title": "Tiento de vihuela",
+      "composerName": "Francesco da Milano"
+    },
+    {
+      "title": "Canción glosada Triste départ (Nicolas Gombert)",
+      "composerName": "Antonio de Cabezón"
+    },
+    {
+      "title": "Pavana chiamata la Gombertina",
+      "composerName": "Pietro Paolo Borrono"
+    },
+    {
+      "title": "Conde Claros",
+      "composerName": "Alonso Mudarra"
+    },
+    {
+      "title": "Tiento de vihuela I",
+      "composerName": "Luis de Milán"
+    },
+    {
+      "title": "Fantasia que contrahaze la harpa en la manera de luduvico",
+      "composerName": "Alonso Mudarra"
+    },
+    {
+      "title": "Benedicta es regina caelorum (Josquin Des Prez)",
+      "composerName": "Antonio de Cabezón"
+    },
+    {
+      "title": "Lo Ballo dell’Intorcia",
+      "composerName": "Antonio Valente"
+    },
+    {
+      "title": "Himno Christe redemptor omnium",
+      "composerName": "Antonio de Cabezón"
+    },
+    {
+      "title": "Diferencias sobre el canto de la Dama le demanda",
+      "composerName": "Antonio de Cabezón"
+    },
+    {
+      "title": "Pavana con su glosa",
+      "composerName": "Antonio de Cabezón"
+    },
+    {
+      "title": "Diferencias sobre la Gallarda Milanesa",
+      "composerName": "Antonio de Cabezón"
+    }
+  ],
   "eras": [
     "renaissance"
   ],
@@ -46,10 +136,10 @@
     {
       "sourceId": "src_patrimonio_nacional",
       "url": "https://www.patrimonionacional.es/actualidad/concierto/2026/milano-spagnola-2027-02-06",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "43485fb0-ccec-4018-a3b0-36b3cae0d2c9"
     }
   ],
   "primarySourceId": "src_patrimonio_nacional",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

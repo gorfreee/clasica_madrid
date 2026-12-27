@@ -22,14 +22,65 @@
   ],
   "composers": [
     {
+      "name": "José Lidón"
+    },
+    {
       "name": "Juan Sessé"
     },
     {
+      "name": "José Teixidor"
+    },
+    {
       "name": "José de Nebra"
+    },
+    {
+      "name": "José de Torres"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Intento (en fa mayor)",
+      "composerName": "José Lidón"
+    },
+    {
+      "title": "Fuga IV (en la menor)",
+      "composerName": "Juan Sessé"
+    },
+    {
+      "title": "Sonata de Sesé el Biejo",
+      "composerName": "Juan Sessé"
+    },
+    {
+      "title": "Fuga VI (en sol mayor)",
+      "composerName": "Juan Sessé"
+    },
+    {
+      "title": "Alzar",
+      "composerName": "José Teixidor"
+    },
+    {
+      "title": "Fuga",
+      "composerName": "José Teixidor"
+    },
+    {
+      "title": "Sinfonía en sol menor",
+      "composerName": "José de Nebra"
+    },
+    {
+      "title": "Sonata en fa mayor",
+      "composerName": "José de Nebra"
+    },
+    {
+      "title": "Sinfonía en la menor",
+      "composerName": "José de Nebra"
+    },
+    {
+      "title": "Obra orgánica de medio registro de dos tiples de octavo tono",
+      "composerName": "José de Torres"
+    }
+  ],
   "eras": [
+    "baroque",
     "classical"
   ],
   "formats": [
@@ -43,10 +94,10 @@
     {
       "sourceId": "src_patrimonio_nacional",
       "url": "https://www.patrimonionacional.es/actualidad/concierto/2026/andres-cea-2027-04-29",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "063bf2ba-a0cb-42a6-8856-117a2d9444b2"
     }
   ],
   "primarySourceId": "src_patrimonio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

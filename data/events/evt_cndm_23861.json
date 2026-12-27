@@ -24,7 +24,7 @@
       "name": "Ensemble L'Itinéraire"
     },
     {
-      "name": "Nathalie Forget ondas"
+      "name": "Nathalie Forget"
     }
   ],
   "composers": [
@@ -57,7 +57,7 @@
     },
     {
       "title": "Obra a determinar, para flauta, viola y violonchelo * (2027)",
-      "composerName": "Tobias Feierabend"
+      "composerName": "Pablo Andrés"
     },
     {
       "title": "Obra a determinar, para ensemble *1 (2027)",
@@ -65,11 +65,15 @@
     },
     {
       "title": "Obra a determinar, para ondas Martenot y tres instrumentos * (2027)",
-      "composerName": "Matías Rosales"
+      "composerName": "Imsu Choi"
     },
     {
       "title": "Obra a determinar, para ondas Martenot y ensemble * (2027)",
       "composerName": "Tristan Murail"
+    },
+    {
+      "title": "Notturno II (2019)",
+      "composerName": "Núria Giménez-Comas"
     },
     {
       "title": "Gran cadenza (2018)",
@@ -89,10 +93,10 @@
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/23861",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "23861"
     }
   ],
   "primarySourceId": "src_cndm",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

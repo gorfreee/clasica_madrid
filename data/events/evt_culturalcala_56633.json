@@ -17,13 +17,24 @@
   ],
   "performers": [
     {
-      "name": "Philip Roy Santiago"
+      "name": "Philip Roy Santiago",
+      "role": "other"
     },
     {
-      "name": "Cristina Castro"
+      "name": "Cristina Castro",
+      "role": "other"
     },
     {
-      "name": "Rosalía Juarranz"
+      "name": "Rosalía Juarranz",
+      "role": "other"
+    },
+    {
+      "name": "Celia Juárez",
+      "role": "other"
+    },
+    {
+      "name": "Clara Juarranz",
+      "role": "other"
     }
   ],
   "composers": [
@@ -31,7 +42,12 @@
       "name": "Serguéi Prokófiev"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Pedro y el lobo",
+      "composerName": "Serguéi Prokófiev"
+    }
+  ],
   "eras": [
     "twentieth"
   ],
@@ -44,10 +60,10 @@
     {
       "sourceId": "src_culturalcala",
       "url": "https://culturalcala.es/item_event/pedro-y-el-lobo",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "56633"
     }
   ],
   "primarySourceId": "src_culturalcala",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

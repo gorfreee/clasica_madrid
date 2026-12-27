@@ -28,7 +28,7 @@
     },
     {
       "name": "José Luis Basso",
-      "role": "conductor"
+      "role": "other"
     },
     {
       "name": "Coro y Orquesta Titulares del Teatro Real"
@@ -48,7 +48,64 @@
       "name": "Ruggero Leoncavallo"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Le Roi de Lahore: Obertura",
+      "composerName": "Jules Massenet"
+    },
+    {
+      "title": "Hérodiade: «Celui dont la parole efface toute peine…. Il est doux, il est bon»",
+      "composerName": "Jules Massenet"
+    },
+    {
+      "title": "Le Cid: «De cet affreux combat… Pleurez, mes yeux»",
+      "composerName": "Jules Massenet"
+    },
+    {
+      "title": "Sapho: «Ce gens que je connais… Pendant un an je fus ta femme»",
+      "composerName": "Jules Massenet"
+    },
+    {
+      "title": "Sapho: Preludio (Acto V)",
+      "composerName": "Jules Massenet"
+    },
+    {
+      "title": "Manon: «Allons! Il le faut… Adieu, notre petite table»",
+      "composerName": "Jules Massenet"
+    },
+    {
+      "title": "Manon: «Je suis seul… Ah! Fuyez, douce image»",
+      "composerName": "Jules Massenet"
+    },
+    {
+      "title": "Manon: «Toi! Vous!» (Dúo de Saint-Sulpice)",
+      "composerName": "Jules Massenet"
+    },
+    {
+      "title": "Le Villi: «La tregenda»",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "Edgar: «Addio, addio mio dolce amor»",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "Lodoletta: «Ah, il suo nome… Flammen, perdonami»",
+      "composerName": "Pietro Mascagni"
+    },
+    {
+      "title": "Zazà: «Angioletto, il tuo nome?»",
+      "composerName": "Ruggero Leoncavallo"
+    },
+    {
+      "title": "Guglielmo Ratcliff: Intermezzo («Il sogno»)",
+      "composerName": "Pietro Mascagni"
+    },
+    {
+      "title": "Suor Angelica: Finale",
+      "composerName": "Giacomo Puccini"
+    }
+  ],
   "eras": [
     "romantic"
   ],
@@ -63,10 +120,10 @@
     {
       "sourceId": "src_teatro_real",
       "url": "https://www.teatroreal.es/es/espectaculo/ermonela-jaho",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "ermonela-jaho"
     }
   ],
   "primarySourceId": "src_teatro_real",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

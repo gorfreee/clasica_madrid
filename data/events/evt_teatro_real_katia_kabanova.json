@@ -64,7 +64,7 @@
     },
     {
       "name": "José Luis Basso",
-      "role": "conductor"
+      "role": "other"
     },
     {
       "name": "Coro y Orquesta Titulares del Teatro Real",
@@ -106,7 +106,12 @@
       "name": "Leoš Janáček"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Katia Kabanová",
+      "composerName": "Leoš Janáček"
+    }
+  ],
   "eras": [
     "twentieth"
   ],
@@ -121,10 +126,10 @@
     {
       "sourceId": "src_teatro_real",
       "url": "https://www.teatroreal.es/es/espectaculo/katia-kabanova",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "katia-kabanova"
     }
   ],
   "primarySourceId": "src_teatro_real",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

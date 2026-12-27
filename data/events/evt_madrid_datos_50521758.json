@@ -15,7 +15,12 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Miguel Ángel Villalba García",
+      "role": "soloist"
+    }
+  ],
   "composers": [
     {
       "name": "Miguel Ángel Villalba García"
@@ -45,10 +50,10 @@
     {
       "sourceId": "src_ayuntamiento_madrid",
       "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=c30c0a0e85892a10VgnVCM200000f921e388RCRD",
-      "checkedAt": "2026-12-25",
+      "checkedAt": "2026-12-27",
       "externalId": "50521758"
     }
   ],
   "primarySourceId": "src_ayuntamiento_madrid",
-  "lastVerifiedAt": "2026-12-25"
+  "lastVerifiedAt": "2026-12-27"
 }

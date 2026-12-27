@@ -37,6 +37,46 @@
     {
       "name": "Alberto Miguélez Rouco",
       "role": "conductor"
+    },
+    {
+      "name": "Amelia Ochandiano",
+      "role": "other"
+    },
+    {
+      "name": "Tamara Banješevié",
+      "role": "soloist"
+    },
+    {
+      "name": "Natalie Pérez",
+      "role": "soloist"
+    },
+    {
+      "name": "María José Moreno",
+      "role": "soloist"
+    },
+    {
+      "name": "Iria Goti",
+      "role": "soloist"
+    },
+    {
+      "name": "Judith Subirana",
+      "role": "soloist"
+    },
+    {
+      "name": "Carol García",
+      "role": "soloist"
+    },
+    {
+      "name": "Los Elementos",
+      "role": "ensemble"
+    },
+    {
+      "name": "Coro Titular del Teatro de La Zarzuela",
+      "role": "choir"
+    },
+    {
+      "name": "Antonio Fauró",
+      "role": "other"
     }
   ],
   "composers": [
@@ -44,7 +84,12 @@
       "name": "José de Nebra"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Venus y Adonis",
+      "composerName": "José de Nebra"
+    }
+  ],
   "eras": [
     "baroque"
   ],
@@ -58,10 +103,10 @@
     {
       "sourceId": "src_teatro_zarzuela",
       "url": "https://teatrodelazarzuela.inaem.gob.es/es/temporada/lirica-2026-2027/venus-y-adonis",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "/es/temporada/lirica-2026-2027/venus-y-adonis"
     }
   ],
   "primarySourceId": "src_teatro_zarzuela",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

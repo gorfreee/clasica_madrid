@@ -89,8 +89,64 @@
   ],
   "performers": [
     {
-      "name": "José Miguel Pérez-Sierra/ Julio César Picos",
+      "name": "José Miguel Pérez-Sierra",
       "role": "conductor"
+    },
+    {
+      "name": "Julio César Picos",
+      "role": "conductor"
+    },
+    {
+      "name": "Christof Loy",
+      "role": "other"
+    },
+    {
+      "name": "David Oller",
+      "role": "soloist"
+    },
+    {
+      "name": "Carlos Reynoso",
+      "role": "soloist"
+    },
+    {
+      "name": "Carmen Artaza",
+      "role": "soloist"
+    },
+    {
+      "name": "Montserrat Seró",
+      "role": "soloist"
+    },
+    {
+      "name": "Cristina Toledo",
+      "role": "soloist"
+    },
+    {
+      "name": "Sofía Esparza",
+      "role": "soloist"
+    },
+    {
+      "name": "Santiago Sánchez",
+      "role": "soloist"
+    },
+    {
+      "name": "César Arrieta",
+      "role": "soloist"
+    },
+    {
+      "name": "Alejandro Baliñas",
+      "role": "soloist"
+    },
+    {
+      "name": "Orquesta de la Comunidad de Madrid",
+      "role": "orchestra"
+    },
+    {
+      "name": "Coro Titular del Teatro de La Zarzuela",
+      "role": "choir"
+    },
+    {
+      "name": "Antonio Fauró",
+      "role": "other"
     }
   ],
   "composers": [
@@ -98,7 +154,12 @@
       "name": "Francisco Asenjo Barbieri"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "El barberillo de Lavapiés",
+      "composerName": "Francisco Asenjo Barbieri"
+    }
+  ],
   "eras": [
     "romantic"
   ],
@@ -111,10 +172,10 @@
     {
       "sourceId": "src_teatro_zarzuela",
       "url": "https://teatrodelazarzuela.inaem.gob.es/es/temporada/lirica-2026-2027/el-barbarillo-de-lavapies",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "/es/temporada/lirica-2026-2027/el-barbarillo-de-lavapies"
     }
   ],
   "primarySourceId": "src_teatro_zarzuela",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

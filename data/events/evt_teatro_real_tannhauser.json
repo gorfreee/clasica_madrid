@@ -82,7 +82,7 @@
     },
     {
       "name": "José Luis Basso",
-      "role": "conductor"
+      "role": "other"
     },
     {
       "name": "Coro y Orquesta Titulares del Teatro Real",
@@ -139,7 +139,12 @@
       "name": "Richard Wagner"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Tannhäuser",
+      "composerName": "Richard Wagner"
+    }
+  ],
   "eras": [
     "romantic"
   ],
@@ -154,10 +159,10 @@
     {
       "sourceId": "src_teatro_real",
       "url": "https://www.teatroreal.es/es/espectaculo/tannhauser",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "tannhauser"
     }
   ],
   "primarySourceId": "src_teatro_real",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

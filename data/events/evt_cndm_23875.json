@@ -4,7 +4,7 @@
   "slug": "pedro-mateo-guitarra",
   "title": "Pedro Mateo, guitarra",
   "status": "scheduled",
-  "venueId": "ven_ateneo_madrid",
+  "venueId": "ven_ateneo_madrid_catedra_mayor",
   "organizerIds": [],
   "seriesId": null,
   "occurrences": [
@@ -102,10 +102,10 @@
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/23875",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-27",
       "externalId": "23875"
     }
   ],
   "primarySourceId": "src_cndm",
-  "lastVerifiedAt": "2026-12-24"
+  "lastVerifiedAt": "2026-12-27"
 }

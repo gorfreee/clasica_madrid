@@ -35,22 +35,58 @@
       "role": "other"
     }
   ],
-  "composers": [],
+  "composers": [
+    {
+      "name": "Johann Strauss II"
+    },
+    {
+      "name": "Johann Strauss I"
+    },
+    {
+      "name": "Josef Strauss"
+    },
+    {
+      "name": "Carl Michael Ziehrer"
+    }
+  ],
   "works": [
     {
-      "title": "Wiener Blut"
+      "title": "Wiener Blut (Sangre vienesa), op. 354",
+      "composerName": "Johann Strauss II"
     },
     {
-      "title": "Sperl-Polka"
+      "title": "Sperl Polka, op. 133",
+      "composerName": "Johann Strauss I"
     },
     {
-      "title": "Sehnsuchtswalzer"
+      "title": "Fledermaus Quadrille, op. 363",
+      "composerName": "Johann Strauss II"
     },
     {
-      "title": "Damen-Souvenir-Polka"
+      "title": "Frauenherz (Corazón de mujer), op. 166",
+      "composerName": "Josef Strauss"
     },
     {
-      "title": "El Danubio azul"
+      "title": "An der schönen blauen Donau (El Danubio azul), op. 314",
+      "composerName": "Johann Strauss II"
+    },
+    {
+      "title": "Kaiser Walzer (El vals del emperador), op. 437",
+      "composerName": "Johann Strauss II"
+    },
+    {
+      "title": "Damen Souvenir Polka, op. 236"
+    },
+    {
+      "title": "Fächer Polonaise (Polonesa del abanico), op. 525",
+      "composerName": "Carl Michael Ziehrer"
+    },
+    {
+      "title": "Sehnsucht Polka Mazur (Nostalgia), op. 22",
+      "composerName": "Josef Strauss"
+    },
+    {
+      "title": "Marcha Radetzky, op. 228"
     }
   ],
   "eras": [
@@ -66,10 +102,10 @@
     {
       "sourceId": "src_teatro_real",
       "url": "https://www.teatroreal.es/es/espectaculo/pequeno-concierto-ano-nuevo",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-27",
       "externalId": "pequeno-concierto-ano-nuevo"
     }
   ],
   "primarySourceId": "src_teatro_real",
-  "lastVerifiedAt": "2026-12-24"
+  "lastVerifiedAt": "2026-12-27"
 }

@@ -81,7 +81,7 @@
     },
     {
       "title": "Tres canciones * (2027)",
-      "composerName": "Claude Debussy"
+      "composerName": "Miguel Huertas-Camacho"
     },
     {
       "title": "Hoy la tierra y los cielos me sonríen , n.º 1",
@@ -101,11 +101,11 @@
     },
     {
       "title": "Dos canciones de juventud (1959)",
-      "composerName": "Frederic Mompou"
+      "composerName": "Antón García Abril"
     },
     {
       "title": "Canciones para niños (1953)",
-      "composerName": "Frederic Mompou"
+      "composerName": "Xavier Montsalvatge"
     }
   ],
   "eras": [
@@ -122,16 +122,16 @@
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/23798",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "23798"
     },
     {
       "sourceId": "src_teatro_zarzuela",
       "url": "https://teatrodelazarzuela.inaem.gob.es/es/temporada/ciclo-de-lied-2026-2027/jose-antonio-lopez",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "/es/temporada/ciclo-de-lied-2026-2027/jose-antonio-lopez"
     }
   ],
   "primarySourceId": "src_cndm",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

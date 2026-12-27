@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_patrimonio_nacional_0b818c27_0ac2_4405_9ee1_d9b9f5fd8aa9",
   "slug": "saskia-roures-y-francisco-gil",
-  "title": "Saskia Roures y Francisco Gil",
+  "title": "Miscelánea XVIII - 21",
   "status": "scheduled",
   "venueId": "ven_palacio_real_madrid_capilla_real",
   "organizerIds": [],
@@ -25,30 +25,73 @@
   ],
   "composers": [
     {
-      "name": "Allegretto Moderato"
+      "name": "Isabel Prota y Carmena"
+    },
+    {
+      "name": "Daniel Ortiz"
+    },
+    {
+      "name": "Valentín de Zubiaurre"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Ofertorio en fa mayor para corno inglés y órgano, 1886",
+      "composerName": "Isabel Prota y Carmena"
+    },
+    {
+      "title": "Ofertorio en re menor para corno inglés y órgano, 1885",
+      "composerName": "Isabel Prota y Carmena"
+    },
+    {
+      "title": "Andante con variaciones, op. 13, 1873",
+      "composerName": "Isabel Prota y Carmena"
+    },
+    {
+      "title": "Ave María, 1885",
+      "composerName": "Daniel Ortiz"
+    },
+    {
+      "title": "Marcha Ofertorio o Entrada de Procesión, 1861/68",
+      "composerName": "Valentín de Zubiaurre"
+    },
+    {
+      "title": "Ofertorio: tema variado en do menor para corno inglés y órgano, 1886",
+      "composerName": "Isabel Prota y Carmena"
+    },
+    {
+      "title": "Ofertorio en la menor para corno inglés y órgano, 1886",
+      "composerName": "Isabel Prota y Carmena"
+    },
+    {
+      "title": "Andante o Sonatina, 1867",
+      "composerName": "Valentín de Zubiaurre"
+    },
+    {
+      "title": "Gran Solo de Concierto, 1868",
+      "composerName": "Daniel Ortiz"
+    }
+  ],
   "eras": [],
   "formats": [
     "organ"
   ],
   "kind": "alternative",
-  "access": "unknown",
+  "access": "paid",
   "citations": [
     {
       "sourceId": "src_patrimonio_nacional",
       "url": "https://www.patrimonionacional.es/actualidad/concierto/2026/saskia-roures-y-francisco-gil-2027-01-28",
-      "checkedAt": "2026-11-01",
+      "checkedAt": "2026-12-27",
       "externalId": "0b818c27-0ac2-4405-9ee1-d9b9f5fd8aa9"
     },
     {
       "sourceId": "src_patrimonio_nacional",
       "url": "https://www.patrimonionacional.es/actualidad/concierto/2026/miscelanea-xviii-21-2027-01-28",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "0b818c27-0ac2-4405-9ee1-d9b9f5fd8aa9"
     }
   ],
   "primarySourceId": "src_patrimonio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

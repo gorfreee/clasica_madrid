@@ -28,10 +28,89 @@
   ],
   "composers": [
     {
+      "name": "Juan Hidalgo de Polanco"
+    },
+    {
+      "name": "Sebastián Durón"
+    },
+    {
+      "name": "José Marín"
+    },
+    {
+      "name": "Juan del Vado"
+    },
+    {
+      "name": "Clemente Imaña"
+    },
+    {
+      "name": "Lucas Ruiz de Ribayaz"
+    },
+    {
+      "name": "Antonio de Literes"
+    },
+    {
       "name": "Giacomo Facco"
+    },
+    {
+      "name": "Francisco Hernández y Llana"
+    },
+    {
+      "name": "Manuel Ferreira"
+    },
+    {
+      "name": "José de Torres"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Pues adoro una oblea",
+      "composerName": "Juan Hidalgo de Polanco"
+    },
+    {
+      "title": "¿Qué es esto, alevoso, traidor Cupidillo?",
+      "composerName": "Sebastián Durón"
+    },
+    {
+      "title": "Ojos, pues me desdeñáis",
+      "composerName": "José Marín"
+    },
+    {
+      "title": "Rueda de la fortuna ínfima / Rueda de la fortuna sublime",
+      "composerName": "Juan del Vado"
+    },
+    {
+      "title": "Ay, que me gano",
+      "composerName": "Clemente Imaña"
+    },
+    {
+      "title": "Sosieguen, descansen",
+      "composerName": "Sebastián Durón"
+    },
+    {
+      "title": "Españoletas",
+      "composerName": "Lucas Ruiz de Ribayaz"
+    },
+    {
+      "title": "Risueña el Aurora",
+      "composerName": "Antonio de Literes"
+    },
+    {
+      "title": "Sinfonia a violoncello solo en Do Mayor",
+      "composerName": "Giacomo Facco"
+    },
+    {
+      "title": "Desde el cóncavo duro",
+      "composerName": "Francisco Hernández y Llana"
+    },
+    {
+      "title": "Huye con ella",
+      "composerName": "Manuel Ferreira"
+    },
+    {
+      "title": "Sobre las ondas azules",
+      "composerName": "José de Torres"
+    }
+  ],
   "eras": [
     "baroque"
   ],
@@ -44,10 +123,10 @@
     {
       "sourceId": "src_patrimonio_nacional",
       "url": "https://www.patrimonionacional.es/actualidad/concierto/2026/de-hondas-raices-y-vientos-ajenos-2027-04-17",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "e643eb86-ff2e-4692-82df-c1a10097a208"
     }
   ],
   "primarySourceId": "src_patrimonio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

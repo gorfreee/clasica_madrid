@@ -85,6 +85,82 @@
     {
       "name": "Jordi Bernàcer",
       "role": "conductor"
+    },
+    {
+      "name": "Mario Gas",
+      "role": "other"
+    },
+    {
+      "name": "Juan Jesús Rodríguez",
+      "role": "soloist"
+    },
+    {
+      "name": "Javier Franco",
+      "role": "soloist"
+    },
+    {
+      "name": "Borja Quiza",
+      "role": "soloist"
+    },
+    {
+      "name": "Maite Alberola",
+      "role": "soloist"
+    },
+    {
+      "name": "Maribel Ortega",
+      "role": "soloist"
+    },
+    {
+      "name": "Amparo Navarro",
+      "role": "soloist"
+    },
+    {
+      "name": "Vicenç Esteve",
+      "role": "soloist"
+    },
+    {
+      "name": "Alejandro del Cerro",
+      "role": "soloist"
+    },
+    {
+      "name": "Zayra Ruiz",
+      "role": "soloist"
+    },
+    {
+      "name": "Sara Bañeras",
+      "role": "soloist"
+    },
+    {
+      "name": "Belén Herrero",
+      "role": "soloist"
+    },
+    {
+      "name": "Laura Pulido",
+      "role": "soloist"
+    },
+    {
+      "name": "Júlia Cervera Marsó",
+      "role": "soloist"
+    },
+    {
+      "name": "Yulietta Quevedo",
+      "role": "soloist"
+    },
+    {
+      "name": "Alicia Moreno Royo",
+      "role": "soloist"
+    },
+    {
+      "name": "Orquesta de la Comunidad de Madrid",
+      "role": "orchestra"
+    },
+    {
+      "name": "Coro Titular del Teatro de La Zarzuela",
+      "role": "choir"
+    },
+    {
+      "name": "Antonio Fauró",
+      "role": "other"
     }
   ],
   "composers": [
@@ -92,7 +168,12 @@
       "name": "Jacinto Guerrero"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Los gavilanes",
+      "composerName": "Jacinto Guerrero"
+    }
+  ],
   "eras": [
     "twentieth"
   ],
@@ -105,10 +186,10 @@
     {
       "sourceId": "src_teatro_zarzuela",
       "url": "https://teatrodelazarzuela.inaem.gob.es/es/temporada/lirica-2026-2027/los-gavilanes",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "/es/temporada/lirica-2026-2027/los-gavilanes"
     }
   ],
   "primarySourceId": "src_teatro_zarzuela",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }
