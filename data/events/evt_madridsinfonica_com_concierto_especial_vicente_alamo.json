@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madridsinfonica_com_concierto_especial_vicente_alamo",
+  "slug": "alamo-concerto-concierto-especial-vicente-alamo",
+  "title": "Álamo Concerto — Concierto especial Vicente Álamo",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_nacional_sala_camara",
+  "organizerIds": [
+    "org_madrid_sinfonica_msda"
+  ],
+  "seriesId": "ser_madrid_sinfonica_temporada_2026_2027",
+  "occurrences": [
+    {
+      "id": "occ_madridsinfonica_com_concierto_especial_vicente_alamo_01",
+      "date": "2027-04-11",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Madrid Sinfónica MSDA",
+      "role": "orchestra"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Vicente Álamo"
+    }
+  ],
+  "works": [
+    {
+      "title": "Concierto para piano y orquesta n.º 1 «Persephone»",
+      "composerName": "Vicente Álamo"
+    },
+    {
+      "title": "Suite n.º 2",
+      "composerName": "Vicente Álamo"
+    }
+  ],
+  "eras": [
+    "contemporary"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_madridsinfonica_com",
+      "url": "https://madridsinfonica.com/evento/concierto-especial-vicente-alamo",
+      "checkedAt": "2026-12-27"
+    }
+  ],
+  "primarySourceId": "src_madridsinfonica_com",
+  "lastVerifiedAt": "2026-12-27"
+}

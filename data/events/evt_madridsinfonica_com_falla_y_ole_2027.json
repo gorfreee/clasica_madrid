@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madridsinfonica_com_falla_y_ole_2027",
+  "slug": "falla-y-ole",
+  "title": "Falla y Olé",
+  "status": "scheduled",
+  "venueId": "ven_teatro_albeniz",
+  "organizerIds": [
+    "org_madrid_sinfonica_msda",
+    "org_inverfest"
+  ],
+  "seriesId": "ser_inverfest_2027",
+  "occurrences": [
+    {
+      "id": "occ_madridsinfonica_com_falla_y_ole_2027_01",
+      "date": "2027-02-07",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Madrid Sinfónica MSDA",
+      "role": "orchestra"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Georges Bizet"
+    },
+    {
+      "name": "Manuel de Falla"
+    },
+    {
+      "name": "Antonio Álvarez Alonso"
+    },
+    {
+      "name": "Enrique Granados"
+    },
+    {
+      "name": "Pascual Marquina"
+    },
+    {
+      "name": "Manuel Penella"
+    },
+    {
+      "name": "Santiago Lope"
+    },
+    {
+      "name": "Gerónimo Giménez"
+    }
+  ],
+  "works": [
+    {
+      "title": "Obertura (título no especificado)",
+      "composerName": "Georges Bizet"
+    },
+    {
+      "title": "El amor brujo (versión de 1925)",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "Suspiros de España",
+      "composerName": "Antonio Álvarez Alonso"
+    },
+    {
+      "title": "Intermedio de Goyescas",
+      "composerName": "Enrique Granados"
+    },
+    {
+      "title": "España cañí",
+      "composerName": "Pascual Marquina"
+    },
+    {
+      "title": "El gato montés",
+      "composerName": "Manuel Penella"
+    },
+    {
+      "title": "Gallito",
+      "composerName": "Santiago Lope"
+    },
+    {
+      "title": "Gerona",
+      "composerName": "Santiago Lope"
+    },
+    {
+      "title": "Danza española de La vida breve",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "Intermedio de La boda de Luis Alonso",
+      "composerName": "Gerónimo Giménez"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_madridsinfonica_com",
+      "url": "https://madridsinfonica.com/evento/falla-y-ole-2027",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "sourceId": "src_inverfest_com",
+      "url": "https://inverfest.com/conciertos/falla-y-ole-2027-02-07/",
+      "checkedAt": "2026-12-27"
+    }
+  ],
+  "primarySourceId": "src_madridsinfonica_com",
+  "lastVerifiedAt": "2026-12-27"
+}

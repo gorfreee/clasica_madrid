@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madridsinfonica_com_concierto_extraordinaro_v_aniversario",
+  "slug": "resurreccion-v-aniversario-de-madrid-sinfonica",
+  "title": "Resurrección — V aniversario de Madrid Sinfónica",
+  "status": "scheduled",
+  "venueId": "ven_auditorio_nacional_sala_sinfonica",
+  "organizerIds": [
+    "org_madrid_sinfonica_msda"
+  ],
+  "seriesId": "ser_madrid_sinfonica_temporada_2026_2027",
+  "occurrences": [
+    {
+      "id": "occ_madridsinfonica_com_concierto_extraordinaro_v_aniversario_01",
+      "date": "2027-04-25",
+      "time": null,
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Madrid Sinfónica MSDA",
+      "role": "orchestra"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Gustav Mahler"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sinfonía n.º 2 «Resurrección»",
+      "composerName": "Gustav Mahler"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "symphonic",
+    "choral"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_madridsinfonica_com",
+      "url": "https://madridsinfonica.com/evento/concierto-extraordinaro-v-aniversario",
+      "checkedAt": "2026-12-27"
+    }
+  ],
+  "primarySourceId": "src_madridsinfonica_com",
+  "lastVerifiedAt": "2026-12-27"
+}

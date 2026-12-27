@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_inverfest_com_amancio_prada_2027_01_31",
+  "slug": "amancio-prada-cantico-espiritual-50-aniversario",
+  "title": "Amancio Prada — Cántico espiritual (50.º aniversario)",
+  "status": "scheduled",
+  "venueId": "ven_teatro_albeniz",
+  "organizerIds": [
+    "org_inverfest"
+  ],
+  "seriesId": "ser_inverfest_2027",
+  "occurrences": [
+    {
+      "id": "occ_inverfest_com_amancio_prada_2027_01_31_01",
+      "date": "2027-01-31",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Amancio Prada",
+      "role": "soloist"
+    },
+    {
+      "name": "Juan Luis Gallego",
+      "role": "soloist"
+    },
+    {
+      "name": "Rafael Domínguez",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Amancio Prada"
+    }
+  ],
+  "works": [
+    {
+      "title": "Cántico espiritual de san Juan de la Cruz (versión original de 1977)",
+      "composerName": "Amancio Prada"
+    }
+  ],
+  "eras": [
+    "contemporary"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "established",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_inverfest_com",
+      "url": "https://inverfest.com/conciertos/amancio-prada-2027-01-31/",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "sourceId": "src_amancioprada_com",
+      "url": "https://amancioprada.com/madrid-31-de-enero-2027/",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "sourceId": "src_thinkingup_live",
+      "url": "https://thinkingup.live/cantico/",
+      "checkedAt": "2026-12-27"
+    }
+  ],
+  "primarySourceId": "src_inverfest_com",
+  "lastVerifiedAt": "2026-12-27"
+}
