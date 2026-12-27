@@ -38,7 +38,20 @@
       "name": "Ígor Stravinski"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Serenade for winds",
+      "composerName": "Richard Strauss"
+    },
+    {
+      "title": "Concierto para piano y orquesta en sol mayor",
+      "composerName": "Maurice Ravel"
+    },
+    {
+      "title": "La consagración de la primavera",
+      "composerName": "Ígor Stravinski"
+    }
+  ],
   "eras": [
     "romantic",
     "twentieth"
@@ -52,10 +65,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/ensayo-general-a-9",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/ensayo-general-a-9/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

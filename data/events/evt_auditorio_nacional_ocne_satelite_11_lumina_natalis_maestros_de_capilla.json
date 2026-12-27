@@ -47,7 +47,7 @@
       "name": "Rebeca Cardiel"
     },
     {
-      "name": "Beatriz Oleaga"
+      "name": "Lola Bosom"
     },
     {
       "name": "Ariel Hernández"
@@ -87,10 +87,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/ocne-satelite-11-lumina-natalis-maestros-de-capilla",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "ocne-satelite-11-lumina-natalis-maestros-de-capilla"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

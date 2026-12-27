@@ -21,6 +21,33 @@
     },
     {
       "name": "Sofía Alegre"
+    },
+    {
+      "name": "Carmen Gurriarán"
+    },
+    {
+      "name": "Agnieszka Grzywacz"
+    },
+    {
+      "name": "Rosa de Segovia"
+    },
+    {
+      "name": "Marta de Andrés"
+    },
+    {
+      "name": "Pilar Pujol"
+    },
+    {
+      "name": "Helia Martínez"
+    },
+    {
+      "name": "Marta Bornaechea"
+    },
+    {
+      "name": "Nuria Llopis"
+    },
+    {
+      "name": "Joan Castelló"
     }
   ],
   "composers": [
@@ -36,6 +63,7 @@
   ],
   "works": [],
   "eras": [
+    "renaissance",
     "twentieth"
   ],
   "formats": [
@@ -48,10 +76,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/ocne-satelite-10-contrastes-polifonia-espanola-para-voces-blancas",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "ocne-satelite-10-contrastes-polifonia-espanola-para-voces-blancas"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

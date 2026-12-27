@@ -22,6 +22,14 @@
     },
     {
       "name": "Sarah Defrise"
+    },
+    {
+      "name": "Ensemble Sonido Extremo",
+      "role": "ensemble"
+    },
+    {
+      "name": "Vertixe Sonora Ensemble",
+      "role": "ensemble"
     }
   ],
   "composers": [
@@ -54,10 +62,10 @@
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/23856",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "23856"
     }
   ],
   "primarySourceId": "src_cndm",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

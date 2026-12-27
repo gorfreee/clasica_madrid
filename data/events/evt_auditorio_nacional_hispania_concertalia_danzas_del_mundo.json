@@ -23,7 +23,12 @@
       "name": "Miembros de la Orquesta Filarmónica de Viena"
     },
     {
-      "name": "Serena Sáenz"
+      "name": "Serena Sáenz",
+      "role": "soloist"
+    },
+    {
+      "name": "Shkëlzen Doli",
+      "role": "conductor"
     }
   ],
   "composers": [
@@ -120,7 +125,9 @@
     }
   ],
   "eras": [
-    "romantic"
+    "classical",
+    "romantic",
+    "twentieth"
   ],
   "formats": [
     "symphonic"
@@ -131,10 +138,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/hispania-concertalia-danzas-del-mundo",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "hispania-concertalia-danzas-del-mundo"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

@@ -35,7 +35,12 @@
       "name": "Gustav Mahler"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Sinfonía n.º 7 en mi menor",
+      "composerName": "Gustav Mahler"
+    }
+  ],
   "eras": [
     "romantic"
   ],
@@ -48,10 +53,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/concierto-sinfonico-b-12",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/concierto-sinfonico-b-12/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

@@ -38,22 +38,69 @@
       "name": "Antón García Abril"
     },
     {
+      "name": "Miquel Ortega"
+    },
+    {
+      "name": "Pablo Sorozábal"
+    },
+    {
       "name": "Ruperto Chapí"
     },
     {
       "name": "Manuel de Falla"
     },
     {
-      "name": "Joaquín Turina"
+      "name": "Andrea Casarrubios"
     },
     {
-      "name": "Pablo Sorozábal"
+      "name": "Juan Durán Alonso"
+    },
+    {
+      "name": "Joaquín Turina"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Preludio de La verbena de la Paloma",
+      "composerName": "Tomás Bretón"
+    },
+    {
+      "title": "Selección de Canciones xacobeas",
+      "composerName": "Antón García Abril"
+    },
+    {
+      "title": "Tríptic Papasseit",
+      "composerName": "Miquel Ortega"
+    },
+    {
+      "title": "Selección de siete canciones vascas",
+      "composerName": "Pablo Sorozábal"
+    },
+    {
+      "title": "Preludio de La revoltosa",
+      "composerName": "Ruperto Chapí"
+    },
+    {
+      "title": "Siete canciones populares",
+      "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "Afilador",
+      "composerName": "Andrea Casarrubios"
+    },
+    {
+      "title": "Lela / Cántiga de Marín",
+      "composerName": "Juan Durán Alonso"
+    },
+    {
+      "title": "La procesión del Rocío",
+      "composerName": "Joaquín Turina"
+    }
+  ],
   "eras": [
     "romantic",
-    "twentieth"
+    "twentieth",
+    "contemporary"
   ],
   "formats": [
     "symphonic",
@@ -66,10 +113,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/jovenes-musicos-iii",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/jovenes-musicos-iii/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

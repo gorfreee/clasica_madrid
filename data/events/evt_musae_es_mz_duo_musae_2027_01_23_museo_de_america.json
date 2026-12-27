@@ -25,6 +25,9 @@
   ],
   "composers": [
     {
+      "name": "Pastoreta Ypeché"
+    },
+    {
       "name": "George Gershwin"
     },
     {
@@ -60,9 +63,9 @@
     {
       "sourceId": "src_musae_es",
       "url": "https://www.musae.es/programacion.html",
-      "checkedAt": "2026-10-08"
+      "checkedAt": "2026-12-27"
     }
   ],
   "primarySourceId": "src_musae_es",
-  "lastVerifiedAt": "2026-10-08"
+  "lastVerifiedAt": "2026-12-27"
 }

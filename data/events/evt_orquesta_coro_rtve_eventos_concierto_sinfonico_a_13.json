@@ -30,7 +30,8 @@
       "role": "conductor"
     },
     {
-      "name": "Francisco Fullana"
+      "name": "Francisco Fullana",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -44,7 +45,20 @@
       "name": "Béla Bartók"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Miroirs: IV. Alborada del gracioso",
+      "composerName": "Maurice Ravel"
+    },
+    {
+      "title": "Fandango",
+      "composerName": "Arturo Márquez"
+    },
+    {
+      "title": "Concierto para orquesta, Sz. 116",
+      "composerName": "Béla Bartók"
+    }
+  ],
   "eras": [
     "twentieth"
   ],
@@ -57,10 +71,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/concierto-sinfonico-a-13",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/concierto-sinfonico-a-13/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

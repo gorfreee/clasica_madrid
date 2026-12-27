@@ -67,6 +67,10 @@
     {
       "name": "Julia Cruz",
       "role": "conductor"
+    },
+    {
+      "name": "Joven Orquesta Nacional de España (JONDE)",
+      "role": "orchestra"
     }
   ],
   "composers": [
@@ -74,7 +78,12 @@
       "name": "Manuel Fernández Caballero"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "El dúo de «La africana»",
+      "composerName": "Manuel Fernández Caballero"
+    }
+  ],
   "eras": [
     "romantic"
   ],
@@ -82,15 +91,15 @@
     "zarzuela"
   ],
   "kind": "established",
-  "access": "unknown",
+  "access": "paid",
   "citations": [
     {
       "sourceId": "src_teatro_zarzuela",
       "url": "https://teatrodelazarzuela.inaem.gob.es/es/temporada/nuevos-publicos-2026-2027/el-duo-de-la-africana-escolares",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "/es/temporada/nuevos-publicos-2026-2027/el-duo-de-la-africana-escolares"
     }
   ],
   "primarySourceId": "src_teatro_zarzuela",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

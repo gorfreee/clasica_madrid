@@ -17,16 +17,33 @@
   ],
   "performers": [
     {
+      "name": "Orquesta Filarmonía",
+      "role": "orchestra"
+    },
+    {
+      "name": "Coro Filarmonía",
+      "role": "choir"
+    },
+    {
+      "name": "Ballet Filarmonía",
+      "role": "other"
+    },
+    {
       "name": "Participativos Filarmonía"
     },
     {
-      "name": "Quintín Bueno"
+      "name": "Quintín Bueno",
+      "role": "soloist"
     },
     {
-      "name": "Bianca Tognocch"
+      "name": "Bianca Tognocch",
+      "role": "soloist"
     },
     {
-      "name": "Rafael Albiñana, Director del Coro"
+      "name": "José Manuel Buzón"
+    },
+    {
+      "name": "Rafael Albiñana"
     },
     {
       "name": "Pascual Osa",
@@ -35,19 +52,79 @@
   ],
   "composers": [
     {
+      "name": "Gerónimo Giménez"
+    },
+    {
+      "name": "Francisco Asenjo Barbieri"
+    },
+    {
+      "name": "Francisco Alonso"
+    },
+    {
       "name": "Manuel de Falla"
+    },
+    {
+      "name": "Amadeo Vives"
+    },
+    {
+      "name": "Pablo Sorozábal"
+    },
+    {
+      "name": "Manuel Fernández Caballero"
+    },
+    {
+      "name": "Pablo Luna"
     },
     {
       "name": "Enrique Granados"
     },
     {
       "name": "Ruperto Chapí"
+    },
+    {
+      "name": "Tomás Bretón"
     }
   ],
   "works": [
     {
+      "title": "La Torre del Oro",
+      "composerName": "Gerónimo Giménez"
+    },
+    {
+      "title": "El Barberillo de Lavapiés",
+      "composerName": "Francisco Asenjo Barbieri"
+    },
+    {
+      "title": "Coplas de Ronda",
+      "composerName": "Francisco Alonso"
+    },
+    {
       "title": "El Sombrero de Tres Picos",
       "composerName": "Manuel de Falla"
+    },
+    {
+      "title": "Doña Francisquita",
+      "composerName": "Amadeo Vives"
+    },
+    {
+      "title": "La Tabernera del Puerto",
+      "composerName": "Pablo Sorozábal"
+    },
+    {
+      "title": "Don Quijote",
+      "composerName": "Francisco Asenjo Barbieri"
+    },
+    {
+      "title": "Los Sobrinos del Capitán Grant",
+      "composerName": "Manuel Fernández Caballero"
+    },
+    {
+      "title": "La Pícara Molinera",
+      "composerName": "Pablo Luna"
+    },
+    {
+      "title": "El Cabo Primero",
+      "composerName": "Manuel Fernández Caballero"
     },
     {
       "title": "Goyescas",
@@ -56,6 +133,10 @@
     {
       "title": "El Barbero de Sevilla",
       "composerName": "Ruperto Chapí"
+    },
+    {
+      "title": "La Dolores",
+      "composerName": "Tomás Bretón"
     }
   ],
   "eras": [
@@ -72,10 +153,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/filarmonia-de-madrid-antologia-de-la-zarzuela-6",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "filarmonia-de-madrid-antologia-de-la-zarzuela-6"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

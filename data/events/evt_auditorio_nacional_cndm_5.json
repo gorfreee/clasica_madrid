@@ -48,13 +48,19 @@
       "composerName": "Ludwig van Beethoven"
     },
     {
+      "title": "Klavierstück IX (1954-1961)",
+      "composerName": "Karlheinz Stockhausen"
+    },
+    {
       "title": "Musica ricercata (1951-1953)",
       "composerName": "György Ligeti"
     }
   ],
   "eras": [
     "classical",
-    "romantic"
+    "romantic",
+    "twentieth",
+    "contemporary"
   ],
   "formats": [
     "recital"
@@ -65,16 +71,16 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/cndm-5",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "cndm-5"
     },
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/23821",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "23821"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

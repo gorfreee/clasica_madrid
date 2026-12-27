@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_excelentia_gala_de_ano_nuevo",
   "slug": "excelentia-gala-de-ano-nuevo",
-  "title": "Excelentia. Gala de Año Nuevo",
+  "title": "Excelentia. Gala de Año Nuevo: Lo Mejor de los 3 Tenores",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_sinfonica",
   "organizerIds": [],
@@ -63,6 +63,12 @@
     },
     {
       "name": "Paul Simon"
+    },
+    {
+      "name": "Francesco Sartori"
+    },
+    {
+      "name": "John Kander"
     }
   ],
   "works": [
@@ -111,14 +117,22 @@
       "composerName": "Eduardo di Capua"
     },
     {
+      "title": "Mariachis Medley"
+    },
+    {
       "title": "“Memory” · Cats",
       "composerName": "Andrew Lloyd Webber"
     },
     {
-      "title": "“Con te partirò”"
+      "title": "“Con te partirò”",
+      "composerName": "Francesco Sartori"
     },
     {
-      "title": "“Amigos para siempre”"
+      "title": "Medley: Cielito Lindo, Ochi Chernye, Caminito, La Vie en Rose, Mattinata, Amapola"
+    },
+    {
+      "title": "“Amigos para siempre”",
+      "composerName": "Andrew Lloyd Webber"
     },
     {
       "title": "“The Sound of Silence”",
@@ -128,7 +142,8 @@
       "title": "“My Way”"
     },
     {
-      "title": "“New York, New York”"
+      "title": "“New York, New York”",
+      "composerName": "John Kander"
     }
   ],
   "eras": [
@@ -144,10 +159,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/excelentia-gala-de-ano-nuevo",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-27",
       "externalId": "excelentia-gala-de-ano-nuevo"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-27"
 }

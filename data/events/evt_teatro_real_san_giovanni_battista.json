@@ -25,7 +25,7 @@
       "role": "orchestra"
     },
     {
-      "name": "Jakub Józef Orlinski"
+      "name": "Jakub Józef Orliński"
     },
     {
       "name": "Alex Rosen"
@@ -45,7 +45,12 @@
       "name": "Alessandro Stradella"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "San Giovanni Battista",
+      "composerName": "Alessandro Stradella"
+    }
+  ],
   "eras": [
     "baroque"
   ],
@@ -60,10 +65,10 @@
     {
       "sourceId": "src_teatro_real",
       "url": "https://www.teatroreal.es/es/espectaculo/san-giovanni-battista",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "san-giovanni-battista"
     }
   ],
   "primarySourceId": "src_teatro_real",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

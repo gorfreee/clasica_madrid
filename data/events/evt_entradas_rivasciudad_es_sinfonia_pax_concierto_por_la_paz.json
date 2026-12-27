@@ -52,12 +52,50 @@
   "composers": [
     {
       "name": "Eduardo Ortega Gil"
+    },
+    {
+      "name": "Carl Orff"
+    },
+    {
+      "name": "Karl Jenkins"
+    },
+    {
+      "name": "Giuseppe Verdi"
+    },
+    {
+      "name": "Joan Manuel Serrat"
+    },
+    {
+      "name": "John Lennon"
+    },
+    {
+      "name": "Ludwig van Beethoven"
     }
   ],
   "works": [
     {
       "title": "Sinfonía PAX",
       "composerName": "Eduardo Ortega Gil"
+    },
+    {
+      "title": "O Fortuna",
+      "composerName": "Carl Orff"
+    },
+    {
+      "title": "Palladio",
+      "composerName": "Karl Jenkins"
+    },
+    {
+      "title": "Va, pensiero",
+      "composerName": "Giuseppe Verdi"
+    },
+    {
+      "title": "Cantares",
+      "composerName": "Joan Manuel Serrat"
+    },
+    {
+      "title": "Imagine",
+      "composerName": "John Lennon"
     }
   ],
   "eras": [
@@ -73,14 +111,14 @@
     {
       "sourceId": "src_entradas_rivasciudad_es",
       "url": "https://entradas.rivasciudad.es/sinfonia-pax-concierto-por-la-paz/",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-27"
     },
     {
       "sourceId": "src_giglon_com",
       "url": "https://www.giglon.com/todos?idEvent=sinfonia-pax-concierto-por-la-paz",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-27"
     }
   ],
   "primarySourceId": "src_entradas_rivasciudad_es",
-  "lastVerifiedAt": "2026-12-23"
+  "lastVerifiedAt": "2026-12-27"
 }

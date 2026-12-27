@@ -17,6 +17,10 @@
   ],
   "performers": [
     {
+      "name": "Sinfonietta de la Escuela Superior de Música Reina Sofía",
+      "role": "ensemble"
+    },
+    {
       "name": "Konstantia Gourzi",
       "role": "conductor"
     }
@@ -72,10 +76,10 @@
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/23857",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "23857"
     }
   ],
   "primarySourceId": "src_cndm",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

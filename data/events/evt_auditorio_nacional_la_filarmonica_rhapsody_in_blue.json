@@ -51,6 +51,22 @@
     {
       "title": "Candide. Obertura & Suite",
       "composerName": "Leonard Bernstein"
+    },
+    {
+      "title": "Summertime",
+      "composerName": "George Gershwin"
+    },
+    {
+      "title": "I feel pretty",
+      "composerName": "Leonard Bernstein"
+    },
+    {
+      "title": "The man I love",
+      "composerName": "George Gershwin"
+    },
+    {
+      "title": "By Strauss",
+      "composerName": "George Gershwin"
     }
   ],
   "eras": [
@@ -65,10 +81,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/la-filarmonica-rhapsody-in-blue",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "la-filarmonica-rhapsody-in-blue"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

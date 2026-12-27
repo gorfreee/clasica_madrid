@@ -17,6 +17,10 @@
   ],
   "performers": [
     {
+      "name": "Filarmonica della Scala",
+      "role": "orchestra"
+    },
+    {
       "name": "Riccardo Chailly"
     },
     {
@@ -54,10 +58,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/ibermusica-filarmonica-della-scala-2",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "ibermusica-filarmonica-della-scala-2"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

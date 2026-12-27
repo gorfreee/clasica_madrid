@@ -32,7 +32,19 @@
   ],
   "composers": [
     {
+      "name": "Giancarlo Castro"
+    },
+    {
       "name": "William Walton"
+    },
+    {
+      "name": "Juan J. Colomer"
+    },
+    {
+      "name": "Michael Tilson Thomas"
+    },
+    {
+      "name": "Ricardo Mollá Albero"
     },
     {
       "name": "Samuel Barber"
@@ -41,9 +53,39 @@
       "name": "Leonard Bernstein"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Gran fanfarria",
+      "composerName": "Giancarlo Castro"
+    },
+    {
+      "title": "Spitfire, prelude and fugue",
+      "composerName": "William Walton"
+    },
+    {
+      "title": "Gabrieli según San Juan",
+      "composerName": "Juan J. Colomer"
+    },
+    {
+      "title": "Street Song",
+      "composerName": "Michael Tilson Thomas"
+    },
+    {
+      "title": "Fanfare for a new beginning",
+      "composerName": "Ricardo Mollá Albero"
+    },
+    {
+      "title": "Adagio",
+      "composerName": "Samuel Barber"
+    },
+    {
+      "title": "West Side Story (arr. Crees)",
+      "composerName": "Leonard Bernstein"
+    }
+  ],
   "eras": [
-    "twentieth"
+    "twentieth",
+    "contemporary"
   ],
   "formats": [
     "symphonic"
@@ -54,10 +96,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/concierto-sinfonico-a-11",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/concierto-sinfonico-a-11/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

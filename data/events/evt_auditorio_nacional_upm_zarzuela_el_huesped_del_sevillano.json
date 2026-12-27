@@ -32,7 +32,12 @@
       "name": "Jacinto Guerrero"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "El huésped del sevillano",
+      "composerName": "Jacinto Guerrero"
+    }
+  ],
   "eras": [
     "twentieth"
   ],
@@ -46,10 +51,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/upm-zarzuela-el-huesped-del-sevillano",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "upm-zarzuela-el-huesped-del-sevillano"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

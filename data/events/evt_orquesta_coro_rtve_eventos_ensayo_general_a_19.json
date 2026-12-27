@@ -24,7 +24,8 @@
       "role": "conductor"
     },
     {
-      "name": "Siobhan Stagg"
+      "name": "Siobhan Stagg",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -35,10 +36,18 @@
       "name": "Francis Poulenc"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Sinfonía n.º 1 en do mayor, op. 21",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Stabat Mater",
+      "composerName": "Francis Poulenc"
+    }
+  ],
   "eras": [
     "classical",
-    "romantic",
     "twentieth"
   ],
   "formats": [
@@ -50,10 +59,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/ensayo-general-a-19",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/ensayo-general-a-19/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

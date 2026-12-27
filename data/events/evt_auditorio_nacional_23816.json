@@ -39,16 +39,33 @@
   ],
   "works": [
     {
-      "title": "Passacaglia , para violín y contrabajo, sobre la Passacaglia para órgano en do menor, BWV 582, de J. S. Bach ** (2018)",
+      "title": "Partita para violín solo n.º 3 en mi mayor, BWV 1006",
+      "composerName": "Johann Sebastian Bach"
+    },
+    {
+      "title": "Camerengata",
+      "composerName": "Gonzalo Grau"
+    },
+    {
+      "title": "Tonada",
+      "composerName": "Gonzalo Grau"
+    },
+    {
+      "title": "Passacaglia, para violín y contrabajo, sobre la Passacaglia para órgano en do menor, BWV 582, de J. S. Bach (2018)",
       "composerName": "Efraín Oscher"
     },
     {
-      "title": "RumBach for J. S ., para violín, contrabajo y percusión ** (2017)",
+      "title": "Merenkillo",
+      "composerName": "Gonzalo Grau"
+    },
+    {
+      "title": "RumBach for J. S., para violín, contrabajo y percusión (2017)",
       "composerName": "Gonzalo Grau"
     }
   ],
   "eras": [
-    "baroque"
+    "baroque",
+    "contemporary"
   ],
   "formats": [
     "recital"
@@ -59,16 +76,16 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/cndm-leticia-moreno-edicson-ruiz-gonzalo-grau",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-27",
       "externalId": "cndm-leticia-moreno-edicson-ruiz-gonzalo-grau"
     },
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/23816",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-27",
       "externalId": "23816"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-27"
 }

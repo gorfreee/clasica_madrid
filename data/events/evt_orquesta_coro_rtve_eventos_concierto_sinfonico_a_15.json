@@ -41,9 +41,19 @@
       "name": "Arnold Schoenberg"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Suite Carmen",
+      "composerName": "Rodion Shchedrin"
+    },
+    {
+      "title": "Cuarteto op. 25 para orquesta (arr. Schoenberg)",
+      "composerName": "Johannes Brahms"
+    }
+  ],
   "eras": [
-    "romantic"
+    "romantic",
+    "twentieth"
   ],
   "formats": [
     "symphonic",
@@ -55,10 +65,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/concierto-sinfonico-a-15",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/concierto-sinfonico-a-15/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

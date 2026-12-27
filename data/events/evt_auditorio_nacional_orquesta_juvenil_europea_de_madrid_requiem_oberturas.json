@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_auditorio_nacional_orquesta_juvenil_europea_de_madrid_requiem_oberturas",
   "slug": "orquesta-juvenil-europea-de-madrid-requiem-oberturas",
-  "title": "Orquesta Juvenil Europea de Madrid. Requiem & Oberturas",
+  "title": "Orquesta Juvenil Europea de Madrid. Requiem de Mozart",
   "status": "scheduled",
   "venueId": "ven_auditorio_nacional_sala_sinfonica",
   "organizerIds": [],
@@ -48,10 +48,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/orquesta-juvenil-europea-de-madrid-requiem-oberturas",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "orquesta-juvenil-europea-de-madrid-requiem-oberturas"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

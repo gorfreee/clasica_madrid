@@ -18,6 +18,30 @@
   "performers": [
     {
       "name": "Orquesta Clásica Santa Cecilia"
+    },
+    {
+      "name": "Yewon Han",
+      "role": "soloist"
+    },
+    {
+      "name": "Francesco Castoro",
+      "role": "soloist"
+    },
+    {
+      "name": "Igor Voievodin",
+      "role": "soloist"
+    },
+    {
+      "name": "Ruth Terán",
+      "role": "soloist"
+    },
+    {
+      "name": "David Cervera",
+      "role": "soloist"
+    },
+    {
+      "name": "Víctor Trueba",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -43,10 +67,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/excelentia-la-flauta-magica-de-mozart",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "excelentia-la-flauta-magica-de-mozart"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

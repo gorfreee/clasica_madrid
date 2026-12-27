@@ -17,13 +17,17 @@
   ],
   "performers": [
     {
+      "name": "Feminalia",
+      "role": "ensemble"
+    },
+    {
       "name": "Delia Agúndez"
     },
     {
-      "name": "Ariadna Martínez"
+      "name": "Rosa Miranda"
     },
     {
-      "name": "Rosa Miranda"
+      "name": "Silvia Naranjo"
     },
     {
       "name": "Patricia Glez. Arroyo"
@@ -42,6 +46,9 @@
     },
     {
       "name": "Mariana Cores"
+    },
+    {
+      "name": "Iluminada Pérez Frutos"
     }
   ],
   "composers": [
@@ -55,19 +62,27 @@
       "composerName": "Ludwig van Beethoven"
     },
     {
-      "title": "Un astro nuevo, Jesu dulcis memoria,",
+      "title": "Un astro nuevo",
       "composerName": "Ludwig van Beethoven"
     },
     {
-      "title": "Dona nobis pacem, Tres cánones a capella,",
+      "title": "Jesu dulcis memoria",
       "composerName": "Ludwig van Beethoven"
     },
     {
-      "title": "Volkslieder (selección) y Ode an die Freude",
+      "title": "Dona nobis pacem",
       "composerName": "Ludwig van Beethoven"
     },
     {
-      "title": "(de la Sinfonía núm. 9)",
+      "title": "Tres cánones a capella",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Volkslieder (selección)",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Ode an die Freude (de la Sinfonía núm. 9)",
       "composerName": "Ludwig van Beethoven"
     }
   ],
@@ -85,10 +100,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/ocne-satelite-21-ven-con-beethoven",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "ocne-satelite-21-ven-con-beethoven"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

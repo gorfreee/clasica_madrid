@@ -51,6 +51,10 @@
     },
     {
       "name": "Ramón Grau"
+    },
+    {
+      "name": "Carlos Roó",
+      "role": "other"
     }
   ],
   "composers": [],
@@ -64,15 +68,15 @@
     "chamber"
   ],
   "kind": "established",
-  "access": "unknown",
+  "access": "paid",
   "citations": [
     {
       "sourceId": "src_teatro_zarzuela",
       "url": "https://teatrodelazarzuela.inaem.gob.es/es/temporada/nuevos-publicos-2026-2027/zarzuelita-2026-2027-escolares",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "/es/temporada/nuevos-publicos-2026-2027/zarzuelita-2026-2027-escolares"
     }
   ],
   "primarySourceId": "src_teatro_zarzuela",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

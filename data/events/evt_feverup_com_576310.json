@@ -19,7 +19,7 @@
     {
       "id": "occ_feverup_com_576310_02",
       "date": "2027-04-16",
-      "time": null,
+      "time": "21:00",
       "status": "scheduled"
     }
   ],
@@ -68,10 +68,10 @@
     {
       "sourceId": "src_fever",
       "url": "https://feverup.com/m/576310",
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-27",
       "externalId": "576310"
     }
   ],
   "primarySourceId": "src_fever",
-  "lastVerifiedAt": "2026-12-23"
+  "lastVerifiedAt": "2026-12-27"
 }

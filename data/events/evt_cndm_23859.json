@@ -19,6 +19,10 @@
     {
       "name": "Josep Planells Schiaffino",
       "role": "conductor"
+    },
+    {
+      "name": "Cuarteto Attacca",
+      "role": "ensemble"
     }
   ],
   "composers": [
@@ -36,6 +40,18 @@
     },
     {
       "name": "Ludwig van Beethoven"
+    },
+    {
+      "name": "Radiohead"
+    },
+    {
+      "name": "Shye Ben-Tzur"
+    },
+    {
+      "name": "Jonny Greenwood"
+    },
+    {
+      "name": "The Rajasthan Express"
     }
   ],
   "works": [
@@ -44,31 +60,27 @@
       "composerName": "Louis Couperin"
     },
     {
-      "title": "Radiohead",
+      "title": "Smoke rings (2011)",
       "composerName": "Michael Ippolito"
     },
     {
       "title": "Pyramid song (2001, arr. A. Schroeder)",
-      "composerName": "Michael Ippolito"
+      "composerName": "Radiohead"
     },
     {
       "title": "Sarabande de la Partita para ocho voces (2012, arr. A. Yee)",
       "composerName": "Caroline Shaw"
     },
     {
-      "title": "Shye Ben-Tzur (1975)/ Jonny Greenwood (1971)/ The Rajasthan Express",
-      "composerName": "Caroline Shaw"
-    },
-    {
       "title": "Junun (2015, arr. N. Schram)",
-      "composerName": "Caroline Shaw"
+      "composerName": "Shye Ben-Tzur / Jonny Greenwood / The Rajasthan Express"
     },
     {
       "title": "Iron jig ** (2026)",
       "composerName": "John Adams"
     },
     {
-      "title": "Gran fuga , op. 133 (1825-1826)",
+      "title": "Gran fuga, op. 133 (1825-1826)",
       "composerName": "Ludwig van Beethoven"
     }
   ],
@@ -87,10 +99,10 @@
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/23859",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "23859"
     }
   ],
   "primarySourceId": "src_cndm",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

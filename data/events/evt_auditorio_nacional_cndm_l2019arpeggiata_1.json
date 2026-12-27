@@ -20,6 +20,10 @@
   ],
   "performers": [
     {
+      "name": "L’Arpeggiata",
+      "role": "ensemble"
+    },
+    {
       "name": "Christina Pluhar"
     },
     {
@@ -60,10 +64,10 @@
   ],
   "works": [
     {
-      "title": "Guayabo zarandeao (joropo central)"
+      "title": "La torre del Oro"
     },
     {
-      "title": "Tradicional de Venezuela/Alonso Mudarra (ca. 1510-1580)"
+      "title": "Guayabo zarandeao (joropo central)"
     },
     {
       "title": "Cumaná 500 años (polo margariteño y romanesca) (arr. M. A. Sánchez y C. Pluhar)"
@@ -93,12 +97,8 @@
       "composerName": "Violeta Parra"
     },
     {
-      "title": "Ignacio ‘Indio’ Figueredo (1899-1995)",
-      "composerName": "Violeta Parra"
-    },
-    {
       "title": "El gavilán (joropo llanero)",
-      "composerName": "Violeta Parra"
+      "composerName": "Ignacio ‘Indio’ Figueredo"
     },
     {
       "title": "Fandango (arr. J. M. Martí Duran)",
@@ -147,16 +147,16 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/cndm-l2019arpeggiata-1",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-27",
       "externalId": "cndm-l2019arpeggiata-1"
     },
     {
       "sourceId": "src_cndm",
       "url": "https://cndm.inaem.gob.es/node/23768",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-27",
       "externalId": "23768"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-27"
 }

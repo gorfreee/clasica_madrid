@@ -29,10 +29,41 @@
       "name": "Wolfgang Emanuel Schmidt"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Hugo Wolf"
+    },
+    {
+      "name": "Serguéi Rajmáninov"
+    },
+    {
+      "name": "Joaquín Turina"
+    },
+    {
+      "name": "Felix Mendelssohn"
+    }
+  ],
+  "works": [
+    {
+      "title": "Serenata italiana",
+      "composerName": "Hugo Wolf"
+    },
+    {
+      "title": "Cuarteto n.º 1",
+      "composerName": "Serguéi Rajmáninov"
+    },
+    {
+      "title": "Serenata, op. 87",
+      "composerName": "Joaquín Turina"
+    },
+    {
+      "title": "Cuarteto n.º 6 en fa menor, op. 80",
+      "composerName": "Felix Mendelssohn"
+    }
+  ],
   "eras": [
-    "romantic"
+    "romantic",
+    "twentieth"
   ],
   "formats": [
     "chamber"
@@ -43,10 +74,10 @@
     {
       "sourceId": "src_patrimonio_nacional",
       "url": "https://www.patrimonionacional.es/actualidad/concierto/2026/cuarteto-gropius-2027-02-25",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "ac46bb34-77e9-464e-b625-89e8cc87106b"
     }
   ],
   "primarySourceId": "src_patrimonio_nacional",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

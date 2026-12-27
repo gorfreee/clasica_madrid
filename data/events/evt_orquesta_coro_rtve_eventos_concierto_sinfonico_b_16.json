@@ -30,7 +30,8 @@
       "role": "conductor"
     },
     {
-      "name": "Juan Jesús Rodríguez"
+      "name": "Juan Jesús Rodríguez",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -45,9 +46,49 @@
     },
     {
       "name": "Ruggero Leoncavallo"
+    },
+    {
+      "name": "Umberto Giordano"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "Don Carlo: Auto de fe; Muerte de Rodrigo",
+      "composerName": "Giuseppe Verdi"
+    },
+    {
+      "title": "Macbeth: Patria oppressa",
+      "composerName": "Giuseppe Verdi"
+    },
+    {
+      "title": "Nabucco: Dio di Giuda; Va, pensiero",
+      "composerName": "Giuseppe Verdi"
+    },
+    {
+      "title": "Rigoletto: Povero Rigoletto; Cortigiani",
+      "composerName": "Giuseppe Verdi"
+    },
+    {
+      "title": "Guillermo Tell: Sinfonía; Resta immobile; Cinto il crine di bei fiori",
+      "composerName": "Gioachino Rossini"
+    },
+    {
+      "title": "Madama Butterfly: Coro a boca cerrada",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "Manon Lescaut: Intermezzo",
+      "composerName": "Giacomo Puccini"
+    },
+    {
+      "title": "I Pagliacci: Prólogo",
+      "composerName": "Ruggero Leoncavallo"
+    },
+    {
+      "title": "Andrea Chénier: Nemico della patria",
+      "composerName": "Umberto Giordano"
+    }
+  ],
   "eras": [
     "romantic"
   ],
@@ -60,10 +101,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/concierto-sinfonico-b-16",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/concierto-sinfonico-b-16/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

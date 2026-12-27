@@ -40,12 +40,12 @@
       "composerName": "Joaquín Turina"
     },
     {
-      "title": "Manuel de Falla – El amor brujo (versión de cámara)",
-      "composerName": "Joaquín Turina"
+      "title": "El amor brujo (versión de cámara)",
+      "composerName": "Manuel de Falla"
     },
     {
-      "title": "Ludwig van Beethoven – [Obra por confirmar]",
-      "composerName": "Joaquín Turina"
+      "title": "[Obra por confirmar]",
+      "composerName": "Ludwig van Beethoven"
     }
   ],
   "eras": [
@@ -63,10 +63,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/hispania-concertalia-ludwig-van-beethoven-manuel-de-falla",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "hispania-concertalia-ludwig-van-beethoven-manuel-de-falla"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

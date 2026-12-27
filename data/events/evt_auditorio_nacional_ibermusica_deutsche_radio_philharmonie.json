@@ -17,23 +17,46 @@
   ],
   "performers": [
     {
-      "name": "Deutsche Radio Philharmonie"
+      "name": "Deutsche Radio Philharmonie",
+      "role": "orchestra"
     },
     {
-      "name": "Josep Pons"
+      "name": "Josep Pons",
+      "role": "conductor"
     },
     {
-      "name": "Elisabeth Teige"
+      "name": "Elisabeth Teige",
+      "role": "soloist"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Richard Wagner"
+    },
+    {
+      "name": "Richard Strauss"
+    }
+  ],
+  "works": [
+    {
+      "title": "Preludio y muerte de Tristán e Isolda",
+      "composerName": "Richard Wagner"
+    },
+    {
+      "title": "Cuatro últimas canciones",
+      "composerName": "Richard Strauss"
+    },
+    {
+      "title": "Suite orquestal «Elektra»",
+      "composerName": "Richard Strauss"
+    }
+  ],
   "eras": [
     "romantic",
     "twentieth"
   ],
   "formats": [
-    "recital"
+    "symphonic"
   ],
   "kind": "established",
   "access": "paid",
@@ -41,10 +64,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/ibermusica-deutsche-radio-philharmonie",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "ibermusica-deutsche-radio-philharmonie"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

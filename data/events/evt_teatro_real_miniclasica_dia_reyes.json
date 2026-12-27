@@ -35,11 +35,97 @@
       "role": "soloist"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Alfonso Elorriaga"
+    },
+    {
+      "name": "Michael J. Trotta"
+    },
+    {
+      "name": "Adelis Fréitez"
+    },
+    {
+      "name": "Kevin A. Memley"
+    },
+    {
+      "name": "Paul Simon"
+    },
+    {
+      "name": "Lady Gaga"
+    },
+    {
+      "name": "Manuel Borguñó"
+    },
+    {
+      "name": "John Lennon"
+    },
+    {
+      "name": "José Feliciano"
+    }
+  ],
+  "works": [
+    {
+      "title": "Virgin Mary Had a Baby Boy"
+    },
+    {
+      "title": "Popurrí de villancicos",
+      "composerName": "Alfonso Elorriaga"
+    },
+    {
+      "title": "Ya viene la vieja"
+    },
+    {
+      "title": "Veni, veni, Emmanuel",
+      "composerName": "Michael J. Trotta"
+    },
+    {
+      "title": "El espanto",
+      "composerName": "Adelis Fréitez"
+    },
+    {
+      "title": "Count on it",
+      "composerName": "Kevin A. Memley"
+    },
+    {
+      "title": "Bridge Over Troubled Water",
+      "composerName": "Paul Simon"
+    },
+    {
+      "title": "Shallow",
+      "composerName": "Lady Gaga"
+    },
+    {
+      "title": "El páramo",
+      "composerName": "Alfonso Elorriaga"
+    },
+    {
+      "title": "El niño inquieto",
+      "composerName": "Manuel Borguñó"
+    },
+    {
+      "title": "Morito Pititón"
+    },
+    {
+      "title": "This is Xmas",
+      "composerName": "John Lennon"
+    },
+    {
+      "title": "Canta ya",
+      "composerName": "Alfonso Elorriaga"
+    },
+    {
+      "title": "Si yo no canto, quién lo hará",
+      "composerName": "Alfonso Elorriaga"
+    },
+    {
+      "title": "Feliz Navidad",
+      "composerName": "José Feliciano"
+    }
+  ],
   "eras": [],
   "formats": [
-    "chamber"
+    "choral"
   ],
   "kind": "established",
   "access": "paid",
@@ -47,10 +133,10 @@
     {
       "sourceId": "src_teatro_real",
       "url": "https://www.teatroreal.es/es/espectaculo/miniclasica-dia-reyes",
-      "checkedAt": "2026-12-24",
+      "checkedAt": "2026-12-27",
       "externalId": "miniclasica-dia-reyes"
     }
   ],
   "primarySourceId": "src_teatro_real",
-  "lastVerifiedAt": "2026-12-24"
+  "lastVerifiedAt": "2026-12-27"
 }

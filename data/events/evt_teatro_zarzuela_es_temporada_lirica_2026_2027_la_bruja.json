@@ -91,6 +91,74 @@
     {
       "name": "José Miguel Pérez-Sierra",
       "role": "conductor"
+    },
+    {
+      "name": "Ignacio García",
+      "role": "other"
+    },
+    {
+      "name": "Nancy Fabiola Herrera",
+      "role": "soloist"
+    },
+    {
+      "name": "Miren Urbieta-Vega",
+      "role": "soloist"
+    },
+    {
+      "name": "Mónica Redondo",
+      "role": "soloist"
+    },
+    {
+      "name": "Jorge de León",
+      "role": "soloist"
+    },
+    {
+      "name": "Celso Albelo",
+      "role": "soloist"
+    },
+    {
+      "name": "Andrés Sánchez Joglar",
+      "role": "soloist"
+    },
+    {
+      "name": "Sonia de Munck",
+      "role": "soloist"
+    },
+    {
+      "name": "Carolina Moncada",
+      "role": "soloist"
+    },
+    {
+      "name": "César Guitiérrez-Figueiras",
+      "role": "soloist"
+    },
+    {
+      "name": "Pablo García López",
+      "role": "soloist"
+    },
+    {
+      "name": "Luis López",
+      "role": "soloist"
+    },
+    {
+      "name": "Lola Casariego",
+      "role": "soloist"
+    },
+    {
+      "name": "Xavier Ribera-Vall",
+      "role": "soloist"
+    },
+    {
+      "name": "Orquesta de la Comunidad de Madrid",
+      "role": "orchestra"
+    },
+    {
+      "name": "Coro Titular del Teatro de La Zarzuela",
+      "role": "choir"
+    },
+    {
+      "name": "Antonio Fauró",
+      "role": "other"
     }
   ],
   "composers": [
@@ -98,7 +166,12 @@
       "name": "Ruperto Chapí"
     }
   ],
-  "works": [],
+  "works": [
+    {
+      "title": "La bruja",
+      "composerName": "Ruperto Chapí"
+    }
+  ],
   "eras": [
     "romantic"
   ],
@@ -111,10 +184,10 @@
     {
       "sourceId": "src_teatro_zarzuela",
       "url": "https://teatrodelazarzuela.inaem.gob.es/es/temporada/lirica-2026-2027/la-bruja",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "/es/temporada/lirica-2026-2027/la-bruja"
     }
   ],
   "primarySourceId": "src_teatro_zarzuela",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

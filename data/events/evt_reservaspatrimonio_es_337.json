@@ -35,9 +35,6 @@
   ],
   "composers": [
     {
-      "name": "Jean-Baptiste Lully"
-    },
-    {
       "name": "Georg Philipp Telemann"
     }
   ],
@@ -59,10 +56,10 @@
     {
       "sourceId": "src_reservaspatrimonio_es",
       "url": "https://reservaspatrimonio.es/337-espectaculo-familiar-para-todos-los-publicos-al-son-de-cervantes",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-27",
       "externalId": "337"
     }
   ],
   "primarySourceId": "src_reservaspatrimonio_es",
-  "lastVerifiedAt": "2026-12-26"
+  "lastVerifiedAt": "2026-12-27"
 }

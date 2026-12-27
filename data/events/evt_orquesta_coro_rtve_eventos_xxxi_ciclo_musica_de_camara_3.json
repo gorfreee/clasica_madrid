@@ -34,6 +34,9 @@
     },
     {
       "name": "Enrique Torres"
+    },
+    {
+      "name": "Miguel Ángel Ariza"
     }
   ],
   "composers": [
@@ -154,10 +157,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/xxxi-ciclo-musica-de-camara-3",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "/eventos/xxxi-ciclo-musica-de-camara-3/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }
