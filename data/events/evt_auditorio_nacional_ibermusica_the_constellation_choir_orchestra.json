@@ -39,7 +39,16 @@
   ],
   "works": [
     {
-      "title": "BEETHOVEN Misa en Do Mayor"
+      "title": "Fantasía Coral",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Misa en Do Mayor",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Triple Concierto",
+      "composerName": "Ludwig van Beethoven"
     }
   ],
   "eras": [
@@ -57,10 +66,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/ibermusica-the-constellation-choir-orchestra",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "ibermusica-the-constellation-choir-orchestra"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

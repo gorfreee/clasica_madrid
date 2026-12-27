@@ -29,8 +29,31 @@
       "name": "Stepán Dolezal"
     }
   ],
-  "composers": [],
-  "works": [],
+  "composers": [
+    {
+      "name": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "name": "Ludwig van Beethoven"
+    },
+    {
+      "name": "Juan Crisóstomo de Arriaga"
+    }
+  ],
+  "works": [
+    {
+      "title": "Cuarteto n.º 4 en do mayor, KV 157",
+      "composerName": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Cuarteto en sol mayor, op. 18 n.º 2",
+      "composerName": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Cuarteto n.º 3 en mi bemol mayor",
+      "composerName": "Juan Crisóstomo de Arriaga"
+    }
+  ],
   "eras": [
     "classical",
     "romantic"
@@ -44,10 +67,10 @@
     {
       "sourceId": "src_patrimonio_nacional",
       "url": "https://www.patrimonionacional.es/actualidad/concierto/2026/cuarteto-bennewitz-2027-06-04",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "72987360-19de-4697-b0ed-2cfd4e7cb04f"
     }
   ],
   "primarySourceId": "src_patrimonio_nacional",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

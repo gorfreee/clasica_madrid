@@ -45,26 +45,64 @@
   ],
   "works": [
     {
-      "title": "Obertura de «El barbero de Sevilla» de G. Rossini (Piano)"
+      "title": "«E lucevan le stelle» de «Tosca»",
+      "composerName": "Giacomo Puccini"
     },
     {
-      "title": "Popurrí Popular – Los Tres Tenores"
+      "title": "«La dolcissima efiggie» de «Adriana Lecouvreur»",
+      "composerName": "Francesco Cilea"
     },
     {
-      "title": "My Way (Sinatra)"
+      "title": "«La donna è mobile» de «Rigoletto»",
+      "composerName": "Giuseppe Verdi"
     },
     {
-      "title": "Con te partiró (Bocelli)"
+      "title": "Funiculì, Funiculà"
     },
     {
-      "title": "La Vie en Rose (E. Piaf)"
+      "title": "Torna a Surriento"
     },
     {
-      "title": "New York, New York (Sinatra)"
+      "title": "Non ti scordar di me"
+    },
+    {
+      "title": "Mamma"
+    },
+    {
+      "title": "Core 'ngrato"
+    },
+    {
+      "title": "O sole mio"
+    },
+    {
+      "title": "Obertura de «El barbero de Sevilla»",
+      "composerName": "Gioachino Rossini"
+    },
+    {
+      "title": "Amapola"
+    },
+    {
+      "title": "Granada"
+    },
+    {
+      "title": "Mattinata"
+    },
+    {
+      "title": "My Way"
+    },
+    {
+      "title": "Con te partirò"
+    },
+    {
+      "title": "La Vie en Rose"
+    },
+    {
+      "title": "New York, New York"
     }
   ],
   "eras": [
-    "romantic"
+    "romantic",
+    "twentieth"
   ],
   "formats": [
     "recital",
@@ -76,10 +114,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/excelentia-lo-mejor-de-los-tres-tenores-6",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "excelentia-lo-mejor-de-los-tres-tenores-6"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

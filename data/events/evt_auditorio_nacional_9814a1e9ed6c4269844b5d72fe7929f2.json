@@ -40,6 +40,10 @@
     },
     {
       "name": "Álvaro Octavio"
+    },
+    {
+      "name": "Katia y Marielle Labèque",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -61,15 +65,11 @@
   ],
   "works": [
     {
-      "title": "«Abismo de los pájaros», del Cuarteto para el fin",
+      "title": "«Abismo de los pájaros», del Cuarteto para el fin de los tiempos (III)",
       "composerName": "Olivier Messiaen"
     },
     {
-      "title": "de los tiempos (III)",
-      "composerName": "Olivier Messiaen"
-    },
-    {
-      "title": "Sinfoníanúm. 83 en Sol menor, «La gallina»",
+      "title": "Sinfonía núm. 83 en Sol menor, «La gallina»",
       "composerName": "Franz Joseph Haydn"
     },
     {
@@ -100,10 +100,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/ocne-sinfonico-16-4",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "9814a1e9ed6c4269844b5d72fe7929f2"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

@@ -32,16 +32,31 @@
     },
     {
       "name": "Max Bruch"
+    },
+    {
+      "name": "Lodewijk De Vocht"
     }
   ],
   "works": [
     {
-      "title": "Danza de los siete velos, op. 54 (de Salomé)",
-      "composerName": "Richard Strauss"
+      "title": "En el exilio",
+      "composerName": "Lodewijk De Vocht"
     },
     {
       "title": "Concierto para violín núm. 1",
       "composerName": "Max Bruch"
+    },
+    {
+      "title": "Don Juan",
+      "composerName": "Richard Strauss"
+    },
+    {
+      "title": "Till Eulenspiegel",
+      "composerName": "Richard Strauss"
+    },
+    {
+      "title": "Danza de los siete velos, op. 54 (de Salomé)",
+      "composerName": "Richard Strauss"
     }
   ],
   "eras": [
@@ -57,10 +72,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/ibermusica-sinfonica-de-amberes-1",
-      "checkedAt": "2026-12-21",
+      "checkedAt": "2026-12-27",
       "externalId": "ibermusica-sinfonica-de-amberes-1"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-21"
+  "lastVerifiedAt": "2026-12-27"
 }

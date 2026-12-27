@@ -25,6 +25,54 @@
     },
     {
       "name": "Cappella Mediterranea"
+    },
+    {
+      "name": "Valerio Contaldo",
+      "role": "soloist"
+    },
+    {
+      "name": "Mariana Flores",
+      "role": "soloist"
+    },
+    {
+      "name": "Coline Dutilleul",
+      "role": "soloist"
+    },
+    {
+      "name": "Anna Reinhold",
+      "role": "soloist"
+    },
+    {
+      "name": "Edward Grint",
+      "role": "soloist"
+    },
+    {
+      "name": "Salvo Vitale",
+      "role": "soloist"
+    },
+    {
+      "name": "Alessandro Giangrande",
+      "role": "soloist"
+    },
+    {
+      "name": "Matteo Bellotto",
+      "role": "soloist"
+    },
+    {
+      "name": "Nicholas Scott",
+      "role": "soloist"
+    },
+    {
+      "name": "Leandro Marziotte",
+      "role": "soloist"
+    },
+    {
+      "name": "Estelle Lefort",
+      "role": "soloist"
+    },
+    {
+      "name": "Philippe Favette",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -51,10 +99,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/impacta-orfeo-de-monteverdi",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-27",
       "externalId": "impacta-orfeo-de-monteverdi"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2026-12-27"
 }

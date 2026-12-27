@@ -31,6 +31,18 @@
     },
     {
       "name": "Lena Belkina"
+    },
+    {
+      "name": "Jan Petryka",
+      "role": "soloist"
+    },
+    {
+      "name": "Klemens Sander",
+      "role": "soloist"
+    },
+    {
+      "name": "Christoph Filler",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -56,10 +68,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/excelentia-bach-pasion-segun-san-mateo-1",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "excelentia-bach-pasion-segun-san-mateo-1"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

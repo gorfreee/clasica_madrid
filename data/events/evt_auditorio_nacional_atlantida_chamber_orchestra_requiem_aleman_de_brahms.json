@@ -54,7 +54,7 @@
     },
     {
       "title": "Butterfly Lovers’ Violin Concerto",
-      "composerName": "He Zhanhao"
+      "composerName": "He Zhanhao / Chen Gang"
     },
     {
       "title": "Ein deutsches Requiem, op. 45",
@@ -73,10 +73,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/atlantida-chamber-orchestra-requiem-aleman-de-brahms",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "atlantida-chamber-orchestra-requiem-aleman-de-brahms"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

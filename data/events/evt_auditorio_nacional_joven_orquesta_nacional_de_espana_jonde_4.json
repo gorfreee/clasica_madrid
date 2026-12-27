@@ -22,6 +22,22 @@
     {
       "name": "Jaime Martín",
       "role": "conductor"
+    },
+    {
+      "name": "Ramón Ortega",
+      "role": "soloist"
+    },
+    {
+      "name": "Pablo Barragán",
+      "role": "soloist"
+    },
+    {
+      "name": "Mª José García Zamora",
+      "role": "soloist"
+    },
+    {
+      "name": "Adrián Díaz Martínez",
+      "role": "soloist"
     }
   ],
   "composers": [
@@ -66,10 +82,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/joven-orquesta-nacional-de-espana-jonde-4",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "joven-orquesta-nacional-de-espana-jonde-4"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }

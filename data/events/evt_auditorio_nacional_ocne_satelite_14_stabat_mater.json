@@ -54,8 +54,12 @@
   ],
   "works": [
     {
-      "title": "Las siete últimas palabras de Cristo en la cruz, op. 51, Hob. III:50-56",
+      "title": "Las siete últimas palabras de Cristo en la cruz, op. 51, Hob. III:50-56 (selección)",
       "composerName": "Franz Joseph Haydn"
+    },
+    {
+      "title": "Langsamer Satz",
+      "composerName": "Anton Webern"
     },
     {
       "title": "Stabat Mater, para tres voces y cuarteto de cuerda",
@@ -63,7 +67,8 @@
     }
   ],
   "eras": [
-    "classical"
+    "classical",
+    "twentieth"
   ],
   "formats": [
     "chamber"
@@ -74,10 +79,10 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/ocne-satelite-14-stabat-mater",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2026-12-27",
       "externalId": "ocne-satelite-14-stabat-mater"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2026-12-27"
 }
