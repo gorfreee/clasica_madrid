@@ -6,9 +6,10 @@
   "status": "scheduled",
   "venueId": "ven_teatro_albeniz",
   "organizerIds": [
-    "org_madrid_sinfonica_msda"
+    "org_madrid_sinfonica_msda",
+    "org_inverfest"
   ],
-  "seriesId": null,
+  "seriesId": "ser_inverfest_2027",
   "occurrences": [
     {
       "id": "occ_madridsinfonica_com_falla_y_ole_2027_01",
@@ -104,6 +105,11 @@
     {
       "sourceId": "src_madridsinfonica_com",
       "url": "https://madridsinfonica.com/evento/falla-y-ole-2027",
+      "checkedAt": "2026-12-27"
+    },
+    {
+      "sourceId": "src_inverfest_com",
+      "url": "https://inverfest.com/conciertos/falla-y-ole-2027-02-07/",
       "checkedAt": "2026-12-27"
     }
   ],
