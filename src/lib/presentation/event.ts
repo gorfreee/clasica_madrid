@@ -113,6 +113,7 @@ export type EventPageModel = {
   eras: { id: string; label: string }[];
   kind: { id: string; label: string };
   access: { id: string; label: string };
+  availabilityLabel: string | null;
   concertProfile: ConcertProfileItem[];
   occurrences: EventOccurrenceModel[];
   featuredOccurrence: EventOccurrenceModel | null;
@@ -277,6 +278,9 @@ export function toEventPageModel(resolved: ResolvedEvent, clock: Clock = systemC
     eras,
     kind,
     access,
+    availabilityLabel: event.status === 'scheduled' && !isPast && event.manualTicketing?.soldOut === true
+      ? 'Entradas agotadas según la organización'
+      : null,
     concertProfile: buildConcertProfile({ access, formats, eras, organizers: organizerNames, kind }),
     occurrences,
     featuredOccurrence: featuredCanonical

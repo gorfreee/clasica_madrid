@@ -772,6 +772,20 @@ describe('merge conservador', () => {
     expect(merged.diffs.some((diff) => diff.startsWith('title:'))).toBe(false);
   });
 
+  it('conserva la corrección directa de acceso frente a una observación contradictoria', () => {
+    const existing = makeEvent({ access: 'paid', manualTicketing: { checkedAt: '2026-08-20', soldOut: true } });
+    const proposal = {
+      title: existing.title,
+      occurrences: existing.occurrences.map(({ date, time }) => ({ date, time })),
+      performers: [], composers: [], works: [],
+      access: 'free' as const,
+      citations: existing.citations,
+    };
+    const merged = mergeExistingEvent(existing, proposal, TEST_NOW).event;
+    expect(merged.access).toBe('paid');
+    expect(merged.manualTicketing).toEqual(existing.manualTicketing);
+  });
+
   it('conserva slugAliases históricos al fusionar una observación', () => {
     const existing = makeEvent({ slugAliases: ['matinees-antigua'] });
     const proposal = proposalFromObservation(

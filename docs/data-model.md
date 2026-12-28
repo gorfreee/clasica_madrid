@@ -41,6 +41,7 @@ Campos principales:
 - `eras[]`, `formats[]` (taxonomías; pueden ir vacíos si aún no hay clasificación)
 - `kind`: contexto del espacio, no ranking de calidad. `established` | `alternative`. Todo evento publicable tiene exactamente uno.
 - `access`: `free` | `paid` | `unknown` (sin precios)
+- `manualTicketing` (opcional): `{ checkedAt, soldOut? }`, sólo para condiciones de acceso confirmadas directamente por la organización. La ingestión conserva `access` mientras exista esta verificación; se revisa manualmente si cambian las condiciones. `soldOut: true` indica que todas las funciones del calendario confirmado están agotadas; se omite si cambia el calendario. La ficha muestra el aviso atribuido a la organización mientras el evento siga programado y tenga funciones futuras. No es disponibilidad en tiempo real ni altera el estado del evento.
 - `citations[]`: al menos una. `{ sourceId, url, checkedAt, externalId? }`
 - `primarySourceId`: debe estar en `citations`
 - `lastVerifiedAt`: `YYYY-MM-DD`, no anterior a ningún `checkedAt`
