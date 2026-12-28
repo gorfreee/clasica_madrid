@@ -194,7 +194,6 @@ export const DISCOVERY_EVIDENCE_INSTRUCTIONS: readonly string[] = [
   'Un agregador o fuente secundaria puede servir como lead; perseguir la source oficial cuando exista.',
   'Devolver una URL http(s) concreta y verificable para cada evento.',
   'No inventar hechos que la fuente no declare.',
-  'Si una agenda de temporada repite la misma indicación de gratuidad en todas las fichas, contrástala con el detalle del evento o la taquilla oficial antes de usarla como evidencia de acceso. Ante contradicciones, prioriza la información específica de entradas y precio.',
   'No devolver eligibility, kind, eras o formats como hechos observados.',
   'Si hay rastro de búsqueda (URL de resultados, etc.), indicarlo en foundVia aparte de la URL de evidencia.',
   'Cuando la ficha oficial publique programa, compositores u obras, capturarlos con exhaustividad razonable; no detenerse tras una sola señal suficiente para eligibility.',

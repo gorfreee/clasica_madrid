@@ -55,16 +55,6 @@ describe('perfil de la ficha de evento', () => {
     expect(page?.spaceName).toBeNull();
   });
 
-  it('distingue entradas agotadas confirmadas del acceso y del estado del concierto', () => {
-    const event = makeEvent({ access: 'paid', manualTicketing: { checkedAt: '2026-08-20', soldOut: true } });
-    const page = buildEventPageModel(makeCatalog({ events: [event] }), event.slug, testClock);
-    expect(page?.access.id).toBe('paid');
-    expect(page?.statusLabel).toBe('Programado');
-    expect(page?.availabilityLabel).toContain('agotadas');
-    const past = buildEventPageModel(makeCatalog({ events: [event] }), event.slug, { now: () => new Date('2026-10-01T00:00:00Z') });
-    expect(past?.availabilityLabel).toBeNull();
-  });
-
   it('marca como pasado un evento ya celebrado sin bajar el estado crítico', () => {
     const past = buildEventPageModel(richCatalog(), 'concierto-de-verano', testClock);
     expect(past?.isPast).toBe(true);

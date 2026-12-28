@@ -62,7 +62,6 @@ const share = buildEventShare({
     <header class="page-hero page-hero--detail">
       <Eyebrow label="Agenda" href={AGENDA_PATH} />
       {model.statusLabel !== 'Programado' && <p class="status-alert">{model.statusLabel}</p>}
-      {model.availabilityLabel && <p class="status-alert">{model.availabilityLabel}</p>}
       <h1>{model.title}</h1>
       {model.seriesName && <p class="page-hero__series">{model.seriesKind} / {model.seriesName}</p>}
     </header>
