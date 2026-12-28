@@ -84,6 +84,11 @@ export const eventSchema = z
     formats: z.array(z.enum(FORMATS)),
     kind: z.enum(EVENT_KINDS),
     access: z.enum(ACCESS_MODES),
+    // Direct confirmation from the organizer; never inferred from a listing.
+    manualTicketing: z.object({
+      checkedAt: isoDateSchema,
+      soldOut: z.boolean().optional(),
+    }).strict().optional(),
     citations: z.array(citationSchema).min(1, 'el evento debe tener al menos una fuente'),
     primarySourceId: sourceIdSchema,
     lastVerifiedAt: isoDateSchema,

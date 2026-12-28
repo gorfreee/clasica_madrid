@@ -188,6 +188,13 @@ export function mergeExistingEvent(existing: Event, proposal: EventProposal, now
     id => id, id => id,
   );
   const series = mergePublishedSeries(existing.seriesId, proposal.entityReferences?.seriesIds ?? []);
+  // A direct organizer correction outranks later automated access classifications.
+  // Availability applies to the confirmed calendar only, not to newly added dates.
+  const manualTicketing = existing.manualTicketing && (
+    canonicalValuesEqual(existing.occurrences, occurrences)
+      ? existing.manualTicketing
+      : { checkedAt: existing.manualTicketing.checkedAt }
+  );
   const merged: Event = {
     schemaVersion: existing.schemaVersion,
     id: existing.id,
@@ -205,7 +212,8 @@ export function mergeExistingEvent(existing: Event, proposal: EventProposal, now
     eras: eras.value,
     formats: formats.value,
     kind: kind.value,
-    access: mergeAccess(existing.access, proposal.access) ?? existing.access,
+    access: manualTicketing ? existing.access : (mergeAccess(existing.access, proposal.access) ?? existing.access),
+    ...(manualTicketing ? { manualTicketing } : {}),
     citations: mergeCitationLists(existing.citations, proposal.citations),
     primarySourceId: existing.primarySourceId,
     lastVerifiedAt: verified,
