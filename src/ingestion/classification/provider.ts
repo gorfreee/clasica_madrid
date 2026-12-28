@@ -16,6 +16,10 @@ export const AI_FREE_PROVIDERS = ['gemini', 'groq', 'mistral', 'cloudflare', 'za
 export const AI_PROVIDERS = [...AI_FREE_PROVIDERS, 'openai'] as const;
 export type AiFreeProvider = (typeof AI_FREE_PROVIDERS)[number];
 
+const DISABLED_FREE_PROVIDERS: Partial<Record<AiFreeProvider, string>> = {
+  mistral: 'Mistral desactivado por política de coste cero: el modo Free no incluye la API',
+};
+
 /**
  * Construction order of the zero-cost pool. Distinct from `AI_FREE_PROVIDERS`
  * listing order.
@@ -241,6 +245,8 @@ export function createAiClassifierFromEnv(env: AiEnv = process.env): AiClassifie
     if (!(AI_FREE_PROVIDERS as readonly string[]).includes(pinned.provider)) {
       throw new Error(`AI_ROUTE ${env.AI_ROUTE}: route no configurada, no autorizada o no incluida en la lista de modelos`);
     }
+    const disabledReason = DISABLED_FREE_PROVIDERS[pinned.provider as AiFreeProvider];
+    if (disabledReason) throw new Error(disabledReason);
     const routes = routesForFreeProvider(pinned.provider as AiFreeProvider, envForPinnedModel(env, pinned), true)
       .filter((route) => route.routeId === `${pinned.provider}:${pinned.model}`);
     if (!routes.length) {
@@ -260,6 +266,7 @@ export function createAiClassifierFromEnv(env: AiEnv = process.env): AiClassifie
   }
   if (requested && (AI_FREE_PROVIDERS as readonly string[]).includes(requested)) {
     requireZeroCostPolicy(env, `AI_PROVIDER=${requested}`);
+    if (DISABLED_FREE_PROVIDERS[requested as AiFreeProvider]) return undefined;
     return poolFromRoutes(freeRoutes(env, true).filter((route) => route.provider === requested), env);
   }
   if (requested) return undefined;
@@ -347,6 +354,8 @@ function inspectFreeProvider(
   env: AiEnv,
   zeroCost: boolean,
 ): FreeProviderInspection {
+  const disabledReason = DISABLED_FREE_PROVIDERS[provider];
+  if (disabledReason) return { provider, status: 'disabled', reason: disabledReason, routes: [] };
   const unconfigured = freeProviderUnconfiguredReason(provider, env);
   if (unconfigured) {
     return { provider, status: 'unconfigured', reason: unconfigured, routes: [] };
@@ -383,6 +392,7 @@ function freeRoutes(env: AiEnv, zeroCost: boolean): AiRoute[] {
 }
 
 function routesForFreeProvider(provider: AiFreeProvider, env: AiEnv, zeroCost: boolean): AiRoute[] {
+  if (DISABLED_FREE_PROVIDERS[provider]) return [];
   switch (provider) {
     case 'gemini':
       return geminiFreeRoutes(env, zeroCost);
