@@ -39,7 +39,9 @@
     }
   ],
   "works": [],
-  "eras": [],
+  "eras": [
+    "romantic"
+  ],
   "formats": [
     "symphonic",
     "opera",
@@ -51,9 +53,9 @@
     {
       "sourceId": "src_teatroreal_aranjuez_es",
       "url": "https://teatroreal.aranjuez.es/gala-fin-de-ano-2026/",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-29"
     }
   ],
   "primarySourceId": "src_teatroreal_aranjuez_es",
-  "lastVerifiedAt": "2026-12-24"
+  "lastVerifiedAt": "2026-12-29"
 }

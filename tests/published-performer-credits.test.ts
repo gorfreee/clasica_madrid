@@ -61,7 +61,7 @@ describe('créditos publicados saneados', () => {
 
   it('Saskia Roures no toma classical de una mención contextual a Lidón', async () => {
     const event = await loadEvent('evt_patrimonio_nacional_0b818c27_0ac2_4405_9ee1_d9b9f5fd8aa9');
-    expect(event.eras).toEqual([]);
+    expect(event.eras).not.toContain('classical');
   });
 
   it('Andreas Schager no conserva el asterisco de nota al pie', async () => {

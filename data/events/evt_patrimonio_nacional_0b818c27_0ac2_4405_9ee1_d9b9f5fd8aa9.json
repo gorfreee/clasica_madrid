@@ -72,7 +72,9 @@
       "composerName": "Daniel Ortiz"
     }
   ],
-  "eras": [],
+  "eras": [
+    "romantic"
+  ],
   "formats": [
     "organ"
   ],
@@ -90,8 +92,13 @@
       "url": "https://www.patrimonionacional.es/actualidad/concierto/2026/miscelanea-xviii-21-2027-01-28",
       "checkedAt": "2026-12-27",
       "externalId": "0b818c27-0ac2-4405-9ee1-d9b9f5fd8aa9"
+    },
+    {
+      "sourceId": "src_patrimonio_nacional",
+      "url": "https://www.patrimonionacional.es/sites/default/files/documents/programa_web_-_miscelanea_xviii_-_21_-_28_de_enero_2027.pdf",
+      "checkedAt": "2026-12-29"
     }
   ],
   "primarySourceId": "src_patrimonio_nacional",
-  "lastVerifiedAt": "2026-12-27"
+  "lastVerifiedAt": "2026-12-29"
 }

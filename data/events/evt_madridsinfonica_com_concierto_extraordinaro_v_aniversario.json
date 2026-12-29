@@ -13,7 +13,7 @@
     {
       "id": "occ_madridsinfonica_com_concierto_extraordinaro_v_aniversario_01",
       "date": "2027-04-25",
-      "time": null,
+      "time": "12:00",
       "status": "scheduled"
     }
   ],
@@ -47,9 +47,9 @@
     {
       "sourceId": "src_madridsinfonica_com",
       "url": "https://madridsinfonica.com/evento/concierto-extraordinaro-v-aniversario",
-      "checkedAt": "2026-12-27"
+      "checkedAt": "2026-12-29"
     }
   ],
   "primarySourceId": "src_madridsinfonica_com",
-  "lastVerifiedAt": "2026-12-27"
+  "lastVerifiedAt": "2026-12-29"
 }
