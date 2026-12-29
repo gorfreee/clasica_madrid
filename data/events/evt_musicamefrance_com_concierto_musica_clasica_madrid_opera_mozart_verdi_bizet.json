@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_musicamefrance_com_concierto_musica_clasica_madrid_opera_mozart_verdi_bizet",
   "slug": "concierto-en-madrid-mozart-verdi-bizet-waxman-puccini-rossini-massenet-de-falla-kreisler",
-  "title": "Concierto en Madrid : Mozart, Verdi, Bizet, Waxman, Puccini, Rossini, Massenet, De Falla, Kreisler",
+  "title": "Concierto en Madrid: Mozart, Verdi, Bizet, Waxman, Puccini, Rossini, Massenet, De Falla, Kreisler",
   "status": "scheduled",
   "venueId": "ven_ateneo_madrid",
   "organizerIds": [],
@@ -118,9 +118,9 @@
     {
       "sourceId": "src_musicamefrance_com",
       "url": "https://musicamefrance.com/concert/concierto-musica-clasica-madrid-opera-mozart-verdi-bizet",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-29"
     }
   ],
   "primarySourceId": "src_musicamefrance_com",
-  "lastVerifiedAt": "2026-12-24"
+  "lastVerifiedAt": "2026-12-29"
 }

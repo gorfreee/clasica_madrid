@@ -35,8 +35,7 @@
   ],
   "formats": [
     "symphonic",
-    "zarzuela",
-    "other"
+    "zarzuela"
   ],
   "kind": "established",
   "access": "paid",
@@ -44,9 +43,9 @@
     {
       "sourceId": "src_atgtickets_es",
       "url": "https://atgtickets.es/espectaculo/concierto-de-ano-nuevo",
-      "checkedAt": "2026-12-24"
+      "checkedAt": "2026-12-29"
     }
   ],
   "primarySourceId": "src_atgtickets_es",
-  "lastVerifiedAt": "2026-12-24"
+  "lastVerifiedAt": "2026-12-29"
 }

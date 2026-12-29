@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_fabianpanisello_com_rilke_una_travesia_musical",
   "slug": "rilke-una-travesia-musical",
-  "title": "Rilke — Una travesía musical",
+  "title": "Rilke y el reverso de la música",
   "status": "scheduled",
   "venueId": "ven_museo_prado",
   "organizerIds": [],
@@ -129,14 +129,19 @@
     {
       "sourceId": "src_fabianpanisello_com",
       "url": "https://fabianpanisello.com/12-de-febrero-de-2027-concierto-en-el-museo-del-prado-de-madrid-madrid/",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
     },
     {
       "sourceId": "src_fabianpanisello_com",
       "url": "https://fabianpanisello.com/febrero-2627/",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-29"
+    },
+    {
+      "sourceId": "src_museo_prado",
+      "url": "https://entradas.museodelprado.es/em-170",
+      "checkedAt": "2026-12-29"
     }
   ],
   "primarySourceId": "src_fabianpanisello_com",
-  "lastVerifiedAt": "2026-12-23"
+  "lastVerifiedAt": "2026-12-29"
 }
