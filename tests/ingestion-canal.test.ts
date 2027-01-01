@@ -144,6 +144,58 @@ describe('Fundación Canal official cycles', () => {
     }
   });
 
+  it('recovers the five independently matched archive cards when the upcoming section is empty and ItemList has six URLs', async () => {
+    const html = await fixture('camara-paginated-archive');
+    const cases = [
+      { html, expected: [
+        ['a-todo-tango', '2026-11-28'],
+        ['bailes-contrastes-y-folclore', '2026-06-28'],
+        ['concierto-de-navidad-2026', '2026-12-19'],
+        ['schubert-desde-otra-mirada', '2026-09-27'],
+        ['una-noche-en-la-opera', '2026-10-25'],
+      ] },
+      // A stale edition URL must not be assigned to a concert of another year.
+      { html: html.replace('concierto-de-navidad-2026/', 'concierto-de-navidad-2025/'), expected: [
+        ['a-todo-tango', '2026-11-28'],
+        ['bailes-contrastes-y-folclore', '2026-06-28'],
+        ['schubert-desde-otra-mirada', '2026-09-27'],
+        ['una-noche-en-la-opera', '2026-10-25'],
+      ] },
+    ];
+    for (const { html: body, expected } of cases) {
+      let failure: unknown;
+      try { await adapter.extract(body, camaraUrl, ctx); } catch (error) { failure = error; }
+      expect(failure).toBeInstanceOf(IncompleteListingError);
+      expect((failure as IncompleteListingError).events.map(event => [
+        event.sourceUrl.split('/').at(-1), event.observed.occurrences[0]?.date,
+      ])).toEqual(expected);
+    }
+  });
+
+  it('does not use ItemList order for identity and withholds genuinely ambiguous title/slug matches', async () => {
+    const html = await fixture('camara-listing');
+    const original = await adapter.extract(html, camaraUrl, ctx);
+    const reordered = html.replace('schubert-desde-otra-mirada', 'SWAP')
+      .replace('bailes-contrastes-y-folclore', 'schubert-desde-otra-mirada')
+      .replace('SWAP', 'bailes-contrastes-y-folclore');
+    expect(await adapter.extract(reordered, camaraUrl, ctx)).toEqual(original);
+
+    // Both the bare slug and a WordPress collision suffix are present. Do not
+    // choose one by rank, date proximity or title similarity.
+    for (const ambiguous of [
+      html.replace('romanticismo-en-quintetos', 'schubert-desde-otra-mirada-2'),
+      // Two visible cards with the same recurrent title cannot share a URL.
+      html.replace('>Romanticismo en quintetos<', '>Schubert desde otra mirada<'),
+    ]) {
+      let failure: unknown;
+      try { await adapter.extract(ambiguous, camaraUrl, ctx); } catch (error) { failure = error; }
+      expect(failure).toBeInstanceOf(IncompleteListingError);
+      expect((failure as IncompleteListingError).events).toEqual(original.filter(event =>
+        !['Schubert desde otra mirada', 'Romanticismo en quintetos'].includes(event.observed.title),
+      ));
+    }
+  });
+
   it('accepts official concert URLs and numeric dates from the live templates', () => {
     expect(
       canalConcertUrl(
@@ -248,6 +300,20 @@ describe('Fundación Canal venue and pipeline safety', () => {
     expect(mismatch.summary.sourcesFailed).toHaveLength(1);
     expect(mismatch.possiblyMissing).toEqual([]);
     expect(mismatch.summary.autoMergeEligible).toBe(false);
+
+    const partialCamara = await run(published, TEST_WINDOW, {
+      ...pages,
+      // Extra stale metadata without a visible card; the five other details
+      // and the in-window Schubert concert can still be paired correctly.
+      [camaraUrl]: camara.replace('"itemListElement":[', '"itemListElement":[{"url":"https://www.fundacioncanal.com/ciclo-musica-camara/antiguo/"},'),
+    });
+    expect(partialCamara.rawEvents).toHaveLength(8);
+    expect(partialCamara.summary.sourceResults?.[source.id]).toMatchObject({
+      extraction: { status: 'incomplete' }, disappearanceEligible: false, usable: false,
+    });
+    expect(partialCamara.summary.unchangedEvents).toBeGreaterThanOrEqual(1);
+    expect(partialCamara.summary.autoMergeEligible).toBe(false);
+    expect(partialCamara.possiblyMissing).toEqual([]);
 
     // Transport failure in the middle must preserve the prior and later sections.
     const unavailable = await run(published, TEST_WINDOW, { [camaraUrl]: camara, [otrosUrl]: otros });

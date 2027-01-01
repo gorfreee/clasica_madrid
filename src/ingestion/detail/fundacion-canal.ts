@@ -1,3 +1,4 @@
+import { normalizeText } from '../../lib/domain/normalize.ts';
 import { isRealIsoDate } from '../../lib/util/iso-date.ts';
 import { parseObservedTime } from '../dates.ts';
 import { decodeHtmlEntities, stripTags } from '../html.ts';
@@ -69,21 +70,33 @@ function extractCamara(body: string, url: string, sourceId: string): RawEvent[] 
   if (!/<h2\b[^>]*>\s*PR[ÓO]XIMO CONCIERTO\s*<\/h2>/i.test(page)) {
     throw new Error('fundacion-canal: falta la sección de próximo concierto');
   }
-  const itemUrls = itemListUrls(body).map((href) => href && canalConcertUrl(href, url, 'camara'));
+  const errors: string[] = [];
+  const itemUrls = itemListUrls(body, errors).map((href) => href && canalConcertUrl(href, url, 'camara'));
   const cards = accordionCards(page);
-  if (!cards.length && !itemUrls.length) return [];
-  // The accordion contains no concert URL of its own. With different
-  // cardinalities, not even a prefix can safely be paired by position.
-  // The other independently verified cycles will still be processed.
   if (cards.length !== itemUrls.length) {
-    throw new IncompleteListingError('fundacion-canal: el acordeón y el JSON-LD no describen los mismos conciertos', []);
+    errors.push('el acordeón y el JSON-LD no describen los mismos conciertos');
+  }
+  // The accordion omits the canonical concert URL. ItemList also includes
+  // historical posts (and can contain more posts than the visible archive).
+  // Never zip the two lists, even when their lengths agree.
+  const identities = cards.map(camaraCardIdentity);
+  const candidates = identities.map(identity => itemUrls.filter(
+    (sourceUrl): sourceUrl is string => !!sourceUrl && matchesCamaraIdentity(identity, sourceUrl),
+  ));
+  const pairedUrls = candidates.map(matches =>
+    matches.length === 1 && candidates.filter(other => other.includes(matches[0]!)).length === 1
+      ? matches[0]
+      : undefined,
+  );
+  if (itemUrls.some(sourceUrl => !sourceUrl || !pairedUrls.includes(sourceUrl))) {
+    errors.push('hay URLs del JSON-LD sin correspondencia inequívoca en el acordeón');
   }
   const seriesText = headingText(page, 'h1') || CYCLES.camara.seriesFallback;
   const cycleIntro = stripTags(
     /<div\b[^>]*class=["'][^"']*\btexto_intro\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(page)?.[1] ?? '',
   ) || undefined;
   const sidebar = parseCamaraSidebar(page);
-  return recoverCards(itemUrls, (sourceUrl, i) => parseCamaraCard(cards[i]!, sourceUrl, sourceId, seriesText, cycleIntro, sidebar));
+  return recoverCards(pairedUrls, (sourceUrl, i) => parseCamaraCard(cards[i]!, sourceUrl, sourceId, seriesText, cycleIntro, sidebar), errors);
 }
 
 function extractArchive(body: string, url: string, sourceId: string, cycle: 'familia' | 'otros'): RawEvent[] {
@@ -135,6 +148,32 @@ function recoverCards(
   return events;
 }
 
+function camaraCardIdentity(card: string): { title: string; occurrence?: RawOccurrence } {
+  const title = headingText(card, 'h3');
+  const dateText = stripTags(/<div\b[^>]*class=["'][^"']*\bfecha\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(card)?.[1] ?? '');
+  return { title, occurrence: parseCanalDateTime(dateText) };
+}
+
+/** URLs are observed in the official ItemList, not constructed from titles.
+ * A WordPress collision suffix (e.g. mujeres-de-zarzuela-2) is accepted only
+ * with a unique pairing in both directions. An edition year absent from the
+ * card title must agree with the visible concert date. */
+function matchesCamaraIdentity(identity: ReturnType<typeof camaraCardIdentity>, sourceUrl: string): boolean {
+  const titleSlug = normalizeText(identity.title).replace(/ /g, '-');
+  if (!titleSlug) return false;
+  let slug: string;
+  try {
+    slug = normalizeText(decodeURIComponent(new URL(sourceUrl).pathname.split('/').at(-1)!)).replace(/ /g, '-');
+  } catch {
+    return false;
+  }
+  if (slug === titleSlug) return true;
+  if (!slug.startsWith(`${titleSlug}-`)) return false;
+  const suffix = slug.slice(titleSlug.length + 1);
+  if (/^\d{4}$/.test(suffix)) return identity.occurrence?.date?.slice(0, 4) === suffix;
+  return /^[1-9]\d{0,2}$/.test(suffix) && Number(suffix) >= 2;
+}
+
 function parseCamaraCard(
   card: string,
   sourceUrl: string,
@@ -143,11 +182,9 @@ function parseCamaraCard(
   cycleIntro: string | undefined,
   sidebar: { venueText?: string; accessText?: string },
 ): RawEvent {
-  const title = headingText(card, 'h3');
-  const dateText = stripTags(/<div\b[^>]*class=["'][^"']*\bfecha\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(card)?.[1] ?? '');
+  const { title, occurrence } = camaraCardIdentity(card);
   const descriptionHtml =
     /<div\b[^>]*class=["'][^"']*\bdesplegable_descripcion\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(card)?.[1] ?? '';
-  const occurrence = parseCanalDateTime(dateText);
   if (!title || !occurrence) throw new Error('fundacion-canal: ficha de cámara sin título o fecha reconocible');
   const facts = factsFromCamaraProgram(descriptionHtml);
   const notes = notesText(descriptionHtml);
@@ -316,7 +353,7 @@ function accordionCards(page: string): string[] {
   return cards;
 }
 
-function itemListUrls(html: string): Array<string | undefined> {
+function itemListUrls(html: string, errors: string[]): Array<string | undefined> {
   const urls: Array<string | undefined> = [];
   let foundList = false;
   for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
@@ -326,20 +363,20 @@ function itemListUrls(html: string): Array<string | undefined> {
     } catch {
       throw new Error('fundacion-canal: JSON-LD inválido');
     }
-    if (collectItemListUrls(data, urls)) foundList = true;
+    if (collectItemListUrls(data, urls, errors)) foundList = true;
   }
   if (!foundList) throw new Error('fundacion-canal: falta el JSON-LD ItemList del listado de cámara');
   return urls;
 }
 
-function collectItemListUrls(value: unknown, urls: Array<string | undefined>): boolean {
+function collectItemListUrls(value: unknown, urls: Array<string | undefined>, errors: string[]): boolean {
   if (Array.isArray(value)) {
-    return value.reduce((found, item) => collectItemListUrls(item, urls) || found, false);
+    return value.reduce((found, item) => collectItemListUrls(item, urls, errors) || found, false);
   }
   if (!value || typeof value !== 'object') return false;
   const record = value as Record<string, unknown>;
   let found = false;
-  if ('@graph' in record) found = collectItemListUrls(record['@graph'], urls) || found;
+  if ('@graph' in record) found = collectItemListUrls(record['@graph'], urls, errors) || found;
   const entity = record.mainEntity;
   const list = entity && typeof entity === 'object' ? (entity as Record<string, unknown>) : record;
   const type = String(list['@type'] ?? '');
@@ -347,9 +384,10 @@ function collectItemListUrls(value: unknown, urls: Array<string | undefined>): b
     found = true;
     for (const [i, item] of list.itemListElement.entries()) {
       const entry = item && typeof item === 'object' ? item as { url?: unknown; position?: unknown } : undefined;
-      // Preserve holes rather than shifting the visible accordion against metadata.
+      // A broken position is evidence of incomplete coverage, even when
+      // individual title/URL pairs are independently corroborated.
       if (entry?.position !== undefined && String(entry.position) !== String(i + 1)) {
-        throw new Error('fundacion-canal: orden JSON-LD contradictorio');
+        errors.push('orden JSON-LD contradictorio');
       }
       const href = entry?.url;
       urls.push(typeof href === 'string' && href ? decodeHtmlEntities(href) : undefined);

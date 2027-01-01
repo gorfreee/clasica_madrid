@@ -8,6 +8,10 @@ are retained.
 - `camara-listing.html`: https://www.fundacioncanal.com/ciclo-musica-camara/
   — CollectionPage JSON-LD ItemList, accordion of the next concert plus
   recent past concerts, and the cycle sidebar (venue / donation).
+- `camara-paginated-archive.html`: identity-only excerpt captured 2027-01-01
+  from the chamber listing (PR #510 regression): empty next-concert accordion,
+  five historical cards and six ItemList URLs. The Christmas concert URL
+  has an edition year absent from its visible title.
 - `camara-empty.html`: the same cámara template with an empty ItemList and
   no accordion cards.
 - `familia-proximas.html`: archive card markup as served for Música en
