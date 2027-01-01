@@ -101,7 +101,7 @@
     {
       "sourceId": "src_rcsmm",
       "url": "https://rcsmm.eu/concierto-orquesta-barroca-rcsmm-jose-nebra",
-      "checkedAt": "2026-12-22"
+      "checkedAt": "2027-01-01"
     },
     {
       "sourceId": "src_rcsmm",
@@ -110,5 +110,5 @@
     }
   ],
   "primarySourceId": "src_rcsmm",
-  "lastVerifiedAt": "2026-12-22"
+  "lastVerifiedAt": "2027-01-01"
 }

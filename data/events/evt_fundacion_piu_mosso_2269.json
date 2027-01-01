@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_fundacion_piu_mosso_2269",
   "slug": "festival-alicia-de-larrocha-casa-de-vacas-jovenes-talentos-al-piano",
-  "title": "Festival Alicia de Larrocha. Casa de Vacas. Jóvenes talentos al piano",
+  "title": "Festival Alicia de Larrocha — Bocetos de viaje",
   "status": "scheduled",
   "venueId": "ven_casa_vacas_retiro",
   "organizerIds": [],
@@ -15,7 +15,12 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
+  "performers": [
+    {
+      "name": "Mario Fierro",
+      "role": "soloist"
+    }
+  ],
   "composers": [],
   "works": [],
   "eras": [],
@@ -28,10 +33,16 @@
     {
       "sourceId": "src_fundacionpiumosso_com",
       "url": "https://www.fundacionpiumosso.com/evento/festival-alicia-de-larrocha-casa-de-vacas-jovenes-talentos-al-piano",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2027-01-01",
       "externalId": "2269"
+    },
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=91ee7f3291fba910VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2027-01-01",
+      "externalId": "50145704"
     }
   ],
   "primarySourceId": "src_fundacionpiumosso_com",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2027-01-01"
 }

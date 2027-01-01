@@ -90,7 +90,8 @@
     {
       "sourceId": "src_contrapunto_fbbva_es",
       "url": "https://www.contrapunto-fbbva.es/eventos/la-generacion-leonardo-y-oriente",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2027-01-01",
+      "externalId": "la-generacion-leonardo-y-oriente"
     },
     {
       "sourceId": "src_todalamusica_es",
@@ -99,5 +100,5 @@
     }
   ],
   "primarySourceId": "src_contrapunto_fbbva_es",
-  "lastVerifiedAt": "2026-12-23"
+  "lastVerifiedAt": "2027-01-01"
 }

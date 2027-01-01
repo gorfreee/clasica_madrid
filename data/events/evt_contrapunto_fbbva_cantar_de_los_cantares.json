@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_contrapunto_fbbva_cantar_de_los_cantares",
+  "slug": "cantar-de-los-cantares",
+  "title": "Cantar de los cantares",
+  "status": "scheduled",
+  "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
+  "organizerIds": [
+    "org_fundacion_bbva"
+  ],
+  "seriesId": "ser_fundacion_bbva_temporada_2026_2027",
+  "occurrences": [
+    {
+      "id": "occ_contrapunto_fbbva_cantar_de_los_cantares_01",
+      "date": "2027-05-14",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "La Grande Chapelle",
+      "role": "ensemble"
+    },
+    {
+      "name": "Albert Recasens",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Giovanni Pierluigi da Palestrina"
+    }
+  ],
+  "works": [
+    {
+      "title": "de Canticum Canticorum (Motettorum quinque vocibus liber quartus, Roma, Alessandro Gardano, 1584)",
+      "composerName": "Giovanni Pierluigi da Palestrina"
+    }
+  ],
+  "eras": [
+    "renaissance"
+  ],
+  "formats": [
+    "choral"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/eventos/cantar-de-los-cantares",
+      "checkedAt": "2027-01-01",
+      "externalId": "cantar-de-los-cantares"
+    },
+    {
+      "sourceId": "src_todalamusica_es",
+      "url": "https://www.todalamusica.es/la-fundacion-bbva-presenta-su-temporada-musical-2026-2027-con-24-conciertos/",
+      "checkedAt": "2027-01-01"
+    }
+  ],
+  "primarySourceId": "src_contrapunto_fbbva_es",
+  "lastVerifiedAt": "2027-01-01"
+}

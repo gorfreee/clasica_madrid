@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_contrapunto_fbbva_la_ciudad_tranquila",
+  "slug": "la-ciudad-tranquila",
+  "title": "La ciudad tranquila",
+  "status": "scheduled",
+  "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
+  "organizerIds": [
+    "org_fundacion_bbva"
+  ],
+  "seriesId": "ser_fundacion_bbva_temporada_2026_2027",
+  "occurrences": [
+    {
+      "id": "occ_contrapunto_fbbva_la_ciudad_tranquila_01",
+      "date": "2027-05-21",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Carmen Gurriarán",
+      "role": "other"
+    },
+    {
+      "name": "Orquesta de Cámara Andrés Segovia",
+      "role": "orchestra"
+    },
+    {
+      "name": "Santiago Serrate",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Aaron Copland"
+    },
+    {
+      "name": "William Walton"
+    }
+  ],
+  "works": [
+    {
+      "title": "Quiet City, versión original",
+      "composerName": "Aaron Copland"
+    },
+    {
+      "title": "Façade, An Entertainment, con poemas de Edith Sitwell (1887-1964), versión de 1951",
+      "composerName": "William Walton"
+    }
+  ],
+  "eras": [
+    "twentieth"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/eventos/la-ciudad-tranquila",
+      "checkedAt": "2027-01-01",
+      "externalId": "la-ciudad-tranquila"
+    },
+    {
+      "sourceId": "src_todalamusica_es",
+      "url": "https://www.todalamusica.es/la-fundacion-bbva-presenta-su-temporada-musical-2026-2027-con-24-conciertos/",
+      "checkedAt": "2027-01-01"
+    }
+  ],
+  "primarySourceId": "src_contrapunto_fbbva_es",
+  "lastVerifiedAt": "2027-01-01"
+}

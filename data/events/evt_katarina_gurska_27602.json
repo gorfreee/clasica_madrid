@@ -5,7 +5,9 @@
   "title": "Escenario Joven | 19-enero-2027",
   "status": "scheduled",
   "venueId": "ven_md_fac_1921",
-  "organizerIds": [],
+  "organizerIds": [
+    "org_escuela_superior_musica_katarina_gurska"
+  ],
   "seriesId": null,
   "occurrences": [
     {
@@ -98,10 +100,10 @@
     {
       "sourceId": "src_katarinagurska_com",
       "url": "https://katarinagurska.com/evento/escenario-joven-19-enero-2027",
-      "checkedAt": "2026-12-25",
+      "checkedAt": "2027-01-01",
       "externalId": "27602"
     }
   ],
   "primarySourceId": "src_katarinagurska_com",
-  "lastVerifiedAt": "2026-12-25"
+  "lastVerifiedAt": "2027-01-01"
 }

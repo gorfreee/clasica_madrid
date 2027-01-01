@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_contrapunto_fbbva_amistad",
+  "slug": "amistad",
+  "title": "Amistad",
+  "status": "scheduled",
+  "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
+  "organizerIds": [
+    "org_fundacion_bbva"
+  ],
+  "seriesId": "ser_fundacion_bbva_temporada_2026_2027",
+  "occurrences": [
+    {
+      "id": "occ_contrapunto_fbbva_amistad_01",
+      "date": "2027-06-25",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Jaume Angelès",
+      "role": "soloist"
+    },
+    {
+      "name": "Iago Domínguez",
+      "role": "soloist"
+    },
+    {
+      "name": "Paula Belzunegui",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Johannes Brahms"
+    },
+    {
+      "name": "Antonín Dvořák"
+    }
+  ],
+  "works": [
+    {
+      "title": "Trío con piano n.º 3 en do menor, op. 101",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Trío con piano n.ª 4 en mi menor, op. 90, «Dumky»",
+      "composerName": "Antonín Dvořák"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/eventos/amistad",
+      "checkedAt": "2027-01-01",
+      "externalId": "amistad"
+    },
+    {
+      "sourceId": "src_todalamusica_es",
+      "url": "https://www.todalamusica.es/la-fundacion-bbva-presenta-su-temporada-musical-2026-2027-con-24-conciertos/",
+      "checkedAt": "2027-01-01"
+    }
+  ],
+  "primarySourceId": "src_contrapunto_fbbva_es",
+  "lastVerifiedAt": "2027-01-01"
+}

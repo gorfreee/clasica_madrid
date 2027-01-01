@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_ateneo_madrid_68223",
+  "slug": "jorge-luis-prats-piano-suite-iberia-de-albeniz",
+  "title": "Jorge Luis Prats (piano): Suite Iberia de Albéniz",
+  "status": "scheduled",
+  "venueId": "ven_ateneo_madrid_catedra_mayor",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_ateneo_madrid_68223_01",
+      "date": "2027-01-09",
+      "time": "11:30",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Jorge Luis Prats",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Isaac Albéniz"
+    }
+  ],
+  "works": [
+    {
+      "title": "Iberia (suite para piano)",
+      "composerName": "Isaac Albéniz"
+    }
+  ],
+  "eras": [
+    "twentieth"
+  ],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_ateneo_madrid",
+      "url": "https://ateneodemadrid.com/evento/suite-iberia-de-albeniz-de-jorge-luis-prats-al-piano",
+      "checkedAt": "2027-01-01",
+      "externalId": "68223"
+    }
+  ],
+  "primarySourceId": "src_ateneo_madrid",
+  "lastVerifiedAt": "2027-01-01"
+}

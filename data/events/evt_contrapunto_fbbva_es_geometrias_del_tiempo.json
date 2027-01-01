@@ -78,7 +78,8 @@
     {
       "sourceId": "src_contrapunto_fbbva_es",
       "url": "https://www.contrapunto-fbbva.es/eventos/geometrias-del-tiempo/",
-      "checkedAt": "2026-12-27"
+      "checkedAt": "2027-01-01",
+      "externalId": "geometrias-del-tiempo"
     },
     {
       "sourceId": "src_contrapunto_fbbva_es",
@@ -92,5 +93,5 @@
     }
   ],
   "primarySourceId": "src_contrapunto_fbbva_es",
-  "lastVerifiedAt": "2026-12-27"
+  "lastVerifiedAt": "2027-01-01"
 }

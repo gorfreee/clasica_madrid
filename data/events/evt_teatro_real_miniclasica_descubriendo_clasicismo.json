@@ -46,7 +46,7 @@
     {
       "sourceId": "src_teatro_real",
       "url": "https://www.teatroreal.es/es/espectaculo/miniclasica-clasicismo",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2027-01-01",
       "externalId": "miniclasica-clasicismo"
     },
     {
@@ -57,5 +57,5 @@
     }
   ],
   "primarySourceId": "src_teatro_real",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2027-01-01"
 }

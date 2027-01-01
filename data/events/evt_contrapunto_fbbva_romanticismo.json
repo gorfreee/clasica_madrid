@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_contrapunto_fbbva_romanticismo",
+  "slug": "romanticismo",
+  "title": "Romanticismo",
+  "status": "scheduled",
+  "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
+  "organizerIds": [
+    "org_fundacion_bbva"
+  ],
+  "seriesId": "ser_fundacion_bbva_temporada_2026_2027",
+  "occurrences": [
+    {
+      "id": "occ_contrapunto_fbbva_romanticismo_01",
+      "date": "2027-05-28",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Víctor Braojos",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Johannes Brahms"
+    },
+    {
+      "name": "Frédéric Chopin"
+    },
+    {
+      "name": "Franz Liszt"
+    }
+  ],
+  "works": [
+    {
+      "title": "Tres intermezzi, op. 117",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Fantasía en fa menor, op. 49",
+      "composerName": "Frédéric Chopin"
+    },
+    {
+      "title": "Sonata en si menor, S. 178",
+      "composerName": "Franz Liszt"
+    }
+  ],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/eventos/romanticismo",
+      "checkedAt": "2027-01-01",
+      "externalId": "romanticismo"
+    },
+    {
+      "sourceId": "src_todalamusica_es",
+      "url": "https://www.todalamusica.es/la-fundacion-bbva-presenta-su-temporada-musical-2026-2027-con-24-conciertos/",
+      "checkedAt": "2027-01-01"
+    }
+  ],
+  "primarySourceId": "src_contrapunto_fbbva_es",
+  "lastVerifiedAt": "2027-01-01"
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_contrapunto_fbbva_cantatas_seculares",
+  "slug": "cantatas-seculares",
+  "title": "Cantatas seculares",
+  "status": "scheduled",
+  "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
+  "organizerIds": [
+    "org_fundacion_bbva"
+  ],
+  "seriesId": "ser_fundacion_bbva_temporada_2026_2027",
+  "occurrences": [
+    {
+      "id": "occ_contrapunto_fbbva_cantatas_seculares_01",
+      "date": "2027-07-09",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Aurora Peña",
+      "role": "soloist"
+    },
+    {
+      "name": "Orquesta Humboldt",
+      "role": "orchestra"
+    },
+    {
+      "name": "Michael Form",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Johann Sebastian Bach"
+    }
+  ],
+  "works": [
+    {
+      "title": "Cantata nupcial (Hochzeitskantate) Weichet nur, betrübte Schatten, BWV 202",
+      "composerName": "Johann Sebastian Bach"
+    },
+    {
+      "title": "Concerto da Camera a 6 en re menor, BWV 1063R, en la reconstrucción de Michael Form",
+      "composerName": "Johann Sebastian Bach"
+    },
+    {
+      "title": "Cantata Non sa che sia dolore, BWV 209",
+      "composerName": "Johann Sebastian Bach"
+    }
+  ],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "symphonic"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/eventos/cantatas-seculares",
+      "checkedAt": "2027-01-01",
+      "externalId": "cantatas-seculares"
+    },
+    {
+      "sourceId": "src_todalamusica_es",
+      "url": "https://www.todalamusica.es/la-fundacion-bbva-presenta-su-temporada-musical-2026-2027-con-24-conciertos/",
+      "checkedAt": "2027-01-01"
+    }
+  ],
+  "primarySourceId": "src_contrapunto_fbbva_es",
+  "lastVerifiedAt": "2027-01-01"
+}

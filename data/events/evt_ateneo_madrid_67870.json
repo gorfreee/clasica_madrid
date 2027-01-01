@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_ateneo_madrid_67870",
+  "slug": "la-jota-aragonesa-y-cosmopolita-de-san-petersburgo-a-nueva-york",
+  "title": "La Jota, aragonesa y cosmopolita: de San Petersburgo a Nueva York",
+  "status": "scheduled",
+  "venueId": "ven_ateneo_madrid_catedra_mayor",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_ateneo_madrid_67870_01",
+      "date": "2027-01-02",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Marta Vela",
+      "role": "soloist"
+    },
+    {
+      "name": "Esmeralda Jiménez",
+      "role": "soloist"
+    },
+    {
+      "name": "Ignacio Prieto",
+      "role": "soloist"
+    },
+    {
+      "name": "Alberto Menjón",
+      "role": "soloist"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Gioachino Rossini"
+    },
+    {
+      "name": "Manuel García"
+    },
+    {
+      "name": "María Malibran"
+    },
+    {
+      "name": "Pauline Viardot"
+    }
+  ],
+  "works": [],
+  "eras": [
+    "romantic"
+  ],
+  "formats": [
+    "recital",
+    "lied",
+    "zarzuela"
+  ],
+  "kind": "alternative",
+  "access": "paid",
+  "citations": [
+    {
+      "sourceId": "src_ateneo_madrid",
+      "url": "https://ateneodemadrid.com/evento/la-jota-aragonesa-y-cosmopolita-de-san-petersburgo-a-nueva-york",
+      "checkedAt": "2027-01-01",
+      "externalId": "67870"
+    },
+    {
+      "sourceId": "src_giglon_com",
+      "url": "https://www.giglon.com/todos?idEvent=la-jota-aragonesa-y-cosmopolita-de-san-petersburgo-a-nueva-york",
+      "checkedAt": "2027-01-01"
+    }
+  ],
+  "primarySourceId": "src_ateneo_madrid",
+  "lastVerifiedAt": "2027-01-01"
+}
