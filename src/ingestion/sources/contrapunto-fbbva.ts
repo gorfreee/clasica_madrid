@@ -11,6 +11,19 @@ import { IncompleteListingError, type RawEvent, type RawOccurrence, type SourceA
 
 const ID = 'contrapunto-fbbva';
 const HOME = 'https://www.contrapunto-fbbva.es/';
+const RESERVATION_PROCEDURE = `${HOME}procedimiento-reserva-de-entradas-para-temporada-musica/`;
+
+// Season-specific evidence, verified against the official cycle and the
+// announcement of its 24 free concerts (not a general BBVA access default):
+// https://www.contrapunto-fbbva.es/ciclos/temporada-de-musica-2026-2027/
+// https://www.todalamusica.es/la-fundacion-bbva-presenta-su-temporada-musical-2026-2027-con-24-conciertos/
+const FREE_SEASON_2026_2027 = {
+  name: 'Fundación BBVA — Temporada de música 2026-2027',
+  from: '2026-11-20',
+  to: '2027-07-23',
+  venue: 'fundacion bbva palacio del marques de salamanca',
+  evidence: '24 conciertos gratuitos',
+};
 
 function fail(message: string): never { throw new Error(`${ID}: ${message}`); }
 
@@ -127,6 +140,34 @@ function labelledField(aside: string, label: string): string | undefined {
   return new RegExp(`<h3\\b[^>]*>\\s*<b>${label}<\\/b>\\s*<\\/h3>\\s*<p\\b[^>]*>([\\s\\S]*?)<\\/p>`, 'i').exec(aside)?.[1];
 }
 
+// The portal omits its own institution in this particular cycle's epigraph.
+// Qualify just that observed label so the shared exact-name resolution can
+// match existing season entities, without teaching it fuzzy/global aliases.
+function canonicalSeriesName(label: string): string {
+  const match = /^temporada de musica (\d{4}) (\d{4})$/.exec(normalizeText(label));
+  if (!match || Number(match[2]) !== Number(match[1]) + 1) return label;
+  return `Fundación BBVA — Temporada de música ${match[1]}-${match[2]}`;
+}
+
+function observedAccessText(access: string, series: string, place: string[], occurrences: RawOccurrence[], aside: string): string {
+  // Recognize only the current season's actual reservation-only messages.
+  // An explicit price/free text, unfamiliar wording, a missing reservation
+  // procedure, another location or another season must retain the ficha's own
+  // evidence. A reservation, by itself, does not imply free admission.
+  const text = normalizeText(access);
+  const reservationOnly = /^reserva de entradas a partir del \d{1,2} \d{1,2} \d{4} a las \d{1,2} \d{2} h$/.test(text)
+    || text === 'proximamente se abrira el plazo de reserva de entradas'
+    || text === 'la reserva de entradas estara disponible proximamente en esta misma pagina';
+  if (series !== FREE_SEASON_2026_2027.name || !reservationOnly
+    || normalizeText(place[0] ?? '') !== FREE_SEASON_2026_2027.venue
+    || normalizeText(place.at(-1) ?? '') !== 'madrid'
+    || !occurrences.every(item => item.date && isDateInWindow(item.date, FREE_SEASON_2026_2027))
+    || !aside.includes(`href="${RESERVATION_PROCEDURE}"`)) return access;
+  // The documented access conditions of this particular season complement
+  // the otherwise non-price-bearing text in its linked reservation fichas.
+  return `${access} · ${FREE_SEASON_2026_2027.evidence}`;
+}
+
 function parseDetail(event: RawEvent, body: string): ObservedFactPatch {
   if (!canonical(body) || eventUrl(canonical(body)!) !== event.sourceUrl || !/<\/html>\s*(?:<!--[\s\S]*?-->\s*)?$/i.test(body.trim())) fail('identidad canónica de ficha inválida');
   const banner = /<section class="banner-mobile">([\s\S]*?)<\/section>/i.exec(body)?.[1] ?? '';
@@ -140,9 +181,9 @@ function parseDetail(event: RawEvent, body: string): ObservedFactPatch {
   const occurrences = calendar(flattenHtmlBlocks(dates));
   if (event.observed.occurrences.some(item => !occurrences.some(detail =>
     item.date === detail.date && (!item.time || item.time === detail.time)))) fail('calendario de ficha contradictorio');
-  const seriesText = stripTags(/<p class="epigraph">([\s\S]*?)<\/p>/i.exec(banner)?.[1] ?? '');
+  const seriesText = canonicalSeriesName(stripTags(/<p class="epigraph">([\s\S]*?)<\/p>/i.exec(banner)?.[1] ?? ''));
   const description = stripTags(/<h2 class="epigraph">([\s\S]*?)<\/h2>/i.exec(banner)?.[1] ?? '');
-  const accessText = stripTags(labelledField(aside, 'AFORO') ?? '');
+  const accessText = observedAccessText(stripTags(labelledField(aside, 'AFORO') ?? ''), seriesText, venueLines(place), occurrences, aside);
   const credits = /<div class="description paragraphAuto">([\s\S]*?)<!-- \.body-content -->/i.exec(body)?.[1];
   if (!credits) fail('cuerpo de ficha no reconocido');
   const programme = /<section\b[^>]*id="programa"[^>]*>([\s\S]*?)<\/section>/i.exec(body)?.[1];
