@@ -193,8 +193,13 @@ function isVenueLine(line: string, venueName: string): boolean {
   const foldedLine = fold(line);
   const foldedVenue = fold(venueName);
   if (foldedVenue && foldedLine.includes(foldedVenue)) return true;
-  const token = foldedVenue.split(' ').find((word) => word.length >= 6);
-  if (token && foldedLine.includes(token)) return true;
+  // Generic venue types also appear in category lines (e.g. "Teatro musical").
+  // Match a distinctive part of the place name, not the first long word.
+  const distinctive = foldedVenue.split(/[^a-z0-9]+/).filter((word) =>
+    word.length >= 6 && !['teatro', 'auditorio', 'centro', 'cultural', 'espacio', 'musica'].includes(word),
+  );
+  const venueLikeLine = /^(?:teatro|corral|auditorio|centro|sala|salon|gilitos)\b/.test(foldedLine);
+  if (venueLikeLine && distinctive.some((word) => new RegExp(`\\b${word}\\b`).test(foldedLine))) return true;
   return /(?:teatro|corral|auditorio|gilitos|sal[oó]n)/i.test(line) &&
     /[/|]|\bcalle\b|\bplaza\b/i.test(line);
 }
@@ -212,8 +217,8 @@ function isDateLine(line: string): boolean {
 }
 
 const CREDIT_LABEL =
-  /^(?:int[eé]rpretes?|bailarines?|producci[oó]n|produce|distribuci[oó]n|direcci[oó]n|precio|duraci[oó]n)\b/i;
-const CAST_LABEL = /^(int[eé]rpretes?|bailarines?)\s*:\s*(.+)$/i;
+  /^(?:int[eé]rpretes?|bailar[ií]n(?:es)?|bailarinas?|actor(?:es)?|actriz|actrices|producci[oó]n|produce|distribuci[oó]n|direcci[oó]n|precio|duraci[oó]n)\b/i;
+const CAST_LABEL = /^(int[eé]rpretes?|bailar[ií]n(?:es)?|bailarinas?|actor(?:es)?|actriz|actrices)\s*:\s*(.+)$/i;
 const SKIP_LABEL = /^(?:producci[oó]n|produce|distribuci[oó]n|direcci[oó]n|precio|duraci[oó]n)\s*:/i;
 const PAREN_ROLE =
   /^(?:soprano|mezzosoprano|contralto|tenor|bar[ií]tono|bajo|piano|pianista|viol[ií]n|violinista|viola|violonchelo|chelo|flauta|clarinete|guitarra|clave|director|directora|bailar[ií]n|bailarina)$/i;
@@ -224,7 +229,11 @@ function performersFromPre(lines: string[]): ObservedPerson[] {
   for (const line of lines) {
     const cast = CAST_LABEL.exec(line);
     if (cast) {
-      const roleText = /^bailarines?$/i.test(cast[1]!) ? 'bailarín' : undefined;
+      const label = fold(cast[1]!);
+      const roleText = label.startsWith('bailarin') ?
+        (/^bailarina/.test(label) ? 'bailarina' : 'bailarín') :
+        /^actr/.test(label) ? 'actriz' :
+        /^actor/.test(label) ? 'actor' : undefined;
       for (const name of cast[2]!.split(',')) {
         const cleaned = name.trim().replace(/[.\s]+$/u, '');
         if (cleaned) people.push(roleText ? { name: cleaned, roleText } : { name: cleaned });

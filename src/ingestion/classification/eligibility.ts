@@ -114,7 +114,10 @@ function collectExclusions(facts: ObservedFacts, haystack: string): Exclusion[] 
       /^(?:musical|musicales)$/.test(genreCategory) ||
       (genreCategory === 'teatro musical' && !(
         titleIdentifiesOperaEvent(title) || titleNamesZarzuela(title) ||
-        hasUnequivocalLyricProgramme(eventProgrammeText(facts)) || knownClassicalNames(facts).length > 0
+        hasUnequivocalLyricProgramme(eventProgrammeText(facts)) ||
+        (hasIndependentLiveMusicalPerformance(facts) && hasSubstantialClassicalBlock(facts)) ||
+        (hasConcertOrRecitalWord(title) && facts.performers.some(isLiveMusicalPerformer) &&
+          knownClassicalNames(facts).length > 0)
       ))) {
     found.push(exclusion('musical-theatre-identity', [facts.categoryText ?? '', facts.title], true));
   }
@@ -234,7 +237,7 @@ function jazzIdentity(
   if (hasWord(body, 'jazz')) {
     // Explicit standards/songbook repertoire has its own mixed-programme
     // gate below; a secondary bare "jazz" must not dilute it to uncertain.
-    if (repertoireExclusionEvidence(facts, popularSongbookRepertoire).length) return undefined;
+    if (songbookRepertoireEvidence(facts).length) return undefined;
     return exclusion('jazz-identity', ['jazz'], false, true);
   }
   return undefined;
@@ -823,13 +826,58 @@ function filmMusicIdentity(facts: ObservedFacts): Exclusion | undefined {
     || eligibilityTextFields(facts).some(({ value }) => hasPhrase(fieldFolded(value), 'musica clasica'))
     || /\b(?:opera|operas|zarzuela)\b/.test(fieldFolded(facts.programText))
     || /\b(?:obertura|sinfonia|concierto|cuarteto)\s+(?:(?:n[.º°o]*|num(?:ero)?)[ .]*)?\d+\b/.test(fieldFolded(facts.programText));
-  const principal = repertoireExclusionEvidence(facts, (text, identity) => identity &&
-    /\b(?:homenaje|tributo|especial|gala)\b.*\b(?:bandas? sonoras?|hans zimmer|john williams|(?:ennio )?morricone)\b/.test(text));
-  return exclusion('film-music-identity', evidence, false, classicalCue && !principal.length);
+  return exclusion('film-music-identity', evidence, false, classicalCue && !hasPrincipalFilmTribute(facts));
+}
+
+/** A named tribute to film composers is stronger evidence than an incidental mention of cinema. */
+function hasPrincipalFilmTribute(facts: ObservedFacts): boolean {
+  return repertoireExclusionEvidence(facts, (text, identity) => identity &&
+    /\b(?:homenaje|tributo|especial|gala)\b.*\b(?:bandas? sonoras?|hans zimmer|john williams|(?:ennio )?morricone)\b/.test(text)).length > 0;
+}
+
+/**
+ * Some listings enumerate standards without naming their genre. Require two
+ * distinct, attributed standards rather than treating a crossover composer's
+ * name (Weill, Gershwin etc.) or a generic song title as popular repertoire.
+ * Use observed programme entries only, not credits, bios or the event title.
+ */
+const SONGBOOK_WORKS = [
+  ['Hello Dolly', 'Jerry Herman'],
+  ['Over the Rainbow', 'Harold Arlen'],
+  ['Mack the Knife', 'Kurt Weill'],
+  ['Cabaret', 'John Kander'],
+  ['Moon River', 'Henry Mancini'],
+  ['Summertime', 'George Gershwin'],
+  ['Minnie the Moocher', 'Cab Calloway'],
+] as const;
+
+function songbookRepertoireEvidence(facts: ObservedFacts): string[] {
+  const explicit = repertoireExclusionEvidence(facts, popularSongbookRepertoire);
+  if (explicit.length) return explicit;
+  const entries = [
+    ...(facts.programText ?? '').split(/\n+|;\s*/).filter(Boolean).map((value) => ({ field: 'programText', value })),
+    ...facts.works.filter((work) => work.composerName && work.title).map((work) => ({
+      field: 'works',
+      value: `${work.title}: ${work.composerName}`,
+    })),
+  ];
+  const matched = new Map<string, string>();
+  for (const { field, value } of entries) {
+    if (isBiographicalClause(value)) continue;
+    const folded = foldName(value);
+    for (const [title, composer] of SONGBOOK_WORKS) {
+      // Folding also handles the dotted leaders used for title–credit listings.
+      if (hasWord(folded, foldName(`${title} ${composer}`)) ||
+          hasWord(folded, foldName(`${composer} ${title}`))) {
+        matched.set(title, `${field}: ${value}`);
+      }
+    }
+  }
+  return matched.size >= 2 ? [...matched.values()] : [];
 }
 
 function popularMusicIdentity(facts: ObservedFacts): Exclusion | undefined {
-  const songbook = repertoireExclusionEvidence(facts, popularSongbookRepertoire);
+  const songbook = songbookRepertoireEvidence(facts);
   const strong = repertoireExclusionEvidence(facts, (text, identity) =>
     // Queen of the Night is an operatic aria; Abba Pater is sacred Latin.
     // Neither is evidence of the pop groups Queen/ABBA.
@@ -1065,7 +1113,11 @@ function hasConservativeClassicalInterpretationAnchor(facts: ObservedFacts): boo
  */
 export function hasSubstantialClassicalBlock(facts: ObservedFacts): boolean {
   const known = knownClassicalNames(facts);
-  const songbook = repertoireExclusionEvidence(facts, popularSongbookRepertoire).length > 0;
+  const songbook = songbookRepertoireEvidence(facts).length > 0;
+  // A film tribute or songbook may include scores/songs by otherwise eligible
+  // composers. Counting those titles as classical merely because their authors
+  // are known is circular. In these bills require actual concert-work evidence.
+  const requiresConcertWork = songbook || hasPrincipalFilmTribute(facts);
   // Credits in composers[] do not prove these authors' music is played.
   // Use repertoire surfaces (works[] or the actual programme), not biography,
   // and require more than an isolated classical reference in a pop/film bill.
@@ -1074,7 +1126,7 @@ export function hasSubstantialClassicalBlock(facts: ObservedFacts): boolean {
   const programmeKnown = knownClassicalNames(repertoireFacts);
   const classicalWorks = facts.works.filter((work) => Boolean(
     work.title?.trim() && work.composerName && matchComposer(work.composerName)
-      && (!songbook || hasClassicalWorkSignal(fieldFolded(work.title), false)),
+      && (!requiresConcertWork || hasClassicalWorkSignal(fieldFolded(work.title), false)),
   ));
   const otherWorks = facts.works.filter((work) => work.title?.trim() && !classicalWorks.includes(work));
   const distinctClassicalWorks = new Set(classicalWorks.map((work) =>
@@ -1086,7 +1138,7 @@ export function hasSubstantialClassicalBlock(facts: ObservedFacts): boolean {
     hasWord(programme, foldName(name).split(' ').at(-1) ?? ''),
   );
   const textualBlock = explicitlyListedAuthors.length >= 2 &&
-    (hasClassicalWorkSignal(programme, !songbook) || /\b(?:arias?|romanzas?|opera|zarzuela)\b/.test(programme));
+    (hasClassicalWorkSignal(programme, !requiresConcertWork) || /\b(?:arias?|romanzas?|opera|zarzuela)\b/.test(programme));
 
   // Short listings from concert series may give the performed repertoire as
   // "Obras de X, Y, Z" in description, without individual works[]. The
@@ -1219,7 +1271,7 @@ function listedCataloguedProgramme(facts: ObservedFacts, known: string[]): boole
 }
 
 function excludedRepertoireSharesTheBill(facts: ObservedFacts): boolean {
-  if (repertoireExclusionEvidence(facts, popularSongbookRepertoire).length > 0) return true;
+  if (songbookRepertoireEvidence(facts).length > 0) return true;
   if (repertoireExclusionEvidence(facts, (text) =>
     /\b(?:abba|queen|beatles|broadway)\b/.test(
       text.replace(/\bqueen of (?:the )?night\b|\babba pater\b/g, ' '),
@@ -1305,7 +1357,7 @@ function classicalFirstHalf(facts: ObservedFacts, known: string[]): boolean {
   const rest = program.slice(start + 1);
   const end = rest.search(/segunda parte|2\.?\s*a\.?\s*parte|second half/);
   const block = end >= 0 ? program.slice(start, start + 1 + end) : program.slice(start);
-  if (repertoireExclusionEvidence(facts, popularSongbookRepertoire).length &&
+  if ((songbookRepertoireEvidence(facts).length || hasPrincipalFilmTribute(facts)) &&
     !hasClassicalWorkSignal(block, false)) return false;
   if (findKnownComposersInText(block).length > 0) return true;
   return known.some((name) => hasPhrase(block, name));

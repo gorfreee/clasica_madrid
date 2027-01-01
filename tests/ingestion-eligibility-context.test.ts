@@ -352,3 +352,68 @@ describe('run 43056214891: primera parte clásica con la grafía Rachmaninov.-',
     });
   });
 });
+
+describe('run 53167993816: repertorio mixto e identidad real del concierto (#510)', () => {
+  const cases = JSON.parse(readFileSync(new URL(
+    './fixtures/ingestion/eligibility-context/run-53167993816.json', import.meta.url,
+  ), 'utf8')) as Array<{ sourceUrl: string; observed: ObservedFacts }>;
+
+  it.each(cases)('clasifica los hechos observados de $observed.title', ({ sourceUrl, observed }) => {
+    const result = resolveEligibility(observed);
+    if (sourceUrl.includes('homenaje-a-morricone')) {
+      expect(result).toMatchObject({ value: 'exclude', ruleId: 'film-music-identity' });
+    } else if (sourceUrl.includes('de-nueva-orleans')) {
+      expect(result).toMatchObject({ value: 'exclude', ruleId: 'popular-music-identity' });
+    } else if (sourceUrl.includes('filarmonia-de-madrid')) {
+      expect(result.value).toBe('include');
+    } else {
+      // The programme calls this repertoire soundtracks but lists concert
+      // works; the orchestra's brand alone must not force exclusion.
+      expect(result.value).not.toBe('exclude');
+    }
+  });
+
+  it('no excluye un recital de Einaudi ni una parte clásica autónoma de un concierto mixto', () => {
+    expect(resolveEligibility(facts({
+      title: 'Recital de Einaudi',
+      works: [
+        { title: 'Nuvole Bianche', composerName: 'Ludovico Einaudi' },
+        { title: 'Primavera', composerName: 'Ludovico Einaudi' },
+      ],
+    })).value).toBe('include');
+    expect(resolveEligibility(facts({
+      title: 'De la sala de conciertos al cine. Homenaje a Morricone',
+      programText: 'Primera parte: Serguéi Rajmáninov, Concierto para piano nº 3. Segunda parte: Ennio Morricone, bandas sonoras.',
+      performers: [{ name: 'Orquesta Sinfónica', roleText: 'orquesta' }],
+    })).value).toBe('include');
+  });
+
+  it('distingue dos estándares atribuidos de una mención aislada o de un programa clásico de Weill', () => {
+    const songbook = facts({
+      title: 'Canciones del siglo XX',
+      programText: 'Mack the Knife ........ Kurt Weill\nMoon River ........ Henry Mancini',
+      works: [
+        { title: 'Mack the Knife', composerName: 'Kurt Weill' },
+        { title: 'Moon River', composerName: 'Henry Mancini' },
+      ],
+    });
+    expect(resolveEligibility(songbook).value).toBe('exclude');
+    expect(resolveEligibility({
+      ...songbook,
+      programText: 'Primera parte: Serguéi Rajmáninov, Concierto para piano nº 3. Segunda parte:\n' +
+        songbook.programText,
+      performers: [{ name: 'Orquesta Sinfónica', roleText: 'orquesta' }],
+    }).value).toBe('include');
+
+    expect(resolveEligibility(facts({
+      title: 'Concierto sinfónico',
+      programText: 'Kurt Weill: Sinfonía nº 2.',
+      works: [{ title: 'Sinfonía nº 2', composerName: 'Kurt Weill' }],
+    })).value).toBe('include');
+    expect(resolveEligibility(facts({
+      title: 'Recital',
+      description: 'Ha interpretado Mack the Knife, de Kurt Weill, y Moon River, de Henry Mancini.',
+      programText: 'Johann Sebastian Bach: Suite BWV 1007.',
+    })).value).toBe('include');
+  });
+});

@@ -95,14 +95,17 @@ La identidad explícita de **Great American Songbook, estándares americanos/de 
 cancionero americano o repertorio de swing** se evalúa como repertorio popular.
 Se exige identidad del evento o una declaración de repertorio interpretado; las
 palabras aisladas «songbook»/«swing», los créditos y las cláusulas biográficas no
-bastan. Gershwin o Weill en `composers[]`, o canciones atribuidas a ellos, no
+bastan. Dos estándares distintos con atribución explícita en el programa
+(p. ej. «Mack the Knife» de Kurt Weill y «Moon River» de Henry Mancini)
+también acreditan repertorio popular, incluso si la ficha omite su género.
+Gershwin o Weill en `composers[]`, o canciones atribuidas a ellos, no
 acreditan por sí solos un bloque académico. Un bloque clásico autónomo conserva
 la política de programas mixtos; una declaración clásica contradictoria sin ese
 bloque queda `uncertain`. Una pequeña formación de jazz no acredita `chamber`.
 
 **DJ / electrónica / crossover** cuyo repertorio principal no sea clásico, o cuya identidad sea el formato DJ aunque cite una obra clásica. Ejemplos: DJ Symphonic; Red Bull Symphonic; DJ + Vivaldi como producto crossover.
 
-**Música de cine** como contenido principal: John Williams, Hans Zimmer, Morricone, Film Symphony Orchestra, galas de bandas sonoras. Aunque la música sea orquestal.
+**Música de cine** como contenido principal: John Williams, Hans Zimmer, Morricone, Film Symphony Orchestra, galas de bandas sonoras. Aunque la música sea orquestal. En un homenaje cinematográfico, contar títulos de compositores conocidos (incluidos los autores de repertorio neoclásico) no acredita por sí solo un bloque clásico; la ficha debe demostrar un repertorio de concierto autónomo.
 
 **Jazz**, salvo que el evento sea realmente un programa de música clásica y el jazz sea únicamente secundario. Un concierto cuya identidad principal sea jazz → `exclude`. Incluye ciclos institucionales de jazz (p. ej. CNDM «Jazz en el Auditorio») y la programación **Ateneo-Café Central** / Café Central. Un evento de ese ciclo puede ser `include` sólo si los hechos observados de *ese* concierto muestran un bloque clásico sustancial; si no, `exclude`. La palabra *jazz* sólo en descripción o programa, como componente estilístico de un programa mixto, no tiene el mismo peso que un título, categoría o ciclo de identidad jazz: no hay `exclude` automático; las evidencias clásicas deciden entre `include` y `uncertain`.
 
