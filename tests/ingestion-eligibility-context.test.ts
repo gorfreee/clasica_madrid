@@ -352,3 +352,119 @@ describe('run 43056214891: primera parte clásica con la grafía Rachmaninov.-',
     });
   });
 });
+
+describe('run 53167993816: repertorio mixto e identidad real del concierto (#510)', () => {
+  const cases = JSON.parse(readFileSync(new URL(
+    './fixtures/ingestion/eligibility-context/run-53167993816.json', import.meta.url,
+  ), 'utf8')) as Array<{ sourceUrl: string; observed: ObservedFacts }>;
+
+  it.each(cases)('clasifica los hechos observados de $observed.title', ({ sourceUrl, observed }) => {
+    const result = resolveEligibility(observed);
+    if (sourceUrl.includes('homenaje-a-morricone')) {
+      expect(result).toMatchObject({ value: 'exclude', ruleId: 'film-music-identity' });
+    } else if (sourceUrl.includes('de-nueva-orleans')) {
+      expect(result).toMatchObject({ value: 'exclude', ruleId: 'popular-music-identity' });
+    } else if (sourceUrl.includes('filarmonia-de-madrid')) {
+      expect(result.value).toBe('include');
+    } else {
+      // The programme calls this repertoire soundtracks but lists concert
+      // works; the orchestra's brand alone must not force exclusion.
+      expect(result.value).not.toBe('exclude');
+    }
+  });
+
+  it('no excluye un recital de Einaudi ni una parte clásica autónoma de un concierto mixto', () => {
+    expect(resolveEligibility(facts({
+      title: 'Recital de Einaudi',
+      works: [
+        { title: 'Nuvole Bianche', composerName: 'Ludovico Einaudi' },
+        { title: 'Primavera', composerName: 'Ludovico Einaudi' },
+      ],
+    })).value).toBe('include');
+    expect(resolveEligibility(facts({
+      title: 'De la sala de conciertos al cine. Homenaje a Morricone',
+      programText: 'Primera parte: Serguéi Rajmáninov, Concierto para piano nº 3. Segunda parte: Ennio Morricone, bandas sonoras.',
+      performers: [{ name: 'Orquesta Sinfónica', roleText: 'orquesta' }],
+    })).value).toBe('include');
+  });
+
+  it('distingue dos estándares atribuidos de una mención aislada o de un programa clásico de Weill', () => {
+    const songbook = facts({
+      title: 'Canciones del siglo XX',
+      programText: 'Mack the Knife ........ Kurt Weill\nMoon River ........ Henry Mancini',
+      works: [
+        { title: 'Mack the Knife', composerName: 'Kurt Weill' },
+        { title: 'Moon River', composerName: 'Henry Mancini' },
+      ],
+    });
+    expect(resolveEligibility(songbook).value).toBe('exclude');
+    expect(resolveEligibility({
+      ...songbook,
+      programText: 'Primera parte: Serguéi Rajmáninov, Concierto para piano nº 3. Segunda parte:\n' +
+        songbook.programText,
+      performers: [{ name: 'Orquesta Sinfónica', roleText: 'orquesta' }],
+    }).value).toBe('include');
+
+    expect(resolveEligibility(facts({
+      title: 'Concierto sinfónico',
+      programText: 'Kurt Weill: Sinfonía nº 2.',
+      works: [{ title: 'Sinfonía nº 2', composerName: 'Kurt Weill' }],
+    })).value).toBe('include');
+    expect(resolveEligibility(facts({
+      title: 'Recital',
+      description: 'Ha interpretado Mack the Knife, de Kurt Weill, y Moon River, de Henry Mancini.',
+      programText: 'Johann Sebastian Bach: Suite BWV 1007.',
+    })).value).toBe('include');
+  });
+  it('conserva una parte clásica autónoma con obras sin nombre de género, en cualquier orden', () => {
+    const classical = 'Maurice Ravel – Bolero; Claude Debussy – Clair de lune';
+    const films = 'Ennio Morricone – Cinema Paradiso; música de cine';
+    const standards = 'Kurt Weill – Mack the Knife; Henry Mancini – Moon River';
+    for (const [title, other] of [
+      ['De la sala de conciertos al cine. Homenaje a Morricone', films],
+      ['Música de dos continentes', standards],
+    ]) {
+      for (const [first, second] of [[classical, other], [other, classical]]) {
+        expect(resolveEligibility(facts({
+          title, performers: [{ name: 'Orquesta Sinfónica' }],
+          programText: `Primera parte: ${first}\nSegunda parte: ${second}`,
+        })).value).toBe('include');
+      }
+    }
+    // A divided bill, one isolated author credit or two attributed popular
+    // songs are not enough to establish an autonomous concert-work section.
+    expect(resolveEligibility(facts({
+      title: 'Homenaje a Morricone y Ludovico Einaudi',
+      programText: 'Primera parte: Ludovico Einaudi – Nuvole Bianche; Ludovico Einaudi – Primavera\n' +
+        'Segunda parte: Ennio Morricone – Cinema Paradiso',
+    })).value).toBe('exclude');
+    expect(resolveEligibility(facts({
+      title: 'Canciones del siglo XX',
+      programText: `Primera parte: ${standards}\nSegunda parte: Cantos populares; Ravel – Bolero`,
+    })).value).toBe('exclude');
+  });
+
+  it('distingue la interpretación clásica narrada del teatro con música de acompañamiento', () => {
+    const narrated = facts({
+      title: 'Pedro y el lobo', categoryText: 'Teatro musical',
+      description: 'La orquesta interpreta en directo Pedro y el lobo, con narración.',
+      performers: [{ name: 'Orquesta Sinfónica' }, { name: 'Intérprete', roleText: 'narrador' }],
+      works: [{ title: 'Pedro y el lobo', composerName: 'Serguéi Prokófiev' }],
+    });
+    expect(resolveEligibility(narrated).value).toBe('include');
+    expect(resolveEligibility({
+      ...narrated, title: 'El sueño de una noche de verano',
+      description: 'Interpretación íntegra en directo de la música de Mendelssohn, con narrador.',
+      works: [{ title: 'El sueño de una noche de verano', composerName: 'Felix Mendelssohn' }],
+    }).value).toBe('include');
+    for (const overrides of [
+      { performers: [{ name: 'Actriz invitada', roleText: 'actriz' }] },
+      { description: 'Adaptación teatral con narración y acompañamiento de la orquesta.' },
+      { title: 'Pedro y el lobo, el musical' },
+      { categoryText: 'Ballet' },
+    ]) {
+      expect(resolveEligibility({ ...narrated, ...overrides }).value).toBe('exclude');
+    }
+  });
+
+});

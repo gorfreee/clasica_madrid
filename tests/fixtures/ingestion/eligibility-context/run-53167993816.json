@@ -1,0 +1,141 @@
+[
+  {
+    "sourceUrl": "https://auditorionacional.inaem.gob.es/es/programacion/excelentia-homenaje-a-morricone-y-ludovico-einaudi-1",
+    "observed": {
+      "title": "Excelentia. Homenaje a Morricone y Ludovico Einaudi",
+      "performers": [
+        {
+          "name": "Délica Chamber Orchestra"
+        },
+        {
+          "name": "Gleb Koroleff",
+          "roleText": "piano"
+        }
+      ],
+      "composers": [
+        {
+          "name": "Ludovico Einaudi"
+        },
+        {
+          "name": "Ennio Morricone"
+        }
+      ],
+      "works": [
+        {
+          "title": "In un’altra vita",
+          "composerName": "Ludovico Einaudi"
+        },
+        {
+          "title": "Fairytale",
+          "composerName": "Ludovico Einaudi"
+        },
+        {
+          "title": "Oltremare",
+          "composerName": "Ludovico Einaudi"
+        },
+        {
+          "title": "Gabriel’s oboe",
+          "composerName": "Ennio Morricone"
+        },
+        {
+          "title": "Elegy for the Arctic",
+          "composerName": "Ludovico Einaudi"
+        },
+        {
+          "title": "Indaco",
+          "composerName": "Ludovico Einaudi"
+        },
+        {
+          "title": "The Ecstasy of gold",
+          "composerName": "Ennio Morricone"
+        },
+        {
+          "title": "Primavera",
+          "composerName": "Ludovico Einaudi"
+        },
+        {
+          "title": "Run",
+          "composerName": "Ludovico Einaudi"
+        },
+        {
+          "title": "Divenire",
+          "composerName": "Ludovico Einaudi"
+        }
+      ],
+      "venueText": "Sala de Cámara",
+      "programText": "Programa\nLudovico Einaudi – Nuvole Bianche\nLudovico Einaudi – In un’altra vita\nEnnio Morricone – Chi Mai\nEnnio Morricone – Cinema Paradiso\nLudovico Einaudi – Fairytale\nLudovico Einaudi – Oltremare\nEnnio Morricone – Gabriel’s oboe\nEnnio Morricone – La Califfa\nLudovico Einaudi – Elegy for the Arctic\nLudovico Einaudi – Indaco\nEnnio Morricone – The Ecstasy of gold\nLudovico Einaudi – Primavera\nLudovico Einaudi – Run\nLudovico Einaudi – Divenire"
+    },
+    "originalDecision": {
+      "value": "include",
+      "ruleId": "mixed-program-classical-block"
+    }
+  },
+  {
+    "sourceUrl": "https://auditorionacional.inaem.gob.es/es/programacion/filarmonia-de-madrid-danza-espanola",
+    "observed": {
+      "title": "Filarmonía de Madrid. Danza Española",
+      "performers": [],
+      "composers": [
+        {
+          "name": "M. Ravel"
+        }
+      ],
+      "works": [
+        {
+          "title": "Bolero",
+          "composerName": "M. Ravel"
+        }
+      ],
+      "venueText": "Sala Sinfónica",
+      "programText": "José Manuel Buzón, Director de Escena y Coreógrafo\nPascual Osa, Director Musical\nI PARTE\nBolero, M. Ravel\nII PARTE\nDanza Española, M. de Falla, F.M. Torroba"
+    },
+    "originalDecision": {
+      "value": "include",
+      "ruleId": "known-classical-composer"
+    }
+  },
+  {
+    "sourceUrl": "https://auditorionacional.inaem.gob.es/es/programacion/film-symphony-orchestra-clasictacular-3",
+    "observed": {
+      "title": "Film Symphony Orchestra. Clasictacular",
+      "performers": [
+        {
+          "name": "Constantino Martínez-Orts",
+          "roleText": "director"
+        }
+      ],
+      "composers": [],
+      "works": [],
+      "venueText": "Sala Sinfónica",
+      "programText": "Film Symphony Orchestra\n\"Clasictacular\"\nBandas sonoras DANUBIO AZUL, EL LAGO DE LOS CISNES, CARMINA BURANA, EL VUELO DEL MOSCARDÓN, CARMEN, NESSUN DORMA, NABUCCO, LA TRAVIATA, PAVANA, DANZA HÚNGARA Nº5, MARCHA RADETZKY, EL CASCANUECES, OBERTURA 1812, ENTRE OTRAS."
+    },
+    "originalDecision": {
+      "value": "uncertain",
+      "ruleId": "ai-coprincipal-without-classical-block"
+    }
+  },
+  {
+    "sourceUrl": "https://auditorionacional.inaem.gob.es/es/programacion/ii-concierto-universitario-de-ano-nuevo-de-nueva-orleans-a-madrid-universidad-internacional-de-la-rioja-universidad-villanueva",
+    "observed": {
+      "title": "II Concierto Universitario de Año Nuevo. De Nueva Orleans a Madrid. Universidad Internacional de La Rioja / Universidad Villanueva",
+      "performers": [
+        {
+          "name": "Tiago Barbosa",
+          "roleText": "solista"
+        }
+      ],
+      "composers": [
+        {
+          "name": "Universitario de Año Nuevo"
+        }
+      ],
+      "works": [],
+      "venueText": "Sala Sinfónica",
+      "programText": "II Concierto Universitario de Año Nuevo\nUniversidad Internacional de La Rioja - Universidad Villanueva\n«De Nueva Orleans a Madrid»\nCoros de Madrid dirigidos por Jerónimo Marín, Pablo Taviel y César Belda\nMartín Llade, presentación\nErnesto Monsalve, idea original y dirección\nPROGRAMA\nPrimera parte\nThe Battle Hymn of the Republic ………… William Steffe\nSt. James Infirmary Blues ………………….. Tradicional\nHello, Dolly! …………………………………….. Jerry Herman\nLa Vie en Rose ………………………………….. Louiguy\nMinnie the Moocher …………………………. Cab Calloway, Irving Mills y Clarence Gaskill\nWhat a Wonderful World …………………… Bob Thiele y George David Weiss\nSegunda parte\nOver the Rainbow …………………………….. Harold Arlen\nMack the Knife ………………………………… Kurt Weill\nC’est si bon ………………………………………. Henri Betti\nCabaret ……………………………………………. John Kander\nMoon River ……………………………………… Henry Mancini\nOh, When the Saints Go Marching In …. Tradicional"
+    },
+    "originalDecision": {
+      "value": "include",
+      "ruleId": "known-classical-composer"
+    }
+  }
+]

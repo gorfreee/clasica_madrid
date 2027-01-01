@@ -95,14 +95,17 @@ La identidad explícita de **Great American Songbook, estándares americanos/de 
 cancionero americano o repertorio de swing** se evalúa como repertorio popular.
 Se exige identidad del evento o una declaración de repertorio interpretado; las
 palabras aisladas «songbook»/«swing», los créditos y las cláusulas biográficas no
-bastan. Gershwin o Weill en `composers[]`, o canciones atribuidas a ellos, no
+bastan. Dos estándares distintos con atribución explícita en el programa
+(p. ej. «Mack the Knife» de Kurt Weill y «Moon River» de Henry Mancini)
+también acreditan repertorio popular, incluso si la ficha omite su género.
+Gershwin o Weill en `composers[]`, o canciones atribuidas a ellos, no
 acreditan por sí solos un bloque académico. Un bloque clásico autónomo conserva
 la política de programas mixtos; una declaración clásica contradictoria sin ese
 bloque queda `uncertain`. Una pequeña formación de jazz no acredita `chamber`.
 
 **DJ / electrónica / crossover** cuyo repertorio principal no sea clásico, o cuya identidad sea el formato DJ aunque cite una obra clásica. Ejemplos: DJ Symphonic; Red Bull Symphonic; DJ + Vivaldi como producto crossover.
 
-**Música de cine** como contenido principal: John Williams, Hans Zimmer, Morricone, Film Symphony Orchestra, galas de bandas sonoras. Aunque la música sea orquestal.
+**Música de cine** como contenido principal: John Williams, Hans Zimmer, Morricone, Film Symphony Orchestra, galas de bandas sonoras. Aunque la música sea orquestal. En un homenaje cinematográfico, contar títulos de compositores conocidos (incluidos los autores de repertorio neoclásico) no acredita por sí solo un bloque clásico; la ficha debe demostrar un repertorio de concierto autónomo. Una sección separada del programa con varias obras atribuidas inequívocamente a distintos compositores clásicos puede acreditarlo aunque sus títulos no contengan términos de género musical.
 
 **Jazz**, salvo que el evento sea realmente un programa de música clásica y el jazz sea únicamente secundario. Un concierto cuya identidad principal sea jazz → `exclude`. Incluye ciclos institucionales de jazz (p. ej. CNDM «Jazz en el Auditorio») y la programación **Ateneo-Café Central** / Café Central. Un evento de ese ciclo puede ser `include` sólo si los hechos observados de *ese* concierto muestran un bloque clásico sustancial; si no, `exclude`. La palabra *jazz* sólo en descripción o programa, como componente estilístico de un programa mixto, no tiene el mismo peso que un título, categoría o ciclo de identidad jazz: no hay `exclude` automático; las evidencias clásicas deciden entre `include` y `uncertain`.
 
@@ -110,7 +113,7 @@ bloque queda `uncertain`. Una pequeña formación de jazz no acredita `chamber`.
 
 No excluir por la palabra *flamenco* cuando el contexto es claramente musicológico / histórico (escuela **franco-flamenca**, polifonía flamenca, compositores flamencos renacentistas, Códice de Chigi). En ese uso «flamenco» significa Flemish, no el género musical español. Si hay duda entre las dos lecturas, `uncertain` es preferible a un `exclude` determinista: ese `exclude` no llega al fallback de IA.
 
-**Musical teatral**: un espectáculo identificado expresamente como musical queda fuera aunque tenga arias, coro, partitura original, una orquesta o pertenezca a un festival clásico. No confundirlo con ópera, zarzuela o un concierto de repertorio clásico con narración. Una categoría genérica de teatro musical no prevalece frente a evidencia positiva de repertorio lírico clásico.
+**Musical teatral**: un espectáculo identificado expresamente como musical queda fuera aunque tenga arias, coro, partitura original, una orquesta o pertenezca a un festival clásico. No confundirlo con ópera, zarzuela o un concierto de repertorio clásico con narración. Una categoría genérica de teatro musical no prevalece frente a evidencia positiva de repertorio lírico clásico, ni de una interpretación clásica narrada con músicos y repertorio acreditados y una declaración real de concierto o interpretación en directo.
 
 **Danza**: espectáculos cuya identidad principal sea danza o ballet, incluso con repertorio clásico. Título o categoría que identifiquen explícitamente danza/ballet son evidencia principal y prevalecen: Ballet, Alvin Ailey, *El Cascanueces* o una *Gala de ballet* siguen `exclude` aunque interpreten Chaikovski o Stravinski. La agenda es de eventos musicales, no de artes escénicas en general. Una categoría mixta del tipo «música y danza» no es identidad de danza por sí sola: describe coprincipalidad. Una compañía de danza o ballet, o una bailarina, sólo es coprincipal cuando hay evidencia independiente de que la actividad principal es una interpretación musical en directo —orquesta, ensemble u otros intérpretes musicales reales, o una declaración inequívoca de concierto/recital—. Los compositores clásicos del repertorio de ballet no bastan. Una bailarina o el público bailando no convierten en espectáculo de danza un concierto cuyo programa es interpretación de repertorio clásico.
 

@@ -15,6 +15,7 @@ export function isOperaCategory(category: string): boolean {
  */
 export function titleIdentifiesOperaEvent(title: string): boolean {
   if (!title) return false;
+  if (/^opera\s*:\s*\S/.test(title)) return true;
   if (/\bmicroperas?\b/u.test(title)) return true;
   if (
     hasPhrase(title, 'gala de opera') ||

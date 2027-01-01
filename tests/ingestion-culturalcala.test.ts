@@ -182,6 +182,46 @@ describe('CulturAlcalá', () => {
     expect(parseCulturalcalaDetail(opera, await detailFixture('opera.html')).categoryText).toBe('Música');
   });
 
+  it('distingue la categoría Teatro musical de la sede Teatro Salón Cervantes y recoge el reparto de danza', () => {
+    // Recorte representativo de las líneas de cabecera y reparto observadas
+    // en la ficha 56633 del run 53167993816, no una copia del HTML completo.
+    const sourceUrl = 'https://culturalcala.es/item_event/pedro-y-el-lobo/';
+    const description = '<pre>PEDRO Y EL LOBO<br>SÁBADO 2 DE ENERO DE 2027, 18:00 H<br>Teatro musical<br>' +
+      'Teatro Salón Cervantes / calle Cervantes, 7<br>Bailarín: Philip Roy Santiago.<br>Bailarina: Cristina Castro.<br>' +
+      'Actriz: Rosalía Juarranz.<br>Dirección: Celia Juárez y Clara Juarranz.</pre>' +
+      '<p>Nuestra adaptación del popular cuento musical de Serguéi Prokófiev acerca el ballet y la música clásica a los niños.</p>';
+    const page = `<link rel="canonical" href="${sourceUrl}"><script type="application/ld+json">${JSON.stringify({
+      '@type': 'Event', url: sourceUrl, description,
+      location: [{ name: 'TEATRO SALÓN CERVANTES' }],
+    })}</script>`;
+    const listing = {
+      sourceId: source.id, sourceUrl, externalId: '56633',
+      observed: {
+        title: 'PEDRO Y EL LOBO', occurrences: [{ date: '2027-01-02', time: '18:00' }],
+        performers: [], composers: [], works: [],
+      },
+    };
+    const detail = parseCulturalcalaDetail(listing, page);
+    expect(detail.categoryText).toBe('Teatro musical');
+    expect(detail.performers).toEqual([
+      { name: 'Philip Roy Santiago', roleText: 'bailarín' },
+      { name: 'Cristina Castro', roleText: 'bailarina' },
+      { name: 'Rosalía Juarranz', roleText: 'actriz' },
+    ]);
+    expect(classify(applyDetailPatch(listing, detail).observed).eligibility).toMatchObject({
+      value: 'exclude', ruleId: 'dance-spectacle',
+    });
+    expect(classify({
+      ...listing.observed, categoryText: 'Teatro musical',
+      description: 'Adaptación teatral del cuento de Serguéi Prokófiev.',
+      performers: [{ name: 'Actriz invitada', roleText: 'actriz' }],
+    }).eligibility.value).toBe('exclude');
+    expect(classify({
+      ...listing.observed, categoryText: 'Concierto familiar',
+      programText: 'Serguéi Prokófiev: Pedro y el lobo', performers: [{ name: 'Orquesta Sinfónica' }],
+    }).eligibility.value).toBe('include');
+  });
+
   it('un concierto lírico con reparto explícito es include sin excepción de título', () => {
     const lyric = classify({
       title: 'Recital de arias',
