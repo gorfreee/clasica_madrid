@@ -8,7 +8,7 @@
   "organizerIds": [
     "org_fundacion_bbva"
   ],
-  "seriesId": null,
+  "seriesId": "ser_fundacion_bbva_temporada_2026_2027",
   "occurrences": [
     {
       "id": "occ_contrapunto_fbbva_evolucion_01",
@@ -19,7 +19,8 @@
   ],
   "performers": [
     {
-      "name": "Quartet Gerhard"
+      "name": "Quartet Gerhard",
+      "role": "ensemble"
     },
     {
       "name": "Lluís Castán"
@@ -61,13 +62,18 @@
     "chamber"
   ],
   "kind": "alternative",
-  "access": "unknown",
+  "access": "free",
   "citations": [
     {
       "sourceId": "src_contrapunto_fbbva_es",
       "url": "https://www.contrapunto-fbbva.es/eventos/evolucion",
       "checkedAt": "2027-01-01",
       "externalId": "evolucion"
+    },
+    {
+      "sourceId": "src_todalamusica_es",
+      "url": "https://www.todalamusica.es/la-fundacion-bbva-presenta-su-temporada-musical-2026-2027-con-24-conciertos/",
+      "checkedAt": "2027-01-01"
     }
   ],
   "primarySourceId": "src_contrapunto_fbbva_es",

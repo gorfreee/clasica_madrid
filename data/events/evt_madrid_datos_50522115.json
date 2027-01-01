@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_madrid_datos_50522115",
   "slug": "musica-zarzuela-asoc-cultural-diverlirica-presenta-falla-el-genio-discreto",
-  "title": "MÚSICA. ZARZUELA. ASOC. Cultural Diverlírica presenta, 'FALLA, el Genio Discreto'",
+  "title": "Manuel de Falla, el genio discreto",
   "status": "scheduled",
   "venueId": "ven_md_fac_1952",
   "organizerIds": [],
@@ -15,10 +15,20 @@
       "status": "scheduled"
     }
   ],
-  "performers": [],
-  "composers": [],
+  "performers": [
+    {
+      "name": "Asociación Cultural Diverlírica"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Manuel de Falla"
+    }
+  ],
   "works": [],
-  "eras": [],
+  "eras": [
+    "twentieth"
+  ],
   "formats": [
     "zarzuela"
   ],

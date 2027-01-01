@@ -2,11 +2,13 @@
   "schemaVersion": 1,
   "id": "evt_madrid_datos_50146160_2",
   "slug": "madrid-a-tempo-enero",
-  "title": "Madrid a Tempo enero",
+  "title": "Emilio Zarza Ropero — recital de piano",
   "status": "scheduled",
   "venueId": "ven_casa_vacas_retiro",
-  "organizerIds": [],
-  "seriesId": null,
+  "organizerIds": [
+    "org_madrid_a_tempo"
+  ],
+  "seriesId": "ser_madrid_a_tempo_jovenes_clasicos",
   "occurrences": [
     {
       "id": "occ_madrid_datos_50146160_2_01",
@@ -17,12 +19,40 @@
   ],
   "performers": [
     {
-      "name": "Emilio Zarza"
+      "name": "Emilio Zarza Ropero",
+      "role": "soloist"
     }
   ],
-  "composers": [],
-  "works": [],
-  "eras": [],
+  "composers": [
+    {
+      "name": "Johannes Brahms"
+    },
+    {
+      "name": "George Crumb"
+    },
+    {
+      "name": "Isaac Albéniz"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata para piano n.º 2",
+      "composerName": "Johannes Brahms"
+    },
+    {
+      "title": "Eine kleine Mitternachtmusik",
+      "composerName": "George Crumb"
+    },
+    {
+      "title": "Iberia: El Albaicín y El Puerto",
+      "composerName": "Isaac Albéniz"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth",
+    "contemporary"
+  ],
   "formats": [
     "recital"
   ],
@@ -34,6 +64,12 @@
       "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=5619832f37fba910VgnVCM200000f921e388RCRD",
       "checkedAt": "2027-01-01",
       "externalId": "50146160"
+    },
+    {
+      "sourceId": "src_madrid_a_tempo",
+      "url": "https://www.madridatempo.com/post/concierto-de-piano-emilio-zarza-ropero",
+      "checkedAt": "2027-01-01",
+      "externalId": "d917f1b4-c9ed-4764-bfa3-b61f0ea28d7d"
     }
   ],
   "primarySourceId": "src_ayuntamiento_madrid",

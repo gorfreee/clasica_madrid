@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "evt_fundacion_cultural_las_rozas_6856_2",
   "slug": "mananas-de-clasica-2",
-  "title": "Mañanas de Clásica",
+  "title": "Mañanas de Clásica — recital de piano",
   "status": "scheduled",
   "venueId": "ven_escuela_musica_joaquin_rodrigo_las_rozas_sala_polivalente",
   "organizerIds": [],
@@ -30,6 +30,11 @@
       "url": "https://fundacionculturalasrozas.org/agenda/mananas-de-clasica-2",
       "checkedAt": "2027-01-01",
       "externalId": "6856"
+    },
+    {
+      "sourceId": "src_fundacion_cultural_las_rozas",
+      "url": "https://fundacionculturalasrozas.org/agenda/page/3/",
+      "checkedAt": "2027-01-01"
     }
   ],
   "primarySourceId": "src_fundacion_cultural_las_rozas",

@@ -57,14 +57,15 @@
     {
       "sourceId": "src_ateneo_madrid",
       "url": "https://ateneodemadrid.com/evento/ciclo-de-conciertos-manuel-de-falla-dialogos-eternos-con-beethoven-los-trios-con-clarinete",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2027-01-01",
+      "externalId": "68068"
     },
     {
       "sourceId": "src_giglon_com",
       "url": "https://www.giglon.com/todos?idEvent=dialogos-eternos-con-beethoven-los-trios-con-clarinete",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2027-01-01"
     }
   ],
   "primarySourceId": "src_ateneo_madrid",
-  "lastVerifiedAt": "2026-12-25"
+  "lastVerifiedAt": "2027-01-01"
 }

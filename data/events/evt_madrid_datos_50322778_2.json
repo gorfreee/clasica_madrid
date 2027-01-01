@@ -17,15 +17,29 @@
   ],
   "performers": [
     {
-      "name": "Javier Ibarz"
+      "name": "Javier Ibarz",
+      "role": "soloist"
     },
     {
-      "name": "Leticia Martín"
+      "name": "Leticia Martín",
+      "role": "soloist"
     }
   ],
-  "composers": [],
+  "composers": [
+    {
+      "name": "Gabriel Fauré"
+    },
+    {
+      "name": "Johannes Brahms"
+    },
+    {
+      "name": "Antonín Dvořák"
+    }
+  ],
   "works": [],
-  "eras": [],
+  "eras": [
+    "romantic"
+  ],
   "formats": [
     "recital",
     "lied"
