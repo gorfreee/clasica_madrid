@@ -416,4 +416,55 @@ describe('run 53167993816: repertorio mixto e identidad real del concierto (#510
       programText: 'Johann Sebastian Bach: Suite BWV 1007.',
     })).value).toBe('include');
   });
+  it('conserva una parte clásica autónoma con obras sin nombre de género, en cualquier orden', () => {
+    const classical = 'Maurice Ravel – Bolero; Claude Debussy – Clair de lune';
+    const films = 'Ennio Morricone – Cinema Paradiso; música de cine';
+    const standards = 'Kurt Weill – Mack the Knife; Henry Mancini – Moon River';
+    for (const [title, other] of [
+      ['De la sala de conciertos al cine. Homenaje a Morricone', films],
+      ['Música de dos continentes', standards],
+    ]) {
+      for (const [first, second] of [[classical, other], [other, classical]]) {
+        expect(resolveEligibility(facts({
+          title, performers: [{ name: 'Orquesta Sinfónica' }],
+          programText: `Primera parte: ${first}\nSegunda parte: ${second}`,
+        })).value).toBe('include');
+      }
+    }
+    // A divided bill, one isolated author credit or two attributed popular
+    // songs are not enough to establish an autonomous concert-work section.
+    expect(resolveEligibility(facts({
+      title: 'Homenaje a Morricone y Ludovico Einaudi',
+      programText: 'Primera parte: Ludovico Einaudi – Nuvole Bianche; Ludovico Einaudi – Primavera\n' +
+        'Segunda parte: Ennio Morricone – Cinema Paradiso',
+    })).value).toBe('exclude');
+    expect(resolveEligibility(facts({
+      title: 'Canciones del siglo XX',
+      programText: `Primera parte: ${standards}\nSegunda parte: Cantos populares; Ravel – Bolero`,
+    })).value).toBe('exclude');
+  });
+
+  it('distingue la interpretación clásica narrada del teatro con música de acompañamiento', () => {
+    const narrated = facts({
+      title: 'Pedro y el lobo', categoryText: 'Teatro musical',
+      description: 'La orquesta interpreta en directo Pedro y el lobo, con narración.',
+      performers: [{ name: 'Orquesta Sinfónica' }, { name: 'Intérprete', roleText: 'narrador' }],
+      works: [{ title: 'Pedro y el lobo', composerName: 'Serguéi Prokófiev' }],
+    });
+    expect(resolveEligibility(narrated).value).toBe('include');
+    expect(resolveEligibility({
+      ...narrated, title: 'El sueño de una noche de verano',
+      description: 'Interpretación íntegra en directo de la música de Mendelssohn, con narrador.',
+      works: [{ title: 'El sueño de una noche de verano', composerName: 'Felix Mendelssohn' }],
+    }).value).toBe('include');
+    for (const overrides of [
+      { performers: [{ name: 'Actriz invitada', roleText: 'actriz' }] },
+      { description: 'Adaptación teatral con narración y acompañamiento de la orquesta.' },
+      { title: 'Pedro y el lobo, el musical' },
+      { categoryText: 'Ballet' },
+    ]) {
+      expect(resolveEligibility({ ...narrated, ...overrides }).value).toBe('exclude');
+    }
+  });
+
 });

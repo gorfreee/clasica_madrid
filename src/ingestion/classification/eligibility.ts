@@ -116,6 +116,7 @@ function collectExclusions(facts: ObservedFacts, haystack: string): Exclusion[] 
         titleIdentifiesOperaEvent(title) || titleNamesZarzuela(title) ||
         hasUnequivocalLyricProgramme(eventProgrammeText(facts)) ||
         (hasIndependentLiveMusicalPerformance(facts) && hasSubstantialClassicalBlock(facts)) ||
+        hasNarratedClassicalConcert(facts) ||
         (hasConcertOrRecitalWord(title) && facts.performers.some(isLiveMusicalPerformer) &&
           knownClassicalNames(facts).length > 0)
       ))) {
@@ -864,16 +865,20 @@ function songbookRepertoireEvidence(facts: ObservedFacts): string[] {
   const matched = new Map<string, string>();
   for (const { field, value } of entries) {
     if (isBiographicalClause(value)) continue;
-    const folded = foldName(value);
-    for (const [title, composer] of SONGBOOK_WORKS) {
-      // Folding also handles the dotted leaders used for title–credit listings.
-      if (hasWord(folded, foldName(`${title} ${composer}`)) ||
-          hasWord(folded, foldName(`${composer} ${title}`))) {
-        matched.set(title, `${field}: ${value}`);
-      }
+    for (const title of attributedSongbookTitles(value)) {
+      matched.set(title, `${field}: ${value}`);
     }
   }
   return matched.size >= 2 ? [...matched.values()] : [];
+}
+
+function attributedSongbookTitles(value: string): string[] {
+  const folded = foldName(value);
+  // Folding also handles the dotted leaders used for title–credit listings.
+  return SONGBOOK_WORKS.filter(([title, composer]) =>
+    hasWord(folded, foldName(`${title} ${composer}`)) ||
+    hasWord(folded, foldName(`${composer} ${title}`)),
+  ).map(([title]) => title);
 }
 
 function popularMusicIdentity(facts: ObservedFacts): Exclusion | undefined {
@@ -888,11 +893,11 @@ function popularMusicIdentity(facts: ObservedFacts): Exclusion | undefined {
     || hasPhrase(text, 'melodias populares') || hasPhrase(text, 'villancicos mas famosos'),
   );
   if (strong.length || songbook.length) {
-    // An explicitly separated first half must be assessed as a mixed bill,
+    // An explicitly separated classical part must be assessed as a mixed bill,
     // even when flattened credits prevent the composer extractor resolving it.
-    const firstHalf = classicalFirstHalf(facts, []);
+    const classicalPart = classicalProgrammePart(facts, []);
     const contradictoryClassicalIdentity = songbook.length > 0 && Boolean(explicitClassicalConcertDeclaration(facts));
-    return exclusion('popular-music-identity', [...songbook, ...strong], false, firstHalf || contradictoryClassicalIdentity);
+    return exclusion('popular-music-identity', [...songbook, ...strong], false, classicalPart || contradictoryClassicalIdentity);
   }
   const adjacent = repertoireExclusionEvidence(facts, (text) => hasWord(text, 'pop') || popularProgramHit(text));
   if (!adjacent.length) return undefined;
@@ -1169,7 +1174,7 @@ export function hasSubstantialClassicalBlock(facts: ObservedFacts): boolean {
   // Several catalogued works listed in the programme are that programme.
   // One citation, or the same listing beside pop, film, jazz, flamenco or
   // songbook repertoire, is not. A separated classical half stays on
-  // classicalFirstHalf, including when this gate declines.
+  // classicalProgrammePart, including when this gate declines.
   if (listedCataloguedProgramme(facts, known)) return true;
   const haystack = identityHaystack(facts);
   // Organ accompaniment alone is not a block of classical repertoire.
@@ -1180,7 +1185,7 @@ export function hasSubstantialClassicalBlock(facts: ObservedFacts): boolean {
       || hasPhrase(haystack, 'improvisacion concebida'))) return true;
   if (describedConcertWithUnequivocalClassicalRepertoire(facts)) return true;
   if (known.length === 0) return false;
-  if (classicalFirstHalf(facts, known)) return true;
+  if (classicalProgrammePart(facts, known)) return true;
   // A single isolated suite, quartet or composer in a pop/film bill is not
   // evidence of an autonomous classical block. A complete long-form work can
   // qualify only if its independent performance is explicit in the programme.
@@ -1349,18 +1354,48 @@ function liveOrganPerformance(facts: ObservedFacts, haystack: string): boolean {
   );
 }
 
-function classicalFirstHalf(facts: ObservedFacts, known: string[]): boolean {
-  const program = fieldFolded(facts.programText) || fieldFolded(facts.description);
-  if (!program) return false;
-  const start = program.search(/primera parte|1\.?\s*a\.?\s*parte|first half/);
-  if (start < 0) return false;
-  const rest = program.slice(start + 1);
-  const end = rest.search(/segunda parte|2\.?\s*a\.?\s*parte|second half/);
-  const block = end >= 0 ? program.slice(start, start + 1 + end) : program.slice(start);
-  if ((songbookRepertoireEvidence(facts).length || hasPrincipalFilmTribute(facts)) &&
-    !hasClassicalWorkSignal(block, false)) return false;
-  if (findKnownComposersInText(block).length > 0) return true;
-  return known.some((name) => hasPhrase(block, name));
+function classicalProgrammePart(facts: ObservedFacts, known: string[]): boolean {
+  const program = facts.programText || facts.description || '';
+  const first = /\b(?:primera\s+parte|1\.?\s*[aª]\.?\s*parte|first\s+half)\b/i.exec(program);
+  if (!first) return false;
+  const rest = program.slice(first.index + first[0].length);
+  const second = /\b(?:segunda\s+parte|2\.?\s*[aª]\.?\s*parte|second\s+half)\b/i.exec(rest);
+  const firstPart = second ? rest.slice(0, second.index) : rest;
+  const requiresConcertWork = songbookRepertoireEvidence(facts).length > 0 || hasPrincipalFilmTribute(facts);
+  const hasKnownAuthor = (block: string) =>
+    findKnownComposersInText(block).length > 0 || known.some((name) => hasPhrase(fieldFolded(block), name));
+  if (!requiresConcertWork) return hasKnownAuthor(firstPart);
+
+  const parts = second ? [firstPart, rest.slice(second.index + second[0].length)] : [firstPart];
+  return parts.some((part) => {
+    const folded = fieldFolded(part);
+    if (attributedSongbookTitles(part).length || popularSongbookRepertoire(folded, false) ||
+      /\b(?:bandas? sonoras?|musica (?:de|para el) cine|film music)\b/.test(folded)) return false;
+    if (hasClassicalWorkSignal(folded, false) && hasKnownAuthor(part)) return true;
+    // A genuinely separate programme part may contain concert works whose
+    // titles have no genre noun (e.g. Bolero or Clair de lune). Require an
+    // actual two-part programme and independently attributed repertoire,
+    // not the mere mention of composers in a description or a film bill.
+    return Boolean(second && facts.programText && hasAttributedClassicalPart(part));
+  });
+}
+
+/** A self-contained part with at least two distinct known authors and explicit
+ * work credits throughout. Unresolved entries or observed non-classical
+ * repertoire prevent treating the whole part as an autonomous classical block. */
+function hasAttributedClassicalPart(part: string): boolean {
+  const entries = part.replace(/^[\s:–—-]+/, '').split(/\n+|;\s*/).map((entry) => entry.trim()).filter(Boolean);
+  const authors = new Set<string>();
+  for (const entry of entries) {
+    if (isBiographicalClause(entry)) return false;
+    const pair = /^(.+?)(?:\s+[–—-]\s+|:\s*|,\s*|\.{2,}\s*)(.+)$/.exec(entry);
+    if (!pair) return false;
+    const left = matchComposer(stripTrailingBiographicalYears(pair[1]!.trim()));
+    const right = matchComposer(stripTrailingBiographicalYears(pair[2]!.trim().replace(/[.;]+$/, '')));
+    if (Boolean(left) === Boolean(right)) return false;
+    authors.add((left ?? right)!.canonicalName);
+  }
+  return authors.size >= 2;
 }
 
 function explicitClassicalConcertDeclaration(facts: ObservedFacts): Inclusion | undefined {
@@ -1432,6 +1467,25 @@ function hasUnequivocalLyricProgramme(programme: string): boolean {
     hasWord(programme, 'zarzuela') &&
     hasConcertOrRecitalWord(programme)
   );
+}
+
+/** A narrated performance is not a theatrical musical just because the venue
+ * uses a broad category. Require positive concert/performance, narration,
+ * musical cast and attributed repertoire of this event, not an actor or a
+ * classical soundtrack. Explicit dance/musical identities still override. */
+function hasNarratedClassicalConcert(facts: ObservedFacts): boolean {
+  const programme = eventProgrammeText(facts);
+  const narration = /\b(?:narracion|narrador(?:a|es|as)?|narrad[oa]s?)\b/;
+  if (!narration.test(programme) && !facts.performers.some((person) => narration.test(fieldFolded(person.roleText)))) {
+    return false;
+  }
+  const livePerformance = /\b(?:interpreta(?:n|ra|ran)?|interpretacion)\s+(?:(?:integra|integral)\s+)?(?:en directo|en vivo)\b/.test(programme);
+  if (!livePerformance && (!hasConcertOrRecitalWord(programme) || hasAccompanimentFraming(programme))) return false;
+  if (!hasProgrammeLinkedMusicalEnsemble(facts)) return false;
+  return knownClassicalNames({
+    ...facts, title: '', seriesText: undefined, composers: [],
+    description: narrativeClauses(facts.description ?? '').filter((clause) => !isBiographicalClause(clause)).join(' '),
+  }).length > 0;
 }
 
 function isExplicitVocalOrInstrumentRole(roleText: string | undefined): boolean {
