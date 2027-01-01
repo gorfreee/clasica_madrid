@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_contrapunto_fbbva_intimismo",
+  "slug": "intimismo",
+  "title": "Intimismo",
+  "status": "scheduled",
+  "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
+  "organizerIds": [
+    "org_fundacion_bbva"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_contrapunto_fbbva_intimismo_01",
+      "date": "2027-06-04",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Andrea González Caballero"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Mauro Giuliani"
+    },
+    {
+      "name": "Johann Kaspar Mertz"
+    },
+    {
+      "name": "Enrique Granados"
+    },
+    {
+      "name": "Miquel Llobet"
+    },
+    {
+      "name": "Máximo Diego Pujol"
+    },
+    {
+      "name": "Manuel López-Quiroga"
+    },
+    {
+      "name": "Francisco Tárrega"
+    }
+  ],
+  "works": [
+    {
+      "title": "Grande ouverture, op.61",
+      "composerName": "Mauro Giuliani"
+    },
+    {
+      "title": "Fantasie hongroise, op. 65 n.ª 1",
+      "composerName": "Johann Kaspar Mertz"
+    },
+    {
+      "title": "Ocho Valses Poéticos, en la transcripción para guitarra sola de Joaquín Clerch (1965)",
+      "composerName": "Enrique Granados"
+    },
+    {
+      "title": "Romanza",
+      "composerName": "Miquel Llobet"
+    },
+    {
+      "title": "Lejos de casa",
+      "composerName": "Máximo Diego Pujol"
+    },
+    {
+      "title": "Cuatro coplas, en la transcripción para guitarra sola de Carles Trepat (1960)",
+      "composerName": "Manuel López-Quiroga"
+    },
+    {
+      "title": "Gran jota de concierto",
+      "composerName": "Francisco Tárrega"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/eventos/intimismo",
+      "checkedAt": "2027-01-01",
+      "externalId": "intimismo"
+    }
+  ],
+  "primarySourceId": "src_contrapunto_fbbva_es",
+  "lastVerifiedAt": "2027-01-01"
+}

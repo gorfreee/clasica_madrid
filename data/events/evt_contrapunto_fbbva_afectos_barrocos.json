@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_contrapunto_fbbva_afectos_barrocos",
+  "slug": "afectos-barrocos",
+  "title": "Afectos barrocos",
+  "status": "scheduled",
+  "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
+  "organizerIds": [
+    "org_fundacion_bbva"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_contrapunto_fbbva_afectos_barrocos_01",
+      "date": "2027-07-23",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Lucía Caihuela"
+    },
+    {
+      "name": "L’Apothéose"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Georg Friedrich Händel"
+    }
+  ],
+  "works": [
+    {
+      "title": "Aria de Dejanira de la ópera Hercules, HWV 60: Cease, ruler of the day",
+      "composerName": "Georg Friedrich Händel"
+    },
+    {
+      "title": "Sonata en trío en re mayor, op. 5 n.º 2, HWV 397 para traverso, violín y bajo continuo",
+      "composerName": "Georg Friedrich Händel"
+    },
+    {
+      "title": "Aria de la cantata Mi palpita il cor, HWV 132: Ho tanti affanni in petto",
+      "composerName": "Georg Friedrich Händel"
+    },
+    {
+      "title": "Aria de Orlando de la ópera Orlando, HWV 31: Ah! stigie larve",
+      "composerName": "Georg Friedrich Händel"
+    },
+    {
+      "title": "Suite en fa mayor, HWV 427 para clave, en la versión instrumental de L’Apothéose",
+      "composerName": "Georg Friedrich Händel"
+    },
+    {
+      "title": "Aria de Rodelinda de la ópera Rodelinda, regina de’ Longobardi, HWV 19: Ombre, piante, urne funeste!",
+      "composerName": "Georg Friedrich Händel"
+    },
+    {
+      "title": "Aria de Sesto de la ópera Giulio Cesare in Egitto, HWV 17: Svegliatevi nel core",
+      "composerName": "Georg Friedrich Händel"
+    }
+  ],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/eventos/afectos-barrocos",
+      "checkedAt": "2027-01-01",
+      "externalId": "afectos-barrocos"
+    }
+  ],
+  "primarySourceId": "src_contrapunto_fbbva_es",
+  "lastVerifiedAt": "2027-01-01"
+}

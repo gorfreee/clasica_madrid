@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_contrapunto_fbbva_sextetos",
+  "slug": "sextetos",
+  "title": "Sextetos",
+  "status": "scheduled",
+  "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
+  "organizerIds": [
+    "org_fundacion_bbva"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_contrapunto_fbbva_sextetos_01",
+      "date": "2027-07-02",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Il Maniatico Ensemble"
+    },
+    {
+      "name": "Robert Silla",
+      "role": "conductor"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Gaetano Brunetti"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sexteto para oboe, dos violines, dos violas y violonchelo en si bemol mayor, L. 273",
+      "composerName": "Gaetano Brunetti"
+    },
+    {
+      "title": "Sexteto para oboe, dos violines, dos violas y violonchelo en fa mayor, L. 274",
+      "composerName": "Gaetano Brunetti"
+    },
+    {
+      "title": "Sexteto para oboe, dos violines, dos violas y violonchelo en do mayor, L. 277",
+      "composerName": "Gaetano Brunetti"
+    }
+  ],
+  "eras": [
+    "classical"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/eventos/sextetos",
+      "checkedAt": "2027-01-01",
+      "externalId": "sextetos"
+    }
+  ],
+  "primarySourceId": "src_contrapunto_fbbva_es",
+  "lastVerifiedAt": "2027-01-01"
+}

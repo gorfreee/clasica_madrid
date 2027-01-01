@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50522115",
+  "slug": "musica-zarzuela-asoc-cultural-diverlirica-presenta-falla-el-genio-discreto",
+  "title": "MÚSICA. ZARZUELA. ASOC. Cultural Diverlírica presenta, 'FALLA, el Genio Discreto'",
+  "status": "scheduled",
+  "venueId": "ven_md_fac_1952",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50522115_01",
+      "date": "2027-01-30",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "zarzuela"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=83f6106859892a10VgnVCM200000f921e388RCRD",
+      "checkedAt": "2027-01-01",
+      "externalId": "50522115"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2027-01-01"
+}

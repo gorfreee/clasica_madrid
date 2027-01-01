@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_contrapunto_fbbva_descubrimientos",
+  "slug": "descubrimientos",
+  "title": "Descubrimientos",
+  "status": "scheduled",
+  "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
+  "organizerIds": [
+    "org_fundacion_bbva"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_contrapunto_fbbva_descubrimientos_01",
+      "date": "2027-07-16",
+      "time": "20:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Elisabeth Hetherington"
+    },
+    {
+      "name": "Pérgamo Ensemble"
+    },
+    {
+      "name": "Kinga Ujszászi"
+    },
+    {
+      "name": "Cecilia Clares"
+    },
+    {
+      "name": "Guillermo Turina"
+    },
+    {
+      "name": "Eva del Campo"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Isabella Leonarda"
+    }
+  ],
+  "works": [
+    {
+      "title": "Mottetti a voce sola, op. 6 n.º 1: Placare Domine para soprano y bajo continuo",
+      "composerName": "Isabella Leonarda"
+    },
+    {
+      "title": "Sonata seconda, op. 16 para dos violines y bajo continuo",
+      "composerName": "Isabella Leonarda"
+    },
+    {
+      "title": "Mottetti a voce sola, op. 6 n.º 5: Ave suavis dilectio para soprano, dos violines y bajo continuo",
+      "composerName": "Isabella Leonarda"
+    },
+    {
+      "title": "Mottetti a voce sola, op. 12 n.º 2: Victoria para soprano y bajo continuo",
+      "composerName": "Isabella Leonarda"
+    },
+    {
+      "title": "Sonata terza, op. 16 para dos violines y bajo continuo",
+      "composerName": "Isabella Leonarda"
+    },
+    {
+      "title": "Mottetti, op. 13 n.º 1: Elevare anima mea para soprano, dos violines y bajo continuo",
+      "composerName": "Isabella Leonarda"
+    }
+  ],
+  "eras": [
+    "baroque"
+  ],
+  "formats": [
+    "chamber",
+    "early-music"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/eventos/descubrimientos",
+      "checkedAt": "2027-01-01",
+      "externalId": "descubrimientos"
+    }
+  ],
+  "primarySourceId": "src_contrapunto_fbbva_es",
+  "lastVerifiedAt": "2027-01-01"
+}

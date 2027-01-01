@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_contrapunto_fbbva_evolucion",
+  "slug": "evolucion",
+  "title": "Evolución",
+  "status": "scheduled",
+  "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
+  "organizerIds": [
+    "org_fundacion_bbva"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_contrapunto_fbbva_evolucion_01",
+      "date": "2027-04-30",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Quartet Gerhard"
+    },
+    {
+      "name": "Lluís Castán"
+    },
+    {
+      "name": "Judit Bardolet"
+    },
+    {
+      "name": "Miquel Jordà"
+    },
+    {
+      "name": "Jesús Miralles"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Alban Berg"
+    },
+    {
+      "name": "Ludwig van Beethoven"
+    }
+  ],
+  "works": [
+    {
+      "title": "Suite lírica para cuarteto de cuerda",
+      "composerName": "Alban Berg"
+    },
+    {
+      "title": "Cuarteto de cuerda n.º 14 en do sostenido menor, op. 131",
+      "composerName": "Ludwig van Beethoven"
+    }
+  ],
+  "eras": [
+    "classical",
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "chamber"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/eventos/evolucion",
+      "checkedAt": "2027-01-01",
+      "externalId": "evolucion"
+    }
+  ],
+  "primarySourceId": "src_contrapunto_fbbva_es",
+  "lastVerifiedAt": "2027-01-01"
+}

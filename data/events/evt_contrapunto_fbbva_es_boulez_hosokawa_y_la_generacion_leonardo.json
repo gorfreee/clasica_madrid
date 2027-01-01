@@ -97,7 +97,8 @@
     {
       "sourceId": "src_contrapunto_fbbva_es",
       "url": "https://www.contrapunto-fbbva.es/eventos/boulez-hosokawa-y-la-generacion-leonardo",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2027-01-01",
+      "externalId": "boulez-hosokawa-y-la-generacion-leonardo"
     },
     {
       "sourceId": "src_todalamusica_es",
@@ -106,5 +107,5 @@
     }
   ],
   "primarySourceId": "src_contrapunto_fbbva_es",
-  "lastVerifiedAt": "2026-12-23"
+  "lastVerifiedAt": "2027-01-01"
 }

@@ -92,6 +92,14 @@
     {
       "title": "Alma Llanera",
       "composerName": "Pedro Elías Gutiérrez"
+    },
+    {
+      "title": "Invierno porteño (Las cuatro estaciones porteñas) (arreglo para guitarra)",
+      "composerName": "Astor Piazzolla"
+    },
+    {
+      "title": "Adiós Nonino",
+      "composerName": "Astor Piazzolla"
     }
   ],
   "eras": [
@@ -107,10 +115,10 @@
     {
       "sourceId": "src_fundacion_juan_march",
       "url": "https://www.march.es/es/madrid/concierto/guitarra-iberoamericana-mexico-buenos-aires-i-tangos-milongas-otras-danzas",
-      "checkedAt": "2026-12-12",
+      "checkedAt": "2027-01-01",
       "externalId": "/es/madrid/concierto/guitarra-iberoamericana-mexico-buenos-aires-i-tangos-milongas-otras-danzas"
     }
   ],
   "primarySourceId": "src_fundacion_juan_march",
-  "lastVerifiedAt": "2026-12-12"
+  "lastVerifiedAt": "2027-01-01"
 }

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_contrapunto_fbbva_perfume",
+  "slug": "perfume",
+  "title": "Perfume",
+  "status": "scheduled",
+  "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
+  "organizerIds": [
+    "org_fundacion_bbva"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_contrapunto_fbbva_perfume_01",
+      "date": "2027-05-07",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Clara Andrada"
+    },
+    {
+      "name": "Alberto Rosado"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Francis Poulenc"
+    },
+    {
+      "name": "Olivier Messiaen"
+    },
+    {
+      "name": "André Jolivet"
+    },
+    {
+      "name": "Serguéi Prokófiev"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata para flauta y piano, FP 164",
+      "composerName": "Francis Poulenc"
+    },
+    {
+      "title": "Le merle noir, para flauta y piano",
+      "composerName": "Olivier Messiaen"
+    },
+    {
+      "title": "Chant de Linos, para flauta y piano",
+      "composerName": "André Jolivet"
+    },
+    {
+      "title": "Sonata para flauta y piano en re mayor, op. 94",
+      "composerName": "Serguéi Prokófiev"
+    }
+  ],
+  "eras": [
+    "twentieth"
+  ],
+  "formats": [
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/eventos/perfume",
+      "checkedAt": "2027-01-01",
+      "externalId": "perfume"
+    }
+  ],
+  "primarySourceId": "src_contrapunto_fbbva_es",
+  "lastVerifiedAt": "2027-01-01"
+}

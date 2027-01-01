@@ -79,16 +79,16 @@
     {
       "sourceId": "src_auditorio_nacional",
       "url": "https://auditorionacional.inaem.gob.es/es/programacion/orcam-sinfonico-11-final-del-viaje",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2027-01-01",
       "externalId": "orcam-sinfonico-11-final-del-viaje"
     },
     {
       "sourceId": "src_fundacion_orcam",
       "url": "https://fundacionorcam.org/conciertos/2026-27/final-del-viaje",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2027-01-01",
       "externalId": "4861"
     }
   ],
   "primarySourceId": "src_auditorio_nacional",
-  "lastVerifiedAt": "2026-12-02"
+  "lastVerifiedAt": "2027-01-01"
 }

@@ -111,7 +111,8 @@
     {
       "sourceId": "src_contrapunto_fbbva_es",
       "url": "https://www.contrapunto-fbbva.es/eventos/en-modo-de-chacona",
-      "checkedAt": "2026-11-13"
+      "checkedAt": "2027-01-01",
+      "externalId": "en-modo-de-chacona"
     },
     {
       "sourceId": "src_todalamusica_es",
@@ -120,5 +121,5 @@
     }
   ],
   "primarySourceId": "src_contrapunto_fbbva_es",
-  "lastVerifiedAt": "2026-12-23"
+  "lastVerifiedAt": "2027-01-01"
 }

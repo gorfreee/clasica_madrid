@@ -35,6 +35,9 @@
     {
       "name": "Guillaume Pasch",
       "role": "conductor"
+    },
+    {
+      "name": "La Vienna Salon Orchestra llega por primera vez a España, y su gira empieza en Madrid."
     }
   ],
   "composers": [
@@ -122,10 +125,10 @@
     {
       "sourceId": "src_orquesta_coro_rtve",
       "url": "https://www.teatromonumental.es/eventos/concierto-viena-en-ano-nuevo",
-      "checkedAt": "2026-12-27",
+      "checkedAt": "2027-01-01",
       "externalId": "/eventos/concierto-viena-en-ano-nuevo/"
     }
   ],
   "primarySourceId": "src_orquesta_coro_rtve",
-  "lastVerifiedAt": "2026-12-27"
+  "lastVerifiedAt": "2027-01-01"
 }

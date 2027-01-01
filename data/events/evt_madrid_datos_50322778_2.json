@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_madrid_datos_50322778_2",
+  "slug": "de-paris-a-praga",
+  "title": "De París a Praga",
+  "status": "scheduled",
+  "venueId": "ven_casa_vacas_retiro",
+  "organizerIds": [],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_madrid_datos_50322778_2_01",
+      "date": "2027-01-09",
+      "time": "12:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Javier Ibarz"
+    },
+    {
+      "name": "Leticia Martín"
+    }
+  ],
+  "composers": [],
+  "works": [],
+  "eras": [],
+  "formats": [
+    "recital",
+    "lied"
+  ],
+  "kind": "alternative",
+  "access": "free",
+  "citations": [
+    {
+      "sourceId": "src_ayuntamiento_madrid",
+      "url": "https://www.madrid.es/sites/v/index.jsp?vgnextchannel=ca9671ee4a9eb410VgnVCM100000171f5a0aRCRD&vgnextoid=5e47369e9396e910VgnVCM100000891ecb1aRCRD",
+      "checkedAt": "2027-01-01",
+      "externalId": "50322778"
+    }
+  ],
+  "primarySourceId": "src_ayuntamiento_madrid",
+  "lastVerifiedAt": "2027-01-01"
+}

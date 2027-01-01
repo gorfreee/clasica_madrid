@@ -147,7 +147,8 @@
     {
       "sourceId": "src_contrapunto_fbbva_es",
       "url": "https://www.contrapunto-fbbva.es/eventos/mistica",
-      "checkedAt": "2026-12-27"
+      "checkedAt": "2027-01-01",
+      "externalId": "mistica"
     },
     {
       "sourceId": "src_todalamusica_es",
@@ -156,5 +157,5 @@
     }
   ],
   "primarySourceId": "src_contrapunto_fbbva_es",
-  "lastVerifiedAt": "2026-12-27"
+  "lastVerifiedAt": "2027-01-01"
 }

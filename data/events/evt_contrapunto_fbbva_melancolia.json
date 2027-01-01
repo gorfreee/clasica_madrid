@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "evt_contrapunto_fbbva_melancolia",
+  "slug": "melancolia",
+  "title": "Melancolía",
+  "status": "scheduled",
+  "venueId": "ven_fundacion_bbva_palacio_del_marques_de_salamanca",
+  "organizerIds": [
+    "org_fundacion_bbva"
+  ],
+  "seriesId": null,
+  "occurrences": [
+    {
+      "id": "occ_contrapunto_fbbva_melancolia_01",
+      "date": "2027-04-23",
+      "time": "19:00",
+      "status": "scheduled"
+    }
+  ],
+  "performers": [
+    {
+      "name": "Sara Ferrández"
+    },
+    {
+      "name": "Julia Hamos"
+    }
+  ],
+  "composers": [
+    {
+      "name": "Franz Schubert"
+    },
+    {
+      "name": "Dmitri Shostakóvich"
+    }
+  ],
+  "works": [
+    {
+      "title": "Sonata en la menor, D. 821, «Arpeggione»",
+      "composerName": "Franz Schubert"
+    },
+    {
+      "title": "Sonata para viola y piano, op. 147",
+      "composerName": "Dmitri Shostakóvich"
+    }
+  ],
+  "eras": [
+    "romantic",
+    "twentieth"
+  ],
+  "formats": [
+    "chamber",
+    "recital"
+  ],
+  "kind": "alternative",
+  "access": "unknown",
+  "citations": [
+    {
+      "sourceId": "src_contrapunto_fbbva_es",
+      "url": "https://www.contrapunto-fbbva.es/eventos/melancolia",
+      "checkedAt": "2027-01-01",
+      "externalId": "melancolia"
+    }
+  ],
+  "primarySourceId": "src_contrapunto_fbbva_es",
+  "lastVerifiedAt": "2027-01-01"
+}
